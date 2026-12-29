@@ -6,21 +6,21 @@ Sistema para empresas de obra e reforma: orçamento, obra, finanças, equipe e p
 
 ## Andamento
 
-**Atualizado em 29/12/2026: critérios de qualidade adicionados ao plano, aguardando aprovação. Ainda não há código do produto.**
+**Atualizado em 29/12/2026: plano aprovado e tarefas da Fase 0 geradas. Ainda não há código do produto.**
 
 | Etapa | Situação |
 |---|---|
 | Documentos de planejamento | Corrigidos, com critérios de qualidade |
 | Spec Kit 1.5.1 | Instalado |
-| Constituição do projeto | Proposta |
-| Plano da versão 1 (`specs/001-nucleo`) | Escrito, aguardando aprovação |
-| Tarefas (`tasks.md`) | Não geradas |
+| Constituição do projeto | Aprovada |
+| Plano da versão 1 (`specs/001-nucleo`) | Aprovado |
+| Tarefas (`tasks.md`) | Fase 0 gerada: 47 tarefas |
 
 ### Versão 1 — núcleo
 
 | Fase | Situação |
 |---|---|
-| 0. Fundação | Não iniciada |
+| 0. Fundação | Tarefas prontas, aguardando autorização |
 | 1. Direção visual | Não iniciada |
 | 2. Identidade e empresas | Não iniciada |
 | 3. Clientes e orçamentos | Não iniciada |
@@ -43,7 +43,7 @@ Sistema para empresas de obra e reforma: orçamento, obra, finanças, equipe e p
 
 ## Funcionalidades planejadas
 
-A divisão em versões é uma proposta.
+A divisão em versões foi aprovada com o plano.
 
 | Área | Versão 1 | Versão 2 |
 |---|---|---|

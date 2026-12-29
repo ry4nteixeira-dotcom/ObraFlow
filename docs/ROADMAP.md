@@ -19,7 +19,7 @@ flowchart LR
   F9 --> F10
 ```
 
-A divisão em duas versões é uma proposta. A ordem da versão 2 deve ser revista com o que os pilotos pedirem.
+A divisão em duas versões foi aprovada. A ordem da versão 2 deve ser revista com o que os pilotos pedirem.
 
 # Versão 1 — núcleo (`specs/001-nucleo`)
 

@@ -1,6 +1,6 @@
 # ObraFlux — planejamento
 
-**Situação em 29/12/2026: critérios de qualidade adicionados, aguardando aprovação.** Nada foi implementado.
+**Situação em 29/12/2026: plano aprovado; tarefas da Fase 0 geradas.** Nada foi implementado.
 
 Plano da versão 1: [specs/001-nucleo/plan.md](../specs/001-nucleo/plan.md). Princípios: [constitution.md](../.specify/memory/constitution.md).
 
@@ -43,21 +43,29 @@ A sua lista de documentos foi mantida inteira. Acrescentei `AI_WORKFLOW.md`, par
 | "Produto comercial" × "alternativas gratuitas" | Gratuito até o piloto, com regra de saída antes do primeiro pagante |
 | "Quero parallax" × produto de dados financeiros | Só na landing |
 
-## Decisões que dependem de você
+## Decisões
 
-| # | Pergunta | Proposta adotada | Se mudar |
-|---|---|---|---|
-| 1 | O público é pequena empresa de reforma? | Sim, 2 a 10 obras | Construtora maior muda escopo, papéis e concorrência |
-| 2 | O cliente final aceita pelo link? | Sim, na versão 1 | Sem ele, a Fase 4 encolhe |
-| 3 | Como o cliente entra no portal? | Link da obra e código por e-mail | Só o link é mais simples e menos seguro |
-| 4 | Dados nos EUA durante o piloto? | Sim, com aviso | Brasil exige outra hospedagem, provavelmente paga |
-| 5 | A direção visual e a Régua agradam? | Validar na Fase 1 | Só o DESIGN_SYSTEM muda |
-| 6 | Instalar skills de Emil Kowalski e Jakub Krehel? | Sim, as duas coleções | Sem elas, seguem os documentos e as skills atuais |
-| 7 | Núcleo primeiro ou tudo na versão 1? | Núcleo primeiro | Tudo junto adia o primeiro piloto |
-| 8 | Só dono e administrador liberam o portal? | Sim | Gestor liberando pode ver contas a receber |
-| 9 | Nome do produto? | ObraFlux nos documentos; o repositório é ObraFlow | Só textos mudam |
+Aprovadas com o plano em 29/12/2026:
 
-Já decididas na segunda análise: supressão na versão 1 (RN-45), saldo previsto no fluxo de caixa (RN-42) e dia dividido entre etapas (RN-20). As regras de situação da obra (RN-43) e de ordem do painel (RN-44) são propostas minhas: revise-as.
+| # | Pergunta | Decisão |
+|---|---|---|
+| 1 | Público | Pequena empresa de reforma, 2 a 10 obras |
+| 2 | O cliente final aceita pelo link? | Sim, na versão 1 |
+| 3 | Como o cliente entra no portal? | Link da obra e código por e-mail |
+| 4 | Dados nos EUA durante o piloto? | Sim, com aviso |
+| 5 | Ordem de entrega | Núcleo primeiro; o restante na versão 2 |
+| 6 | Quem libera o portal? | Só dono e administrador |
+
+Também aprovadas: supressão (RN-45), saldo previsto (RN-42), dia dividido (RN-20), situação da obra (RN-43), ordem do painel (RN-44) e os números dos critérios de qualidade, como metas iniciais.
+
+Ainda em aberto:
+
+| Pergunta | Quando é necessária |
+|---|---|
+| Sistema operacional do computador | Primeira tarefa da Fase 0 |
+| Direção visual e Régua | Validadas na Fase 1 |
+| Instalar as skills de Emil Kowalski e Jakub Krehel? Pede autorização própria | Antes da Fase 2 |
+| Nome do produto: ObraFlux nos documentos, ObraFlow no repositório | Antes da Fase 1 |
 
 ## Informações que faltam
 
@@ -94,16 +102,4 @@ Não verificado: funcionamento em Neon e Render, a instalação conjunta das ver
 
 ## Próxima etapa
 
-Depois de responder às decisões:
-
-```text
-Aprovo o planejamento, com estas decisões:
-1. Público: <...>  2. Aceite por link: <...>  3. Acesso ao portal: <...>
-4. Dados nos EUA no piloto: <...>  5. Direção visual: <...>  6. Skills: <...>
-7. Versões: <...>  8. Portal só dono e admin: <...>  9. Nome: <...>
-Meu computador usa <Windows | macOS | Linux>.
-
-Atualize os documentos, a constituição e specs/001-nucleo com essas decisões
-e copie docs/CLAUDE.proposed.md para CLAUDE.md. Depois rode /speckit-tasks
-só para a Fase 0 e /speckit-analyze. Não escreva código nem instale nada.
-```
+Autorizar a implementação da Fase 0, descrita em [tasks.md](../specs/001-nucleo/tasks.md). Nada é instalado antes disso.

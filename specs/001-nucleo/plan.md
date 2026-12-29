@@ -2,7 +2,7 @@
 
 **Branch**: `001-nucleo` | **Date**: 2026-12-29 | **Spec**: [spec.md](./spec.md)
 
-**Situação:** aguardando aprovação. O trabalho de planejamento está no ramo Git `docs/planejamento-mvp`; `001-nucleo` é o nome da pasta do Spec Kit.
+**Situação:** aprovado em 29/12/2026. A implementação de cada fase ainda pede autorização. O trabalho de planejamento está no ramo Git `docs/planejamento-mvp`; `001-nucleo` é o nome da pasta do Spec Kit.
 
 ## Summary
 
@@ -30,7 +30,7 @@ SaaS multiempresa que liga orçamento, aceite, obra, diárias e finanças para m
 
 ## Constitution Check
 
-Constituição v0.1.0, ainda proposta. Conferida antes e depois do desenho.
+Constituição v1.0.0. Conferida antes e depois do desenho.
 
 | Princípio | Como o plano cumpre | Situação |
 |---|---|---|
@@ -98,7 +98,7 @@ specs/001-nucleo/
 ├── data-model.md
 ├── quickstart.md
 ├── contracts/http-api.md
-└── tasks.md          # ainda não gerado (/speckit-tasks)
+└── tasks.md          # Fase 0 (/speckit-tasks)
 ```
 
 ### Source Code (repository root)
@@ -135,7 +135,7 @@ Objetivo, aceitação e riscos de cada uma estão no [ROADMAP.md](../../docs/ROA
 | 8 Resultado | Margem e painel | 6, 7 |
 | 9 Portão do piloto | Backup, termos, revisão final | 2 a 8 |
 
-`tasks.md` é gerado fase a fase, começando pela Fase 0.
+[tasks.md](tasks.md) é gerado fase a fase; hoje contém a Fase 0.
 
 ## Complexity Tracking
 

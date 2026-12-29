@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-29
 
-**Status**: Draft, aguardando aprovação
+**Status**: aprovado em 29/12/2026
 
 **Input**: ciclo cliente → orçamento → aceite → obra → diárias e despesas → margem e caixa.
 

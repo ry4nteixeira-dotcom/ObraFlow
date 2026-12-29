@@ -1,11 +1,11 @@
 # Requisitos
 
 Os IDs são estáveis e devem ser citados em planos, testes e revisões.
-Origem: **P** = pedido recebido; **A** = proposta do arquiteto, válida somente após sua aprovação.
+Origem: **P** = pedido recebido; **A** = proposta do arquiteto, aprovada com o plano em 29/12/2026.
 
 ## 1. Requisitos funcionais
 
-**Entrega proposta, aguardando sua confirmação:**
+**Entrega aprovada:**
 
 | Versão | Requisitos | Conteúdo |
 |---|---|---|

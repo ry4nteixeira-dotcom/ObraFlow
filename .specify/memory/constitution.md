@@ -1,6 +1,6 @@
 # Constituição do ObraFlux
 
-**Situação: proposta.** Reúne regras que você já declarou e regras propostas no planejamento. Passa a valer quando você aprovar.
+**Situação: aprovada em 29/12/2026**, junto com o plano. Reúne as regras que você declarou e as propostas no planejamento.
 
 ## Core Principles
 
@@ -46,4 +46,4 @@ Nenhuma empresa real usa o produto antes do portão do piloto: backup restaurado
 
 Esta constituição prevalece sobre skills e planos. Para detalhes, valem os documentos de `docs/`; em conflito, segurança e regras de negócio vêm primeiro. Alterar um princípio exige pedido explícito, registro do motivo e nova versão: MAJOR remove ou redefine princípio, MINOR acrescenta, PATCH esclarece. Toda revisão de fase confere o cumprimento.
 
-**Version**: 0.1.0 | **Ratified**: TODO(RATIFICATION_DATE): aguarda sua aprovação | **Last Amended**: 2026-12-29
+**Version**: 1.0.0 | **Ratified**: 2026-12-29 | **Last Amended**: 2026-12-29

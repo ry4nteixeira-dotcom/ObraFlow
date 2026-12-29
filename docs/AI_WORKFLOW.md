@@ -15,7 +15,7 @@ O Spec Kit conduz cada versão. Os documentos de `docs/` são a referência do p
 | 7. Revisão | `code-review`, `security-review` | Achados corrigidos ou aceitos por escrito | Nenhum achado grave aberto |
 | 8. Sobras | `/speckit-converge` | Tarefas do que faltou | — |
 
-**Hoje:** passos 1 a 3 escritos para o núcleo, aguardando aprovação. O próximo é o 4.
+**Hoje:** passos 1 a 3 escritos para o núcleo e aprovados. O próximo é o 4.
 
 Dentro do passo 6, cada tarefa segue: citar o requisito, escrever o teste, ver falhar, implementar o mínimo, rodar as verificações, atualizar documentação.
 
