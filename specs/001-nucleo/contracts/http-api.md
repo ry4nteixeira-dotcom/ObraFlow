@@ -4,6 +4,20 @@ Rotas e convenções estão em [API.md](../../../docs/API.md). Aqui ficam os for
 
 Dinheiro é texto decimal. Erros seguem `problem+json`.
 
+## Falhas comuns a todas as rotas
+
+| Situação | Resposta |
+|---|---|
+| Campo ausente, tipo errado, fora do limite ou com caractere nulo | `422`, com `errors[].field` |
+| Valor calculado acima do máximo | `422 amount_too_large` |
+| Corpo acima de 1 MB | `413 payload_too_large` |
+| Registro travado por outra ação há mais de 3 s | `409 busy`; pode tentar de novo |
+| Banco indisponível ou consulta acima de 5 s | `503 unavailable` |
+| Muitas tentativas · cota de e-mail da empresa | `429 too_many_attempts` · `429 email_quota` |
+| Qualquer outro erro | `500 internal_error`, só com `request_id` |
+
+Depois de uma falha de rede, a tela repete a criação com o mesmo `id` e trata `409 already_exists` como sucesso.
+
 ## POST /budgets/{id}/receivables (RF-36)
 
 Papéis: proprietário e administrador.

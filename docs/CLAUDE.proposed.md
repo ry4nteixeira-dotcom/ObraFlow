@@ -42,6 +42,8 @@ Leia só o necessário para a tarefa. Se código e documento divergirem, avise; 
 10. Logs não contêm dado pessoal, cookie ou token.
 11. Tipos da API são gerados. Não os escreva à mão.
 12. Cor, espaço e duração vêm de tokens.
+13. Toda entrada tem tipo, tamanho e faixa validados no servidor. Erro nunca expõe detalhe interno.
+14. Consulta não cresce com a quantidade de linhas, e SQL só usa parâmetros.
 
 ## Como implementar
 
@@ -75,7 +77,7 @@ O Figma Make explora, o MCP extrai e a especificação autoriza. Confirme que o 
 
 ## Antes de dizer que terminou
 
-Testes, lint, tipos e build executados agora, com resultado informado. Interface vista em 360 e 1280 px, com teclado e movimento reduzido. Diga o que não foi verificado.
+Testes, lint, tipos e build executados agora, com resultado informado. Critérios de qualidade do plano da fase conferidos. Interface vista em 360 e 1280 px, com teclado e movimento reduzido. Diga o que não foi verificado.
 
 ## Peça autorização para
 

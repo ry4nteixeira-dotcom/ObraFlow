@@ -6,11 +6,11 @@ Sistema para empresas de obra e reforma: orçamento, obra, finanças, equipe e p
 
 ## Andamento
 
-**Atualizado em 29/12/2026: planejamento corrigido após a segunda análise, aguardando aprovação. Ainda não há código do produto.**
+**Atualizado em 29/12/2026: critérios de qualidade adicionados ao plano, aguardando aprovação. Ainda não há código do produto.**
 
 | Etapa | Situação |
 |---|---|
-| Documentos de planejamento | Corrigidos após a segunda análise |
+| Documentos de planejamento | Corrigidos, com critérios de qualidade |
 | Spec Kit 1.5.1 | Instalado |
 | Constituição do projeto | Proposta |
 | Plano da versão 1 (`specs/001-nucleo`) | Escrito, aguardando aprovação |
@@ -56,6 +56,10 @@ A divisão em versões é uma proposta.
 ## Tecnologia prevista
 
 React e TypeScript, Python e FastAPI, PostgreSQL. Sem Docker. Detalhes em [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Qualidade
+
+O [plano](specs/001-nucleo/plan.md#critérios-de-qualidade) define critérios para tratamento de erros, segurança e velocidade. Nenhum foi medido ainda, porque não há aplicação.
 
 ## Como rodar
 

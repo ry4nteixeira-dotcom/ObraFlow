@@ -185,7 +185,7 @@ O gestor vê o resultado da obra sem o valor recebido e sem o lucro realizado, q
 | ID | Requisito | Como verificar |
 |---|---|---|
 | RNF-01 | Nenhum dado cruza empresas | Teste de isolamento por endpoint e por tabela |
-| RNF-02 | API com p95 abaixo de 400 ms, já aquecida, com 200 obras e 20 mil lançamentos por empresa | Teste de carga antes do piloto |
+| RNF-02 | API com p95 abaixo de 400 ms, medido no servidor já aquecido, com 10 requisições simultâneas, 200 obras e 20 mil lançamentos por empresa; exceções na RNF-13 | Teste de carga antes do piloto |
 | RNF-03 | LCP abaixo de 2,5 s e INP abaixo de 200 ms em celular intermediário, já aquecido | Lighthouse e teste em aparelho real |
 | RNF-04 | WCAG 2.2 AA | axe automatizado, teclado e leitor de tela nos fluxos críticos |
 | RNF-05 | Uso completo a partir de 360 px, sem quebra em 320 px | Playwright em 320, 360, 768 e 1280 px |
@@ -194,6 +194,13 @@ O gestor vê o resultado da obra sem o valor recebido e sem o lucro realizado, q
 | RNF-08 | pt-BR, real e fuso por empresa; sem suporte a outros idiomas na versão 1 | Testes de formatação e virada de dia |
 | RNF-09 | Desenvolvimento local sem Docker | Um computador limpo sobe o projeto seguindo o README |
 | RNF-10 | Custo zero durante desenvolvimento e piloto, **exceto o domínio próprio** para envio de e-mail | Limites em ARCHITECTURE, seção 9 |
+| RNF-11 | Toda entrada é conferida no servidor quanto a tipo, tamanho e faixa. Entrada inválida responde `422` apontando o campo, nunca `500`; recusa do banco vira `409` ou `422`. A tela mostra a mensagem em português junto ao campo | Teste que envia valores ruins em cada rota |
+| RNF-12 | Falha não perde nem duplica trabalho: botão travado durante o envio, repetição sem duplicar, digitado preservado e tela de erro com nova tentativa e código. Banco corta consulta em 5 s e espera de trava em 3 s; e-mail desiste em 5 s; a tela desiste em 90 s, acima do tempo para o servidor acordar | Testes com falha simulada |
+| RNF-13 | Metas próprias, nas condições da RNF-02: entrar, cadastrar e redefinir senha com p95 abaixo de 2 s (o cálculo de senha é lento de propósito); CSV abaixo de 5 s; fechamento de 500 diárias abaixo de 2 s | Teste de carga |
+| RNF-14 | O número de consultas ao banco não cresce com a quantidade de linhas exibidas; leituras usam no máximo 10 por requisição | Teste que conta consultas com 1 e com 50 linhas |
+| RNF-15 | JavaScript inicial de até 200 KB comprimido, com telas carregadas sob demanda; no máximo 2 requisições em sequência por tela; reação visual a um toque em até 100 ms; espera acima de 5 s explica que o servidor pode estar acordando | Medição no CI e no navegador |
+
+A RNF-11 a RNF-15 atendem ao seu pedido de critérios de qualidade. Os **números são propostas (A)**, ainda não medidos, e podem ser ajustados com registro do motivo.
 
 ## 5. Estados obrigatórios de tela
 

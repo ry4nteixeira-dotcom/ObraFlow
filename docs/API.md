@@ -12,6 +12,7 @@ Base `/api/v1`, JSON, sessão por cookie. O OpenAPI gerado pelo FastAPI é o con
 - Criações aceitam `id` UUID gerado pelo cliente. Repetir o mesmo envio devolve `409 already_exists` e não duplica.
 - Ações de negócio são subrecursos `POST` com verbo, porque não são simples edição de campo.
 - Campos desconhecidos no corpo são rejeitados.
+- Todo texto, lista, valor e data tem limite ([limites](../specs/001-nucleo/data-model.md#limites-de-entrada)); corpo JSON até 1 MB.
 - Respostas de `field` usam esquemas próprios, sem campos de dinheiro. Não são campos ocultos pela interface.
 
 ## Erros
@@ -33,9 +34,12 @@ Base `/api/v1`, JSON, sessão por cookie. O OpenAPI gerado pelo FastAPI é o con
 | 401 | Sem sessão válida |
 | 403 | Sem permissão ou origem inválida |
 | 404 | Inexistente ou de outra empresa |
-| 409 | Situação não permite, versão desatualizada ou duplicidade |
+| 409 | Situação não permite, versão desatualizada, duplicidade ou registro ocupado (`busy`) |
+| 413 | Corpo acima do limite |
 | 422 | Dados inválidos |
-| 429 | Muitas tentativas, com `Retry-After` |
+| 429 | Muitas tentativas ou cota de e-mail, com `Retry-After` |
+| 500 | Erro inesperado: só o `request_id` |
+| 503 | Banco indisponível ou consulta interrompida pelo tempo máximo |
 
 ## Superfície
 

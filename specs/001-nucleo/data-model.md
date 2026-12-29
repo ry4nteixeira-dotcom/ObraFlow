@@ -47,6 +47,24 @@ Versão 2, já modeladas: `project_photos`, `service_types`, `activities`, `acti
 | `workers.daily_rate` | ≥ 0 |
 | `work_logs.day_fraction` | 0,5, 1 ou 1,5; um registro por profissional, obra, dia e etapa; soma até 1,5 |
 
+## Limites de entrada
+
+Valem na API (SEC-21, RNF-11); os de texto se repetem no banco ([DATABASE.md](../../docs/DATABASE.md)). São propostas.
+
+| Campo | Máximo |
+|---|---|
+| Nomes de pessoa, cliente, obra, etapa, profissional e favorecido; título de orçamento | 160 (empresa: 120) |
+| E-mail · senha | 254 · 128 (mínimo 12) |
+| Documento · telefone · endereço | 20 · 30 · 300 |
+| `clients.notes` · `budgets.terms` · `budgets.decision_note` | 2000 · 5000 · 1000 |
+| Descrição de item · de lançamento · de alteração pedida | 300 · 200 · 2000 |
+| Motivo de cancelamento · função na obra · ofício · unidade | 500 · 200 · 60 · 10 |
+| Etapas · itens por orçamento | 50 · 500 |
+| Diárias por envio · por fechamento · parcelas · itens por página | 100 · 500 · 60 · 100 |
+| Quantidade | 1.000.000 |
+| Qualquer valor em dinheiro, digitado **ou calculado** | 999.999.999,99; acima disso, `422 amount_too_large` |
+| Datas | de 2000-01-01 a 2100-12-31 |
+
 ## Transições
 
 - **Orçamento:** ver RN-04. Só rascunho é editável.

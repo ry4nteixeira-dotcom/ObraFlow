@@ -1,6 +1,6 @@
 # ObraFlux — planejamento
 
-**Situação em 29/12/2026: revisado após a segunda análise, aguardando aprovação.** Nada foi implementado.
+**Situação em 29/12/2026: critérios de qualidade adicionados, aguardando aprovação.** Nada foi implementado.
 
 Plano da versão 1: [specs/001-nucleo/plan.md](../specs/001-nucleo/plan.md). Princípios: [constitution.md](../.specify/memory/constitution.md).
 
@@ -74,6 +74,7 @@ Sistema operacional do seu computador; marca ou domínio existentes; acesso a em
 | Margem calculada errada | Média | Crítico | Regras exatas e cenário conferido à mão |
 | Progresso não atualizado distorce alertas | Alta | Médio | Mostrar data da última atualização e simplificar o registro |
 | Primeiro acesso lento no plano gratuito | Certa | Médio | Avisar pilotos; migrar antes de cobrar |
+| Metas de velocidade não caberem no servidor gratuito | Média | Médio | Medir na Fase 0; pagar US$ 7/mês é decisão sua |
 | Mudança nos planos gratuitos | Média | Médio | Peças substituíveis: PostgreSQL e Python comuns |
 | Dependências muito novas incompatíveis | Média | Baixo | Resolver e travar versões na Fase 0 |
 

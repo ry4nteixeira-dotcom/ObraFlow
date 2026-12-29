@@ -156,7 +156,7 @@ O CI pode usar o PostgreSQL fornecido pelos executores do GitHub. Nada disso exi
 
 | Peça | Serviço | Limite relevante |
 |---|---|---|
-| App e API | Render Free | [Dorme após 15 min sem uso e leva cerca de 1 min para voltar; 750 h/mês](https://render.com/docs/free) |
+| App e API | Render Free | [Dorme após 15 min sem uso e leva cerca de 1 min para voltar; 750 h/mês; 0,1 CPU e 512 MB](https://render.com/docs/free) |
 | Banco | Neon Free | [1 GB e 100 CU-h por projeto; suspende após 5 min](https://neon.com/faqs/free-plan-limits-and-quotas) |
 | Landing | Cloudflare Pages | [500 builds/mês](https://developers.cloudflare.com/pages/platform/limits) |
 | E-mail | Resend Free | [100 por dia, 3.000 por mês](https://resend.com/docs/knowledge-base/resend-sending-limits) |

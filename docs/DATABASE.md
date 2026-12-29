@@ -54,6 +54,11 @@ A senha não vai na migração: o papel é criado uma vez por ambiente, por um s
 ```sql
 create role obraflux_app login nosuperuser nocreatedb nocreaterole nobypassrls;
 grant usage on schema public to obraflux_app;
+
+-- Tempos máximos da aplicação (RNF-12). Não afetam o papel das migrações.
+alter role obraflux_app set statement_timeout = '5s';
+alter role obraflux_app set lock_timeout = '3s';
+alter role obraflux_app set idle_in_transaction_session_timeout = '10s';
 ```
 
 ## 4. Contexto da requisição
@@ -572,6 +577,39 @@ create table portal_sessions (
 
 Revogar o portal troca o nonce e apaga as sessões da obra.
 
+### Limites de tamanho (SEC-21)
+
+A API valida primeiro e responde apontando o campo. Estas restrições são a segunda barreira. Cada uma entra na migração da sua tabela.
+
+```sql
+alter table organizations add check (length(document) <= 20),
+  add check (length(phone) <= 30),
+  add check (length(email) <= 254);
+alter table users add check (length(email) <= 254),
+  add check (length(name) <= 160);
+alter table invitations add check (length(email) <= 254);
+alter table clients add check (length(document) <= 20),
+  add check (length(email) <= 254),
+  add check (length(phone) <= 30),
+  add check (length(address) <= 300),
+  add check (length(notes) <= 2000);
+alter table projects add check (length(address) <= 300);
+alter table budgets add check (length(terms) <= 5000),
+  add check (length(decided_by_name) <= 160),
+  add check (length(decision_note) <= 1000);
+alter table budget_stages add check (length(name) <= 160);
+alter table budget_items add check (length(description) <= 300),
+  add check (length(unit) <= 10);
+alter table project_stages add check (length(name) <= 160);
+alter table finance_entries add check (length(counterparty) <= 160),
+  add check (length(cancel_reason) <= 500);
+alter table workers add check (length(trade) <= 60),
+  add check (length(phone) <= 30);
+alter table project_photos add check (length(caption) <= 300);
+alter table project_workers add check (length(role_note) <= 200);
+alter table service_types add check (length(unit) <= 10);
+```
+
 ## 9. Isolamento
 
 ```sql
@@ -654,6 +692,8 @@ RLS isola **empresas**. Papéis dentro da mesma empresa (por exemplo, `field` n�
 | Regra | Onde |
 |---|---|
 | Isolamento entre empresas; referência cruzada impossível | Banco |
+| Tamanho máximo dos textos | Aplicação e banco |
+| Tipo, faixa, máximo de itens e de valores | Aplicação |
 | Uma revisão aberta e uma aprovada por número de orçamento | Banco |
 | Etapa pertence à mesma obra do lançamento | Banco |
 | Uma diária por profissional, obra, dia e etapa | Banco |

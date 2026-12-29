@@ -2,7 +2,7 @@
 
 Cada fase termina com algo que funciona e pode ser demonstrado. Nenhuma começa sem sua aprovação e sem plano e tarefas em `specs/`.
 
-**Pronto, em toda fase:** critérios atendidos; testes de RN, permissão e isolamento (RNF-01) passando no CI; RNF-05, RNF-07 e RNF-08 atendidos nas telas novas; `code-review` e `security-review` sem achado grave; telas conferidas em 360 e 1280 px, com teclado e movimento reduzido; documentação e `README.md` atualizados; demonstração aprovada por você.
+**Pronto, em toda fase:** critérios atendidos; testes de RN, permissão e isolamento (RNF-01) passando no CI; [critérios de qualidade](../specs/001-nucleo/plan.md#critérios-de-qualidade) da fase atendidos (RNF-11, RNF-12, RNF-14, RNF-15, SEC-21, SEC-25 e SEC-27 nas rotas e telas novas); RNF-05, RNF-07 e RNF-08 atendidos nas telas novas; `code-review` e `security-review` sem achado grave; telas conferidas em 360 e 1280 px, com teclado e movimento reduzido; documentação e `README.md` atualizados; demonstração aprovada por você.
 
 **Dados reais:** até o fim da Fase 9, só dados fictícios.
 
@@ -30,8 +30,8 @@ A divisão em duas versões é uma proposta. A ordem da versão 2 deve ser revis
 - **Dependências:** aprovação do plano, contas no Neon e no Render, seu sistema operacional. Conferir também se o R2 pede cartão.
 - **Arquivos:** `backend/app/core/`, `backend/alembic/`, `frontend/`, `.github/workflows/`, `README.md`, `CLAUDE.md`.
 - **Skills:** `speckit-tasks`, `test-driven-development`.
-- **Aceitação:** RNF-09 e RNF-10; a API recusa subir com papel que ignora RLS (SEC-03); deploy automático a partir de `main`.
-- **Testes:** SEC-02, SEC-03, SEC-12, SEC-13, SEC-15, geração do cliente da API, fronteiras entre módulos.
+- **Aceitação:** RNF-09 e RNF-10; tempos máximos do banco ativos (RNF-12); tempo de uma rota e do cálculo de senha medidos no Render; a API recusa subir com papel que ignora RLS (SEC-03); deploy automático a partir de `main`.
+- **Testes:** SEC-02, SEC-03, SEC-12, SEC-13, SEC-15, SEC-21, SEC-25, SEC-27, tamanho do JavaScript (RNF-15), geração do cliente da API, fronteiras entre módulos.
 - **Riscos:** incompatibilidade entre versões (ver `specs/001-nucleo/research.md`); compilação do frontend no Render.
 
 ## Fase 1 — Direção visual
@@ -52,8 +52,8 @@ A divisão em duas versões é uma proposta. A ordem da versão 2 deve ser revis
 - **Dependências:** Fase 0 e tokens da Fase 1. **Domínio próprio verificado**, para enviar confirmação e convite fora do seu computador (em desenvolvimento, o e-mail aparece no terminal).
 - **Arquivos:** `modules/identity`, `modules/audit`, `features/identity`, `ui/`.
 - **Skills:** `test-driven-development`, `emil-design-eng` (se instalada), `security-review`.
-- **Aceitação:** SEC-01, SEC-04 a SEC-09 e SEC-11; remover participante corta o acesso na requisição seguinte; convidado sem conta entra sem criar empresa (RF-03).
-- **Testes:** isolamento, matriz de papéis, expiração, reutilização de token, limite de tentativas.
+- **Aceitação:** SEC-01, SEC-04 a SEC-09, SEC-11, SEC-22 a SEC-24 e SEC-26; remover participante corta o acesso na requisição seguinte; convidado sem conta entra sem criar empresa (RF-03).
+- **Testes:** isolamento, matriz de papéis, expiração, reutilização de token, limite de tentativas, IP forjado, `Host` forjado, cota de e-mail e tempo de entrada (RNF-13).
 - **Riscos:** erro aqui se espalha para tudo. É a fase de revisão mais rigorosa.
 
 ## Fase 3 — Clientes e orçamentos
@@ -74,8 +74,8 @@ A divisão em duas versões é uma proposta. A ordem da versão 2 deve ser revis
 - **Dependências:** Fase 3.
 - **Arquivos:** `modules/budgets/public.py`, `features/public-budget`.
 - **Skills:** `frontend-design`, `ux-copy`, `accessibility-review`, `security-review`.
-- **Aceitação:** RN-06, RN-08, RN-09, SEC-10 e SEC-11; impressão A4 correta.
-- **Testes:** ausência de custo **no corpo da resposta**, token inválido, expirado e substituído, aceite duplo, falha de e-mail sem desfazer o aceite.
+- **Aceitação:** RN-06, RN-08, RN-09, SEC-10, SEC-11, SEC-22 e SEC-24; impressão A4 correta.
+- **Testes:** ausência de custo **no corpo da resposta**, token inválido, expirado e substituído, aceite duplo, falha de e-mail sem desfazer o aceite, cota esgotada, textos gigantes no link público.
 - **Riscos:** espera do servidor gratuito na primeira impressão do cliente.
 
 ## Fase 5 — Obras e alterações
@@ -97,7 +97,7 @@ A divisão em duas versões é uma proposta. A ordem da versão 2 deve ser revis
 - **Arquivos:** `modules/finance`, `modules/reports` (fluxo de caixa), `features/finance`.
 - **Skills:** `test-driven-development`, `ux-copy`, `security-review`.
 - **Aceitação:** RN-15 a RN-19, RN-32, RN-37, RN-40 e RN-42; soma das parcelas geradas sempre igual ao total; a tela da obra mostra a diferença entre contratado e contas a receber (RN-45); SEC-16 e SEC-17.
-- **Testes:** parcelas com valores gerados, gerar duas vezes, gerar de novo após cancelar todas, dividir duas vezes, virada de dia por fuso, baixa simultânea, saldo inicial, saldo previsto, fórmula em CSV.
+- **Testes:** parcelas com valores gerados, gerar duas vezes, gerar de novo após cancelar todas, dividir duas vezes, virada de dia por fuso, baixa simultânea, saldo inicial, saldo previsto, fórmula em CSV, trava ocupada e tempo de exportação (RNF-13).
 - **Riscos:** pressão para virar ERP fiscal.
 
 ## Fase 7 — Equipe e diárias
@@ -108,7 +108,7 @@ A divisão em duas versões é uma proposta. A ordem da versão 2 deve ser revis
 - **Arquivos:** `modules/workforce`, `features/workforce`, `features/today`.
 - **Skills:** `test-driven-development`, `design-critique`, `accessibility-review`.
 - **Aceitação:** RN-13, RN-20 a RN-22, RN-35, RN-41 e a parte de diária da RN-43; campo não recebe valores em nenhuma resposta. O valor das diárias em aberto passa a aparecer no fluxo de caixa (RN-42).
-- **Testes:** duas etapas no mesmo dia e o limite de 1,5, fechamento simultâneo, prévia desatualizada, cancelamento e novo fechamento, obra encerrada, rede lenta.
+- **Testes:** duas etapas no mesmo dia e o limite de 1,5, fechamento simultâneo, prévia desatualizada, cancelamento e novo fechamento, obra encerrada, rede lenta, tempo do fechamento (RNF-13).
 - **Riscos:** falta de sinal no canteiro. O envio pode ser repetido com segurança; uso offline fica para depois dos pilotos.
 
 ## Fase 8 — Resultado e painel
@@ -118,7 +118,7 @@ A divisão em duas versões é uma proposta. A ordem da versão 2 deve ser revis
 - **Dependências:** Fases 6 e 7.
 - **Arquivos:** `modules/reports`, `features/dashboard`, `features/project-result`.
 - **Skills:** `dataviz`, `better-interface` (se instalada), `design-critique`.
-- **Aceitação:** RN-23 a RN-27, RN-33, RN-38 e RN-44; cada número abre os lançamentos que o formam; RNF-02.
+- **Aceitação:** RN-23 a RN-27, RN-33, RN-38 e RN-44; cada número abre os lançamentos que o formam; RNF-02 e RNF-14.
 - **Testes:** o [cenário de referência](../specs/001-nucleo/quickstart.md), diária sem contagem dupla, volume.
 - **Riscos:** número errado destrói a confiança. O cenário de referência é conferido por você.
 
@@ -129,7 +129,7 @@ A divisão em duas versões é uma proposta. A ordem da versão 2 deve ser revis
 - **Dependências:** Fases 2 a 8; textos jurídicos; responsável por incidentes definido.
 - **Arquivos:** `.github/workflows/backup.yml`, páginas de termos e política.
 - **Skills:** `security-review`, `accessibility-review`, `user-research`, `ux-copy`.
-- **Aceitação:** SEC-14 com restauração ensaiada; SEC-20 ensaiado; RNF-03, RNF-04 e RNF-06; `docs/SECURITY.md` conferido item a item.
+- **Aceitação:** SEC-14 com restauração ensaiada; SEC-20 ensaiado; RNF-02, RNF-03, RNF-04, RNF-06, RNF-13 e RNF-15; definido como você fica sabendo de um erro em produção; `docs/SECURITY.md` conferido item a item.
 - **Testes:** ciclo completo nos três navegadores e em celular real; tentativa manual de cruzar empresas.
 - **Riscos:** pressa para colocar dados reais antes do ensaio de restauração.
 

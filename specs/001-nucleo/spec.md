@@ -109,6 +109,8 @@ O painel ordena as obras pelo que precisa de ação, e cada número abre sua ori
 - Cliente sem e-mail: a proposta é compartilhada copiando o link.
 - E-mail falha após o aceite: a decisão permanece, a tela avisa e permite reenviar.
 - Servidor gratuito dormindo: a primeira abertura demora cerca de 1 minuto.
+- Texto enorme, número absurdo ou caractere inválido: recusado com aviso no campo.
+- Cota de e-mail esgotada: a tela avisa e oferece copiar o link.
 
 ## Requirements
 
@@ -141,8 +143,10 @@ Empresa, pessoa, participação, cliente, orçamento (com etapas e itens), obra 
 - **SC-002**: o cenário de referência confere centavo por centavo.
 - **SC-003**: registrar o dia de 5 profissionais leva menos de 30 segundos no celular.
 - **SC-004**: o dono aponta a obra com pior margem em menos de 10 segundos.
-- **SC-005**: respostas em menos de 400 ms (p95), com o servidor aquecido e 200 obras (RNF-02).
+- **SC-005**: respostas em menos de 400 ms (p95), com o servidor aquecido e 200 obras (RNF-02; exceções na RNF-13).
 - **SC-006**: um computador limpo sobe o projeto sem Docker seguindo o README (RNF-09).
+- **SC-007**: nenhuma entrada inválida ou falha simulada gera erro 500, dado perdido ou duplicado (RNF-11, RNF-12).
+- **SC-008**: cada controle SEC usado pela versão 1 tem um teste ou uma conferência registrada antes do piloto.
 
 Metas de negócio do piloto, que não bloqueiam a entrega, estão em [PRODUCT.md](../../docs/PRODUCT.md), seção 6.
 

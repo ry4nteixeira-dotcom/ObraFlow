@@ -83,3 +83,16 @@ Suprimir 20 m² de material a R$ 40,00 da etapa B, com a mesma margem, e aceitar
 | Concluir a obra antes do fechamento | Bloqueado |
 | Aceitar aditivo de obra cancelada | Recusado |
 | Na mesma obra e data: 1 diária em A, meia em B e mais meia sem etapa | A terceira é recusada: passaria de 1,5 |
+
+## Falhas que devem ser tratadas
+
+| Tentativa | Esperado |
+|---|---|
+| Nome com 10 mil caracteres no link público | Recusado no campo; nada gravado |
+| Quantidade que faz o total passar de 999.999.999,99 | `422`, sem erro 500 |
+| Corpo de 2 MB | `413` |
+| Clicar duas vezes em salvar, ou repetir após queda de rede | Um só registro |
+| Errar a senha muitas vezes forjando outro IP no cabeçalho | Bloqueado do mesmo jeito |
+| Pedir redefinição com cabeçalho `Host` falso | O link do e-mail usa o endereço oficial |
+| Forçar um erro no ambiente publicado | Só o código do erro, sem detalhe interno |
+| Abrir a lista de obras com 200 obras | Mesmo número de consultas que com 1 |

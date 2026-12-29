@@ -45,6 +45,33 @@ Consultas feitas em 2026-12-29 nos registros do npm e do PyPI. Nada foi instalad
 ### Stack mantida
 As escolhas D-01 a D-10 de [ARCHITECTURE.md](../../docs/ARCHITECTURE.md) seguem válidas, com seus motivos e gatilhos de revisão.
 
+## Qualidade: segurança, erros e velocidade
+
+### Servidor gratuito e metas de tempo
+- **Decision**: manter o Render Free no plano e medir já na Fase 0.
+- **Rationale**: a [documentação do Render](https://render.com/docs/free) informa 0,1 CPU e 512 MB; o plano pago de entrada tem 0,5 CPU por US$ 7 ao mês ([preços](https://render.com/pricing), consultados em 29/12/2026).
+- **Alternatives considered**: pagar desde o início (contraria o princípio VIII); afrouxar as metas sem medir.
+
+### Cálculo de senha
+- **Decision**: Argon2id com 19 MiB, 2 iterações e paralelismo 1; no máximo 4 ao mesmo tempo.
+- **Rationale**: é o mínimo do [guia da OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) e limita a memória gasta em 512 MB.
+- **Alternatives considered**: parâmetros maiores (lentos demais em 0,1 CPU).
+
+### Tempos máximos no papel do banco
+- **Decision**: `statement_timeout`, `lock_timeout` e `idle_in_transaction_session_timeout` definidos no papel `obraflux_app`.
+- **Rationale**: valem para toda conexão da aplicação, sem depender de cada rota lembrar.
+- **Alternatives considered**: definir por requisição (um comando a mais e fácil de esquecer).
+
+### Menos escrita por requisição
+- **Decision**: `sessions.last_seen_at` é atualizado no máximo a cada 5 minutos.
+- **Rationale**: evita uma gravação em toda leitura, sem efeito na expiração de 7 dias.
+- **Alternatives considered**: atualizar sempre.
+
+### Teste de carga
+- **Decision**: script próprio com `httpx` e dados semeados.
+- **Rationale**: não acrescenta ferramenta.
+- **Alternatives considered**: k6 ou Locust, se o script não bastar.
+
 ## Pendências que só a Fase 0 resolve
 
 | Pendência | Como resolver | Plano B |
@@ -53,5 +80,8 @@ As escolhas D-01 a D-10 de [ARCHITECTURE.md](../../docs/ARCHITECTURE.md) seguem 
 | RLS com o pooler do Neon | Teste de isolamento contra o Neon | Conexão direta |
 | Instalação do PostgreSQL no seu computador | Seguir o README | Branch no Neon |
 | Ativar o R2 pede cartão? | Conferir na conta | Escolher outro armazenamento para o backup |
+| As metas de tempo cabem em 0,1 CPU? | Medir uma rota e o cálculo de senha no Render | Plano pago, com sua aprovação |
+| Qual valor de `X-Forwarded-For` é confiável no Render? Os relatos encontrados divergem | Requisição de teste com cabeçalho forjado | Limitar só por conta até resolver |
+| Os tempos máximos do papel valem pelo pooler do Neon? | Conferir contra o Neon | Definir por transação |
 
 Nenhum item `NEEDS CLARIFICATION` bloqueia o plano. O sistema operacional é necessário antes das tarefas da Fase 0.
