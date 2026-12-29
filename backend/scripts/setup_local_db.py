@@ -45,13 +45,26 @@ def _libpq(url: URL) -> str:
 
 
 def _create_database(owner_url: URL) -> None:
-    with psycopg.connect(_libpq(owner_url.set(database="postgres")), autocommit=True) as conn:
+    """Cria o banco em UTF8, seja qual for o padrão do servidor."""
+    assert owner_url.database
+    # client_encoding: em um servidor SQL_ASCII o texto chegaria como bytes
+    admin = _libpq(owner_url.set(database="postgres"))
+    with psycopg.connect(admin, autocommit=True, client_encoding="utf8") as conn:
         found = conn.execute(
-            "select 1 from pg_database where datname = %s", [owner_url.database]
+            "select pg_encoding_to_char(encoding) from pg_database where datname = %s",
+            [owner_url.database],
         ).fetchone()
         if not found:
-            assert owner_url.database
-            conn.execute(sql.SQL("create database {}").format(sql.Identifier(owner_url.database)))
+            conn.execute(
+                sql.SQL("create database {} encoding 'UTF8' template template0").format(
+                    sql.Identifier(owner_url.database)
+                )
+            )
+        elif found[0] != "UTF8":
+            sys.exit(
+                f"O banco {owner_url.database} está em {found[0]} e precisa ser UTF8. "
+                "Apague-o e rode este script de novo."
+            )
 
 
 def _create_role(owner_url: URL, password: str) -> None:
