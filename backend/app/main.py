@@ -3,17 +3,22 @@
 import time
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import APIRouter, FastAPI, Request
 from pydantic import BaseModel
 from sqlalchemy import Engine, text
 
-from app.core.config import Settings, load_settings
+from app.core.config import ConfigError, Settings, load_settings
 from app.core.db import check_role, create_app_engine
 from app.core.errors import register_error_handlers
 from app.core.logging import configure_logging, log
 from app.core.middleware import add_middlewares
 from app.core.security import hash_password
+from app.core.static import serve_interface
+
+# `npm run build` grava aqui
+INTERFACE_DIR = Path(__file__).resolve().parents[2] / "frontend" / "dist"
 
 
 class Health(BaseModel):
@@ -65,11 +70,16 @@ def _operation_routes(settings: Settings, engine: Engine) -> APIRouter:
     return router
 
 
-def create_app(settings: Settings | None = None) -> FastAPI:
+def create_app(settings: Settings | None = None, interface_dir: Path | None = None) -> FastAPI:
     settings = settings or load_settings()
     configure_logging()
-    engine = create_app_engine(settings.database_url.get_secret_value())
+    interface_dir = interface_dir or INTERFACE_DIR
+    built = (interface_dir / "index.html").is_file()
     production = settings.app_env == "production"
+    if production and not built:
+        # publicar sem a interface deixaria o site em branco com a saúde em dia
+        raise ConfigError("Interface compilada ausente: rode `npm run build` na pasta frontend.")
+    engine = create_app_engine(settings.database_url.get_secret_value())
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
@@ -91,4 +101,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     register_error_handlers(app)
     add_middlewares(app, production)
     app.include_router(_operation_routes(settings, engine))
+    if built:
+        serve_interface(app, interface_dir)
     return app

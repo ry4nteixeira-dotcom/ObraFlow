@@ -1,4 +1,5 @@
 from collections.abc import Callable, Iterator
+from pathlib import Path
 
 import pytest
 from fastapi import FastAPI
@@ -27,11 +28,21 @@ def make_settings(app_url: URL) -> MakeSettings:
 
 
 @pytest.fixture
-def make_app(make_settings: MakeSettings) -> Iterator[MakeApp]:
+def interface_dir(tmp_path: Path) -> Path:
+    """Uma interface compilada de mentira, para os testes não dependerem de `npm run build`."""
+    dist = tmp_path / "dist"
+    (dist / "assets").mkdir(parents=True)
+    (dist / "index.html").write_text("<!doctype html><title>ObraFlux</title>\n", encoding="utf-8")
+    (dist / "assets" / "app-a1b2c3.js").write_text("console.log('ok')\n" * 100, encoding="utf-8")
+    return dist
+
+
+@pytest.fixture
+def make_app(make_settings: MakeSettings, interface_dir: Path) -> Iterator[MakeApp]:
     built: list[FastAPI] = []
 
-    def build(**environ: str) -> FastAPI:
-        built.append(create_app(make_settings(**environ)))
+    def build(interface_dir: Path = interface_dir, **environ: str) -> FastAPI:
+        built.append(create_app(make_settings(**environ), interface_dir))
         return built[-1]
 
     yield build
