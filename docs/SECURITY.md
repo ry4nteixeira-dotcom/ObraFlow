@@ -1,0 +1,62 @@
+# Segurança
+
+## 1. O que protegemos e de quem
+
+| Ameaça | Impacto | Controles |
+|---|---|---|
+| Empresa acessa dado de outra | Fim da confiança no produto | SEC-01 a SEC-03 |
+| Conta tomada por senha vazada ou força bruta | Exposição financeira | SEC-04 a SEC-06, SEC-08 |
+| Pessoa de campo vê margem ou diária dos colegas | Conflito interno na empresa cliente | SEC-09 |
+| Link de orçamento vazado ou adivinhado | Exposição da proposta | SEC-10 |
+| Site malicioso age em nome da pessoa | Alteração indevida | SEC-04, SEC-07 |
+| Perda do banco | Perda do negócio do cliente | SEC-14 |
+| Segredo no repositório | Acesso total | SEC-12 |
+
+## 2. Controles
+
+| ID | Controle |
+|---|---|
+| SEC-01 | RLS em toda tabela com `organization_id`, exceto `sessions`, consultada antes de haver empresa ativa |
+| SEC-02 | Teste lê o catálogo do PostgreSQL e falha se uma tabela nova ficar sem política |
+| SEC-03 | A API não inicia se seu papel for superusuário, tiver `BYPASSRLS` ou for dono das tabelas |
+| SEC-04 | Sessão: token aleatório de 256 bits, só o hash no banco, cookie `__Host-` com `HttpOnly`, `Secure` e `SameSite=Lax`. Expira em 7 dias sem uso ou 30 dias no total. Renovada ao entrar e ao trocar de empresa |
+| SEC-05 | Senhas com Argon2id, mínimo de 12 caracteres, sem regras de composição, recusando senhas comuns |
+| SEC-06 | Limite de tentativas por conta **e** por IP em login, redefinição, convite e decisão pública. Gravado no banco, pois a memória some quando o servidor dorme |
+| SEC-07 | Métodos que alteram dados exigem `Origin` igual a `APP_ORIGIN` e corpo JSON. Nenhum `GET` altera dados |
+| SEC-08 | Login e redefinição respondem da mesma forma para e-mail existente ou não |
+| SEC-09 | Permissão negada por padrão: teste falha se uma rota não declarar permissão ou `public`. Papel de campo usa esquemas sem valores |
+| SEC-10 | Token público derivado por HMAC de orçamento e nonce, só hash no banco. Página com `noindex`, `Referrer-Policy: no-referrer` e `Cache-Control: no-store`. Trocar o nonce revoga o link |
+| SEC-11 | Logs sem corpo, e-mail, documento, cookie ou token. **O caminho do link público contém o token e é mascarado** |
+| SEC-12 | Segredos só no provedor e no GitHub Secrets, distintos por ambiente. Varredura de segredos no CI |
+| SEC-13 | CSP sem script inline, HSTS, `frame-ancestors 'none'`, `nosniff`. React sem HTML bruto |
+| SEC-14 | Backup diário por `pg_dump`, cifrado antes de sair do executor, guardado em R2 por 30 dias. Restauração ensaiada antes do piloto e a cada trimestre |
+| SEC-15 | Dependências com lockfile e auditoria no CI. Skills de terceiros são lidas antes de instalar |
+| SEC-16 | CSV: célula iniciada por `=`, `+`, `-` ou `@` é neutralizada, evitando execução de fórmula na planilha |
+| SEC-17 | Ações sensíveis entram na auditoria na mesma transação: papéis, decisão de orçamento, baixa, estorno, cancelamento, fechamento e exportação |
+
+## 3. Riscos aceitos no MVP
+
+- **Sem segundo fator.** Mitigado por SEC-05 e SEC-06. Entra antes da abertura pública.
+- **`users` sem RLS.** O login precisa buscar por e-mail. Só o módulo `identity` acessa, e a regra de importação é testada.
+- **Quem tem o link público pode aceitar.** É o preço de não exigir conta do cliente final. O nome é declarado, não verificado, e a empresa recebe aviso por e-mail para contestar.
+- **Papéis internos dependem da aplicação.** O RLS isola empresas, não cargos.
+
+## 4. LGPD
+
+Orientação técnica, **não parecer jurídico**. Termos, política e contrato de tratamento precisam de revisão profissional antes de clientes pagantes.
+
+| Dado | Papel provável do ObraFlux |
+|---|---|
+| Conta de quem usa o sistema | Controlador |
+| Clientes e profissionais cadastrados pelas empresas | Operador, em nome da empresa |
+
+- **Minimização:** documento, endereço e telefone são opcionais. Não coletar RG, dado bancário ou de saúde.
+- **Localização:** no plano gratuito os dados ficam nos EUA. Isso precisa constar na política e ter base adequada para transferência internacional.
+- **Direitos:** exportação pelo produto (RF-22); correção na tela; exclusão por solicitação, com anonimização do que o histórico financeiro precise manter.
+- **Encerramento:** dados exportáveis por 30 dias e depois excluídos. Backups expiram em mais 30.
+- **Incidente:** definir responsável e canal antes do piloto.
+- **Pilotos** precisam saber por escrito que o sistema está em teste e onde os dados ficam.
+
+## 5. Verificação
+
+Toda fase passa pela skill `security-review` antes de concluir. Antes do piloto: revisão completa deste documento controle a controle, teste de restauração e tentativa manual de cruzar empresas.
