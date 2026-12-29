@@ -225,6 +225,16 @@ O banco é PostgreSQL 17.12 (`show server_version`). Falta conferir se ativar o 
 
 Windows, 6 GB de RAM. Usar o PostgreSQL 17 nativo (opção A de `docs/ARCHITECTURE.md`, seção 8). Programas ainda não instalados.
 
+### Onde paramos para rodar no computador
+
+Passou-se a preferir um branch `dev` no Neon (opção B) em vez do PostgreSQL nativo. O branch copia tabelas, papéis e senhas do principal, sem mexer no banco do site. Falta:
+
+1. No Neon, criar o branch `dev` e copiar o endereço em **Connect**.
+2. Clonar o repositório (`git clone -b feat/fase-0-fundacao`), copiar `.env.example` para `.env` e preencher `DATABASE_URL` (`obraflux_app`) e `MIGRATION_DATABASE_URL` (`neondb_owner`) com esse endereço. O `.env` não vai para o repositório.
+3. Em `backend`: `uv sync` e `uv run --env-file ../.env uvicorn app.main:create_app --factory`.
+
+Não usar `scripts.setup_local_db`, que só aceita banco local. Nada disto foi testado no Windows.
+
 ## Pendências que só a Fase 0 resolve
 
 | Pendência | Como resolver | Plano B |
