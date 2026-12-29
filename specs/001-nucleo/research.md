@@ -72,6 +72,16 @@ As escolhas D-01 a D-10 de [ARCHITECTURE.md](../../docs/ARCHITECTURE.md) seguem 
 - **Rationale**: não acrescenta ferramenta.
 - **Alternatives considered**: k6 ou Locust, se o script não bastar.
 
+### Versão do banco
+- **Decision**: PostgreSQL 17 no Neon, no CI e no computador local.
+- **Rationale**: os documentos divergiam entre 16 e 17; testar numa versão e publicar em outra esconde diferenças.
+- **Alternatives considered**: "16 ou superior" (deixa cada ambiente diferente). A sessão na nuvem tem a 16; o CI é a referência.
+
+### Rota de medição
+- **Decision**: `/api/v1/diag`, desligada por padrão.
+- **Rationale**: o Render gratuito não roda comandos avulsos, e `/health` não consulta o banco, então não mede uma rota real.
+- **Alternatives considered**: medir só na subida (sem requisições simultâneas); registrar o IP em log (dado pessoal).
+
 ## Pendências que só a Fase 0 resolve
 
 | Pendência | Como resolver | Plano B |

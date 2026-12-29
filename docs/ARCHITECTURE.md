@@ -202,6 +202,7 @@ main → os mesmos testes → migração com papel dono → deploy no Render →
 | `DATABASE_URL` | App | Papel `obraflux_app` |
 | `MIGRATION_DATABASE_URL` | Só CI e computador local | Papel dono |
 | `APP_ENV`, `APP_ORIGIN` | App | Ambiente e origem permitida |
+| `DIAG_ENABLED` | App | Liga a rota de medição. Desligada por padrão |
 | `PUBLIC_LINK_KEY`, `THROTTLE_KEY` | App | Chaves HMAC, distintas por ambiente |
 | `RESEND_API_KEY`, `EMAIL_FROM` | App | Vazias em desenvolvimento: o e-mail é impresso no terminal |
 | `STORAGE_ENDPOINT`, `STORAGE_BUCKET`, `STORAGE_KEY_ID`, `STORAGE_SECRET` | App | R2. Vazias em desenvolvimento: fotos vão para uma pasta local |

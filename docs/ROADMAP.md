@@ -26,7 +26,7 @@ A divisão em duas versões foi aprovada. A ordem da versão 2 deve ser revista 
 ## Fase 0 — Fundação
 
 - **Objetivo:** projeto vazio rodando no seu computador, no CI e na internet.
-- **Funcionalidades:** `/health`, página mínima, conexão com o papel restrito, primeira migração.
+- **Funcionalidades:** `/health`, rota de medição desligada por padrão, página mínima, conexão com o papel restrito, primeira migração.
 - **Dependências:** aprovação do plano, contas no Neon e no Render, seu sistema operacional. Conferir também se o R2 pede cartão.
 - **Arquivos:** `backend/app/core/`, `backend/alembic/`, `frontend/`, `.github/workflows/`, `README.md`, `CLAUDE.md`.
 - **Skills:** `speckit-tasks`, `test-driven-development`.

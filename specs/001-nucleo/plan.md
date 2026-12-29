@@ -14,7 +14,7 @@ SaaS multiempresa que liga orçamento, aceite, obra, diárias e finanças para m
 
 **Primary Dependencies**: FastAPI, Pydantic 2, SQLAlchemy 2.1 síncrono, Alembic, psycopg 3, argon2-cffi; React 19, Vite 8, Tailwind 4, TanStack Query 5, React Router 8, React Hook Form, Zod 4, Base UI, openapi-typescript
 
-**Storage**: PostgreSQL 16 ou superior (Neon no ambiente publicado). Arquivos só na versão 2
+**Storage**: PostgreSQL 17 (Neon, CI e computador local). Arquivos só na versão 2
 
 **Testing**: pytest em PostgreSQL real, Vitest, Testing Library, Playwright com axe
 
@@ -106,13 +106,17 @@ specs/001-nucleo/
 ```text
 backend/
 ├── app/
-│   ├── core/         # config, db, security, errors, logging, money
+│   ├── core/         # config, db, security, errors, logging, money,
+│   │                 # schemas, middleware, static
 │   └── modules/      # identity, clients, budgets, projects, finance,
 │                     # workforce, reports, audit
 ├── alembic/
+├── scripts/          # banco local, papel, ambiente, auditoria, medição
 └── tests/
 frontend/
-└── src/              # app, features, ui, lib, styles
+├── src/              # app, features, ui, lib, styles
+├── scripts/          # tamanho do build
+└── e2e/
 docs/telas/           # especificação por tela
 ```
 

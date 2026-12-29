@@ -90,6 +90,7 @@ Inclui as rotas da versão 2 (fotos, atividades, relatórios e portal).
 | `PATCH /organization/cash-opening` | RF-27 |
 | `GET /exports/clients.csv` · `/exports/budgets.csv` | RF-22 |
 | `GET /health` | Operação |
+| `GET /diag` | Medição; desligada (`404`) salvo durante uma medição |
 
 O aviso do RF-37 é enviado após o commit da decisão; a rota `notify-decision` só reenvia o que falhou.
 

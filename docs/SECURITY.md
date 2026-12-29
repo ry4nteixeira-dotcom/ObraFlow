@@ -44,7 +44,7 @@
 | SEC-22 | Cadastro, reenvio de confirmação, convite e envio de proposta têm limite por IP, conta e empresa. Proposta inicial: 5 cadastros por IP por hora e 20 e-mails por empresa por dia, porque a cota gratuita de 100 por dia é de todas juntas. Cota esgotada: a tela avisa e oferece copiar o link |
 | SEC-23 | O IP usado nos limites é o informado pelo proxy da hospedagem, nunca um valor que o visitante possa enviar em `X-Forwarded-For`. O bloqueio dura 15 minutos, nunca é permanente, para ninguém travar de vez a conta alheia |
 | SEC-24 | Links de e-mail são montados a partir de `APP_ORIGIN`, nunca do cabeçalho `Host`. Depois de entrar, só se redireciona para caminho interno. Texto digitado é escapado no HTML do e-mail |
-| SEC-25 | Em produção, `/docs` e `/openapi.json` ficam desligados. Erro inesperado devolve só `request_id`, sem pilha, SQL ou nome interno. Respostas autenticadas usam `Cache-Control: no-store`. Nenhum cabeçalho CORS é enviado |
+| SEC-25 | Em produção, `/docs` e `/openapi.json` ficam desligados. Erro inesperado devolve só `request_id`, sem pilha, SQL ou nome interno. Respostas autenticadas usam `Cache-Control: no-store`. Nenhum cabeçalho CORS é enviado. A rota de medição `/api/v1/diag` fica desligada (`404`) salvo durante uma medição |
 | SEC-26 | Confirmação de e-mail vale 24 h e redefinição de senha, 1 h, ambas de uso único. Login com e-mail inexistente faz o mesmo cálculo de senha, para o tempo não revelar quem tem conta. No máximo 4 cálculos de senha simultâneos, por causa da memória |
 | SEC-27 | Consultas só com parâmetros, nunca SQL montado com texto digitado. Ordenação e filtro aceitam apenas nomes de uma lista fixa |
 

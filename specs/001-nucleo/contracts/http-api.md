@@ -18,6 +18,12 @@ Dinheiro é texto decimal. Erros seguem `problem+json`.
 
 Depois de uma falha de rede, a tela repete a criação com o mesmo `id` e trata `409 already_exists` como sucesso.
 
+## Rotas de operação (Fase 0)
+
+`GET /health` é pública e não consulta o banco: `{ "status": "ok", "version": "<commit>" }`.
+
+`GET /diag` é pública **só** com `DIAG_ENABLED` ligada; desligada, responde `404`. Faz uma consulta ao banco e devolve ao próprio chamador o que chegou dele, para descobrir qual valor é o IP real (SEC-23): `{ "status": "ok", "client": "…", "x_forwarded_for": "…" }`. Nada disso vai para o log.
+
 ## POST /budgets/{id}/receivables (RF-36)
 
 Papéis: proprietário e administrador.

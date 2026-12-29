@@ -1,6 +1,6 @@
 # Banco de dados
 
-PostgreSQL 16 ou superior. Este documento é a referência do modelo; a partir da Fase 0, as migrações Alembic passam a ser a fonte executável e este arquivo explica o porquê.
+PostgreSQL 17 (Neon, CI e computador local). Este documento é a referência do modelo; a partir da Fase 0, as migrações Alembic passam a ser a fonte executável e este arquivo explica o porquê.
 
 ## 1. Decisões
 

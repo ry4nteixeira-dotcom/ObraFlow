@@ -14,7 +14,7 @@ Sistema para empresas de obra e reforma: orçamento, obra, finanças, equipe e p
 | Spec Kit 1.5.1 | Instalado |
 | Constituição do projeto | Aprovada |
 | Plano da versão 1 (`specs/001-nucleo`) | Aprovado |
-| Tarefas (`tasks.md`) | Fase 0 gerada: 47 tarefas |
+| Tarefas (`tasks.md`) | Fase 0: 53 tarefas, analisadas e corrigidas |
 
 ### Versão 1 — núcleo
 
