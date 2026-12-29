@@ -2,10 +2,10 @@
 
 import os
 
+from alembic import context
 from sqlalchemy import create_engine
 from sqlalchemy.pool import NullPool
 
-from alembic import context
 from app.core.db import sqlalchemy_url
 
 url = sqlalchemy_url(os.environ["MIGRATION_DATABASE_URL"])
