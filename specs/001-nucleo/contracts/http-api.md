@@ -23,8 +23,8 @@ Papéis: proprietário e administrador.
 
 | Situação | Resposta |
 |---|---|
-| Orçamento não aprovado ou sem obra | `409 budget_not_ready` |
-| Parcelas já geradas | `409 already_generated` |
+| Orçamento não aprovado, sem obra ou supressão | `409 budget_not_ready` |
+| Há parcela não cancelada do grupo anterior | `409 already_generated` |
 | `count` fora de 1 a 60 | `422` |
 
 Vencimento em dia inexistente no mês usa o último dia do mês.
@@ -41,8 +41,34 @@ Vencimento em dia inexistente no mês usa o último dia do mês.
 |---|---|
 | Token inexistente ou revogado | `404` |
 | Vencido ou já decidido | `409` |
+| Obra concluída ou cancelada | `409 project_closed` |
+| Supressão maior que o previsto ou o contratado | `409 suppression_exceeds` |
 | Revisão diferente da atual | `409 stale_version` |
 | Muitas tentativas | `429` |
+
+As recusas `project_closed` e `suppression_exceeds` valem também para `POST /budgets/{id}/decision`.
+
+## POST /invitations/accept (RF-03)
+
+Sem conta: `{ "token": "…", "name": "Nome", "password": "…" }`. Com sessão do mesmo e-mail: `{ "token": "…" }`. `201` devolve a sessão já na empresa.
+
+| Situação | Resposta |
+|---|---|
+| Convite inexistente, usado, revogado ou vencido | `404` |
+| Conta existente sem sessão | `409 login_required` |
+| Sessão de outro e-mail | `403` |
+
+## POST /projects/{id}/addenda (RF-14, RF-38)
+
+`{ "kind": "addition" | "suppression", "title": "…", "change_request_id": null }` cria um rascunho. Em supressão, cada etapa enviada no `PUT /budgets/{id}` leva `target_stage_id`. Obra concluída ou cancelada: `409 project_closed`.
+
+## POST /budgets/{id}/notify-decision (RF-37)
+
+Reenvia o aviso. Só para decisão externa ainda não avisada; caso contrário `409`.
+
+## POST /finance/entries/{id}/split (RF-16)
+
+`{ "new_id": "uuid", "amount": "100.00", "due_on": "2027-02-10" }`. O valor vai para o novo lançamento e sai do original. Repetir o mesmo `new_id`: `409 already_exists`.
 
 ## PATCH /organization/cash-opening (RF-27)
 
@@ -55,11 +81,17 @@ Papéis: proprietário e administrador. `{ "balance": "5000.00", "date": "2027-0
   "periods": [ { "start": "2027-01-01",
     "realized_in": "2733.34", "realized_out": "1300.00",
     "expected_in": "0.00", "expected_out": "0.00",
-    "balance": "6433.34" } ],
-  "overdue": { "in": "0.00", "out": "0.00" } }
+    "balance": "6433.34", "projected_balance": "6433.34" },
+    { "start": "2027-02-01",
+    "realized_in": "0.00", "realized_out": "0.00",
+    "expected_in": "2733.33", "expected_out": "0.00",
+    "balance": null, "projected_balance": "9166.67" } ],
+  "overdue": { "in": "0.00", "out": "0.00" },
+  "canceled_projects_in": "0.00",
+  "unclosed_work_logs": "600.00" }
 ```
 
-Sem saldo inicial, `opening` e `balance` são `null`.
+Exemplo com hoje em janeiro de 2027. Sem saldo inicial, `opening`, `balance` e `projected_balance` são `null`. `overdue.out` já está dentro do saldo previsto; `overdue.in` não (RN-42).
 
 ## POST /work-logs/closing (RF-19)
 
@@ -77,8 +109,10 @@ Qualquer ID alterado ou já fechado: `409` e nada é gravado.
   "planned_margin": "24.39", "projected_margin": "24.39",
   "realized_profit": "1433.34",
   "stages": [ { "id": "uuid", "planned_cost": "3200.00", "committed": "1900.00",
-    "progress": 40, "attention": ["cost_ahead"], "overdue": false } ],
-  "unstaged_cost": "0.00", "progress_updated_at": "2027-01-05T12:00:00Z" }
+    "progress": 40, "progress_updated_at": "2027-01-05T12:00:00Z",
+    "attention": ["cost_ahead"], "overdue": false } ],
+  "unstaged_cost": "0.00", "progress_updated_at": "2027-01-05T12:00:00Z",
+  "contract_receivables_gap": "0.00" }
 ```
 
-Gestor recebe tudo, menos `received` e `realized_profit`, que dependem de contas a receber.
+`contract_receivables_gap` é contas a receber de contrato não canceladas menos contratado: positivo significa parcelado a mais. Gestor recebe tudo, menos `received`, `realized_profit` e `contract_receivables_gap`, que dependem de contas a receber.

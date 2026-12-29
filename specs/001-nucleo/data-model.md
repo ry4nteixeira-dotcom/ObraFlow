@@ -25,7 +25,11 @@ Versão 2, já modeladas: `project_photos`, `service_types`, `activities`, `acti
 | `budgets.status` | `draft`, `sent`, `approved`, `rejected`, `superseded` |
 | `budgets.markup_percent` | 0 a 999,99 |
 | `budgets.discount_amount` | ≥ 0 e não supera a soma dos preços |
-| `budgets.installment_group` | Vazio até gerar parcelas; depois não muda |
+| `budgets.installment_group` | Vazio até gerar; só muda se todas as parcelas do grupo estiverem canceladas |
+| `budgets.is_deduction` | Só em aditivo |
+| `budgets.sent_by` | Obrigatório fora do rascunho |
+| `budgets.email_sent_at`, `.decision_notified_at` | Opcionais; preenchidos após envio bem-sucedido |
+| `budget_stages.target_stage_id` | Obrigatório em supressão, da mesma obra; vazio nos demais |
 | `budgets.change_request_id` | Só em aditivo; pedido da mesma obra |
 | `budgets.client_id` | Igual ao da obra, quando há obra |
 | `budget_items.quantity` | > 0, 4 casas |
@@ -33,17 +37,19 @@ Versão 2, já modeladas: `project_photos`, `service_types`, `activities`, `acti
 | `budget_items.category` | `material`, `labor`, `equipment`, `subcontract`, `other` |
 | `projects.status` | `planned`, `active`, `paused`, `completed`, `canceled` |
 | `project_stages.progress` | 0 a 100 |
+| `project_stages.planned_cost` | ≥ 0, também após supressão |
+| `project_stages.progress_updated_at` | Muda só quando `progress` muda |
 | `change_requests.description` | 2 a 2000 |
 | `change_requests.status` | `open`, `declined`, `done` |
 | `finance_entries.amount` | > 0 |
 | `finance_entries.description` | 2 a 200 |
 | `finance_entries.cancel_reason` | Obrigatório se cancelado |
 | `workers.daily_rate` | ≥ 0 |
-| `work_logs.day_fraction` | 0,5, 1 ou 1,5; único por profissional, obra e dia |
+| `work_logs.day_fraction` | 0,5, 1 ou 1,5; um registro por profissional, obra, dia e etapa; soma até 1,5 |
 
 ## Transições
 
 - **Orçamento:** ver RN-04. Só rascunho é editável.
-- **Obra:** concluir ou cancelar exige nenhuma diária em aberto (RN-13); reabrir concluída exige administrador ou proprietário (RN-11).
+- **Obra:** ver RN-43. Concluir ou cancelar exige nenhuma diária em aberto (RN-13).
 - **Lançamento:** em aberto → pago (baixa) → em aberto (estorno); em aberto → cancelado, sem volta.
 - **Diária:** aberta → fechada (lançamento) → aberta, se o lançamento for cancelado.

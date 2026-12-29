@@ -52,5 +52,6 @@ As escolhas D-01 a D-10 de [ARCHITECTURE.md](../../docs/ARCHITECTURE.md) seguem 
 | Render compila o frontend no ambiente Python? | Primeiro deploy vazio | Compilar no GitHub Actions |
 | RLS com o pooler do Neon | Teste de isolamento contra o Neon | Conexão direta |
 | Instalação do PostgreSQL no seu computador | Seguir o README | Branch no Neon |
+| Ativar o R2 pede cartão? | Conferir na conta | Escolher outro armazenamento para o backup |
 
 Nenhum item `NEEDS CLARIFICATION` bloqueia o plano. O sistema operacional é necessário antes das tarefas da Fase 0.

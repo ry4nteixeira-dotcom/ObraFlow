@@ -25,6 +25,7 @@ O dono cria a conta e a empresa, convida pessoas e define o que cada uma pode ve
 1. **Given** um e-mail novo, **When** a pessoa se cadastra, **Then** usuário, empresa e proprietário são criados juntos.
 2. **Given** um participante removido, **When** faz a próxima requisição, **Then** perde o acesso.
 3. **Given** dado da empresa A, **When** alguém da empresa B o pede pelo ID, **Then** recebe "não encontrado".
+4. **Given** um convidado sem conta, **When** aceita o convite, **Then** entra na empresa sem criar outra.
 
 ### User Story 2 - Orçar e receber o aceite (Priority: P1)
 
@@ -54,6 +55,8 @@ Com um toque, etapas e custos previstos viram a obra; pedidos do cliente viram a
 1. **Given** um orçamento aprovado, **When** se inicia a obra, **Then** etapas e custos previstos são copiados.
 2. **Given** um aditivo aprovado, **When** aplicado, **Then** contrato e etapas mudam juntos ou nada muda.
 3. **Given** um aditivo, **When** aponta para outro cliente ou pedido de outra obra, **Then** é rejeitado.
+4. **Given** um aditivo enviado, **When** a obra é concluída ou cancelada, **Then** o aceite é recusado.
+5. **Given** uma supressão aprovada, **When** aplicada, **Then** contrato e custo previsto diminuem juntos, sem ficar negativos.
 
 ### User Story 4 - Controlar contas e caixa (Priority: P2)
 
@@ -66,8 +69,9 @@ O dono gera as parcelas do contrato, lança despesas, dá baixa e vê o caixa.
 **Acceptance Scenarios**:
 
 1. **Given** um orçamento aprovado, **When** se geram 3 parcelas, **Then** os valores são 2.733,34, 2.733,33 e 2.733,33.
-2. **Given** parcelas já geradas, **When** se tenta gerar de novo, **Then** é recusado.
+2. **Given** parcelas já geradas, **When** se tenta gerar de novo, **Then** é recusado, salvo se todas foram canceladas.
 3. **Given** um saldo inicial informado, **When** se abre o fluxo de caixa, **Then** o saldo acumulado parte dele.
+4. **Given** contas em aberto, **When** se abre o fluxo de caixa, **Then** o saldo previsto mostra quanto sobra ou falta (RN-42).
 
 ### User Story 5 - Registrar o dia e fechar as diárias (Priority: P2)
 
@@ -82,6 +86,7 @@ O encarregado marca quem trabalhou; o gestor fecha o período e as contas a paga
 1. **Given** um usuário de campo, **When** consulta qualquer tela ou rota, **Then** não recebe valor em dinheiro.
 2. **Given** diárias em aberto, **When** se tenta concluir ou cancelar a obra, **Then** é bloqueado.
 3. **Given** uma prévia de fechamento desatualizada, **When** confirmada, **Then** nada é gravado.
+4. **Given** um profissional em duas etapas no dia, **When** se registra meia diária em cada, **Then** as duas são aceitas; acima de 1,5 na obra, recusadas.
 
 ### User Story 6 - Saber qual obra precisa de atenção (Priority: P3)
 
@@ -102,7 +107,7 @@ O painel ordena as obras pelo que precisa de ação, e cada número abre sua ori
 - Rede cai ao salvar: o que foi digitado permanece.
 - Duas pessoas editam o mesmo orçamento: a segunda é avisada, sem sobrescrever.
 - Cliente sem e-mail: a proposta é compartilhada copiando o link.
-- E-mail falha após o aceite: a decisão permanece e o envio pode ser repetido.
+- E-mail falha após o aceite: a decisão permanece, a tela avisa e permite reenviar.
 - Servidor gratuito dormindo: a primeira abertura demora cerca de 1 minuto.
 
 ## Requirements
@@ -116,7 +121,7 @@ O sistema DEVE atender:
 | US1 | RF-01, RF-02, RF-03, RF-04 | 2 |
 | US2 | RF-05, RF-06, RF-07, RF-08, RF-23 | 3 |
 | US2 | RF-09, RF-10, RF-24, RF-37 | 4 |
-| US3 | RF-11, RF-12, RF-13, RF-14, RF-26 | 5 |
+| US3 | RF-11, RF-12, RF-13, RF-14, RF-26, RF-38, RF-39 | 5 |
 | US4 | RF-15, RF-16, RF-27, RF-36 | 6 |
 | US5 | RF-17, RF-18, RF-19, RF-29 | 7 |
 | US6 | RF-20, RF-21 | 8 |

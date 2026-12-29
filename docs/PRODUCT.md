@@ -41,7 +41,7 @@ Cliente → Orçamento → Aceite → Obra → Diárias e despesas → Margem e 
 | Clientes | Destinatário do orçamento |
 | Orçamentos com etapas, itens, markup ou margem e revisões | Entrada do ciclo |
 | Link público com aceite, envio por e-mail e PDF pelo navegador | Encurta a venda e registra a decisão |
-| Obras com etapas, prazos, progresso, alterações pedidas e aditivos | Reforma sem aditivo praticamente não existe **[hipótese]** |
+| Obras com etapas, prazos, progresso, alterações pedidas, aditivos e supressões | Reforma sem aditivo praticamente não existe **[hipótese]** |
 | Contas a pagar e a receber, parcelas e fluxo de caixa | Metade da conta da margem |
 | Profissionais, atribuição, diárias e fechamento | Mão de obra costuma ficar fora do controle **[hipótese]** |
 | Resultado por obra e painel | É a resposta que o cliente está comprando |
@@ -52,6 +52,7 @@ Cliente → Orçamento → Aceite → Obra → Diárias e despesas → Margem e 
 | Depois das duas versões | Gatilho para entrar |
 |---|---|
 | Anexo de comprovantes | Primeiro pedido recorrente dos pilotos (candidato nº 1) |
+| Introdução guiada ao produto | Pilotos travarem no primeiro uso |
 | Catálogo de insumos e modelos de orçamento | Duplicar orçamento deixar de bastar |
 | Uso sem internet | Pilotos perderem registro em campo |
 | Cobrança da assinatura | Antes do primeiro cliente pagante |
@@ -93,6 +94,7 @@ O código usa inglês e a interface usa português. Esta tabela é o único dici
 | Participação | `membership` | Vínculo de uma pessoa com uma empresa |
 | Orçamento / Revisão | `budget` / `revision` | Proposta / versão dela |
 | Aditivo | `budget.is_addendum` | Orçamento que altera uma obra existente |
+| Supressão | `budget.is_deduction` | Aditivo que reduz escopo e valor |
 | Obra | `project` | Execução contratada |
 | Etapa | `stage` | Divisão do orçamento ou da obra |
 | Lançamento | `finance_entry` | Conta a pagar ou a receber |

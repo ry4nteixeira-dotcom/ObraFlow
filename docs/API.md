@@ -48,7 +48,8 @@ Inclui as rotas da versão 2 (fotos, atividades, relatórios e portal).
 | `GET /me` · `POST /me/active-organization` | RF-04 |
 | `GET PATCH /organization` · `POST /organization/transfer-ownership` | RF-01 |
 | `GET /members` · `PATCH /members/{id}` | RF-03 |
-| `GET POST /invitations` · `POST /invitations/{id}/revoke` · `POST /invitations/accept` | RF-03 |
+| `GET POST /invitations` · `POST /invitations/{id}/revoke` | RF-03 |
+| `GET /public/invitations/{token}` · `POST /invitations/accept` | RF-03 |
 | `GET POST /clients` · `GET PATCH /clients/{id}` · `POST /clients/{id}/archive` | RF-05 |
 | `GET POST /budgets` · `GET PUT DELETE /budgets/{id}` | RF-06 |
 | `POST /budgets/{id}/duplicate` · `/revise` · `/send` | RF-07, RF-08, RF-09 |
@@ -57,8 +58,9 @@ Inclui as rotas da versão 2 (fotos, atividades, relatórios e portal).
 | `POST /budgets/{id}/start-project` | RF-11 |
 | `GET POST /projects` · `GET PATCH /projects/{id}` · `POST /projects/{id}/status` | RF-12, RF-13 |
 | `PUT /projects/{id}/stages` · `PATCH /projects/{id}/stages/{stage_id}/progress` | RF-13 |
-| `PUT /projects/{id}/members` | RF-13 |
-| `POST /projects/{id}/addenda` | RF-14 |
+| `PUT /projects/{id}/members` | RF-39 |
+| `POST /projects/{id}/addenda` | RF-14, RF-38 |
+| `POST /budgets/{id}/notify-decision` | RF-37 |
 | `GET /projects/{id}/result` | RF-20 |
 | `GET POST /finance/entries` · `GET PATCH /finance/entries/{id}` | RF-15 |
 | `POST /finance/entries/{id}/pay` · `/unpay` · `/cancel` · `/split` | RF-16 |
@@ -85,11 +87,13 @@ Inclui as rotas da versão 2 (fotos, atividades, relatórios e portal).
 | `GET /exports/clients.csv` · `/exports/budgets.csv` | RF-22 |
 | `GET /health` | Operação |
 
-RF-37 não tem rota: o aviso é enviado após o commit da decisão.
+O aviso do RF-37 é enviado após o commit da decisão; a rota `notify-decision` só reenvia o que falhou.
 
 ## Contratos que merecem atenção
 
 **Margem desejada (RF-23)** é convertida em `markup_percent` na tela; o contrato de `PUT /budgets/{id}` não muda.
+
+**Convite (RF-03)** aceita três casos: sem conta, envia `token`, `name` e `password` e nasce usuário e participação, sem empresa nova; conta logada com o mesmo e-mail envia só o `token`; conta existente sem sessão recebe `409 login_required`. O token no caminho é mascarado nos logs.
 
 **Atividades (RF-30)** são um recurso próprio, com os IDs das diárias participantes. A unidade vem do serviço.
 

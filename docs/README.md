@@ -1,6 +1,6 @@
 # ObraFlux — planejamento
 
-**Situação em 29/12/2026: revisado após análise, aguardando aprovação.** Nada foi implementado.
+**Situação em 29/12/2026: revisado após a segunda análise, aguardando aprovação.** Nada foi implementado.
 
 Plano da versão 1: [specs/001-nucleo/plan.md](../specs/001-nucleo/plan.md). Princípios: [constitution.md](../.specify/memory/constitution.md).
 
@@ -26,12 +26,12 @@ A sua lista de documentos foi mantida inteira. Acrescentei `AI_WORKFLOW.md`, par
 
 ## Diagnóstico
 
-- O diretório de trabalho estava vazio: sem código, documentação, repositório Git ou referência visual. Nenhum repositório com "obra" no nome foi encontrado na conta conectada.
+- No início não havia código, documentação nem referência visual. Os documentos estão agora no ramo `docs/planejamento-mvp` do repositório ObraFlow.
 - Tudo é, portanto, **indefinido ou proposto**. Nada está implementado.
 - Figma MCP configurado, porém sem autorização. Nenhum design foi lido.
-- Nenhuma das skills listadas no pedido está instalada; há alternativas instaladas para parte delas.
+- O Spec Kit foi instalado a pedido. As demais skills listadas no pedido não estão instaladas; há alternativas para parte delas.
 
-**Escopo:** todas as funcionalidades pedidas estão especificadas (RF-01 a RF-37). A proposta é construir em duas versões: o núcleo primeiro; depois fotos, produtividade, relatórios e portal. Comprovantes continuam para depois.
+**Escopo:** todas as funcionalidades pedidas estão especificadas (RF-01 a RF-39). A proposta é construir em duas versões: o núcleo primeiro; depois fotos, produtividade, relatórios e portal. Comprovantes continuam para depois.
 
 ## Contradições no pedido e como foram tratadas
 
@@ -57,6 +57,8 @@ A sua lista de documentos foi mantida inteira. Acrescentei `AI_WORKFLOW.md`, par
 | 8 | Só dono e administrador liberam o portal? | Sim | Gestor liberando pode ver contas a receber |
 | 9 | Nome do produto? | ObraFlux nos documentos; o repositório é ObraFlow | Só textos mudam |
 
+Já decididas na segunda análise: supressão na versão 1 (RN-45), saldo previsto no fluxo de caixa (RN-42) e dia dividido entre etapas (RN-20). As regras de situação da obra (RN-43) e de ordem do painel (RN-44) são propostas minhas: revise-as.
+
 ## Informações que faltam
 
 Sistema operacional do seu computador; marca ou domínio existentes; acesso a empresas para entrevista; faixa de preço pretendida; tipo de conta no Figma; quem mais trabalha no projeto.
@@ -66,8 +68,9 @@ Sistema operacional do seu computador; marca ou domínio existentes; acesso a em
 | Risco | Probabilidade | Impacto | Resposta |
 |---|---|---|---|
 | Problema suposto, sem conversa com cliente | Alta | Alto | 5 entrevistas durante as Fases 0 e 1 |
-| Escopo amplo para uma pessoa (37 requisitos, 15 fases) | Alta | Alto | Núcleo primeiro; pilotos com dados reais só depois da Fase 9 |
+| Escopo amplo para uma pessoa (39 requisitos, 15 fases) | Alta | Alto | Núcleo primeiro; pilotos com dados reais só depois da Fase 9 |
 | Vazamento entre empresas | Baixa | Crítico | RLS, FK composta e teste por rota |
+| Aviso de atenção disparar por compra adiantada | Média | Médio | Conferir nas entrevistas e calibrar nos pilotos |
 | Margem calculada errada | Média | Crítico | Regras exatas e cenário conferido à mão |
 | Progresso não atualizado distorce alertas | Alta | Médio | Mostrar data da última atualização e simplificar o registro |
 | Primeiro acesso lento no plano gratuito | Certa | Médio | Avisar pilotos; migrar antes de cobrar |

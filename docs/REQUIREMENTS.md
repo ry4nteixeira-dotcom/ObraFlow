@@ -9,16 +9,16 @@ Origem: **P** = pedido recebido; **A** = proposta do arquiteto, válida somente 
 
 | Versão | Requisitos | Conteúdo |
 |---|---|---|
-| **1 (núcleo)** | RF-01 a RF-24, RF-26, RF-27, RF-29, RF-36 e RF-37 | Orçamento, aceite, obra, financeiro, diárias e resultado |
+| **1 (núcleo)** | RF-01 a RF-24, RF-26, RF-27, RF-29 e RF-36 a RF-39 | Orçamento, aceite, obra, financeiro, diárias e resultado |
 | **2** | RF-25, RF-28 e RF-30 a RF-35 | Fotos, relatórios, atividades, produtividade e portal |
 
 A versão 2 continua especificada aqui e no banco. Só muda a ordem de construção.
 
 | ID | Requisito | Critério de aceitação | Origem |
 |---|---|---|---|
-| RF-01 | Criar conta e empresa | Cadastro cria usuário, empresa e proprietário numa transação; e-mail precisa ser confirmado antes de convidar pessoas ou compartilhar orçamento | P |
+| RF-01 | Criar conta e empresa | O cadastro direto cria usuário, empresa e proprietário numa transação; quem entra por convite não cria empresa (RF-03). O e-mail precisa ser confirmado antes de convidar pessoas ou compartilhar orçamento | P |
 | RF-02 | Entrar, sair e redefinir senha | Sair invalida a sessão no servidor; redefinir a senha encerra todas as sessões | P |
-| RF-03 | Convidar pessoas e definir papel | Convite vale 7 dias, uso único, e só é aceito por conta com o mesmo e-mail | P |
+| RF-03 | Convidar pessoas e definir papel | Convite vale 7 dias, uso único, e só é aceito pelo mesmo e-mail. Sem conta, o convidado informa nome e senha e entra na empresa, sem criar outra; o convite confirma o e-mail | P |
 | RF-04 | Trocar de empresa ativa | Nenhum dado da empresa anterior continua na tela ou no cache | A |
 | RF-05 | Cadastrar, buscar e arquivar clientes | Arquivar preserva o histórico; cliente arquivado não aparece em novos orçamentos | P |
 | RF-06 | Montar orçamento com etapas e itens | Custo, preço e margem são atualizados na tela e conferidos pelo servidor ao salvar | P |
@@ -29,20 +29,20 @@ A versão 2 continua especificada aqui e no banco. Só muda a ordem de construç
 | RF-11 | Iniciar obra a partir de orçamento aprovado | Etapas e custos previstos são copiados; repetir a ação não duplica | P |
 | RF-12 | Cadastrar obra em andamento | Aceita obra sem orçamento, com valor contratado e custos informados | A |
 | RF-13 | Gerenciar etapas, prazos e progresso | Progresso segue RN-12; atraso segue RN-38 | P |
-| RF-14 | Registrar aditivo | Ao ser aprovado, soma valor e etapas à obra na mesma transação | A |
+| RF-14 | Registrar aditivo de acréscimo | Ao ser aprovado, soma valor e etapas à obra na mesma transação | A |
 | RF-15 | Lançar contas a pagar e a receber | Com ou sem obra; parcelamento fecha com o total exato | P |
 | RF-16 | Dar baixa, estornar baixa e cancelar | Cancelamento exige motivo; tudo fica na auditoria | P |
 | RF-17 | Cadastrar profissionais | Diária padrão alterada não muda registros passados | P |
 | RF-18 | Registrar diárias em lote | Vários profissionais, um dia, uma obra, num envio só | P |
 | RF-19 | Fechar diárias por período | Mostra prévia, cria contas a pagar e marca as diárias como fechadas | A |
 | RF-20 | Ver resultado da obra | Contratado, previsto, comprometido, pago, recebido, margem projetada e lucro realizado (RN-33), com acesso aos lançamentos que formam cada número | P |
-| RF-21 | Ver painel da empresa | Obras ordenadas por atenção necessária (RN-26, RN-38), vencidos e caixa dos próximos 30 dias | P |
+| RF-21 | Ver painel da empresa | Obras na ordem da RN-44, com a margem projetada visível e opção de ordenar por ela; vencidos e caixa dos próximos 30 dias conforme o papel | P |
 | RF-22 | Exportar CSV | Clientes, orçamentos, lançamentos e diárias; abre corretamente em planilha em português | A |
 | RF-23 | Definir o preço pela margem desejada | A margem informada vira markup (RN-28); a tela mostra os dois | P |
-| RF-24 | Enviar a proposta por e-mail | Envia o link ao e-mail do cliente e registra o envio; copiar o link continua disponível | P |
+| RF-24 | Enviar a proposta por e-mail | Envia o link ao e-mail do cliente e registra quando foi o último envio; reenviar e copiar o link continuam disponíveis | P |
 | RF-25 | Anexar fotos de progresso | Várias por vez, pelo celular, com obra, etapa e legenda (RN-29, RN-30) | P |
 | RF-26 | Registrar alterações pedidas pelo cliente | Descrição, data e situação; pode virar aditivo (RN-31) | P |
-| RF-27 | Ver fluxo de caixa | Realizado e previsto por período, com saldo acumulado (RN-32) | P |
+| RF-27 | Ver fluxo de caixa | Realizado e previsto por período, com saldo acumulado e saldo previsto (RN-32, RN-37, RN-42) | P |
 | RF-28 | Emitir relatórios financeiros | Resultado por obra, despesas por categoria e contas vencidas, com CSV e impressão | P |
 | RF-29 | Atribuir trabalhadores às obras | Com função e período; aparecem primeiro no registro do dia (RN-35) | P |
 | RF-30 | Registrar atividades | Várias por dia: o que foi feito, quem participou e, se houver, serviço e quantidade (RN-39) | P |
@@ -52,7 +52,9 @@ A versão 2 continua especificada aqui e no banco. Só muda a ordem de construç
 | RF-34 | Consultar orçamentos e aprovar propostas no portal | Contrato e aditivos na visão do cliente; decidir segue RF-10. Antes de existir obra, o cliente usa o link da proposta (RF-09) | P |
 | RF-35 | Acompanhar obra no portal | Progresso por etapa, fotos liberadas e pagamentos (RN-36) | P |
 | RF-36 | Gerar as parcelas a receber do orçamento aprovado | Informando número de parcelas e primeiro vencimento; uma única vez por orçamento (RN-40) | A |
-| RF-37 | Avisar a empresa da decisão do cliente | E-mail a quem enviou a proposta quando ela é aceita ou recusada pelo link ou pelo portal | A |
+| RF-37 | Avisar a empresa da decisão do cliente | E-mail a quem enviou a proposta (ou ao proprietário, se essa pessoa saiu) quando ela é aceita ou recusada pelo link ou pelo portal; se o envio falhar, a tela mostra e permite reenviar | A |
+| RF-38 | Reduzir o escopo por aditivo de supressão | Indica itens e etapa da obra; aprovado pelo cliente, reduz contrato e custo previsto na mesma transação (RN-45) | A |
+| RF-39 | Dar ao usuário de campo acesso por obra | Só as obras atribuídas aparecem; retirar o acesso vale na requisição seguinte | A |
 
 ## 2. Regras de negócio
 
@@ -83,15 +85,15 @@ A versão 2 continua especificada aqui e no banco. Só muda a ordem de construç
 
 ### Obra
 
-- **RN-10** Valor contratado = valor-base + soma dos orçamentos aprovados ligados à obra.
-- **RN-11** Um orçamento aprovado inicia no máximo uma obra. Obra concluída ou cancelada não recebe aditivo, diária nem novo custo; concluída pode ser reaberta por administrador ou proprietário.
+- **RN-10** Valor contratado = valor-base + orçamentos aprovados ligados à obra − supressões aprovadas (RN-45).
+- **RN-11** Um orçamento aprovado inicia no máximo uma obra. Obra concluída ou cancelada não recebe aditivo, diária nem novo custo, e um aditivo já enviado **não pode ser aceito** (pelo link ou internamente) enquanto ela estiver assim; concluída pode ser reaberta por administrador ou proprietário.
 - **RN-12** Progresso da obra = média do progresso das etapas ponderada pelo custo previsto. Se o custo previsto total for zero, média simples.
 - **RN-13** Concluir **ou cancelar** a obra com diárias não fechadas é bloqueado: primeiro se fecha ou se exclui. Com contas em aberto, apenas avisa. Se um fechamento for cancelado depois, um novo fechamento é permitido mesmo com a obra encerrada.
-- **RN-14** Etapa com lançamento ou diária não pode ser excluída.
+- **RN-14** Etapa com lançamento, diária ou supressão não pode ser excluída.
 
 ### Financeiro
 
-- **RN-15** Lançamento é quitado por inteiro. Pagamento parcial é feito dividindo o lançamento em dois. Lançamento criado por fechamento de diárias não pode ser dividido nem ter o valor alterado, porque representa diárias específicas.
+- **RN-15** Lançamento é quitado por inteiro. Pagamento parcial é feito dividindo o lançamento em dois. Lançamento criado por fechamento de diárias não pode ser dividido nem ter o valor alterado, porque representa diárias específicas. Dividir duas vezes pelo mesmo envio divide uma vez só. As partes mantêm obra, etapa, categoria e, se for parcela, o mesmo grupo e número.
 - **RN-16** Parcelas: o centavo restante vai para as primeiras. R$ 100,00 em 3 vira 33,34 + 33,33 + 33,33.
 - **RN-17** Vencido = em aberto com vencimento anterior a hoje, no fuso da empresa.
 - **RN-18** Lançamento pago não muda valor, obra ou categoria. É preciso estornar a baixa antes.
@@ -99,7 +101,7 @@ A versão 2 continua especificada aqui e no banco. Só muda a ordem de construç
 
 ### Equipe
 
-- **RN-20** A diária aceita meia, inteira ou uma e meia. O valor do dia é copiado no registro.
+- **RN-20** A diária aceita meia, inteira ou uma e meia. O valor do dia é copiado no registro. O mesmo profissional pode ter um registro por etapa no mesmo dia e obra, somando no máximo 1,5; o valor de cada registro é arredondado isoladamente.
 - **RN-21** O fechamento gera um lançamento por profissional, obra e etapa. Diária fechada é imutável; cancelar o lançamento devolve as diárias à condição de abertas.
 - **RN-22** ObraFlux registra diárias de prestadores. Não calcula folha, encargos nem vínculo CLT, e a interface não deve sugerir isso.
 
@@ -108,7 +110,7 @@ A versão 2 continua especificada aqui e no banco. Só muda a ordem de construç
 - **RN-23** Comprometido = contas a pagar não canceladas da obra + diárias ainda não fechadas. Diária fechada já é conta a pagar, portanto não soma duas vezes.
 - **RN-24** Margem prevista = (contratado − custo previsto) ÷ contratado.
 - **RN-25** Margem projetada = (contratado − maior valor entre previsto e comprometido) ÷ contratado. Com contratado zero, exibe "sem valor contratado".
-- **RN-26** Uma etapa pede atenção quando (a) comprometido supera o previsto ou (b) o percentual do previsto já comprometido passa o progresso em mais de 10 pontos. O limite de 10 é inicial e deve ser calibrado nos pilotos.
+- **RN-26** Uma etapa pede atenção quando (a) comprometido supera o previsto ou (b) o percentual do previsto já comprometido passa o progresso em mais de 10 pontos. O limite de 10 é inicial e deve ser calibrado nos pilotos. A condição (b) só vale para etapa com custo previsto acima de zero. Comprar material antes de executar também dispara o aviso: conferir nas entrevistas se isso ajuda ou incomoda.
 - **RN-27** Custo sem etapa aparece em linha própria, para nunca sumir do total.
 
 **Limite conhecido:** a margem projetada só piora quando o custo total previsto é ultrapassado. O aviso antecipado vem da RN-26, que depende de progresso informado com honestidade. A interface deve mostrar quando o progresso foi atualizado pela última vez.
@@ -121,17 +123,34 @@ A versão 2 continua especificada aqui e no banco. Só muda a ordem de construç
 - **RN-31** Alteração pedida não muda o contrato. Só um aditivo aprovado muda (RN-10).
 - **RN-32** No fluxo de caixa, o realizado usa a data da baixa e o previsto usa o vencimento das contas em aberto. Canceladas ficam fora; vencidas aparecem separadas.
 - **RN-33** Lucro realizado da obra = recebido − pago. É diferente da margem projetada (RN-25) e não inclui diárias ainda não fechadas.
-- **RN-34** Produtividade = quantidade executada ÷ diárias gastas, **por serviço** (nome e unidade). A diária de quem participou de várias atividades no dia é dividida igualmente entre elas. A quantidade é da equipe: por profissional, mostra-se a produtividade das atividades em que participou. Serviços diferentes nunca se somam, mesmo com a mesma unidade.
+- **RN-34** Produtividade = quantidade executada ÷ diárias gastas, **por serviço** (nome e unidade). A soma das diárias da pessoa naquela obra e data é dividida igualmente entre as atividades de que participou. A quantidade é da equipe: por profissional, mostra-se a produtividade das atividades em que participou. Serviços diferentes nunca se somam, mesmo com a mesma unidade.
 - **RN-35** A atribuição organiza o registro, mas não impede lançar diária de quem não foi atribuído.
 - **RN-36** O portal mostra progresso, orçamentos enviados e aprovados (RN-08), fotos liberadas e contas a receber da obra. Nunca mostra custo, margem, contas a pagar ou equipe.
 
 ### Caixa, prazos e registros
 
-- **RN-37** Saldo acumulado = saldo inicial informado pela empresa + recebidos − pagos a partir da data desse saldo. Sem saldo inicial, a tela mostra o movimento do período e pede o saldo. A versão 1 trata a empresa como um caixa único.
+- **RN-37** Saldo acumulado = saldo inicial informado pela empresa + recebidos − pagos a partir da data desse saldo. Sem saldo inicial, a tela mostra o movimento do período e pede o saldo. A versão 1 trata a empresa como um caixa único. O saldo acumulado só existe até hoje.
 - **RN-38** Obra atrasada = prazo anterior a hoje e situação diferente de concluída ou cancelada. Etapa atrasada = prazo anterior a hoje e progresso abaixo de 100%. "Hoje" no fuso da empresa.
 - **RN-39** Uma diária pode ter várias atividades no dia. Participam de uma atividade apenas pessoas com diária na mesma obra e data. Atividade não altera valor, por isso pode ser corrigida depois do fechamento.
-- **RN-40** As parcelas geradas do orçamento seguem RN-16, com vencimentos mensais, e podem ser ajustadas enquanto em aberto. Aditivo aprovado gera as próprias parcelas.
-- **RN-41** O mesmo profissional com mais de 1,5 diária no mesmo dia, somando obras, gera aviso, sem bloquear.
+- **RN-40** As parcelas geradas do orçamento seguem RN-16, com vencimentos mensais, e podem ser ajustadas enquanto em aberto. Aditivo de acréscimo aprovado gera as próprias parcelas; supressão não gera. Se **todas** as parcelas de um orçamento forem canceladas, ele pode gerar de novo.
+- **RN-41** O mesmo profissional com mais de 1,5 diária no mesmo dia, somando obras, gera aviso, sem bloquear. Numa mesma obra, o limite de 1,5 bloqueia (RN-20).
+- **RN-42** Saldo previsto ao fim de um período = saldo acumulado de hoje + a receber em aberto − a pagar em aberto, com vencimento até o fim do período. Contas a pagar vencidas **entram**; a receber vencidas e a receber de obra cancelada **ficam fora** e aparecem à parte. Diárias ainda não fechadas não têm vencimento: aparecem como valor à parte. Sem saldo inicial não há saldo previsto.
+
+### Situação da obra, painel e supressão
+
+- **RN-43** Situações da obra:
+
+  | De | Para |
+  |---|---|
+  | planejada | ativa, cancelada |
+  | ativa | pausada, concluída, cancelada |
+  | pausada | ativa, concluída, cancelada |
+  | concluída | ativa (só administrador ou proprietário) |
+  | cancelada | nenhuma |
+
+  Obra planejada ou ativa aceita diária; pausada não. Contas e aditivos são aceitos em planejada, ativa e pausada.
+- **RN-44** O painel lista primeiro as obras com atenção (RN-26) ou atraso (RN-38), depois as demais; em cada grupo, da menor para a maior margem projetada, e sem valor contratado por último. Obras concluídas e canceladas não aparecem. O gestor vê vencidas apenas as contas a pagar de obra e não vê o caixa; o campo não tem painel.
+- **RN-45** Supressão é um aditivo que reduz. Cada etapa dela aponta uma etapa da obra. Aprovada, subtrai o total (itens menos desconto) do contratado e o custo do previsto de cada etapa indicada; nenhum dos dois pode ficar negativo, senão a aprovação é recusada. Não cria etapa nem parcela. A visão do cliente diz que é supressão e mostra o valor a abater. As parcelas em aberto são ajustadas à mão, e a tela da obra mostra a diferença entre o contratado e as contas a receber de contrato (só administrador e proprietário).
 
 ## 3. Permissões
 
@@ -140,7 +159,9 @@ A versão 2 continua especificada aqui e no banco. Só muda a ordem de construç
 | Transferir propriedade | ✓ | | | |
 | Dados da empresa, pessoas e papéis | ✓ | ✓ | | |
 | Clientes e orçamentos | ✓ | ✓ | ✓ | |
-| Obras, etapas e aditivos | ✓ | ✓ | ✓ | |
+| Obras, etapas, aditivos e supressões | ✓ | ✓ | ✓ | |
+| Dar acesso de campo por obra | ✓ | ✓ | ✓ | |
+| Painel | ✓ | ✓ | Sem caixa | |
 | Resultado e custos por obra | ✓ | ✓ | ✓ | |
 | Contas a pagar de obra: criar e editar | ✓ | ✓ | ✓ | |
 | Dar baixa, contas a receber, despesas da empresa e caixa | ✓ | ✓ | | |

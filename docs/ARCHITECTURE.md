@@ -81,7 +81,7 @@ obraflux/
 │   │       ├── finance/
 │   │       ├── workforce/     # profissionais, diárias, fechamento, atividades
 │   │       ├── portal/        # acesso e visão do cliente final
-│   │       ├── reports/       # painel e resultado: só leitura
+│   │       ├── reports/       # painel, resultado e caixa: só leitura
 │   │       └── audit/
 │   └── tests/
 ├── frontend/
@@ -108,7 +108,7 @@ identity ← clients ← projects ← finance ← workforce
               └──────── budgets ────┘        audit ← todos      reports → leitura
 ```
 
-`budgets` conhece `projects`, pois iniciar obra e aprovar aditivo partem do orçamento, e chama `finance` para gerar as parcelas (RF-36). Nem `projects` nem `finance` conhecem `budgets`. `portal` chama os serviços de `budgets`, `projects` e `finance`; ninguém chama `portal`. Fotos e alterações pedidas pertencem a `projects`; atribuição e atividades, a `workforce`. Um teste de importação garante essas regras.
+`budgets` conhece `projects`, pois iniciar obra, aprovar aditivo e aplicar supressão partem do orçamento, e chama `finance` para gerar as parcelas (RF-36). Nem `projects` nem `finance` conhecem `budgets`. `portal` chama os serviços de `budgets`, `projects` e `finance`; ninguém chama `portal`. O fluxo de caixa junta lançamentos, obras canceladas e diárias em aberto, então é uma leitura de `reports` (a rota continua `/finance/cash-flow`). Fotos e alterações pedidas pertencem a `projects`; atribuição e atividades, a `workforce`. Um teste de importação garante essas regras.
 
 ## 6. Requisição e transação
 
@@ -121,7 +121,7 @@ identity ← clients ← projects ← finance ← workforce
 
 O contexto é aplicado no evento de início da transação do SQLAlchemy. Assim, uma segunda transação na mesma sessão também recebe contexto; sem isso, ela veria zero linhas.
 
-Concorrência: `lock_version` em orçamentos; `SELECT ... FOR UPDATE` ao aprovar, iniciar obra, dar baixa e fechar diárias.
+Concorrência: `lock_version` em orçamentos; `SELECT ... FOR UPDATE` ao aprovar, iniciar obra, mudar a situação da obra, registrar diárias, dar baixa e fechar diárias.
 
 ## 7. Erros e logs
 
@@ -173,7 +173,7 @@ Alternativas descartadas:
 
 **Custo que não é zero:** para enviar e-mail a clientes, o Resend exige um [domínio próprio verificado](https://resend.com/docs/dashboard/domains/introduction). Proposta, convite, confirmação de conta e código do portal dependem disso. O domínio é um custo anual pequeno e a única exceção ao RNF-10; em desenvolvimento não é necessário.
 
-**Fotos:** 10 GB comportam cerca de 30 mil fotos de 300 KB. A CSP libera imagens do R2. Confirmar na Fase 5 se a ativação do R2 pede cartão.
+**Fotos:** 10 GB comportam cerca de 30 mil fotos de 300 KB. A CSP libera imagens do R2. Confirmar na Fase 0 se a ativação do R2 pede cartão: o backup da Fase 9 depende dele, antes mesmo das fotos.
 
 ### Regra de saída do gratuito
 

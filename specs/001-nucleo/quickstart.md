@@ -30,6 +30,9 @@ Enviar, abrir o link sem login e aceitar. Iniciar a obra duas vezes: deve existi
 
 ### 3. Parcelas
 
+Informar saldo inicial de R$ 5.000,00.
+
+
 Gerar 3 parcelas: **2.733,34 · 2.733,33 · 2.733,33**. Gerar de novo: recusado.
 
 ### 4. Execução
@@ -52,7 +55,22 @@ Gerar 3 parcelas: **2.733,34 · 2.733,33 · 2.733,33**. Gerar de novo: recusado.
 
 ### 6. Fechamento
 
-Fechar as diárias: nasce uma conta a pagar de R$ 600,00 e o comprometido **continua** 1.900,00. Cancelar e fechar de novo: mesmo resultado.
+Antes de fechar, o fluxo de caixa mostra saldo de **6.433,34**, saldo previsto após a 3ª parcela de **11.900,00** e **600,00** em diárias em aberto.
+
+Fechar as diárias: nasce uma conta a pagar de R$ 600,00 e o comprometido **continua** 1.900,00. O saldo previsto passa a **11.300,00**. Cancelar e fechar de novo: mesmo resultado.
+
+### 7. Supressão
+
+Suprimir 20 m² de material a R$ 40,00 da etapa B, com a mesma margem, e aceitar.
+
+| Indicador | Valor |
+|---|---:|
+| Valor suprimido | 1.066,64 |
+| Contratado | 7.133,36 |
+| Custo previsto | 5.400,00 (B: 2.200,00) |
+| Margem prevista | 24,30% |
+| Progresso da obra | 23,70% |
+| Parcelado a mais que o contrato | 1.066,64 |
 
 ## Acessos que devem falhar
 
@@ -63,3 +81,5 @@ Fechar as diárias: nasce uma conta a pagar de R$ 600,00 e o comprometido **cont
 | Gestor gera parcelas | Sem permissão |
 | Cliente lê a resposta do link público | Nenhum campo de custo |
 | Concluir a obra antes do fechamento | Bloqueado |
+| Aceitar aditivo de obra cancelada | Recusado |
+| Na mesma obra e data: 1 diária em A, meia em B e mais meia sem etapa | A terceira é recusada: passaria de 1,5 |

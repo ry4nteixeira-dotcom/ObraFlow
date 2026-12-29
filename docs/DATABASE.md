@@ -236,6 +236,7 @@ create table budgets (
   client_id          uuid not null,
   project_id         uuid,                       -- preenchido ao iniciar a obra ou ao criar aditivo
   is_addendum        boolean not null default false,
+  is_deduction       boolean not null default false,  -- supressão (RN-45)
   title              text not null check (length(trim(title)) between 2 and 160),
   status             text not null default 'draft'
                      check (status in ('draft','sent','approved','rejected','superseded')),
@@ -248,6 +249,9 @@ create table budgets (
   share_nonce        bytea,
   share_token_hash   bytea unique,
   sent_at            timestamptz,
+  sent_by            uuid references users(id),   -- recebe o aviso da decisão (RF-37)
+  email_sent_at      timestamptz,                -- último envio da proposta (RF-24)
+  decision_notified_at timestamptz,              -- nulo após decisão externa = aviso pendente
   decided_at         timestamptz,
   decided_by_name    text,                       -- quem aceitou ou recusou
   decided_via        text check (decided_via in ('public_link','internal')),
@@ -263,7 +267,8 @@ create table budgets (
   foreign key (organization_id, project_id, client_id)
     references projects (organization_id, id, client_id),   -- aditivo não troca de cliente
   check (not is_addendum or project_id is not null),
-  check (status = 'draft' or sent_at is not null),
+  check (not is_deduction or is_addendum),
+  check (status = 'draft' or (sent_at is not null and sent_by is not null)),
   check (status not in ('approved','rejected')
          or (decided_at is not null and decided_by_name is not null and decided_via is not null))
 );
@@ -313,6 +318,7 @@ create table project_stages (
   name             text not null,
   planned_cost     numeric(14,2) not null default 0 check (planned_cost >= 0),
   progress         integer not null default 0 check (progress between 0 and 100),
+  progress_updated_at timestamptz,               -- muda só quando o progresso muda
   starts_on        date,
   due_on           date,
   updated_at       timestamptz not null default now(),
@@ -326,6 +332,16 @@ create table project_stages (
 ```
 
 `unique (organization_id, budget_stage_id)` impede que a mesma etapa aprovada entre duas vezes na obra, mesmo com clique duplo.
+
+Numa supressão (RN-45), cada etapa do orçamento aponta a etapa da obra que encolhe:
+
+```sql
+alter table budget_stages add column target_stage_id uuid,
+  add foreign key (organization_id, target_stage_id)
+    references project_stages (organization_id, id);
+```
+
+A aplicação exige o alvo só em supressão e confere que é da mesma obra. O `check` de `planned_cost >= 0` impede previsto negativo.
 
 ## 8. Financeiro e equipe
 
@@ -400,7 +416,7 @@ create table work_logs (
   created_by        uuid not null references users(id),
   created_at        timestamptz not null default now(),
   unique (organization_id, id),
-  unique (organization_id, worker_id, project_id, work_date),
+  unique nulls not distinct (organization_id, worker_id, project_id, work_date, stage_id),  -- RN-20
   foreign key (organization_id, worker_id) references workers (organization_id, id),
   foreign key (organization_id, project_id) references projects (organization_id, id),
   foreign key (organization_id, project_id, stage_id)
@@ -640,12 +656,16 @@ RLS isola **empresas**. Papéis dentro da mesma empresa (por exemplo, `field` n�
 | Isolamento entre empresas; referência cruzada impossível | Banco |
 | Uma revisão aberta e uma aprovada por número de orçamento | Banco |
 | Etapa pertence à mesma obra do lançamento | Banco |
-| Diária única por profissional, obra e dia; várias atividades nela | Banco |
+| Uma diária por profissional, obra, dia e etapa | Banco |
+| Soma das diárias da pessoa na obra e no dia até 1,5 | Aplicação, com a obra travada |
+| Previsto da etapa nunca negativo após supressão | Banco |
+| Etapa alvo da supressão é da mesma obra; contratado não fica negativo | Aplicação |
+| Aditivo não é aceito em obra concluída ou cancelada; transições da obra (RN-43) | Aplicação, com a obra travada |
 | Aditivo com o mesmo cliente e pedido da mesma obra | Banco |
 | Participante da atividade tem diária na mesma obra e data | Banco |
 | Um código de portal ativo por obra | Banco |
 | Auditoria sem alteração nem exclusão | Banco (permissões) |
-| Orçamento enviado é imutável; transições de situação | Aplicação, com teste por transição |
+| Conteúdo do orçamento enviado é imutável (só mudam o vínculo com a obra e os campos de envio e de parcelas); transições de situação | Aplicação, com teste por transição |
 | Totais do orçamento | Aplicação calcula; o valor enviado pelo navegador é ignorado |
 | Diária fechada não pode ser editada | Aplicação |
 

@@ -26,7 +26,7 @@ SaaS multiempresa que liga orçamento, aceite, obra, diárias e finanças para m
 
 **Constraints**: sem Docker; custo zero até o piloto, exceto domínio; dados nos EUA no piloto
 
-**Scale/Scope**: 3 a 5 empresas no piloto; volume de teste de 200 obras e 20 mil lançamentos por empresa; 29 requisitos funcionais
+**Scale/Scope**: 3 a 5 empresas no piloto; volume de teste de 200 obras e 20 mil lançamentos por empresa; 31 requisitos funcionais
 
 ## Constitution Check
 
@@ -85,10 +85,10 @@ Objetivo, aceitação e riscos de cada uma estão no [ROADMAP.md](../../docs/ROA
 |---|---|---|
 | 0 Fundação | Projeto vazio rodando local, no CI e publicado | Sistema operacional, contas |
 | 1 Design | Telas-chave aprovadas | Figma ou capturas |
-| 2 Identidade | Entrar, convidar, isolar | 0, 1, domínio |
+| 2 Identidade | Entrar, convidar, isolar | 0, tokens da 1, domínio |
 | 3 Orçamentos | Montar e revisar | 2 |
 | 4 Aceite | Cliente aceita pelo celular | 3 |
-| 5 Obras | Aceite vira obra; aditivos | 4 |
+| 5 Obras | Aceite vira obra; aditivos e supressões | 4, Régua testada |
 | 6 Financeiro | Parcelas, contas e caixa | 5 |
 | 7 Equipe | Diárias e fechamento | 5, 6 |
 | 8 Resultado | Margem e painel | 6, 7 |

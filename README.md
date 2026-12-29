@@ -6,11 +6,11 @@ Sistema para empresas de obra e reforma: orçamento, obra, finanças, equipe e p
 
 ## Andamento
 
-**Atualizado em 29/12/2026: planejamento revisado, aguardando aprovação. Ainda não há código do produto.**
+**Atualizado em 29/12/2026: planejamento corrigido após a segunda análise, aguardando aprovação. Ainda não há código do produto.**
 
 | Etapa | Situação |
 |---|---|
-| Documentos de planejamento | Revisados após análise |
+| Documentos de planejamento | Corrigidos após a segunda análise |
 | Spec Kit 1.5.1 | Instalado |
 | Constituição do projeto | Proposta |
 | Plano da versão 1 (`specs/001-nucleo`) | Escrito, aguardando aprovação |
@@ -48,8 +48,8 @@ A divisão em versões é uma proposta.
 | Área | Versão 1 | Versão 2 |
 |---|---|---|
 | Orçamentos | Serviços, materiais e mão de obra, custo e margem automáticos, PDF, envio, aprovação e rejeição | |
-| Obras | Etapas, prazos, conclusão, despesas, alterações do cliente | Fotos de progresso |
-| Financeiro | Contas a pagar e receber, parcelas, fluxo de caixa, custo estimado × real, lucro por obra | Relatórios |
+| Obras | Etapas, prazos, conclusão, despesas, alterações do cliente, aditivos e supressões | Fotos de progresso |
+| Financeiro | Contas a pagar e receber, parcelas, fluxo de caixa com saldo previsto, custo estimado × real, lucro por obra | Relatórios |
 | Equipe | Cadastro, atribuição, diárias | Atividades, produtividade, histórico |
 | Portal do cliente | | Orçamento, aprovação, andamento, fotos, pagamentos |
 
