@@ -14,6 +14,50 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # os dois primeiros bloqueiam a entrega: o deploy.yml só publica com todos aprovados
+  secrets:
+    name: Segredos no histórico (SEC-12)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: gitleaks em versão fixa, com o arquivo conferido
+        env:
+          VERSION: '8.30.1'
+          SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          set -euo pipefail
+          file="gitleaks_${VERSION}_linux_x64.tar.gz"
+          cd "$RUNNER_TEMP"
+          curl -sSfLO "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/$file"
+          echo "$SHA256  $file" | sha256sum -c -
+          tar xzf "$file" gitleaks
+          ./gitleaks git --redact --no-banner --verbose "$GITHUB_WORKSPACE"
+
+  audit:
+    name: Dependências vulneráveis (SEC-15)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.11.32'
+          python-version: '3.13'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - name: Auditar uv.lock e package-lock.json
+        working-directory: backend
+        run: |
+          uv sync --locked
+          uv run python -m scripts.audit
+
   backend:
     name: API, com PostgreSQL 17
     runs-on: ubuntu-24.04
