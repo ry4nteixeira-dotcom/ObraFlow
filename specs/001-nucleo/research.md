@@ -219,7 +219,7 @@ Problemas no caminho:
 - Um deploy disparado pela troca de variável ficou 18 minutos sem abrir a porta e falhou, sem erro no log. Causa não identificada; a tentativa seguinte ficou Live.
 - A espera do `deploy.py` compara só o commit: republicar o mesmo commit passa mesmo que a versão antiga ainda responda.
 
-Falta conferir: se ativar o R2 pede cartão e se o banco é PostgreSQL 17.
+O banco é PostgreSQL 17.12 (`show server_version`). Falta conferir se ativar o R2 pede cartão.
 
 ## Pendências que só a Fase 0 resolve
 
