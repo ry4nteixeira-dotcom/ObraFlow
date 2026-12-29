@@ -1,0 +1,93 @@
+/*
+ * Tokens do ObraFlux para os protótipos da Fase 1 (T056).
+ * Sem marca: valor de docs/DESIGN_SYSTEM.md ou docs/MOTION_GUIDELINES.md.
+ * "proposta": valor novo, ainda sem a sua aprovação.
+ */
+:root {
+  /* Cores base (DESIGN_SYSTEM §3) */
+  --color-cal: #f4f6f5;
+  --color-branco: #ffffff;
+  --color-cimento: #cbd3d0;
+  --color-brita: #7f8c87;
+  --color-grafite: #1d2624;
+  --color-grafite-medio: #55625e;
+  --color-garrafa: #0f4c43;
+  --color-trena: #f5b800;
+  --color-zarcao: #b5301a;
+
+  /* Cores por função: é o que as telas usam */
+  --color-background: var(--color-cal);
+  --color-surface: var(--color-branco);
+  --color-divider: var(--color-cimento);
+  --color-border: var(--color-brita);
+  --color-text: var(--color-grafite);
+  --color-text-muted: var(--color-grafite-medio);
+  --color-action: var(--color-garrafa);
+  --color-on-action: var(--color-branco);
+  --color-focus: var(--color-garrafa);
+  --color-ruler: var(--color-trena);
+  --color-danger: var(--color-zarcao);
+  --color-on-danger: var(--color-branco);
+
+  /* Estados (proposta) */
+  --color-action-hover: #0b3b34;
+  --color-action-pressed: #082c27;
+  --color-danger-hover: #952715;
+  --color-danger-pressed: #7a2011;
+  --color-row-hover: #eaeeec;
+  --color-selected: #e1ece9;
+  --color-disabled-background: #e2e7e5;
+  --color-disabled-text: #596662;
+
+  /* Fonte (DESIGN_SYSTEM §4) */
+  --font-family: 'Archivo', system-ui, sans-serif;
+  --text-display-size: 2.5rem;
+  --text-display-line: 2.75rem;
+  --text-title-1-size: 1.75rem;
+  --text-title-1-line: 2.125rem;
+  --text-title-2-size: 1.25rem;
+  --text-title-2-line: 1.75rem;
+  --text-body-size: 1rem;
+  --text-body-line: 1.5rem;
+  --text-ui-size: 0.875rem;
+  --text-ui-line: 1.25rem;
+  --text-caption-size: 0.8125rem;
+  --text-caption-line: 1.125rem;
+  --measure: 70ch;
+
+  /* Espaço (DESIGN_SYSTEM §5) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* Forma */
+  --radius-control: 4px;
+  --radius-float: 8px;
+  --radius-none: 0;
+  --target-min: 44px;
+  --focus-width: 2px;
+  --focus-offset: 2px;
+  --border-width: 1px; /* proposta */
+  --shadow-float: 0 8px 24px rgb(29 38 36 / 0.16); /* proposta */
+  --icon-size: 20px; /* proposta */
+  --content-width: 60rem; /* proposta */
+
+  /* Movimento (MOTION_GUIDELINES §2) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-press: 140ms;
+  --dur-small: 160ms;
+  --dur-menu: 200ms;
+  --dur-panel: 280ms;
+  --dur-dialog: 240ms;
+  --dur-toast: 220ms;
+  --dur-exit: 180ms;
+  --dur-menu-exit: 150ms;
+  --dur-rare: 600ms;
+}

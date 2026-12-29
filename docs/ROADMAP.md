@@ -38,8 +38,8 @@ A divisão em duas versões foi aprovada. A ordem da versão 2 deve ser revista 
 ## Fase 1 — Direção visual
 
 - **Objetivo:** provar que a identidade funciona nas telas difíceis. Pode correr em paralelo à Fase 0.
-- **Funcionalidades:** quatro telas-chave no Figma (editor de orçamento, painel, proposta pública e "Hoje" do campo) e os quatro padrões das demais (lista, formulário, detalhe e diálogo).
-- **Dependências:** sua escolha de direção; Figma MCP autorizado ou capturas.
+- **Funcionalidades:** quatro telas-chave em protótipos HTML (editor de orçamento, painel, proposta pública e "Hoje" do campo) e os quatro padrões das demais (lista, formulário, detalhe e diálogo).
+- **Dependências:** sua escolha de direção, vista nos protótipos.
 - **Arquivos:** `docs/telas/`, `docs/DESIGN_SYSTEM.md`. Sem código de produto.
 - **Skills:** `frontend-design`, `dataviz`, `design-critique`, `design-handoff`, `ux-copy`.
 - **Aceitação:** especificações sem valor inventado; a Régua compreendida sem explicação por ao menos 3 de 5 pessoas do público. Os tokens liberam a Fase 2; o teste da Régua só precisa passar antes da Fase 5, onde ela é construída.

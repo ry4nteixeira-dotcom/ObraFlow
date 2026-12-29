@@ -4,7 +4,7 @@
 
 **Situação**: 48 de 53 feitas em 29/12/2026, com o primeiro deploy no ar. Faltam a T044 (conferir o cartão do R2), T049 a T051 (seu computador e medição) e a T053, que fecha a fase.
 
-**Objetivo da fase**: projeto vazio rodando no seu computador, no CI e na internet ([ROADMAP](../../docs/ROADMAP.md), Fase 0). As próximas fases são acrescentadas aqui quando chegar a vez. A [Fase 1](#fase-1-direção-visual) está no fim, aguardando aprovação.
+**Objetivo da fase**: projeto vazio rodando no seu computador, no CI e na internet ([ROADMAP](../../docs/ROADMAP.md), Fase 0). As próximas fases são acrescentadas aqui quando chegar a vez. A [Fase 1](#fase-1-direção-visual) está no fim, aprovada em 29/12/2026.
 
 ## Como ler
 
@@ -134,7 +134,7 @@ Contas de usuário e empresas (Fase 2), qualquer tabela de negócio, design das 
 
 # Fase 1: Direção visual
 
-**Situação**: proposta em 29/12/2026, aguardando sua aprovação. Nenhuma tarefa iniciada.
+**Situação**: aprovada em 29/12/2026. T054 a T058 feitas; a T059 é sua.
 
 **Objetivo e critérios**: [fase-1-design.md](fase-1-design.md). Sem código de produto. Os marcadores `[US2]`, `[US5]` e `[US6]` são as jornadas de [spec.md](spec.md). Nas telas, o papel do teste que vem antes é cumprido pelos critérios de aceitação, escritos antes do desenho.
 
@@ -142,11 +142,11 @@ Contas de usuário e empresas (Fase 2), qualquer tabela de negócio, design das 
 
 **Teste independente**: uma página de amostra mostra cores, tipos, espaços e a Régua em todos os casos.
 
-- [ ] T054 (você) Confirmar o nome do produto e onde desenhar (protótipos em HTML ou Figma Make); registrar em `specs/001-nucleo/fase-1-design.md` e, se mudar o processo, atualizar `docs/ROADMAP.md` e `docs/AI_WORKFLOW.md`
-- [ ] T055 Baixar a fonte Archivo, guardar a licença junto e conferir o `tnum`, em `docs/telas/prototipos/fonts/`
-- [ ] T056 Escrever os tokens de `docs/DESIGN_SYSTEM.md`, seções 3 a 5, e de `docs/MOTION_GUIDELINES.md`, seção 2, em `docs/telas/prototipos/tokens.css`, completando os que faltam (sobre, pressionado, desabilitado, situação, sombra e ícones), cada valor novo marcado como proposta
-- [ ] T057 Calcular o contraste de todo par de cores usado, inclusive os novos, e registrar em `docs/DESIGN_SYSTEM.md`, seção 3
-- [ ] T058 Criar a amostra em `docs/telas/prototipos/amostra.html`, com a Régua em: zero; atenção (40% e 59%); 100%; custo de 130% e de 400%; sem custo previsto; só progresso, para o campo, que nunca vê dinheiro (REQUIREMENTS §3); e 360 px (RN-26)
+- [X] T054 (você) Confirmar o nome do produto e onde desenhar (protótipos em HTML ou Figma Make); registrar em `specs/001-nucleo/fase-1-design.md` e, se mudar o processo, atualizar `docs/ROADMAP.md` e `docs/AI_WORKFLOW.md`
+- [X] T055 Baixar a fonte Archivo, guardar a licença junto e conferir o `tnum`, em `docs/telas/prototipos/fonts/`
+- [X] T056 Escrever os tokens de `docs/DESIGN_SYSTEM.md`, seções 3 a 5, e de `docs/MOTION_GUIDELINES.md`, seção 2, em `docs/telas/prototipos/tokens.css`, completando os que faltam (sobre, pressionado, desabilitado, situação, sombra e ícones), cada valor novo marcado como proposta
+- [X] T057 Calcular o contraste de todo par de cores usado, inclusive os novos, e registrar em `docs/DESIGN_SYSTEM.md`, seção 3
+- [X] T058 Criar a amostra em `docs/telas/prototipos/amostra.html`, com a Régua em: zero; atenção (40% e 59%); 100%; custo de 130% e de 400%; sem custo previsto; só progresso, para o campo, que nunca vê dinheiro (REQUIREMENTS §3); e 360 px (RN-26)
 - [ ] T059 (você) Aprovar ou pedir ajuste da direção, vendo a amostra no celular e no computador
 
 ## Marco 2: Componentes e padrões (libera a Fase 2)

@@ -1,6 +1,6 @@
 # Plano da Fase 1 · Direção visual
 
-**Situação: proposto em 29/12/2026, aguardando sua aprovação.** Nada foi desenhado. As tarefas (T054 em diante) estão em [tasks.md](tasks.md).
+**Situação: aprovado em 29/12/2026.** A página de amostra está em [docs/telas/prototipos/amostra.html](../../docs/telas/prototipos/amostra.html), aguardando a sua aprovação da direção (T059). As tarefas estão em [tasks.md](tasks.md).
 
 ## Objetivo e aceitação
 
@@ -14,18 +14,20 @@ A fase termina quando:
 
 Os tokens e os padrões liberam a Fase 2. O teste da Régua só precisa passar antes da Fase 5.
 
-## Duas decisões suas antes de começar
+## Decisões de 29/12/2026
 
-**1. Nome:** ObraFlux (documentos, título da página e endereço publicado) ou ObraFlow (repositório). Recomendo **ObraFlux**.
+**1. Nome:** **ObraFlux**. O repositório continua se chamando ObraFlow.
 
-**2. Onde desenhar:**
+**2. Onde desenhar:** opção A, protótipos em HTML. As opções eram:
 
 | Opção | Como funciona | Custo |
 |---|---|---|
 | **A. Protótipos em HTML (recomendada)** | Eu monto as telas com os tokens do projeto; você abre no celular, escolhe e pede ajustes | Muda o ROADMAP e o AI_WORKFLOW, que falam em Figma |
 | B. Figma Make (plano atual) | Você gera as telas, eu escrevo o pedido e critico | O conector do Figma não está ligado nesta sessão; os valores teriam de ser extraídos à mão ou por capturas |
 
-Recomendo a A: os valores saem dos próprios tokens, sem etapa de extração. As tarefas abaixo assumem a A. Os protótipos são descartáveis, não são código do produto.
+Com a A, os valores saem dos próprios tokens, sem etapa de extração. Os protótipos são descartáveis, não são código do produto.
+
+**3. Onde ver:** você pediu para ver no site publicado. Isso coloca os protótipos num endereço público, por um pull request para a `main` e um novo deploy, e ainda falta a sua autorização para esse passo.
 
 ## Direção
 

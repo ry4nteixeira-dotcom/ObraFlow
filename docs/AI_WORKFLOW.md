@@ -21,6 +21,8 @@ Dentro do passo 6, cada tarefa segue: citar o requisito, escrever o teste, ver f
 
 ### Telas
 
+**Decisão de 29/12/2026:** as fases B e C abaixo são feitas em protótipos HTML, em [docs/telas/prototipos/](telas/prototipos/), com os tokens do projeto. Onde o quadro do Figma é citado, vale o protótipo aprovado. O Figma fica opcional.
+
 | Fase | Entrada | Saída | Só avança se |
 |---|---|---|---|
 | **A. Requisitos** | Problema e IDs de REQUIREMENTS | Critérios, estados, permissões e erros da entrega | Você aprovar |

@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Amostra da direção · ObraFlux</title>
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="ruler.css" />
+    <link rel="stylesheet" href="amostra.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1 class="text-title-1">Direção visual do ObraFlux</h1>
+        <p>
+          Amostra para você aprovar antes das telas. Os dados são fictícios. Olhe primeiro a Régua,
+          depois as cores e a letra.
+        </p>
+      </header>
+
+      <section aria-labelledby="regua">
+        <h2 id="regua" class="text-title-2">A Régua</h2>
+        <p class="text-caption">
+          A barra amarela é quanto da obra foi feito. A seta é quanto do custo previsto já foi.
+        </p>
+        <div class="sheet">
+          <div
+            class="ruler"
+            data-level="work"
+            data-name="Reforma do apartamento 302"
+            data-progress="20.645161"
+            data-planned="6200.00"
+            data-committed="1900.00"
+            data-alert-stage="Alvenaria"
+          ></div>
+          <div
+            class="ruler ruler-stage"
+            data-name="Alvenaria"
+            data-progress="40"
+            data-planned="3200.00"
+            data-committed="1900.00"
+          ></div>
+          <div
+            class="ruler ruler-stage"
+            data-name="Revestimento"
+            data-progress="0"
+            data-planned="3000.00"
+            data-committed="0"
+          ></div>
+        </div>
+
+        <h2 class="text-title-2">Casos difíceis</h2>
+        <div class="sheet">
+          <div
+            class="ruler"
+            data-name="Demolição"
+            data-progress="100"
+            data-planned="3200.00"
+            data-committed="3200.00"
+          ></div>
+          <p class="text-caption">Caso: tudo feito, com o custo igual ao previsto.</p>
+          <div
+            class="ruler"
+            data-name="Pintura"
+            data-progress="90"
+            data-planned="3200.00"
+            data-committed="3520.00"
+          ></div>
+          <p class="text-caption">Caso: custo 10% acima do previsto, dentro do trecho reservado.</p>
+          <div
+            class="ruler"
+            data-name="Instalação elétrica"
+            data-progress="80"
+            data-planned="3200.00"
+            data-committed="4160.00"
+          ></div>
+          <p class="text-caption">Caso: custo 30% acima do previsto, já fora da escala.</p>
+          <div
+            class="ruler"
+            data-name="Hidráulica"
+            data-progress="50"
+            data-planned="3200.00"
+            data-committed="12800.00"
+          ></div>
+          <p class="text-caption">
+            Caso: custo quatro vezes o previsto. A escala corta e o número continua exato.
+          </p>
+          <div
+            class="ruler"
+            data-name="Caçamba de entulho"
+            data-progress="20"
+            data-planned="0"
+            data-committed="450.00"
+          ></div>
+          <p class="text-caption">Caso: um gasto que ninguém previu.</p>
+          <div class="ruler" data-name="Alvenaria, na tela do campo" data-progress="40"></div>
+          <p class="text-caption">Caso: quem está no campo não recebe nenhum valor em dinheiro.</p>
+          <div
+            class="ruler"
+            data-name="Reforma completa da cobertura, fachada, áreas comuns e instalações do Condomínio Residencial Jardim das Palmeiras Imperiais, blocos A, B, C e D, etapa dois"
+            data-progress="100"
+            data-planned="999999999.99"
+            data-committed="999999999.99"
+          ></div>
+          <p class="text-caption">Caso: nome de 160 caracteres e o maior valor que o sistema aceita.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="cores">
+        <h2 id="cores" class="text-title-2">Cores</h2>
+        <ul class="colors">
+          <li><i class="swatch swatch-cal"></i><b>Cal</b> fundo do sistema</li>
+          <li><i class="swatch swatch-branco"></i><b>Branco</b> onde se trabalha</li>
+          <li><i class="swatch swatch-cimento"></i><b>Cimento</b> divisórias</li>
+          <li><i class="swatch swatch-brita"></i><b>Brita</b> borda de campo</li>
+          <li><i class="swatch swatch-grafite"></i><b>Grafite</b> texto</li>
+          <li><i class="swatch swatch-grafite-medio"></i><b>Grafite médio</b> texto de apoio</li>
+          <li><i class="swatch swatch-garrafa"></i><b>Garrafa</b> ação principal e links</li>
+          <li><i class="swatch swatch-trena"></i><b>Trena</b> a Régua, nunca texto</li>
+          <li><i class="swatch swatch-zarcao"></i><b>Zarcão</b> erro, vencido e estouro</li>
+        </ul>
+
+        <h2 class="text-title-2">Botões</h2>
+        <p class="buttons">
+          <button class="button" type="button">Enviar orçamento</button>
+          <button class="button button-secondary" type="button">Salvar rascunho</button>
+          <button class="button button-danger" type="button">Cancelar obra</button>
+          <button class="button" type="button" disabled>Enviar orçamento</button>
+        </p>
+        <p class="text-caption">Toque, passe o mouse ou use a tecla Tab para ver os estados.</p>
+
+        <h2 class="text-title-2">Situações (proposta)</h2>
+        <ul class="statuses text-ui">
+          <li class="status">Rascunho</li>
+          <li class="status status-sent">Enviado</li>
+          <li class="status status-approved">Aprovado</li>
+          <li class="status status-rejected">Recusado</li>
+          <li class="status status-superseded">Substituído</li>
+          <li class="status status-expired">Vencido</li>
+        </ul>
+        <p class="text-caption">Lucro e sucesso não usam verde: o texto diz o que aconteceu.</p>
+      </section>
+
+      <section aria-labelledby="letra">
+        <h2 id="letra" class="text-title-2">Letra: Archivo</h2>
+        <p class="text-display num">R$ 8.200,00</p>
+        <p class="text-title-1">Reforma do apartamento 302</p>
+        <p class="text-title-2">Etapas da obra</p>
+        <p class="measure">
+          O orçamento aprovado vira obra sem digitar de novo. As etapas e o custo previsto já estão
+          lá.
+        </p>
+        <div class="sheet">
+          <table class="items text-ui">
+            <caption class="text-caption">
+              Orçamento de exemplo, com margem de 25%
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col" class="money">Custo</th>
+                <th scope="col" class="money">Preço</th>
+              </tr>
+            </thead>
+            <tbody class="num">
+              <tr>
+                <th scope="row">100 un de material a R$ 12,00</th>
+                <td class="money" data-label="Custo">1.200,00</td>
+                <td class="money" data-label="Preço">1.599,96</td>
+              </tr>
+              <tr>
+                <th scope="row">10 diárias a R$ 200,00</th>
+                <td class="money" data-label="Custo">2.000,00</td>
+                <td class="money" data-label="Preço">2.666,60</td>
+              </tr>
+              <tr>
+                <th scope="row">50 m² de material a R$ 40,00</th>
+                <td class="money" data-label="Custo">2.000,00</td>
+                <td class="money" data-label="Preço">2.666,60</td>
+              </tr>
+              <tr>
+                <th scope="row">4 diárias a R$ 250,00</th>
+                <td class="money" data-label="Custo">1.000,00</td>
+                <td class="money" data-label="Preço">1.333,30</td>
+              </tr>
+            </tbody>
+            <tfoot class="num">
+              <tr>
+                <th scope="row">Total</th>
+                <td class="money" data-label="Custo">6.200,00</td>
+                <td class="money" data-label="Preço">8.266,46</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="forma">
+        <h2 id="forma" class="text-title-2">Espaço, forma e ícones</h2>
+        <ul class="spaces text-caption num">
+          <li><i class="space-1"></i>4</li>
+          <li><i class="space-2"></i>8</li>
+          <li><i class="space-3"></i>12</li>
+          <li><i class="space-4"></i>16</li>
+          <li><i class="space-5"></i>24</li>
+          <li><i class="space-6"></i>32</li>
+          <li><i class="space-7"></i>48</li>
+          <li><i class="space-8"></i>64</li>
+        </ul>
+        <ul class="shapes text-caption">
+          <li class="shape shape-control">Campo e botão, canto 4</li>
+          <li class="shape shape-float">O que flutua, canto 8 e sombra</li>
+          <li class="shape shape-flat">Tabela e faixa, sem canto</li>
+        </ul>
+        <ul class="icons text-caption">
+          <li>
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M10 3 18 17H2L10 3Zm0 5v4m0 2.5v.5" />
+            </svg>
+            Atenção
+          </li>
+          <li>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9" /></svg>
+            Feito
+          </li>
+          <li>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" /></svg>
+            Fechar
+          </li>
+          <li>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" /></svg>
+            Novo
+          </li>
+          <li>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" /></svg>
+            Mais
+          </li>
+        </ul>
+      </section>
+    </main>
+    <script src="ruler.js"></script>
+  </body>
+</html>

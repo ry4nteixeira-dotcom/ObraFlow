@@ -2,7 +2,7 @@
 
 Sistema para empresas de obra e reforma: orçamento, obra, finanças, equipe e portal do cliente.
 
-> Os documentos em `docs/` usam o nome **ObraFlux**. O nome final ainda será confirmado.
+> O nome do produto é **ObraFlux**; o repositório se chama ObraFlow.
 
 ## Andamento
 
@@ -14,14 +14,14 @@ Sistema para empresas de obra e reforma: orçamento, obra, finanças, equipe e p
 | Spec Kit 1.5.1 | Instalado |
 | Constituição do projeto | Aprovada |
 | Plano da versão 1 (`specs/001-nucleo`) | Aprovado |
-| Tarefas (`tasks.md`) | Fase 0: 48 de 53 feitas · Fase 1: 32 propostas |
+| Tarefas (`tasks.md`) | Fase 0: 48 de 53 feitas · Fase 1: 5 de 32 feitas |
 
 ### Versão 1 — núcleo
 
 | Fase | Situação |
 |---|---|
 | 0. Fundação | Em andamento: API, página mínima, CI e instruções prontos; publicados; faltam o teste no seu computador, a medição e a sua aprovação |
-| 1. Direção visual | [Plano](specs/001-nucleo/fase-1-design.md) e tarefas escritos, aguardando aprovação |
+| 1. Direção visual | Em andamento: [plano](specs/001-nucleo/fase-1-design.md) aprovado; [amostra](docs/telas/prototipos/amostra.html) aguardando a sua aprovação |
 | 2. Identidade e empresas | Não iniciada |
 | 3. Clientes e orçamentos | Não iniciada |
 | 4. Proposta e aceite | Não iniciada |

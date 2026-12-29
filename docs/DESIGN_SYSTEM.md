@@ -51,6 +51,11 @@ Fundo creme com serifa e terracota; preto com neon; gradiente roxo; cartões id�
 | Zarcão sobre Cal | 5,69 | 4,5 |
 | Brita sobre Cal | 3,22 | 3,0 |
 | Trena sobre Cal | **1,65** | 3,0 |
+| Grafite médio sobre Cimento | **4,18** | 4,5 |
+| Grafite sobre Cimento | 10,16 | 3,0 |
+| Zarcão sobre Trena | 3,45 | 3,0 |
+
+Conferido em 29/12/2026, incluindo os estados propostos em [tokens.css](telas/prototipos/tokens.css): o pior texto ativo é Zarcão sobre a seleção (5,11) e o desabilitado dá 4,80. Grafite médio não vai sobre Cimento. A barra da Régua contra o trilho dá 1,17: quem separa as duas é o contorno em Grafite.
 
 O último par **reprova**. A Trena na Régua sempre recebe contorno ou marca em Grafite, e nunca carrega informação sozinha.
 

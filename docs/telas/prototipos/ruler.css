@@ -1,0 +1,166 @@
+/* A Régua (DESIGN_SYSTEM §1): o marcado contra o medido, na mesma escala. */
+.ruler {
+  container-type: inline-size;
+  padding: var(--space-4) 0;
+}
+
+.ruler-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
+}
+
+.ruler-name {
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.ruler-money {
+  color: var(--color-text-muted);
+  font-size: var(--text-ui-size);
+}
+
+/* a folga lateral guarda a metade da seta que passa das pontas da escala */
+.ruler-scale {
+  padding: var(--space-2) var(--space-2) 0;
+}
+
+.ruler-scale svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.ruler-label {
+  fill: var(--color-text-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ruler-label-end {
+  fill: var(--color-text);
+  font-weight: 700;
+}
+
+.ruler-tick {
+  stroke: var(--color-border);
+  stroke-width: 1;
+}
+
+.ruler-track {
+  fill: var(--color-divider);
+}
+
+.ruler-beyond {
+  fill: none;
+  stroke: var(--color-border);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+/* a Trena não tem contraste sozinha: sempre com contorno em Grafite */
+.ruler-done {
+  fill: var(--color-ruler);
+  stroke: var(--color-text);
+  stroke-width: 1.5;
+}
+
+.ruler-end,
+.ruler-break {
+  stroke: var(--color-text);
+  stroke-width: 2;
+  fill: none;
+}
+
+.ruler-cost line {
+  stroke: var(--color-text);
+  stroke-width: 3;
+}
+
+.ruler-cost path {
+  fill: var(--color-text);
+}
+
+.ruler-over .ruler-cost line {
+  stroke: var(--color-danger);
+}
+
+.ruler-over .ruler-cost path {
+  fill: var(--color-danger);
+}
+
+.ruler-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-5);
+  margin-top: var(--space-2);
+  font-size: var(--text-ui-size);
+}
+
+.ruler-values span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ruler-key-done {
+  width: var(--space-4);
+  height: var(--space-3);
+  background: var(--color-ruler);
+  border: var(--border-width) solid var(--color-text);
+}
+
+.ruler-key-cost {
+  width: 0;
+  height: 0;
+  border-inline: 6px solid transparent;
+  border-bottom: 10px solid var(--color-text);
+}
+
+.ruler-over .ruler-key-cost {
+  border-bottom-color: var(--color-danger);
+}
+
+.ruler-note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+  font-size: var(--text-ui-size);
+  color: var(--color-text-muted);
+}
+
+.ruler-alert .ruler-note {
+  color: var(--color-danger);
+  font-weight: 600;
+}
+
+.ruler-note svg {
+  flex: none;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+/* no celular a escala marca de 50 em 50 */
+.ruler-narrow {
+  display: none;
+}
+
+@container (max-width: 30rem) {
+  .ruler-wide {
+    display: none;
+  }
+
+  .ruler-narrow {
+    display: inline;
+  }
+}
