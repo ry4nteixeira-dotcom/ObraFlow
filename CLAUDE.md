@@ -86,6 +86,7 @@ Use o mínimo: no máximo uma de direção e uma de acabamento por tarefa. A mat
 - Tela nova: `frontend-design`; painel ou Régua: `dataviz`; texto: `ux-copy`.
 - Fim de fase: `code-review` e `security-review`.
 - Skill ausente: diga que está ausente. `interface-review` só o usuário executa; peça a ele.
+- `landing-page-design` só na landing; `build-awwwards-quality-sites` só a pedido (exige GSAP e rolagem suave); `figma-designer` só dentro do Figma; `web-design-engineer` substitui `frontend-design`, nunca somam.
 
 Skill nunca supera este arquivo, os requisitos ou a segurança.
 

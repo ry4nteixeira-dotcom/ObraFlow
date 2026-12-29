@@ -89,7 +89,7 @@ Não informado
 
 ## 4. Auditoria das skills pedidas
 
-Verificado neste ambiente em 29/12/2026. A tabela é a auditoria feita **antes** da instalação. Depois, a seu pedido, foram instaladas em `.claude/skills/` a `emil-design-eng`, a `interface-review`, a `better-interface` e as sete `better-*` de que ela depende; origem e commit em [.claude/skills/ORIGEM.md](../.claude/skills/ORIGEM.md).
+Verificado neste ambiente em 29/12/2026. A tabela é a auditoria feita **antes** da instalação. Depois, a seu pedido, foram instaladas em `.claude/skills/` a `emil-design-eng`, a `interface-review`, a `better-interface` e as sete `better-*` de que ela depende; origem e commit em [.claude/skills/ORIGEM.md](../.claude/skills/ORIGEM.md). Ainda em 29/12/2026 você pediu as demais: entraram as de web do Emil Kowalski, a `web-design-engineer`, a `landing-page-design`, a `figma-designer` e a `build-awwwards-quality-sites`, lidas e sem script. A recomendação da tabela continua valendo como limite de uso. O Unslop não foi instalado.
 
 | Pedida | Situação encontrada | Leitura | Recomendação |
 |---|---|---|---|
@@ -142,6 +142,13 @@ Instaladas no repositório em 29/12/2026:
 | `emil-design-eng` | Construir movimento e acabamento | Componente interativo novo | Decidir layout ou marca | D | `frontend-design` |
 | `better-interface` | Revisão ampla de tela | Fim de fase com interface | Construir | E | `better-*` |
 | `interface-review` | Revisão visual da mudança | Você chama antes de integrar | Revisar lógica ou segurança | E | `code-review` |
+| `break-ui`, `fix-layout-shift`, `mobile-native` | Dados extremos, saltos de layout, uso no celular | Tela pronta, antes da revisão | Decidir a direção | D, E | `better-interface` |
+| `choreograph`, `gestures`, `improve-animations`, `animation-vocabulary`, `apple-design` | Movimento | Há movimento a construir ou corrigir | Tela sem movimento | D | `emil-design-eng` |
+| `ui-research`, `prototype`, `pick-ui-library`, `learn-taste`, `ask-emil` | Pesquisa, variações e apoio | Sob pedido | Trocar a stack sem decisão | B, D | — |
+| `web-design-engineer` | Direção e crítica de artefato web | No lugar da `frontend-design` | Junto com ela | B, D | `ux-copy` |
+| `landing-page-design` | Estrutura e conversão | Só a página de apresentação | Telas do app (ela se declara aplicável a tudo) | B, D | `ux-copy` |
+| `figma-designer` | Desenhar dentro do Figma | Com o conector do Figma autorizado | Protótipo em HTML | B | `design-system` |
+| `build-awwwards-quality-sites` | Site de vitrine com movimento | Só a pedido | App e landing com a regra de só CSS | — | — |
 
 **Limite:** no máximo uma skill de direção e uma de acabamento por tarefa. Três opiniões sobre a mesma tela produzem média, não identidade.
 
