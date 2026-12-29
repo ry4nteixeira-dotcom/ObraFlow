@@ -1,0 +1,66 @@
+name: Publicar
+
+# Só a main publica, e só depois de o CI inteiro passar.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# uma publicação de cada vez, sem interromper uma migração no meio
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  publish:
+    name: Migrar, conferir e publicar
+    needs: ci
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Conferir que os segredos foram cadastrados
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          MIGRATION_DATABASE_URL: ${{ secrets.MIGRATION_DATABASE_URL }}
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+          APP_URL: ${{ vars.APP_URL }}
+        run: |
+          missing=0
+          for name in DATABASE_URL MIGRATION_DATABASE_URL RENDER_DEPLOY_HOOK APP_URL; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Falta cadastrar $name no GitHub (ver specs/001-nucleo/research.md)."
+              missing=1
+            fi
+          done
+          exit $missing
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.11.32'
+          python-version: '3.13'
+      - run: uv sync --locked
+      # a credencial do dono só existe aqui; o Render nunca a recebe
+      - name: Migrar o banco com o papel dono
+        env:
+          MIGRATION_DATABASE_URL: ${{ secrets.MIGRATION_DATABASE_URL }}
+        run: uv run alembic upgrade head
+      - name: Conferir papel, tempos máximos e isolamento pelo pooler
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          MIGRATION_DATABASE_URL: ${{ secrets.MIGRATION_DATABASE_URL }}
+        run: uv run python -m scripts.check_environment
+      - name: Publicar no Render e esperar o commit responder
+        env:
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+          APP_URL: ${{ vars.APP_URL }}
+        run: uv run python -m scripts.deploy

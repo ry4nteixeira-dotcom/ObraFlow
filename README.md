@@ -1,1 +1,197 @@
 # ObraFlow
+
+Sistema para empresas de obra e reforma: orçamento, obra, finanças, equipe e portal do cliente.
+
+> Os documentos em `docs/` usam o nome **ObraFlux**. O nome final ainda será confirmado.
+
+## Andamento
+
+**Atualizado em 29/12/2026: na Fase 0, está pronto tudo o que não depende de contas nem do seu computador. Nada foi publicado ainda e não há funcionalidades do produto.**
+
+| Etapa | Situação |
+|---|---|
+| Documentos de planejamento | Corrigidos, com critérios de qualidade |
+| Spec Kit 1.5.1 | Instalado |
+| Constituição do projeto | Aprovada |
+| Plano da versão 1 (`specs/001-nucleo`) | Aprovado |
+| Tarefas (`tasks.md`) | Fase 0: 44 de 53 feitas |
+
+### Versão 1 — núcleo
+
+| Fase | Situação |
+|---|---|
+| 0. Fundação | Em andamento: API, página mínima, CI e instruções prontos; faltam as contas, a publicação e o teste no seu computador |
+| 1. Direção visual | Não iniciada |
+| 2. Identidade e empresas | Não iniciada |
+| 3. Clientes e orçamentos | Não iniciada |
+| 4. Proposta e aceite | Não iniciada |
+| 5. Obras e alterações | Não iniciada |
+| 6. Financeiro e fluxo de caixa | Não iniciada |
+| 7. Equipe e diárias | Não iniciada |
+| 8. Resultado e painel | Não iniciada |
+| 9. Portão do piloto | Não iniciada |
+
+### Versão 2
+
+| Fase | Situação |
+|---|---|
+| 10. Fotos | Não iniciada |
+| 11. Atividades e produtividade | Não iniciada |
+| 12. Relatórios | Não iniciada |
+| 13. Portal do cliente | Não iniciada |
+| 14. Landing | Não iniciada |
+
+## Funcionalidades planejadas
+
+A divisão em versões foi aprovada com o plano.
+
+| Área | Versão 1 | Versão 2 |
+|---|---|---|
+| Orçamentos | Serviços, materiais e mão de obra, custo e margem automáticos, PDF, envio, aprovação e rejeição | |
+| Obras | Etapas, prazos, conclusão, despesas, alterações do cliente, aditivos e supressões | Fotos de progresso |
+| Financeiro | Contas a pagar e receber, parcelas, fluxo de caixa com saldo previsto, custo estimado × real, lucro por obra | Relatórios |
+| Equipe | Cadastro, atribuição, diárias | Atividades, produtividade, histórico |
+| Portal do cliente | | Orçamento, aprovação, andamento, fotos, pagamentos |
+
+## Tecnologia prevista
+
+React e TypeScript, Python e FastAPI, PostgreSQL. Sem Docker. Detalhes em [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Qualidade
+
+O [plano](specs/001-nucleo/plan.md#critérios-de-qualidade) define critérios para tratamento de erros, segurança e velocidade. Os de erro e segurança da base têm teste, e o CI reprova segredo no repositório, dependência vulnerável, teste quebrado e SQL montado com texto. Velocidade ainda não foi medida no servidor de destino.
+
+## Como rodar
+
+Os passos abaixo foram repetidos em 29/12/2026 num clone limpo em Linux, com um PostgreSQL 16 recém-criado. No CI rodam com PostgreSQL 17. **Windows e macOS não foram testados.**
+
+### 1. Programas necessários
+
+Instale [Git](https://git-scm.com/downloads), [uv](https://docs.astral.sh/uv/getting-started/installation/) (ele baixa o Python certo), [Node.js 24](https://nodejs.org/) (mínimo 22.22) e [PostgreSQL 17](https://www.postgresql.org/download/). Sem Docker e sem conta paga. Opções por sistema em [ARCHITECTURE.md](docs/ARCHITECTURE.md), seção 8.
+
+### 2. Baixar e configurar
+
+Enquanto não houver pull request, o código está no ramo `feat/fase-0-fundacao`:
+
+```bash
+git clone --branch feat/fase-0-fundacao https://github.com/ry4nteixeira-dotcom/ObraFlow.git
+```
+
+```bash
+cd ObraFlow
+```
+
+```bash
+cp .env.example .env
+```
+
+Abra o `.env` e troque as duas senhas:
+
+- a de `postgres` é a que você definiu ao instalar o PostgreSQL. Se ela tiver símbolos, escreva-os em código de URL: `@` vira `%40`, `#` vira `%23`, `:` vira `%3A` e `/` vira `%2F`;
+- a de `obraflux_app` você escolhe agora. Use só letras e números.
+
+### 3. API
+
+Na pasta `backend`, instale as dependências:
+
+```bash
+uv sync
+```
+
+Crie os bancos de desenvolvimento e de teste (pode repetir sem perder dados):
+
+```bash
+uv run --env-file ../.env python -m scripts.setup_local_db
+```
+
+Suba a API e deixe este terminal aberto:
+
+```bash
+uv run --env-file ../.env uvicorn app.main:create_app --factory
+```
+
+Ela responde em <http://localhost:8000/api/v1/health>.
+
+### 4. Interface
+
+Em outro terminal, na pasta `frontend`:
+
+```bash
+npm ci
+```
+
+```bash
+npm run dev
+```
+
+Abra <http://localhost:5173>. A página deve mostrar que o servidor respondeu.
+
+### Testes e conferências
+
+Na pasta `backend` (o teste da auditoria precisa de internet e da interface já instalada):
+
+```bash
+uv run --env-file ../.env pytest
+```
+
+```bash
+uv run ruff check .
+```
+
+```bash
+uv run ruff format --check .
+```
+
+```bash
+uv run mypy
+```
+
+Na pasta `frontend`:
+
+```bash
+npm test
+```
+
+```bash
+npm run lint
+```
+
+```bash
+npm run format:check
+```
+
+```bash
+npm run typecheck
+```
+
+O teste de ponta a ponta usa a interface compilada. Na primeira vez, instale os navegadores (este comando foi executado só no CI):
+
+```bash
+npx playwright install --with-deps chromium firefox webkit
+```
+
+```bash
+npm run build
+```
+
+```bash
+npm run e2e
+```
+
+### Depois de mudar o código
+
+Mudou uma rota: gere de novo os tipos da interface, na pasta `backend`:
+
+```bash
+uv run python -m scripts.export_openapi
+```
+
+Chegou uma migração nova: aplique, na pasta `backend`:
+
+```bash
+uv run --env-file ../.env alembic upgrade head
+```
+
+## Documentação
+
+Comece por [docs/README.md](docs/README.md). Fases em [docs/ROADMAP.md](docs/ROADMAP.md); plano atual em [specs/001-nucleo](specs/001-nucleo/plan.md).
