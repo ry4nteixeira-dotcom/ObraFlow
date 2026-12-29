@@ -10,6 +10,10 @@ export default defineConfig(
     'test-results',
     'src/lib/api/schema.d.ts',
   ]),
+  {
+    files: ['scripts/**/*.mjs'],
+    languageOptions: { globals: { process: 'readonly', console: 'readonly', URL: 'readonly' } },
+  },
   js.configs.recommended,
   tseslint.configs.recommended,
   {

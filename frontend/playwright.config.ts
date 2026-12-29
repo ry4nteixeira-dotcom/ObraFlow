@@ -1,0 +1,37 @@
+import { existsSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import { defineConfig, devices } from '@playwright/test'
+
+const PORT = 8001
+const origin = `http://127.0.0.1:${PORT}`
+// no computador, as variáveis do banco vêm do .env; no CI, já estão no ambiente
+const envFile = existsSync(fileURLToPath(new URL('../.env', import.meta.url)))
+  ? '--env-file ../.env '
+  : ''
+const chromium = process.env.CHROMIUM_PATH
+
+export default defineConfig({
+  testDir: './e2e',
+  forbidOnly: !!process.env.CI,
+  reporter: 'list',
+  use: { baseURL: origin, trace: 'off' },
+  projects: [
+    {
+      name: 'chromium',
+      use: {
+        ...devices['Desktop Chrome'],
+        launchOptions: chromium ? { executablePath: chromium } : {},
+      },
+    },
+    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
+    { name: 'webkit', use: { ...devices['Desktop Safari'] } },
+  ],
+  // a API serve a interface compilada, como publicada: rode `npm run build` antes
+  webServer: {
+    command: `uv run ${envFile}uvicorn app.main:create_app --factory --port ${PORT} --no-server-header`,
+    cwd: '../backend',
+    url: `${origin}/api/v1/health`,
+    reuseExistingServer: false,
+    env: { APP_ENV: 'production', APP_ORIGIN: 'https://obraflux.example' },
+  },
+})
