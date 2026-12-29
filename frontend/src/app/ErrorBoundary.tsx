@@ -15,12 +15,14 @@ export class ErrorBoundary extends Component<Props, { broken: boolean }> {
   render() {
     if (!this.state.broken) return this.props.children
     return (
-      <main role="alert">
-        <h1>Algo deu errado</h1>
-        <p>Recarregue a página. O que você já salvou continua salvo.</p>
-        <button type="button" onClick={() => window.location.reload()}>
-          Recarregar a página
-        </button>
+      <main>
+        <div role="alert">
+          <h1>Algo deu errado</h1>
+          <p>Recarregue a página. O que você já salvou continua salvo.</p>
+          <button type="button" onClick={() => window.location.reload()}>
+            Recarregar a página
+          </button>
+        </div>
       </main>
     )
   }

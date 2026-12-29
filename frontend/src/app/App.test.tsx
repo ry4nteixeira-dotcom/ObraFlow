@@ -157,6 +157,7 @@ test('shows a general error screen when a component breaks', () => {
     </ErrorBoundary>,
   )
 
+  expect(screen.getByRole('main')).not.toBeNull() // continua sendo o conteúdo da página
   expect(screen.getByRole('alert').textContent).toContain('Algo deu errado')
   expect(screen.getByRole('alert').textContent).not.toContain('quebrou')
   expect(screen.getByRole('button', { name: 'Recarregar a página' })).not.toBeNull()
