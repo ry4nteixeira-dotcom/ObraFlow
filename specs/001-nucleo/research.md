@@ -221,6 +221,10 @@ Problemas no caminho:
 
 O banco é PostgreSQL 17.12 (`show server_version`). Falta conferir se ativar o R2 pede cartão.
 
+## Computador de desenvolvimento (2026-12-29)
+
+Windows, 6 GB de RAM. Usar o PostgreSQL 17 nativo (opção A de `docs/ARCHITECTURE.md`, seção 8). Programas ainda não instalados.
+
 ## Pendências que só a Fase 0 resolve
 
 | Pendência | Como resolver | Plano B |

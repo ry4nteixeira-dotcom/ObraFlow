@@ -6,7 +6,7 @@ Sistema para empresas de obra e reforma: orçamento, obra, finanças, equipe e p
 
 ## Andamento
 
-**Atualizado em 29/12/2026: na Fase 0, está pronto tudo o que não depende de contas nem do seu computador. Nada foi publicado ainda e não há funcionalidades do produto.**
+**Atualizado em 29/12/2026: a base da Fase 0 está publicada em <https://obraflux.onrender.com>. Faltam o teste no seu computador e a medição de velocidade. Ainda não há funcionalidades do produto.**
 
 | Etapa | Situação |
 |---|---|
@@ -20,7 +20,7 @@ Sistema para empresas de obra e reforma: orçamento, obra, finanças, equipe e p
 
 | Fase | Situação |
 |---|---|
-| 0. Fundação | Em andamento: API, página mínima, CI e instruções prontos; faltam as contas, a publicação e o teste no seu computador |
+| 0. Fundação | Em andamento: API, página mínima, CI e instruções prontos; publicados; faltam o teste no seu computador, a medição e a sua aprovação |
 | 1. Direção visual | Não iniciada |
 | 2. Identidade e empresas | Não iniciada |
 | 3. Clientes e orçamentos | Não iniciada |
