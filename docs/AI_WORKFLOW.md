@@ -89,7 +89,7 @@ Não informado
 
 ## 4. Auditoria das skills pedidas
 
-Verificado neste ambiente em 29/12/2026. **Nenhuma está instalada.** Os textos marcados como lidos foram consultados na origem, sem instalar nem executar nada.
+Verificado neste ambiente em 29/12/2026. A tabela é a auditoria feita **antes** da instalação. Depois, a seu pedido, foram instaladas em `.claude/skills/` a `emil-design-eng`, a `interface-review`, a `better-interface` e as sete `better-*` de que ela depende; origem e commit em [.claude/skills/ORIGEM.md](../.claude/skills/ORIGEM.md).
 
 | Pedida | Situação encontrada | Leitura | Recomendação |
 |---|---|---|---|
@@ -135,7 +135,7 @@ Instaladas hoje. As de design, pesquisa e texto, e a `brainstorming`, foram lida
 
 De `dataviz`, `code-review` e `security-review` só havia a descrição acessível, não o arquivo; ler ao acionar pela primeira vez.
 
-Se você autorizar a instalação:
+Instaladas no repositório em 29/12/2026:
 
 | Skill | Responsabilidade | Usar | Não usar | Fase | Combina com |
 |---|---|---|---|---|---|
@@ -145,4 +145,4 @@ Se você autorizar a instalação:
 
 **Limite:** no máximo uma skill de direção e uma de acabamento por tarefa. Três opiniões sobre a mesma tela produzem média, não identidade.
 
-As skills instaladas pertencem a este ambiente. No seu computador, elas precisam estar habilitadas lá; confira antes da Fase 0.
+As do repositório (`.claude/skills/`) acompanham o código. As demais pertencem a este ambiente: no seu computador, precisam estar habilitadas lá; confira antes da Fase 0.
