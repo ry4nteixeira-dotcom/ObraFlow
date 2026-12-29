@@ -64,6 +64,7 @@
     if (cost !== undefined) {
       const marker = shape('svg', { class: 'ruler-cost', x: at(cost), y: 0, overflow: 'visible' })
       marker.append(
+        shape('line', { class: 'ruler-halo', x1: 0, x2: 0, y1: 22, y2: 48 }),
         shape('line', { x1: 0, x2: 0, y1: 22, y2: 48 }),
         shape('path', { d: 'M0 47 7 59H-7Z' }),
       )

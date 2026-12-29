@@ -37,7 +37,9 @@ section > p {
 .sheet {
   margin-top: var(--space-3);
   padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-card);
   background: var(--color-surface);
+  box-shadow: var(--shadow-card);
 }
 
 .sheet .ruler + .ruler {
@@ -77,40 +79,44 @@ section > p {
   border: var(--border-width) solid var(--color-border);
 }
 
-.swatch-cal {
-  background: var(--color-cal);
+.swatch-nevoa {
+  background: var(--color-nevoa);
 }
 
 .swatch-branco {
   background: var(--color-branco);
 }
 
-.swatch-cimento {
-  background: var(--color-cimento);
+.swatch-linha {
+  background: var(--color-linha);
 }
 
-.swatch-brita {
-  background: var(--color-brita);
+.swatch-contorno {
+  background: var(--color-contorno);
 }
 
-.swatch-grafite {
-  background: var(--color-grafite);
+.swatch-tinta {
+  background: var(--color-tinta);
 }
 
-.swatch-grafite-medio {
-  background: var(--color-grafite-medio);
+.swatch-tinta-suave {
+  background: var(--color-tinta-suave);
 }
 
-.swatch-garrafa {
-  background: var(--color-garrafa);
+.swatch-azul {
+  background: var(--color-azul);
 }
 
-.swatch-trena {
-  background: var(--color-trena);
+.swatch-laranja {
+  background: var(--color-laranja);
 }
 
-.swatch-zarcao {
-  background: var(--color-zarcao);
+.swatch-verde {
+  background: var(--color-verde);
+}
+
+.swatch-vermelho {
+  background: var(--color-vermelho);
 }
 
 .buttons,
@@ -287,10 +293,10 @@ section > p {
   border-radius: var(--radius-control);
 }
 
-.shape-float {
+.shape-card {
   border-color: transparent;
-  border-radius: var(--radius-float);
-  box-shadow: var(--shadow-float);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
 }
 
 .shape-flat {

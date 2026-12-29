@@ -1,6 +1,6 @@
 # Plano da Fase 1 · Direção visual
 
-**Situação: aprovado em 29/12/2026.** A página de amostra está em [docs/telas/prototipos/amostra.html](../../docs/telas/prototipos/amostra.html), aguardando a sua aprovação da direção (T059). As tarefas estão em [tasks.md](tasks.md).
+**Situação: aprovado em 29/12/2026.** A [amostra](../../docs/telas/prototipos/amostra.html) e a [visão geral da obra](../../docs/telas/prototipos/obra.html) aguardam a sua aprovação da direção (T059). As tarefas estão em [tasks.md](tasks.md).
 
 ## Objetivo e aceitação
 
@@ -27,11 +27,15 @@ Os tokens e os padrões liberam a Fase 2. O teste da Régua só precisa passar a
 
 Com a A, os valores saem dos próprios tokens, sem etapa de extração. Os protótipos são descartáveis, não são código do produto.
 
-**3. Onde ver:** você pediu para ver no site publicado. Isso coloca os protótipos num endereço público, por um pull request para a `main` e um novo deploy, e ainda falta a sua autorização para esse passo.
+**3. Onde ver:** no site publicado, em `/prototipos/obra.html` e `/prototipos/amostra.html`. Autorizado em 29/12/2026. São públicos, têm só dados fictícios e saem quando as telas de verdade existirem.
+
+**4. Visual:** seguir o modelo que você enviou (painel de gestão de obra com barra em cima, lateral e cartões). Do modelo vêm a organização e o estilo; nome, conteúdo e dados são do ObraFlux, e só entra o que tem requisito (ficaram de fora o sino de avisos, os relatórios e os arquivos).
+
+**5. Skills:** `emil-design-eng`, `interface-review` e as `better-*` instaladas em `.claude/skills/` ([origem](../../.claude/skills/ORIGEM.md)).
 
 ## Direção
 
-Vale o [DESIGN_SYSTEM](../../docs/DESIGN_SYSTEM.md): Cal, Garrafa, Trena, Grafite e Zarcão; fonte Archivo; espaço 4 a 64. Ele ainda é proposta, por isso o primeiro portão é uma página de amostra, antes de qualquer tela.
+Vale o [DESIGN_SYSTEM](../../docs/DESIGN_SYSTEM.md): Névoa, Tinta, Azul, Laranja, Verde e Vermelho; fonte Archivo; espaço 4 a 64. Ele ainda é proposta, por isso o primeiro portão é a sua aprovação, antes das demais telas.
 
 - Um só elemento chama atenção, a **Régua**. O resto é quieto.
 - Texto alinhado à esquerda; dinheiro e quantidades à direita, com algarismos tabulares.
@@ -68,9 +72,7 @@ A fase precisa resolver estes pontos:
 | A barra inferior tem "4 destinos", sem dizer quais | Define a navegação | Painel, Obras, Orçamentos e Financeiro; o resto em "Mais" |
 | Faltam cores de sobre, pressionado, desabilitado e situação, sombra e ícones | Os componentes exigem esses estados | Completar os tokens; poucos ícones em SVG próprio, sem dependência nova |
 | Preço unitário na proposta | Só o preço da linha tem regra (RN-01) | Mostrar o preço da linha |
-| Grafite médio sobre Cimento dá 4,18, abaixo de 4,5 | Texto secundário sobre fundo Cimento reprovaria | Cimento continua só em divisórias |
-
-Os demais contrastes declarados no DESIGN_SYSTEM foram recalculados e conferem.
+| A paleta anterior tinha um par abaixo de 4,5 | Texto secundário sobre divisória reprovaria | Resolvido na paleta nova; contrastes no DESIGN_SYSTEM, seção 3 |
 
 ## Revisão de cada tela
 
@@ -105,7 +107,7 @@ No máximo uma de direção e uma de acabamento por tarefa.
 | Especificações | `design-handoff` | — |
 | Teste da Régua | `user-research` | — |
 
-`emil-design-eng` e `interface-review` não estão instaladas e não são necessárias nesta fase: os valores de movimento já estão em [MOTION_GUIDELINES](../../docs/MOTION_GUIDELINES.md), e a segunda revisa código de interface, que aqui não existe. Se você quiser instalar, antes leio o LICENSE e o `SKILL.md` e peço autorização.
+`emil-design-eng` faz o acabamento de movimento. A `interface-review` só roda quando você a chama, com `/interface-review`.
 
 ## O que autorizar a fase inclui
 

@@ -62,11 +62,8 @@
   stroke-dasharray: 3 3;
 }
 
-/* a Trena não tem contraste sozinha: sempre com contorno em Grafite */
 .ruler-done {
-  fill: var(--color-ruler);
-  stroke: var(--color-text);
-  stroke-width: 1.5;
+  fill: var(--color-progress);
 }
 
 .ruler-end,
@@ -77,15 +74,21 @@
 }
 
 .ruler-cost line {
-  stroke: var(--color-text);
+  stroke: var(--color-cost);
   stroke-width: 3;
 }
 
-.ruler-cost path {
-  fill: var(--color-text);
+/* anel branco: separa a seta da barra azul */
+.ruler-cost line.ruler-halo {
+  stroke: var(--color-surface);
+  stroke-width: 7;
 }
 
-.ruler-over .ruler-cost line {
+.ruler-cost path {
+  fill: var(--color-cost);
+}
+
+.ruler-over .ruler-cost line:not(.ruler-halo) {
   stroke: var(--color-danger);
 }
 
@@ -110,15 +113,15 @@
 .ruler-key-done {
   width: var(--space-4);
   height: var(--space-3);
-  background: var(--color-ruler);
-  border: var(--border-width) solid var(--color-text);
+  background: var(--color-progress);
+  border-radius: 2px;
 }
 
 .ruler-key-cost {
   width: 0;
   height: 0;
   border-inline: 6px solid transparent;
-  border-bottom: 10px solid var(--color-text);
+  border-bottom: 10px solid var(--color-cost);
 }
 
 .ruler-over .ruler-key-cost {

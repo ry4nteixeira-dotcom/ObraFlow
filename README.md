@@ -21,7 +21,7 @@ Sistema para empresas de obra e reforma: orçamento, obra, finanças, equipe e p
 | Fase | Situação |
 |---|---|
 | 0. Fundação | Em andamento: API, página mínima, CI e instruções prontos; publicados; faltam o teste no seu computador, a medição e a sua aprovação |
-| 1. Direção visual | Em andamento: [plano](specs/001-nucleo/fase-1-design.md) aprovado; [amostra](docs/telas/prototipos/amostra.html) aguardando a sua aprovação |
+| 1. Direção visual | Em andamento: [plano](specs/001-nucleo/fase-1-design.md) aprovado; [tela de exemplo](docs/telas/prototipos/obra.html) e [amostra](docs/telas/prototipos/amostra.html) aguardando a sua aprovação. No site: `/prototipos/obra.html` |
 | 2. Identidade e empresas | Não iniciada |
 | 3. Clientes e orçamentos | Não iniciada |
 | 4. Proposta e aceite | Não iniciada |

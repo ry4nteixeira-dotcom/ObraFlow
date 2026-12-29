@@ -73,6 +73,10 @@ ul {
   font-variant-numeric: tabular-nums;
 }
 
+a {
+  color: var(--color-action);
+}
+
 :focus-visible {
   outline: var(--focus-width) solid var(--color-focus);
   outline-offset: var(--focus-offset);
