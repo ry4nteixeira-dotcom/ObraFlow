@@ -176,6 +176,32 @@ Menores, deixados para depois:
 
 **Não verificado:** Render, Neon e o `deploy.yml`, que só roda na `main`; Windows e macOS; leitor de tela e celular de verdade.
 
+## Terceiro marco, parte sem contas (T048 e T052, 2026-12-29)
+
+### Instalação do zero (T048)
+
+Clone limpo em Linux, com um PostgreSQL 16 recém-criado em outra porta, seguindo o `README.md`.
+
+- **Defeito encontrado e corrigido:** um PostgreSQL configurado sem idioma nasce em `SQL_ASCII`. Os bancos herdavam isso e o preparo parava com um `TypeError` do SQLAlchemy. O script agora cria os bancos em UTF8 e recusa, com mensagem, um banco já existente em outra codificação.
+- Senha do `postgres` com `@`, `#`, `:` e `/` funciona escrita em código de URL.
+- `npx playwright install` não foi executado aqui; só no CI.
+
+### Revisões (T052)
+
+`code-review` (nível alto) e `security-review`, feitas pelo próprio autor, sem segundo revisor. **Nenhum achado grave.** A de segurança não encontrou falha alta nem média; os scripts de terceiros em `.specify/` ficaram de fora.
+
+Achados menores, deixados para depois:
+
+- Safari anterior ao 17.4 não consegue falar com o servidor (`AbortSignal.any`). Está fora da RNF-07, que pede as duas últimas versões.
+- `/health` e `/diag` não declaram `public`; a marcação nasce com as permissões, na Fase 2.
+- Um `RENDER_DEPLOY_HOOK` sem `https://` aparece no rastro de erro (o GitHub o mascara no log).
+- Uma resposta de saúde cortada durante a troca de versão encerra a publicação como falha.
+- Os itens já listados no segundo marco.
+
+A página foi vista em 360 e 1280 px, com sucesso e erro. Teclado e movimento reduzido são cobertos pelo teste de ponta a ponta.
+
+**Não verificado:** Windows, macOS, Render, Neon, `deploy.yml`, leitor de tela e celular de verdade.
+
 ## Pendências que só a Fase 0 resolve
 
 | Pendência | Como resolver | Plano B |

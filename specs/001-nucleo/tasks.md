@@ -2,7 +2,7 @@
 
 **Entrada**: [plan.md](plan.md), [spec.md](spec.md), [research.md](research.md), [data-model.md](data-model.md), [contracts/http-api.md](contracts/http-api.md), [quickstart.md](quickstart.md)
 
-**Situação**: primeiro e segundo marcos (T001 a T043) implementados em 29/12/2026, no ramo `feat/fase-0-fundacao`. Na T040 falta apagar o ramo descartável no GitHub: a sessão não tem permissão. T044 em diante **ainda não autorizadas**.
+**Situação**: 44 de 53 feitas em 29/12/2026, no ramo `feat/fase-0-fundacao`. Na T040 falta apagar o ramo descartável no GitHub (a sessão não tem permissão). T044 a T047 e T049 a T051 dependem das suas contas e do seu computador. A T053 fecha a fase depois delas.
 
 **Objetivo da fase**: projeto vazio rodando no seu computador, no CI e na internet ([ROADMAP](../../docs/ROADMAP.md), Fase 0). As próximas fases são acrescentadas aqui quando chegar a vez.
 
@@ -98,7 +98,7 @@ A implementação pode começar na sessão na nuvem, sem esperar o seu computado
 - [ ] T049 (você) Informar o sistema operacional e a memória do computador e instalar Git, Node.js 24, uv e PostgreSQL 17 conforme `docs/ARCHITECTURE.md`, seção 8 (ou usar um branch no Neon); registrar em `specs/001-nucleo/research.md`
 - [ ] T050 (você) Subir o projeto seguindo apenas o `README.md`, sem Docker e sem custo, e anotar o que faltou em `specs/001-nucleo/research.md` (RNF-09, RNF-10)
 - [ ] T051 (você) Ligar `DIAG_ENABLED` no Render, rodar `measure_latency.py` do seu computador, chamar `/api/v1/diag` com um `X-Forwarded-For` forjado e **desligar em seguida**; registrar em `specs/001-nucleo/research.md` o tempo no servidor, o tempo visto do Brasil, os tempos da subida e qual valor é o IP real (RNF-02, RNF-13, SEC-23). O volume de teste só existe nas Fases 8 e 9; se o tempo já não couber, a decisão sobre o plano pago é sua
-- [ ] T052 Rodar `code-review` e `security-review`, corrigir achados graves e conferir a página em 360 e 1280 px, registrando o que não foi verificado em `specs/001-nucleo/research.md`
+- [X] T052 Rodar `code-review` e `security-review`, corrigir achados graves e conferir a página em 360 e 1280 px, registrando o que não foi verificado em `specs/001-nucleo/research.md`
 - [ ] T053 Atualizar o andamento em `README.md` e `docs/ROADMAP.md` e pedir a sua aprovação da demonstração
 
 ## Dependências
