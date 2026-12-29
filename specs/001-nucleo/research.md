@@ -1,6 +1,6 @@
 # Research: núcleo da versão 1
 
-Consultas feitas em 2026-12-29 nos registros do npm e do PyPI. Nada foi instalado.
+Consultas feitas em 2026-12-29 nos registros do npm e do PyPI. A instalação conjunta foi feita no mesmo dia (T004).
 
 ## Compatibilidade de versões
 
@@ -18,7 +18,20 @@ Consultas feitas em 2026-12-29 nos registros do npm e do PyPI. Nada foi instalad
 | @base-ui/react | 1.10.0 | React 17 a 19 | OK |
 | fastapi 0.170.2, sqlalchemy 2.1.10, pillow 13.0.0, uvicorn 0.58.0 | — | Python ≥3.11 | Python 3.13 |
 
-**Limite:** são as exigências que cada pacote declara. A instalação conjunta só se prova na Fase 0.
+**Limite:** são as exigências que cada pacote declara. A instalação conjunta foi conferida abaixo.
+
+### Instalação conjunta (T004, 2026-12-29, Linux na sessão na nuvem)
+
+| Parte | Instalado | Conferido |
+|---|---|---|
+| API | Python 3.13.18; fastapi 0.170.2, starlette 1.11.2, pydantic 2.14.4, sqlalchemy 2.1.10, alembic 1.20.1, psycopg 3.3.11, argon2-cffi 25.1.0, uvicorn 0.58.0 | importação e `pip-audit` sem vulnerabilidades |
+| Interface | Node 22.24.0; typescript 5.9.3, vite 8.4.6, react 19.3.1, react-router 8.5.5, tailwindcss 4.3.5, zod 4.6.7, vitest 5.1.2, eslint 10.17.0 | `tsc`, `vite build`, um teste com jsdom, `eslint` e `npm audit` sem vulnerabilidades |
+
+Nenhuma incompatibilidade. Versões exatas em `backend/uv.lock` e `frontend/package-lock.json`.
+
+Além do listado nas tarefas, entraram os complementos sem os quais as peças pedidas não funcionam: `psycopg[binary]`, `react-dom`, `@vitejs/plugin-react`, `@tailwindcss/vite`, `jsdom`, `@testing-library/dom` e `user-event`, `@axe-core/playwright`, `@eslint/js`, `typescript-eslint` e os tipos de React e Node.
+
+**Não conferido:** Node 24 (a sessão tem a 22.24, que atende o mínimo), Windows e macOS.
 
 ## Decisões
 
