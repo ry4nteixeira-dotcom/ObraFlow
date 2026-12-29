@@ -6,7 +6,7 @@ Sistema para empresas de obra e reforma: orçamento, obra, finanças, equipe e p
 
 ## Andamento
 
-**Atualizado em 29/12/2026: plano aprovado e tarefas da Fase 0 geradas. Ainda não há código do produto.**
+**Atualizado em 29/12/2026: primeiro marco da Fase 0 pronto, a base da API com o isolamento testado. Ainda não há telas nem funcionalidades do produto.**
 
 | Etapa | Situação |
 |---|---|
@@ -14,13 +14,13 @@ Sistema para empresas de obra e reforma: orçamento, obra, finanças, equipe e p
 | Spec Kit 1.5.1 | Instalado |
 | Constituição do projeto | Aprovada |
 | Plano da versão 1 (`specs/001-nucleo`) | Aprovado |
-| Tarefas (`tasks.md`) | Fase 0: 53 tarefas, analisadas e corrigidas |
+| Tarefas (`tasks.md`) | Fase 0: 25 de 53 feitas |
 
 ### Versão 1 — núcleo
 
 | Fase | Situação |
 |---|---|
-| 0. Fundação | Tarefas prontas, aguardando autorização |
+| 0. Fundação | Em andamento: API base pronta; faltam interface, CI e publicação |
 | 1. Direção visual | Não iniciada |
 | 2. Identidade e empresas | Não iniciada |
 | 3. Clientes e orçamentos | Não iniciada |
@@ -59,11 +59,45 @@ React e TypeScript, Python e FastAPI, PostgreSQL. Sem Docker. Detalhes em [docs/
 
 ## Qualidade
 
-O [plano](specs/001-nucleo/plan.md#critérios-de-qualidade) define critérios para tratamento de erros, segurança e velocidade. Nenhum foi medido ainda, porque não há aplicação.
+O [plano](specs/001-nucleo/plan.md#critérios-de-qualidade) define critérios para tratamento de erros, segurança e velocidade. Os de erro e segurança da base da API têm teste. Velocidade ainda não foi medida no servidor de destino.
 
 ## Como rodar
 
-Ainda não há aplicação para rodar. As instruções entram na Fase 0.
+Por enquanto roda só a API. Testado apenas em Linux; as instruções completas, com a interface, entram na T048.
+
+É preciso ter [uv](https://docs.astral.sh/uv/) e PostgreSQL 17 (a API foi testada com o 16). Copie `.env.example` para `.env` e troque as duas senhas: a de `postgres` é a do seu PostgreSQL, e a de `obraflux_app` você escolhe, sem caracteres especiais.
+
+Entre na pasta `backend`:
+
+```bash
+cd backend
+```
+
+Instale as dependências:
+
+```bash
+uv sync
+```
+
+Crie os bancos de desenvolvimento e de teste:
+
+```bash
+uv run --env-file ../.env python -m scripts.setup_local_db
+```
+
+Rode os testes:
+
+```bash
+uv run --env-file ../.env pytest
+```
+
+Suba a API:
+
+```bash
+uv run --env-file ../.env uvicorn app.main:create_app --factory
+```
+
+Ela responde em <http://localhost:8000/api/v1/health>.
 
 ## Documentação
 

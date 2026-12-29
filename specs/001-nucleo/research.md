@@ -95,6 +95,33 @@ As escolhas D-01 a D-10 de [ARCHITECTURE.md](../../docs/ARCHITECTURE.md) seguem 
 - **Rationale**: o Render gratuito não roda comandos avulsos, e `/health` não consulta o banco, então não mede uma rota real.
 - **Alternatives considered**: medir só na subida (sem requisições simultâneas); registrar o IP em log (dado pessoal).
 
+## Primeiro marco (T001 a T025, 2026-12-29)
+
+Implementado e testado na sessão na nuvem, com Linux e PostgreSQL 16.
+
+Escolhas feitas durante a implementação:
+
+| Escolha | Motivo | Se estiver errada |
+|---|---|---|
+| `httpx` mantido; o aviso do Starlette que sugere `httpx2` foi silenciado | `httpx2` é uma dependência nova, ainda não aprovada | Uma versão futura do Starlette pode exigir a troca |
+| Comandos preparados desligados no psycopg | O pooler do Neon pode não aceitá-los | Perde-se um pouco de velocidade |
+| Versão em `/health` vem de `RENDER_GIT_COMMIT` | Variável que o Render define; não verificado | A publicação não reconhece o novo commit (T042) |
+| `/diag` só existe quando ligada | Desligada, é um `404` de verdade | Nenhum custo |
+| Caractere nulo no endereço responde `422` | SEC-21 | Nenhum custo |
+| `/docs` fora de produção sai sem CSP | A página usa script externo | Só afeta o desenvolvimento |
+| Resposta de erro traz no máximo 20 campos, com até 100 caracteres cada | Um pedido de 200 KB gerava 4,4 MB de resposta | O formulário mostra só os 20 primeiros erros |
+| Corpo ilegível responde `422` (antes `400`) | O contrato não prevê `400` | Nenhum custo |
+
+Menores, deixados para depois:
+
+- `setup_local_db` confere o endereço da URL, mas não um `?host=` na consulta.
+- Não há tempo máximo para um corpo enviado muito devagar.
+- Senha com caractere especial precisa ser codificada na URL do `.env`.
+
+Para a T042: iniciar o Uvicorn com `--no-server-header`. O limite de 4 cálculos de senha simultâneos (SEC-26) é da Fase 2.
+
+**Não verificado:** PostgreSQL 17, Windows, macOS, o pooler do Neon e o Render.
+
 ## Pendências que só a Fase 0 resolve
 
 | Pendência | Como resolver | Plano B |

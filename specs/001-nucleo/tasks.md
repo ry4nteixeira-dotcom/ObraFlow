@@ -2,7 +2,7 @@
 
 **Entrada**: [plan.md](plan.md), [spec.md](spec.md), [research.md](research.md), [data-model.md](data-model.md), [contracts/http-api.md](contracts/http-api.md), [quickstart.md](quickstart.md)
 
-**Situação**: geradas e corrigidas após a análise; **implementação ainda não autorizada**.
+**Situação**: primeiro marco (T001 a T025) implementado em 29/12/2026, no ramo `feat/fase-0-fundacao`. T026 em diante **ainda não autorizadas**.
 
 **Objetivo da fase**: projeto vazio rodando no seu computador, no CI e na internet ([ROADMAP](../../docs/ROADMAP.md), Fase 0). As próximas fases são acrescentadas aqui quando chegar a vez.
 
@@ -24,41 +24,41 @@ A implementação pode começar na sessão na nuvem, sem esperar o seu computado
 
 ## Phase 1: Preparação
 
-- [ ] T001 Criar o ramo de implementação a partir de `docs/planejamento-mvp` e criar `.gitignore` e `.env.example` com as variáveis de `docs/ARCHITECTURE.md`, seção 10, usadas nesta fase (SEC-12)
-- [ ] T002 [P] Criar o projeto Python em `backend/pyproject.toml` e `backend/uv.lock`, com Python 3.13, FastAPI, Uvicorn, Pydantic 2, SQLAlchemy 2.1, Alembic, psycopg 3 e argon2-cffi; para desenvolvimento, pytest, httpx, mypy, pip-audit e Ruff com a regra S608 (SEC-27)
-- [ ] T003 [P] Criar o projeto web em `frontend/package.json`, `frontend/package-lock.json`, `frontend/tsconfig.json`, `frontend/eslint.config.js` e `frontend/vite.config.ts`, com TypeScript 5.9.3, `engines` de Node 22.22 ou superior e proxy de `/api`; React 19, Vite 8, Tailwind 4, TanStack Query 5, React Router 8, React Hook Form, Zod 4, Base UI e openapi-fetch; para desenvolvimento, openapi-typescript, Vitest, Testing Library, Playwright, axe, ESLint e Prettier
-- [ ] T004 Conferir que a instalação conjunta funciona e registrar versões e incompatibilidades em `specs/001-nucleo/research.md`
-- [ ] T005 [P] Criar `CLAUDE.md` a partir de `docs/CLAUDE.proposed.md`, sem o conteúdo da seção de comandos até eles serem testados
+- [X] T001 Criar o ramo de implementação a partir de `docs/planejamento-mvp` e criar `.gitignore` e `.env.example` com as variáveis de `docs/ARCHITECTURE.md`, seção 10, usadas nesta fase (SEC-12)
+- [X] T002 [P] Criar o projeto Python em `backend/pyproject.toml` e `backend/uv.lock`, com Python 3.13, FastAPI, Uvicorn, Pydantic 2, SQLAlchemy 2.1, Alembic, psycopg 3 e argon2-cffi; para desenvolvimento, pytest, httpx, mypy, pip-audit e Ruff com a regra S608 (SEC-27)
+- [X] T003 [P] Criar o projeto web em `frontend/package.json`, `frontend/package-lock.json`, `frontend/tsconfig.json`, `frontend/eslint.config.js` e `frontend/vite.config.ts`, com TypeScript 5.9.3, `engines` de Node 22.22 ou superior e proxy de `/api`; React 19, Vite 8, Tailwind 4, TanStack Query 5, React Router 8, React Hook Form, Zod 4, Base UI e openapi-fetch; para desenvolvimento, openapi-typescript, Vitest, Testing Library, Playwright, axe, ESLint e Prettier
+- [X] T004 Conferir que a instalação conjunta funciona e registrar versões e incompatibilidades em `specs/001-nucleo/research.md`
+- [X] T005 [P] Criar `CLAUDE.md` a partir de `docs/CLAUDE.proposed.md`, sem o conteúdo da seção de comandos até eles serem testados
 
 ## Phase 2: Banco e isolamento
 
 **Teste independente**: a API sobe com o papel restrito e se recusa a subir com o papel dono.
 
-- [ ] T006 Criar o script do papel `obraflux_app`, com permissões e tempos máximos de `docs/DATABASE.md`, seção 3, e senha recebida por parâmetro, em `backend/scripts/create_app_role.sql` (RNF-12)
-- [ ] T007 Criar a primeira migração, apenas com `current_org_id()` e `current_user_id()` de `docs/DATABASE.md`, seção 4, em `backend/alembic/env.py` e `backend/alembic/versions/0001_context.py`, usando `MIGRATION_DATABASE_URL`
-- [ ] T008 Criar o script que monta os bancos locais de desenvolvimento e de teste (cria o banco, roda `create_app_role.sql` e as migrações), que funcione em Windows, macOS e Linux, em `backend/scripts/setup_local_db.py`, e executá-lo no ambiente da implementação
-- [ ] T009 Criar a preparação dos testes, com conexões separadas de dono e aplicação, garantindo que os testes rodem como `obraflux_app`, em `backend/tests/conftest.py`
-- [ ] T010 Escrever teste que confere os três tempos máximos na conexão da aplicação, em `backend/tests/integration/test_timeouts.py` (RNF-12)
-- [ ] T011 Escrever os testes de recusa de papel superusuário, com `BYPASSRLS`, dono de tabela ou membro do dono, em `backend/tests/integration/test_role_guard.py` (SEC-03)
-- [ ] T012 Escrever o teste de catálogo que falha quando uma tabela com `organization_id` não tem RLS e política, provando a falha com uma tabela temporária, em `backend/tests/integration/test_rls_catalog.py` (SEC-02)
-- [ ] T013 Criar conexão, sessão, aplicação do contexto no início de cada transação e a verificação de papel na subida, em `backend/app/core/db.py` (SEC-03; `docs/ARCHITECTURE.md`, seção 6)
+- [X] T006 Criar o script do papel `obraflux_app`, com permissões e tempos máximos de `docs/DATABASE.md`, seção 3, e senha recebida por parâmetro, em `backend/scripts/create_app_role.sql` (RNF-12)
+- [X] T007 Criar a primeira migração, apenas com `current_org_id()` e `current_user_id()` de `docs/DATABASE.md`, seção 4, em `backend/alembic/env.py` e `backend/alembic/versions/0001_context.py`, usando `MIGRATION_DATABASE_URL`
+- [X] T008 Criar o script que monta os bancos locais de desenvolvimento e de teste (cria o banco, roda `create_app_role.sql` e as migrações), que funcione em Windows, macOS e Linux, em `backend/scripts/setup_local_db.py`, e executá-lo no ambiente da implementação
+- [X] T009 Criar a preparação dos testes, com conexões separadas de dono e aplicação, garantindo que os testes rodem como `obraflux_app`, em `backend/tests/conftest.py`
+- [X] T010 Escrever teste que confere os três tempos máximos na conexão da aplicação, em `backend/tests/integration/test_timeouts.py` (RNF-12)
+- [X] T011 Escrever os testes de recusa de papel superusuário, com `BYPASSRLS`, dono de tabela ou membro do dono, em `backend/tests/integration/test_role_guard.py` (SEC-03)
+- [X] T012 Escrever o teste de catálogo que falha quando uma tabela com `organization_id` não tem RLS e política, provando a falha com uma tabela temporária, em `backend/tests/integration/test_rls_catalog.py` (SEC-02)
+- [X] T013 Criar conexão, sessão, aplicação do contexto no início de cada transação e a verificação de papel na subida, em `backend/app/core/db.py` (SEC-03; `docs/ARCHITECTURE.md`, seção 6)
 
 ## Phase 3: Base da API
 
 **Teste independente**: pedidos inválidos recebem a resposta de `contracts/http-api.md`, "Falhas comuns a todas as rotas", sem detalhe interno.
 
-- [ ] T014 [P] Escrever testes de configuração ausente ou inválida impedindo a subida, em `backend/tests/unit/test_config.py`
-- [ ] T015 [P] Escrever testes de `422`, `413` com corpo de 2 MB (com e sem `Content-Length`), caractere nulo, campo desconhecido, texto acima do máximo padrão, `409 busy`, `503` e `500` só com `request_id`, e de que o log traz o modelo da rota em vez do caminho, usando rotas criadas apenas no teste, em `backend/tests/integration/test_errors.py` (RNF-11, RNF-12, SEC-11, SEC-21, SEC-25)
-- [ ] T016 [P] Escrever testes de CSP, HSTS, `frame-ancestors`, `nosniff`, `Cache-Control: no-store` na API, compressão, ausência de CORS, `/docs` e `/openapi.json` desligados em produção e da rota de medição (`404` quando desligada; ligada, só os campos de `contracts/http-api.md`), em `backend/tests/integration/test_headers.py` (SEC-13, SEC-25, RNF-15)
-- [ ] T017 [P] Escrever teste que confere que a senha é guardada em Argon2id com 19 MiB, 2 iterações e paralelismo 1, e que senha errada não confere, em `backend/tests/unit/test_security.py` (SEC-05)
-- [ ] T018 Ler e validar as variáveis de ambiente, com `DIAG_ENABLED` desligada por padrão, em `backend/app/core/config.py`
-- [ ] T019 [P] Criar o modelo base de entrada, que rejeita campo desconhecido e caractere nulo e limita todo texto a 5000 caracteres quando o campo não define o seu, em `backend/app/core/schemas.py` (SEC-21; `data-model.md`, "Limites de entrada")
-- [ ] T020 [P] Criar os erros `problem+json` e a tradução de erros do banco em `backend/app/core/errors.py` (RNF-11, RNF-12)
-- [ ] T021 [P] Criar logs em JSON com `request_id`, modelo da rota, status e duração, sem o log de acesso do Uvicorn, que registra o caminho cru, em `backend/app/core/logging.py` (SEC-11)
-- [ ] T022 [P] Criar o Argon2id com os parâmetros de SEC-05 em `backend/app/core/security.py`
-- [ ] T023 Criar o limite de corpo, os cabeçalhos e a compressão em `backend/app/core/middleware.py` (SEC-13, SEC-21, SEC-25, RNF-15)
-- [ ] T024 Montar a aplicação em `backend/app/main.py`, com `GET /api/v1/health` (sem consultar o banco, para não impedir o Neon de suspender) e a rota de medição `GET /api/v1/diag`, ambas como em `contracts/http-api.md`, registrando na subida a duração de um cálculo de senha e de uma consulta
-- [ ] T025 Criar os pacotes vazios dos módulos da versão 1 em `backend/app/modules/` e o teste de fronteiras de `docs/ARCHITECTURE.md`, seção 5, provando que ele reprova uma importação proibida, em `backend/tests/unit/test_boundaries.py`
+- [X] T014 [P] Escrever testes de configuração ausente ou inválida impedindo a subida, em `backend/tests/unit/test_config.py`
+- [X] T015 [P] Escrever testes de `422`, `413` com corpo de 2 MB (com e sem `Content-Length`), caractere nulo, campo desconhecido, texto acima do máximo padrão, `409 busy`, `503` e `500` só com `request_id`, e de que o log traz o modelo da rota em vez do caminho, usando rotas criadas apenas no teste, em `backend/tests/integration/test_errors.py` (RNF-11, RNF-12, SEC-11, SEC-21, SEC-25)
+- [X] T016 [P] Escrever testes de CSP, HSTS, `frame-ancestors`, `nosniff`, `Cache-Control: no-store` na API, compressão, ausência de CORS, `/docs` e `/openapi.json` desligados em produção e da rota de medição (`404` quando desligada; ligada, só os campos de `contracts/http-api.md`), em `backend/tests/integration/test_headers.py` (SEC-13, SEC-25, RNF-15)
+- [X] T017 [P] Escrever teste que confere que a senha é guardada em Argon2id com 19 MiB, 2 iterações e paralelismo 1, e que senha errada não confere, em `backend/tests/unit/test_security.py` (SEC-05)
+- [X] T018 Ler e validar as variáveis de ambiente, com `DIAG_ENABLED` desligada por padrão, em `backend/app/core/config.py`
+- [X] T019 [P] Criar o modelo base de entrada, que rejeita campo desconhecido e caractere nulo e limita todo texto a 5000 caracteres quando o campo não define o seu, em `backend/app/core/schemas.py` (SEC-21; `data-model.md`, "Limites de entrada")
+- [X] T020 [P] Criar os erros `problem+json` e a tradução de erros do banco em `backend/app/core/errors.py` (RNF-11, RNF-12)
+- [X] T021 [P] Criar logs em JSON com `request_id`, modelo da rota, status e duração, sem o log de acesso do Uvicorn, que registra o caminho cru, em `backend/app/core/logging.py` (SEC-11)
+- [X] T022 [P] Criar o Argon2id com os parâmetros de SEC-05 em `backend/app/core/security.py`
+- [X] T023 Criar o limite de corpo, os cabeçalhos e a compressão em `backend/app/core/middleware.py` (SEC-13, SEC-21, SEC-25, RNF-15)
+- [X] T024 Montar a aplicação em `backend/app/main.py`, com `GET /api/v1/health` (sem consultar o banco, para não impedir o Neon de suspender) e a rota de medição `GET /api/v1/diag`, ambas como em `contracts/http-api.md`, registrando na subida a duração de um cálculo de senha e de uma consulta
+- [X] T025 Criar os pacotes vazios dos módulos da versão 1 em `backend/app/modules/` e o teste de fronteiras de `docs/ARCHITECTURE.md`, seção 5, provando que ele reprova uma importação proibida, em `backend/tests/unit/test_boundaries.py`
 
 ## Phase 4: Base da interface
 
