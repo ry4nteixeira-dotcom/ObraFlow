@@ -90,7 +90,7 @@ A implementação pode começar na sessão na nuvem, sem esperar o seu computado
 - [ ] T044 (você) Criar as contas no Neon e no Render, ambas no leste dos EUA, conferir se o R2 pede cartão e anotar o resultado, sem segredos, em `specs/001-nucleo/research.md`
 - [ ] T045 (você) Criar no Neon o banco em PostgreSQL 17 e, no editor SQL, o papel de `backend/scripts/create_app_role.sql`, colocando a senha à mão; cadastrar `DATABASE_URL` e `MIGRATION_DATABASE_URL` nos segredos do GitHub e registrar, sem segredos, em `specs/001-nucleo/research.md`
 - [ ] T046 (você) Criar no Render o serviço apontando para `main`, com os comandos de `render.yaml`, e **desligar a publicação automática** (um primeiro build com erro é esperado, pois a `main` ainda não tem código); cadastrar as variáveis de `docs/ARCHITECTURE.md`, seção 10, e guardar o endereço de deploy (deploy hook) nos segredos do GitHub; registrar em `specs/001-nucleo/research.md`
-- [ ] T047 (você) Autorizar o pull request para `main`, fazer o primeiro deploy conferir o resultado de `check_environment.py` e que no Render só o CI publica; se o Render não compilar a interface, aplicar o plano B de `docs/ARCHITECTURE.md`, seção 9, e registrar em `specs/001-nucleo/research.md`
+- [ ] T047 (você) Autorizar o pull request para `main`, fazer o primeiro deploy e conferir o resultado de `check_environment.py` e que no Render só o CI publica; se o Render não compilar a interface, aplicar o plano B de `docs/ARCHITECTURE.md`, seção 9, e registrar em `specs/001-nucleo/research.md`
 
 ## Phase 6: Seu computador, medição e fechamento
 
