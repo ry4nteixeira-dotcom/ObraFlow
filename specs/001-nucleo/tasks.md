@@ -2,7 +2,7 @@
 
 **Entrada**: [plan.md](plan.md), [spec.md](spec.md), [research.md](research.md), [data-model.md](data-model.md), [contracts/http-api.md](contracts/http-api.md), [quickstart.md](quickstart.md)
 
-**Situação**: 44 de 53 feitas em 29/12/2026, já na `main` (pull request 1). Da T047, o pull request está feito; falta o primeiro deploy. Na T040 falta apagar o ramo descartável no GitHub (a sessão não tem permissão). T044 a T047 e T049 a T051 dependem das suas contas e do seu computador. A T053 fecha a fase depois delas.
+**Situação**: 45 de 53 feitas em 29/12/2026, já na `main` (pull request 1). Da T047, o pull request está feito; falta o primeiro deploy. T044 a T047 e T049 a T051 dependem das suas contas e do seu computador. A T053 fecha a fase depois delas.
 
 **Objetivo da fase**: projeto vazio rodando no seu computador, no CI e na internet ([ROADMAP](../../docs/ROADMAP.md), Fase 0). As próximas fases são acrescentadas aqui quando chegar a vez.
 
@@ -83,7 +83,7 @@ A implementação pode começar na sessão na nuvem, sem esperar o seu computado
 - [X] T037 Criar o portão de auditoria (`pip-audit` e `npm audit --audit-level=high`), com exceção só com motivo escrito, em `backend/scripts/audit.py` (SEC-15)
 - [X] T038 Criar o CI com PostgreSQL 17 do executor, papel restrito, migração, testes, Ruff, mypy, ESLint, build, tamanho do JavaScript, ponta a ponta e cliente da API sem diferença, em `.github/workflows/ci.yml`, com ações de terceiros fixadas por commit
 - [X] T039 Acrescentar ao CI a varredura de segredos (gitleaks em versão fixa) e o portão de auditoria, que bloqueiam a entrega, em `.github/workflows/ci.yml` (SEC-12, SEC-15)
-- [ ] T040 Conferir, em um ramo descartável apagado em seguida, que o CI reprova um segredo falso, um teste quebrado e um SQL montado com texto (SEC-12, SEC-27), e registrar o resultado em `specs/001-nucleo/research.md`
+- [X] T040 Conferir, em um ramo descartável apagado em seguida, que o CI reprova um segredo falso, um teste quebrado e um SQL montado com texto (SEC-12, SEC-27), e registrar o resultado em `specs/001-nucleo/research.md`
 - [X] T041 Criar o script que confere papel, tempos máximos e isolamento com uma tabela temporária, e apaga a tabela ao final, em `backend/scripts/check_environment.py` (SEC-02, SEC-03)
 - [X] T042 Criar a publicação (mesmos testes, migração com o papel dono, `check_environment.py` pelo pooler do Neon, chamada do deploy no Render e espera até `/api/v1/health` mostrar o novo commit) em `.github/workflows/deploy.yml`, com os comandos de build e início em `render.yaml`, com a publicação automática do Render desligada
 - [X] T043 Criar o script de 10 requisições simultâneas a `/api/v1/health` e `/api/v1/diag` em `backend/scripts/measure_latency.py` (RNF-02)

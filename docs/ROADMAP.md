@@ -25,7 +25,7 @@ A divisão em duas versões foi aprovada. A ordem da versão 2 deve ser revista 
 
 ## Fase 0 — Fundação
 
-- **Situação (29/12/2026):** 44 de 53 tarefas. API, página mínima, CI e instruções prontos e já na `main`. Faltam as contas no Neon e no Render, a primeira publicação, o teste no seu computador e a medição.
+- **Situação (29/12/2026):** 45 de 53 tarefas. API, página mínima, CI e instruções prontos e já na `main`. Faltam as contas no Neon e no Render, a primeira publicação, o teste no seu computador e a medição.
 - **Objetivo:** projeto vazio rodando no seu computador, no CI e na internet.
 - **Funcionalidades:** `/health`, rota de medição desligada por padrão, página mínima, conexão com o papel restrito, primeira migração.
 - **Dependências:** aprovação do plano, contas no Neon e no Render, seu sistema operacional. Conferir também se o R2 pede cartão.
