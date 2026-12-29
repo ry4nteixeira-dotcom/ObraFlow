@@ -194,9 +194,9 @@ Achados menores, deixados para depois:
 
 - Safari anterior ao 17.4 não consegue falar com o servidor (`AbortSignal.any`). Está fora da RNF-07, que pede as duas últimas versões.
 - `/health` e `/diag` não declaram `public`; a marcação nasce com as permissões, na Fase 2.
-- Um `RENDER_DEPLOY_HOOK` sem `https://` aparece no rastro de erro (o GitHub o mascara no log).
-- Uma resposta de saúde cortada durante a troca de versão encerra a publicação como falha.
 - Os itens já listados no segundo marco.
+
+Corrigidos antes da primeira publicação, com teste que falhou antes: um `RENDER_DEPLOY_HOOK` sem `https://` aparecia com a chave no rastro de erro, e uma resposta de saúde cortada durante a troca de versão encerrava a publicação como falha.
 
 A página foi vista em 360 e 1280 px, com sucesso e erro. Teclado e movimento reduzido são cobertos pelo teste de ponta a ponta.
 

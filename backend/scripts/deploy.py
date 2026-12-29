@@ -7,6 +7,7 @@ Lê RENDER_DEPLOY_HOOK (segredo), APP_URL e GITHUB_SHA. O endereço do gancho te
 chave e nunca é impresso.
 """
 
+import http.client
 import json
 import os
 import sys
@@ -24,16 +25,17 @@ class DeployError(Exception):
 
 def _ask_for(hook: str, commit: str) -> None:
     separator = "&" if "?" in hook else "?"
-    request = urllib.request.Request(
-        f"{hook}{separator}{urlencode({'ref': commit})}", method="POST"
-    )
     try:
+        # aqui dentro: um endereço mal digitado já falha no Request, com a chave na mensagem
+        request = urllib.request.Request(
+            f"{hook}{separator}{urlencode({'ref': commit})}", method="POST"
+        )
         with urllib.request.urlopen(request, timeout=REQUEST_TIMEOUT):
             pass
     except urllib.error.HTTPError as error:
         error.close()
         raise DeployError(f"O Render recusou o pedido de publicação: {error.code}.") from None
-    except (OSError, ValueError) as error:
+    except (OSError, ValueError, http.client.HTTPException) as error:
         raise DeployError(f"Não consegui chamar o Render ({type(error).__name__}).") from None
 
 
@@ -47,8 +49,8 @@ def _version_now(app_url: str) -> str | None:
     except urllib.error.HTTPError as error:
         error.close()  # a resposta de erro segura a conexão até ser fechada
         return None
-    except (OSError, ValueError):
-        return None
+    except (OSError, ValueError, http.client.HTTPException):
+        return None  # a troca de versão pode cortar a resposta pelo meio
     return str(body.get("version")) if isinstance(body, dict) else None
 
 

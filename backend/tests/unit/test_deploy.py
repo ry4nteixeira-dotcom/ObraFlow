@@ -26,6 +26,10 @@ class Render:
     # o que /health responde, em ordem; o último se repete
     answers: list[tuple[int, str]] = field(default_factory=list)
     posts: list[str] = field(default_factory=list)
+    # quantas respostas de /health chegam cortadas antes das de cima
+    cut_answers: int = 0
+    # o gancho responde algo que não é HTTP
+    hook_garbled: bool = False
 
 
 def health(version: str) -> tuple[int, str]:
@@ -44,10 +48,20 @@ def render() -> Iterator[Render]:
 
         def do_POST(self) -> None:
             state.posts.append(self.path)
+            if state.hook_garbled:
+                self.wfile.write(b"isto nao e HTTP\r\n\r\n")
+                return
             self.reply(state.hook_status, "{}")
 
         def do_GET(self) -> None:
             assert self.path == "/api/v1/health"
+            if state.cut_answers:
+                state.cut_answers -= 1
+                self.send_response(200)
+                self.send_header("Content-Length", "100")
+                self.end_headers()
+                self.wfile.write(b"{")
+                return
             self.reply(*(state.answers.pop(0) if len(state.answers) > 1 else state.answers[0]))
 
         def log_message(self, *args: object) -> None:
@@ -81,6 +95,28 @@ def test_waits_while_the_old_version_or_an_error_answers(render: Render) -> None
     publish(render)
 
     assert render.answers == [health(COMMIT)]
+
+
+def test_keeps_waiting_when_an_answer_arrives_cut_short(render: Render) -> None:
+    render.cut_answers = 2
+
+    publish(render)
+
+    assert render.cut_answers == 0
+
+
+def test_a_hook_that_does_not_speak_http_fails_cleanly(render: Render) -> None:
+    render.hook_garbled = True
+
+    with pytest.raises(DeployError, match="Não consegui chamar o Render"):
+        publish(render)
+
+
+def test_a_mistyped_hook_fails_without_showing_the_key() -> None:
+    with pytest.raises(DeployError) as failure:
+        deploy("api.render.com/deploy/srv-1?key=chave-secreta", "http://127.0.0.1:1", COMMIT)
+
+    assert "chave-secreta" not in str(failure.value)
 
 
 def test_fails_when_the_new_version_never_answers(render: Render) -> None:
