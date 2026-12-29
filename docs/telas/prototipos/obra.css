@@ -62,7 +62,7 @@ html {
   color: var(--color-text);
   font-size: var(--text-title-2-size);
   line-height: 1.25rem;
-  font-weight: 750;
+  font-weight: 650;
   font-stretch: 120%;
   text-decoration: none;
 }
@@ -196,7 +196,7 @@ h1 {
 h2 {
   font-size: var(--text-title-2-size);
   line-height: var(--text-title-2-line);
-  font-weight: 650;
+  font-weight: 600;
   font-stretch: 108%;
 }
 
@@ -306,8 +306,13 @@ h1,
 
 .legend span {
   display: inline-flex;
-  align-items: center;
+  align-items: baseline;
   gap: var(--space-2);
+}
+
+/* o símbolo fica na primeira linha quando a legenda quebra */
+.legend i {
+  flex: none;
 }
 
 .key-done {
@@ -389,7 +394,7 @@ td.right {
 
 .schedule tfoot > tr > * {
   border-top: 3px double var(--color-text);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .col-money b {
@@ -407,6 +412,16 @@ td.right {
 /* a Régua dentro da tabela ocupa a linha, sem cabeçalho próprio */
 .schedule .ruler {
   padding: 0;
+}
+
+/* guarda o lugar do desenho, que chega por script, para a página não pular */
+.schedule thead .ruler {
+  min-height: 30px;
+}
+
+.schedule tbody .ruler,
+.schedule tfoot .ruler {
+  min-height: 58px;
 }
 
 .schedule .ruler-scale {
@@ -558,7 +573,7 @@ td.right {
 
 .ledger .ledger-total {
   border-top: 3px double var(--color-text);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .crew {
@@ -761,7 +776,8 @@ td.right {
     justify-items: center;
     gap: 2px;
     color: var(--color-text-muted);
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
+    font-stretch: 87.5%;
     line-height: 1rem;
     font-weight: 600;
     text-decoration: none;

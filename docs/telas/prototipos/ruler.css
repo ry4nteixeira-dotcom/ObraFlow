@@ -43,7 +43,7 @@
 
 .ruler-label-end {
   fill: var(--color-text);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .ruler-tick {
