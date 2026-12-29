@@ -28,7 +28,8 @@ package = false
 testpaths = ["tests"]
 pythonpath = ["."]
 addopts = "-p no:cacheprovider"
-filterwarnings = ["error"]
+# o Starlette sugere trocar httpx por httpx2; a troca é uma dependência nova, ainda não aprovada
+filterwarnings = ["error", "ignore:Using `httpx` with"]
 
 [tool.ruff]
 line-length = 100

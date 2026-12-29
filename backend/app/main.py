@@ -1,0 +1,94 @@
+"""Monta a aplicação. Rodar: uvicorn app.main:create_app --factory"""
+
+import time
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
+from fastapi import APIRouter, FastAPI, Request
+from pydantic import BaseModel
+from sqlalchemy import Engine, text
+
+from app.core.config import Settings, load_settings
+from app.core.db import check_role, create_app_engine
+from app.core.errors import register_error_handlers
+from app.core.logging import configure_logging, log
+from app.core.middleware import add_middlewares
+from app.core.security import hash_password
+
+
+class Health(BaseModel):
+    status: str
+    version: str
+
+
+class Diagnosis(BaseModel):
+    status: str
+    client: str | None
+    x_forwarded_for: str | None
+
+
+def _milliseconds(started: float) -> float:
+    return round((time.perf_counter() - started) * 1000, 1)
+
+
+def _measure_startup(engine: Engine) -> None:
+    started = time.perf_counter()
+    hash_password("senha usada só para medir a subida")
+    password_hash_ms = _milliseconds(started)
+    started = time.perf_counter()
+    with engine.connect() as connection:
+        connection.execute(text("select 1"))
+    log("startup", password_hash_ms=password_hash_ms, database_query_ms=_milliseconds(started))
+
+
+def _operation_routes(settings: Settings, engine: Engine) -> APIRouter:
+    router = APIRouter(prefix="/api/v1")
+
+    @router.get("/health")
+    def health() -> Health:
+        # sem consultar o banco, para não impedir o Neon de suspender
+        return Health(status="ok", version=settings.version)
+
+    if settings.diag_enabled:
+
+        @router.get("/diag")
+        def diag(request: Request) -> Diagnosis:
+            with engine.connect() as connection:
+                connection.execute(text("select 1"))
+            forwarded = request.headers.getlist("x-forwarded-for")
+            return Diagnosis(
+                status="ok",
+                client=request.client.host if request.client else None,
+                x_forwarded_for=", ".join(forwarded) or None,
+            )
+
+    return router
+
+
+def create_app(settings: Settings | None = None) -> FastAPI:
+    settings = settings or load_settings()
+    configure_logging()
+    engine = create_app_engine(settings.database_url.get_secret_value())
+    production = settings.app_env == "production"
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+        try:
+            check_role(engine)  # recusa subir com papel que escapa do RLS (SEC-03)
+            _measure_startup(engine)
+            yield
+        finally:
+            engine.dispose()
+
+    app = FastAPI(
+        title="ObraFlux",
+        lifespan=lifespan,
+        docs_url=None if production else "/docs",
+        redoc_url=None,
+        openapi_url=None if production else "/openapi.json",
+    )
+    app.state.engine = engine
+    register_error_handlers(app)
+    add_middlewares(app, production)
+    app.include_router(_operation_routes(settings, engine))
+    return app
