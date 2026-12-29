@@ -119,6 +119,25 @@ def test_a_mistyped_hook_fails_without_showing_the_key() -> None:
     assert "chave-secreta" not in str(failure.value)
 
 
+@pytest.mark.parametrize(
+    "address",
+    ["obraflux.onrender.com", "https://", "https://x.com:porta", "https://x.com/um caminho"],
+)
+def test_a_mistyped_app_address_fails_before_asking_for_the_publish(
+    render: Render, address: str
+) -> None:
+    with pytest.raises(DeployError, match="APP_URL"):
+        deploy(f"{render.url}/deploy/srv-1?key=chave-secreta", address, COMMIT, timeout=0.2)
+
+    assert render.posts == []
+
+
+def test_spaces_around_the_app_address_are_ignored(render: Render) -> None:
+    deploy(f"{render.url}/deploy/srv-1", f" {render.url}/\n", COMMIT, timeout=5, interval=0.01)
+
+    assert len(render.posts) == 1
+
+
 def test_fails_when_the_new_version_never_answers(render: Render) -> None:
     render.answers = [health("antigo")]
 

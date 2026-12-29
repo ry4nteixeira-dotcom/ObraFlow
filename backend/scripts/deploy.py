@@ -14,7 +14,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 
 REQUEST_TIMEOUT = 90  # acima do tempo para o serviço gratuito acordar
 
@@ -39,11 +39,25 @@ def _ask_for(hook: str, commit: str) -> None:
         raise DeployError(f"Não consegui chamar o Render ({type(error).__name__}).") from None
 
 
+def _checked(app_url: str) -> str:
+    """O endereço sem sobras. Digitado errado, falha já, e não depois de esperar 15 minutos."""
+    address = app_url.strip().rstrip("/")
+    try:
+        parts = urlsplit(address)
+        parts.port  # noqa: B018  (porta que não é número só falha aqui)
+        valid = parts.scheme in ("http", "https") and bool(parts.hostname)
+    except ValueError:
+        valid = False
+    if not valid or any(char.isspace() for char in address):
+        raise DeployError("APP_URL inválido. Use o endereço completo, com https://.")
+    return address
+
+
 def _version_now(app_url: str) -> str | None:
     """A versão no ar, ou None enquanto a resposta não for a saúde da API."""
     try:
         with urllib.request.urlopen(
-            f"{app_url.rstrip('/')}/api/v1/health", timeout=REQUEST_TIMEOUT
+            f"{app_url}/api/v1/health", timeout=REQUEST_TIMEOUT
         ) as response:
             body = json.load(response)
     except urllib.error.HTTPError as error:
@@ -57,6 +71,7 @@ def _version_now(app_url: str) -> str | None:
 def deploy(
     hook: str, app_url: str, commit: str, timeout: float = 900, interval: float = 10
 ) -> None:
+    app_url = _checked(app_url)
     _ask_for(hook, commit)
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
