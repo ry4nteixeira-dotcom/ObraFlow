@@ -31,7 +31,9 @@ Com a A, os valores saem dos próprios tokens, sem etapa de extração. Os prot�
 
 **4. Visual:** seguir o modelo que você enviou (painel de gestão de obra com barra em cima, lateral e cartões). Do modelo vêm a organização e o estilo; nome, conteúdo e dados são do ObraFlux, e só entra o que tem requisito (ficaram de fora o sino de avisos, os relatórios e os arquivos).
 
-**5. Skills:** `emil-design-eng`, `interface-review` e as `better-*` instaladas em `.claude/skills/` ([origem](../../.claude/skills/ORIGEM.md)).
+**5. Skills:** `emil-design-eng`, `interface-review` e as `better-*` instaladas em `.claude/skills/` ([origem](../../.claude/skills/ORIGEM.md)). Depois, a seu pedido, as demais citadas no início; os limites de uso estão no `CLAUDE.md`.
+
+**6. Menos cara de IA:** em 29/12/2026, com `frontend-design` e `ux-copy`, a visão geral virou carimbo, cronograma com uma Régua só e contas como extrato. Saíram a rosca, o cartão de prazo, as barras do financeiro, as setas e as etiquetas.
 
 ## Direção
 

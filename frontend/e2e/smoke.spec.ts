@@ -61,7 +61,7 @@ test('the published prototypes work under the content security policy', async ({
   await page.goto('/prototipos/obra.html')
 
   // a Régua é desenhada por script e a fonte vem do próprio site
-  await expect(page.getByText('Atenção na etapa Alvenaria')).toBeVisible()
+  await expect(page.getByText('Atenção: custo 19 pontos à frente do progresso')).toBeVisible()
   expect(await page.evaluate(() => document.fonts.check('16px Archivo'))).toBe(true)
   await expectAccessibleAndFitting(page)
   expect(problems).toEqual([])

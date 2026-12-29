@@ -4,6 +4,8 @@
 //   data-planned       custo previsto, em reais ("3200.00"); sem ele, mostra só o progresso
 //   data-committed     custo comprometido, em reais
 //   data-level="work"  linha de obra: o alerta vem das etapas (RN-26), em data-alert-stage
+//   data-layout="row"  só a barra e a frase, para linha de tabela que já traz nome e números
+//   data-layout="scale" só os números da escala, no cabeçalho dessa tabela
 ;(() => {
   const SVG = 'http://www.w3.org/2000/svg'
   // a escala vai até 100 e reserva um trecho até 120; além disso, marca de corte
@@ -30,9 +32,43 @@
     return node
   }
 
-  function scale(progress, cost) {
-    const svg = shape('svg', { height: 60, 'aria-hidden': 'true', focusable: 'false' })
-    for (let value = 0; value <= 100; value += 5) {
+  function drawBar(svg, progress, cost, top) {
+    const y = 28 - top
+    const bottom = 48 - top
+    const beyond = `${((SCALE_END - 100) / SCALE_END) * 100}%`
+    svg.append(
+      shape('rect', { class: 'ruler-track', x: 0, y, width: at(100), height: 16 }),
+      shape('rect', { class: 'ruler-beyond', x: at(100), y, width: beyond, height: 16 }),
+      shape('rect', { class: 'ruler-done', x: 0, y, width: at(progress), height: 16 }),
+      shape('line', {
+        class: 'ruler-end',
+        x1: at(100),
+        x2: at(100),
+        y1: Math.max(18 - top, 2),
+        y2: bottom,
+      }),
+    )
+    if (cost === undefined) return
+    const marker = shape('svg', { class: 'ruler-cost', x: at(cost), y: 0, overflow: 'visible' })
+    marker.append(
+      shape('line', { class: 'ruler-halo', x1: 0, x2: 0, y1: 22 - top, y2: bottom }),
+      shape('line', { x1: 0, x2: 0, y1: 22 - top, y2: bottom }),
+      shape('path', { d: `M0 ${47 - top} 7 ${59 - top}H-7Z` }),
+    )
+    svg.append(marker)
+    if (cost <= SCALE_END) return
+    const cut = shape('svg', { x: '100%', y: 0, overflow: 'visible' })
+    const slashes = `M-12 ${bottom} -6 ${24 - top}M-19 ${bottom} -13 ${24 - top}`
+    cut.append(shape('path', { class: 'ruler-break', d: slashes }))
+    svg.append(cut)
+  }
+
+  function scale(progress, cost, { ticks = true, bar = true } = {}) {
+    // sem os números em cima, o desenho sobe
+    const top = ticks ? 0 : 20
+    const height = bar ? 60 - top : 30
+    const svg = shape('svg', { height, 'aria-hidden': 'true', focusable: 'false' })
+    for (let value = 0; ticks && value <= 100; value += 5) {
       const major = value % 10 === 0
       svg.append(
         shape('line', {
@@ -44,7 +80,7 @@
         }),
       )
     }
-    for (const value of [0, 20, 40, 50, 60, 80, 100]) {
+    for (const value of ticks ? [0, 20, 40, 50, 60, 80, 100] : []) {
       let className = 'ruler-label'
       if (value === 50) className += ' ruler-narrow'
       else if (value % 100 !== 0) className += ' ruler-wide'
@@ -54,27 +90,7 @@
         shape('text', { class: className, x: at(value), y: 12, 'text-anchor': anchor }, value),
       )
     }
-    const beyond = `${((SCALE_END - 100) / SCALE_END) * 100}%`
-    svg.append(
-      shape('rect', { class: 'ruler-track', x: 0, y: 28, width: at(100), height: 16 }),
-      shape('rect', { class: 'ruler-beyond', x: at(100), y: 28, width: beyond, height: 16 }),
-      shape('rect', { class: 'ruler-done', x: 0, y: 28, width: at(progress), height: 16 }),
-      shape('line', { class: 'ruler-end', x1: at(100), x2: at(100), y1: 18, y2: 48 }),
-    )
-    if (cost !== undefined) {
-      const marker = shape('svg', { class: 'ruler-cost', x: at(cost), y: 0, overflow: 'visible' })
-      marker.append(
-        shape('line', { class: 'ruler-halo', x1: 0, x2: 0, y1: 22, y2: 48 }),
-        shape('line', { x1: 0, x2: 0, y1: 22, y2: 48 }),
-        shape('path', { d: 'M0 47 7 59H-7Z' }),
-      )
-      svg.append(marker)
-      if (cost > SCALE_END) {
-        const cut = shape('svg', { x: '100%', y: 0, overflow: 'visible' })
-        cut.append(shape('path', { class: 'ruler-break', d: 'M-12 48 -6 24M-19 48 -13 24' }))
-        svg.append(cut)
-      }
-    }
+    if (bar) drawBar(svg, progress, cost, top)
     const box = element('div', 'ruler-scale')
     box.append(svg)
     return box
@@ -104,6 +120,11 @@
   }
 
   function draw(host) {
+    const { layout } = host.dataset
+    if (layout === 'scale') {
+      host.append(scale(0, undefined, { bar: false }))
+      return
+    }
     const { progress: rawProgress, planned: rawPlanned, committed: rawCommitted } = host.dataset
     const progress = Number(rawProgress)
     const withMoney = rawPlanned !== undefined
@@ -128,7 +149,9 @@
       values.append(spent)
     }
 
-    host.append(head, scale(progress, cost), values)
+    // na tabela, seta no zero é só ruído: a frase já diz que não há custo
+    if (layout === 'row') host.append(scale(progress, committed ? cost : undefined, { ticks: false }))
+    else host.append(head, scale(progress, cost), values)
 
     if (!withMoney) return
     const verdict = judge({

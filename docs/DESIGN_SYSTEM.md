@@ -1,6 +1,6 @@
 # Design system
 
-**Situação: direção proposta.** Em 29/12/2026 o visual passou a seguir o modelo que você enviou (painel de gestão de obra: barra em cima, lateral, cartões brancos sobre fundo claro, azul como cor principal). Vira regra com a sua aprovação (T059 e T067). Exemplos: [visão geral da obra](telas/prototipos/obra.html) e [amostra](telas/prototipos/amostra.html).
+**Situação: direção proposta.** Em 29/12/2026 o visual passou a seguir o modelo que você enviou (barra em cima, lateral, áreas brancas sobre fundo claro, azul como cor principal). Depois do seu retorno de que tinha cara de IA, a tela da obra deixou o conjunto de cartões e passou a ser lida como um cronograma físico-financeiro. Vira regra com a sua aprovação (T059 e T067). Exemplos: [visão geral da obra](telas/prototipos/obra.html) e [amostra](telas/prototipos/amostra.html).
 
 ## 1. Ideia central
 
@@ -25,17 +25,18 @@ Regras da Régua:
 - Sempre acompanhada dos números em texto. Leitores de tela recebem a frase completa.
 - Custo acima de 100% ultrapassa o fim da escala, em vez de ser cortado.
 - No celular, mantém a leitura com marcas a cada 50.
+- Várias etapas usam **uma escala só**, no cabeçalho, com todas as barras alinhadas e a "Obra inteira" fechando a lista, sob traço duplo. Nesse formato os números vão de 20 em 20 e não há seta quando o custo é zero.
 
 ## 2. O que evitar
 
-Fundo creme com serifa e terracota; preto com neon; gradiente roxo; cartões sem função, só para encher a tela; rótulos em maiúsculas sobre cada título; capacete, guindaste, planta azul e fita zebrada; números grandes sem contexto; emojis como ícone.
+Fundo creme com serifa e terracota; preto com neon; gradiente roxo; cartões sem função, só para encher a tela; rótulos em maiúsculas sobre cada título; um cartão por assunto, todos iguais; o mesmo número em rosca, barra e Régua; seta depois de "Ver mais"; etiqueta colorida em tudo; faixa colorida de alerta; capacete, guindaste, planta azul e fita zebrada; números grandes sem contexto; emojis como ícone.
 
 ## 3. Cores
 
 | Nome | Hex | Uso |
 |---|---|---|
 | Névoa | `#F4F6FB` | Fundo do app |
-| Branco | `#FFFFFF` | Cartões e barras |
+| Branco | `#FFFFFF` | Folhas e barras |
 | Linha | `#E2E7F1` | Divisórias e trilho das barras |
 | Contorno | `#7A849B` | Borda de campo e controle |
 | Tinta | `#1B2437` | Texto |
@@ -81,8 +82,9 @@ Campos usam 16 px no celular, para evitar zoom automático no iOS. Texto corrido
 ## 5. Espaço, forma e profundidade
 
 - **Espaçamento:** 4, 8, 12, 16, 24, 32, 48, 64. Proximidade agrupa antes de borda ou caixa.
-- **Raio:** 6 em campos e botões, 12 em cartões, redondo em etiquetas e avatares, 0 em linhas de tabela.
-- **Profundidade:** sombra suave nos cartões; sombra mais forte só no que flutua (menu, diálogo, aviso).
+- **Raio:** 6 em campos e botões, 8 em folhas, redondo em etiquetas, 0 em linhas de tabela.
+- **Profundidade:** folha não tem sombra, só um fio em volta; sombra só no que flutua (menu, diálogo, aviso).
+- **Contas:** escritas como extrato, com o resultado sob traço duplo. Cada número aparece uma vez na tela.
 - **Alvo de toque:** mínimo de 44 × 44 px.
 
 ## 6. Layout
@@ -93,7 +95,9 @@ Campos usam 16 px no celular, para evitar zoom automático no iOS. Texto corrido
 | 768 a 1199 px | Lateral recolhida | Uma ou duas colunas |
 | A partir de 1200 px | Lateral aberta | Lista e detalhe quando ajudar a comparar |
 
-A barra de cima leva os destinos principais e a conta; a lateral leva as seções da obra aberta.
+A barra de cima leva os destinos principais e a conta; a lateral leva as seções da obra aberta, só com texto quando aberta e só com ícone quando recolhida.
+
+**Obra:** nome, depois um carimbo como o de uma planta (cliente, situação, início, entrega), a frase sobre o que pede atenção, o cronograma das etapas, as contas, as diárias e os lançamentos.
 
 No celular, tabela vira lista estruturada, não rolagem horizontal. O editor de orçamento é a exceção mais difícil: no celular edita um item por vez, e precisa ser validado antes de codificar.
 

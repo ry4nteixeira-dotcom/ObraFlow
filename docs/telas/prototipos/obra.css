@@ -1,4 +1,4 @@
-/* Visão geral da obra: barra de cima, lateral e cartões. */
+/* Visão geral da obra: barra de cima, lateral e folhas, como um cronograma de obra. */
 
 html {
   scroll-padding-top: calc(var(--topbar-height) + var(--space-4));
@@ -54,29 +54,25 @@ html {
   background: var(--color-surface);
 }
 
+/* nome com as marcas da trena embaixo: a mesma linguagem da Régua */
 .brand {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
+  display: grid;
+  align-content: center;
   min-height: var(--target-min);
   color: var(--color-text);
   font-size: var(--text-title-2-size);
-  font-weight: 700;
-  font-stretch: 108%;
+  line-height: 1.25rem;
+  font-weight: 750;
+  font-stretch: 120%;
   text-decoration: none;
 }
 
-.brand-mark {
-  width: var(--space-6);
-  height: var(--space-6);
-  fill: var(--color-action);
-}
-
-.brand-mark path {
+.brand-ticks {
+  width: 98px;
+  height: 7px;
   fill: none;
-  stroke: var(--color-on-action);
-  stroke-width: 2.4;
-  stroke-linecap: round;
+  stroke: var(--color-action);
+  stroke-width: 1.5;
 }
 
 .mainnav {
@@ -106,53 +102,20 @@ html {
   outline-offset: -4px;
 }
 
-.account {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  margin-left: auto;
-}
-
-.icon-button {
-  display: grid;
-  place-items: center;
-  width: var(--target-min);
-  height: var(--target-min);
-  border: var(--border-width) solid var(--color-divider);
-  border-radius: var(--radius-control);
-  color: var(--color-text);
-}
-
 .who {
   display: grid;
+  align-content: center;
+  min-height: var(--target-min);
+  margin-left: auto;
+  color: var(--color-text);
   font-size: var(--text-ui-size);
   line-height: var(--text-ui-line);
-  font-weight: 500;
   text-align: right;
+  text-decoration: none;
 }
 
 .who-company {
   color: var(--color-text-muted);
-  font-weight: 400;
-}
-
-.avatar {
-  display: inline-grid;
-  flex: none;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-pill);
-  background: var(--color-selected);
-  color: var(--color-action-pressed);
-  font-size: var(--text-caption-size);
-  font-weight: 700;
-}
-
-.avatar-small {
-  width: 28px;
-  height: 28px;
-  font-size: 0.6875rem;
 }
 
 /* lateral */
@@ -166,22 +129,6 @@ html {
   padding: var(--space-4) var(--space-3);
   border-right: var(--border-width) solid var(--color-divider);
   background: var(--color-surface);
-}
-
-.project-box {
-  display: grid;
-  gap: var(--space-1);
-  margin-bottom: var(--space-4);
-  padding: var(--space-3);
-  border: var(--border-width) solid var(--color-divider);
-  border-radius: var(--radius-control);
-  background: var(--color-background);
-  font-size: var(--text-ui-size);
-  line-height: var(--text-ui-line);
-}
-
-.project-box span {
-  color: var(--color-text-muted);
 }
 
 .sidenav {
@@ -202,14 +149,18 @@ html {
   text-decoration: none;
 }
 
+/* com o nome escrito, o ícone só repete; ele volta quando a lateral é recolhida */
+.sidenav .icon {
+  display: none;
+}
+
 .sidenav a[aria-current] {
   background: var(--color-selected);
   color: var(--color-action);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .sidenav a:hover,
-  .icon-button:hover {
+  .sidenav a:hover {
     background: var(--color-row-hover);
   }
 
@@ -220,7 +171,9 @@ html {
 
 /* conteúdo */
 main {
-  padding: var(--space-5);
+  width: 100%;
+  max-width: 72rem;
+  padding: var(--space-6) var(--space-5) var(--space-5);
   outline: none;
 }
 
@@ -232,12 +185,27 @@ main {
   gap: var(--space-4);
 }
 
-.page-sub {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2);
+h1 {
+  font-size: var(--text-title-1-size);
+  line-height: var(--text-title-1-line);
+  font-weight: 650;
+  font-stretch: 118%;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: var(--text-title-2-size);
+  line-height: var(--text-title-2-line);
+  font-weight: 650;
+  font-stretch: 108%;
+}
+
+h3 {
+  margin-top: var(--space-3);
   color: var(--color-text-muted);
+  font-size: var(--text-ui-size);
+  line-height: var(--text-ui-line);
+  font-weight: 500;
 }
 
 .actions {
@@ -245,36 +213,68 @@ main {
   gap: var(--space-3);
 }
 
+/* carimbo: os dados da obra, como no canto de uma planta */
+.titleblock {
+  display: flex;
+  flex-wrap: wrap;
+  margin: var(--space-4) 0 0;
+  border-block: var(--border-width) solid var(--color-border);
+}
+
+.titleblock div {
+  flex: 1 1 10rem;
+  padding: var(--space-2) var(--space-3) var(--space-2) 0;
+}
+
+.titleblock div + div {
+  padding-left: var(--space-3);
+  border-left: var(--border-width) solid var(--color-divider);
+}
+
+.titleblock dt {
+  color: var(--color-text-muted);
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-line);
+}
+
+.titleblock dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* nomes vêm do usuário: um nome sem espaços quebra em vez de alargar a página */
+h1,
+.titleblock dd,
+.schedule th[scope='row'],
+.crew th,
+.what {
+  overflow-wrap: anywhere;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
 .section-menu {
   display: none;
 }
 
-.alert {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-3);
+.warning {
+  max-width: var(--measure);
   margin-top: var(--space-4);
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-card);
-  background: var(--color-danger-soft);
-  font-size: var(--text-ui-size);
+  font-weight: 600;
 }
 
-.alert .icon {
-  color: var(--color-danger);
+/* o mesmo triângulo vermelho da seta na Régua */
+.warning::before {
+  content: '';
+  display: inline-block;
+  margin-right: var(--space-2);
+  border-inline: 6px solid transparent;
+  border-bottom: 10px solid var(--color-danger);
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: var(--space-4);
-  margin-top: var(--space-4);
-}
-
-.card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
+.sheet {
   min-width: 0;
   padding: var(--space-4) var(--space-5);
   border-radius: var(--radius-card);
@@ -282,301 +282,338 @@ main {
   box-shadow: var(--shadow-card);
 }
 
-.card-progress {
-  grid-column: span 3;
+.schedule {
+  container-type: inline-size;
+  margin-top: var(--space-4);
 }
 
-.card-team {
-  grid-column: span 5;
-}
-
-.card-finance {
-  grid-column: span 4;
-}
-
-.card-wide {
-  grid-column: 1 / -1;
-}
-
-.card-half {
-  grid-column: span 6;
-}
-
-.card-title {
-  font-size: var(--text-body-size);
-  line-height: var(--text-body-line);
-  font-weight: 700;
-  font-stretch: 104%;
-}
-
-.more {
-  display: inline-flex;
-  align-items: center;
-  align-self: center;
-  gap: var(--space-2);
-  min-height: var(--target-min);
-  margin-top: auto;
-  font-size: var(--text-ui-size);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-/* progresso */
-.donut {
-  position: relative;
-  align-self: center;
-  width: min(100%, 180px);
-}
-
-.donut svg {
-  display: block;
-  width: 100%;
-}
-
-.donut circle {
-  fill: none;
-  stroke-width: 14;
-}
-
-.donut-track {
-  stroke: var(--color-divider);
-}
-
-.donut-done {
-  stroke: var(--color-progress);
-}
-
-.donut-center {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-content: center;
-  text-align: center;
-  font-size: var(--text-ui-size);
-  line-height: var(--text-ui-line);
-  color: var(--color-text-muted);
-}
-
-.donut-center b {
-  color: var(--color-text);
-  font-size: var(--text-title-1-size);
-  line-height: var(--text-title-1-line);
+.sheet-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
 }
 
 .legend {
-  display: grid;
-  gap: var(--space-1);
-  font-size: var(--text-ui-size);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-5);
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-caption-size);
 }
 
-.legend li {
-  display: flex;
+.legend span {
+  display: inline-flex;
   align-items: center;
   gap: var(--space-2);
 }
 
-.key {
-  width: var(--space-3);
-  height: var(--space-3);
-  border-radius: var(--radius-pill);
-}
-
 .key-done {
+  width: var(--space-4);
+  height: var(--space-3);
   background: var(--color-progress);
 }
 
-.key-rest {
-  border: var(--border-width) solid var(--color-border);
-  background: var(--color-divider);
+.key-cost {
+  border-inline: 6px solid transparent;
+  border-bottom: 10px solid var(--color-cost);
 }
 
 /* tabelas */
-.table {
+table {
   width: 100%;
   border-collapse: collapse;
   font-size: var(--text-ui-size);
+  line-height: var(--text-ui-line);
 }
 
-.table th,
-.table td {
-  padding: var(--space-2) var(--space-2) var(--space-2) 0;
-  border-bottom: var(--border-width) solid var(--color-divider);
+th,
+td {
+  padding: var(--space-2) var(--space-3) var(--space-2) 0;
   text-align: left;
   font-weight: 400;
 }
 
-.table thead th {
-  color: var(--color-text-muted);
-  font-weight: 600;
-}
-
-.table tbody th {
-  font-weight: 500;
-}
-
-.table tbody tr:last-child > * {
-  border-bottom: 0;
-}
-
-.table .right {
-  padding-right: 0;
-  padding-left: var(--space-2);
-  text-align: right;
-  white-space: nowrap;
-}
-
-/* o alvo do link cresce sem mudar a linha (WCAG 2.5.8) */
-.table a {
-  display: inline-block;
-  padding: var(--space-1) 0;
-}
-
-.table .avatar {
-  margin-right: var(--space-2);
-  vertical-align: middle;
-}
-
-.chip {
-  display: inline-block;
-  padding: 2px var(--space-2);
-  border-radius: var(--radius-pill);
-  background: var(--color-neutral-soft);
+thead th {
+  border-bottom: var(--border-width) solid var(--color-border);
   color: var(--color-text-muted);
   font-size: var(--text-caption-size);
-  line-height: var(--text-caption-line);
-  font-weight: 600;
-  white-space: nowrap;
+  vertical-align: bottom;
 }
 
-.chip-info {
-  background: var(--color-selected);
-  color: var(--color-action-hover);
-}
-
-.chip-success {
-  background: var(--color-success-soft);
-  color: var(--color-success);
-}
-
-.chip-danger {
-  background: var(--color-danger-soft);
-  color: var(--color-danger);
-}
-
-/* financeiro */
-.group-title {
-  font-size: var(--text-ui-size);
-  color: var(--color-text-muted);
-}
-
-.bars {
-  display: grid;
-  gap: var(--space-2);
-}
-
-.bars li {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 2px var(--space-2);
-  font-size: var(--text-ui-size);
-}
-
-.bars b {
+tbody th {
   font-weight: 600;
 }
 
-.bar {
-  grid-column: 1 / -1;
-  width: 100%;
-  height: 8px;
-}
-
-.bar-track {
-  fill: var(--color-divider);
-}
-
-.bar-revenue {
-  fill: var(--color-revenue);
-}
-
-.bar-cost {
-  fill: var(--color-cost);
-}
-
-.totals {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3) var(--space-5);
-  margin: 0;
-  padding-top: var(--space-3);
+tbody tr + tr > * {
   border-top: var(--border-width) solid var(--color-divider);
 }
 
-.totals dt {
-  color: var(--color-text-muted);
-  font-size: var(--text-caption-size);
+th.right,
+td.right {
+  padding-right: 0;
+  padding-left: var(--space-3);
+  text-align: right;
 }
 
-.totals dd {
-  margin: 0;
-  font-size: var(--text-title-2-size);
-  line-height: var(--text-title-2-line);
+.schedule table {
+  margin-top: var(--space-4);
+  table-layout: fixed;
+}
+
+.schedule th:first-child {
+  width: 8.5rem;
+}
+
+.schedule .col-done {
+  width: 4.5rem;
+}
+
+.schedule .col-money {
+  width: 10.5rem;
+}
+
+.schedule .col-due {
+  width: 6.5rem;
+}
+
+.schedule tbody th,
+.schedule tbody td,
+.schedule tfoot th,
+.schedule tfoot td {
+  padding-block: var(--space-3);
+  vertical-align: top;
+}
+
+.schedule tfoot > tr > * {
+  border-top: 3px double var(--color-text);
   font-weight: 700;
 }
 
-/* régua */
-.card .ruler {
-  padding: var(--space-2) 0;
-}
-
-.ruler-pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-3) var(--space-6);
-  padding-top: var(--space-3);
-  border-top: var(--border-width) solid var(--color-divider);
-}
-
-/* prazo */
-.timeline {
-  font-size: var(--text-ui-size);
-}
-
-.timeline-today {
-  /* acompanha a marca de 32,18% */
-  margin-left: 32.18%;
-  padding-left: var(--space-2);
-}
-
-.timeline span {
+.col-money b {
   display: block;
+  font-weight: 600;
+}
+
+.of {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: var(--text-caption-size);
+  font-weight: 400;
+}
+
+/* a Régua dentro da tabela ocupa a linha, sem cabeçalho próprio */
+.schedule .ruler {
+  padding: 0;
+}
+
+.schedule .ruler-scale {
+  padding-top: 0;
+}
+
+.schedule .ruler-note {
+  margin-top: 0;
+  padding: 0 var(--space-2);
+  font-size: var(--text-caption-size);
+  font-weight: 400;
+}
+
+.schedule .ruler-alert .ruler-note {
+  font-weight: 600;
+}
+
+/* os números de 20 em 20 cabem mesmo na coluna estreita */
+.schedule .ruler-wide {
+  display: inline;
+}
+
+.schedule .ruler-narrow {
+  display: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* folha estreita: cada etapa vira um bloco, ainda na mesma escala (DESIGN_SYSTEM §6) */
+@container (max-width: 44rem) {
+  .schedule table,
+  .schedule thead,
+  .schedule tbody,
+  .schedule tfoot {
+    display: block;
+  }
+
+  .schedule thead tr {
+    display: block;
+  }
+
+  .schedule thead th {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .schedule thead th.col-ruler {
+    position: static;
+    display: block;
+    width: auto;
+    height: auto;
+    padding: 0;
+    clip-path: none;
+  }
+
+  .schedule tbody tr,
+  .schedule tfoot tr {
+    display: grid;
+    /* a coluna do meio absorve a sobra: a Régua tem a mesma largura em todas as linhas */
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: var(--space-1) var(--space-5);
+    padding: var(--space-3) 0;
+    border-bottom: var(--border-width) solid var(--color-divider);
+  }
+
+  .schedule tfoot tr {
+    border-top: 3px double var(--color-text);
+    border-bottom: 0;
+  }
+
+  .schedule tbody th,
+  .schedule tbody td,
+  .schedule tfoot th,
+  .schedule tfoot td {
+    width: auto;
+    padding: 0;
+    border: 0;
+    text-align: left;
+  }
+
+  .schedule .col-done,
+  .schedule .col-money,
+  .schedule .col-due {
+    width: auto;
+  }
+
+  .schedule th[scope='row'],
+  .schedule td.col-ruler {
+    grid-column: 1 / -1;
+  }
+
+  .schedule td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--color-text-muted);
+    font-size: var(--text-caption-size);
+    font-weight: 400;
+  }
+
+  .schedule td.col-due {
+    text-align: right;
+  }
+
+  .schedule td.col-due:empty {
+    display: none;
+  }
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: start;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.column {
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* contas escritas como extrato: parcelas em cima, resultado sob traço duplo */
+.ledger {
+  margin: var(--space-1) 0 0;
+}
+
+.ledger div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-1) 0;
+}
+
+.ledger dd {
+  margin: 0;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ledger .ledger-total {
+  border-top: 3px double var(--color-text);
+  font-weight: 700;
+}
+
+.crew {
+  margin-top: var(--space-3);
+}
+
+.crew .right {
+  white-space: nowrap;
+}
+
+#diarias > p {
+  margin-top: var(--space-1);
+  font-size: var(--text-ui-size);
+  color: var(--color-text-muted);
+}
+
+.entries li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: var(--border-width) solid var(--color-divider);
+  font-size: var(--text-ui-size);
+  line-height: var(--text-ui-line);
+}
+
+.entries li:last-child {
+  border-bottom: 0;
+}
+
+.when {
+  grid-column: 1 / -1;
   color: var(--color-text-muted);
   font-size: var(--text-caption-size);
 }
 
-.timeline-bar {
-  display: block;
-  width: 100%;
-  height: 28px;
-  overflow: visible;
+.what {
+  font-weight: 500;
 }
 
-.bar-time {
-  fill: var(--color-border);
-}
-
-.timeline-mark {
-  stroke: var(--color-text);
-  stroke-width: 2;
-}
-
-.timeline-ends {
-  display: flex;
-  justify-content: space-between;
-}
-
-.timeline-ends p:last-child {
+.value {
   text-align: right;
+  white-space: nowrap;
+}
+
+.state {
+  grid-column: 2;
+  color: var(--color-text-muted);
+  font-size: var(--text-caption-size);
+  text-align: right;
+}
+
+.state-settled {
+  color: var(--color-success);
+  font-weight: 600;
 }
 
 .foot {
@@ -593,12 +630,12 @@ main {
     grid-template-columns: var(--sidebar-collapsed) minmax(0, 1fr);
   }
 
-  .project-box {
-    display: none;
-  }
-
   .sidenav a {
     justify-content: center;
+  }
+
+  .sidenav .icon {
+    display: block;
   }
 
   .sidenav span {
@@ -609,22 +646,11 @@ main {
     clip-path: inset(50%);
     white-space: nowrap;
   }
+}
 
-  .card-progress {
-    grid-column: span 5;
-  }
-
-  .card-team {
-    grid-column: span 7;
-  }
-
-  .card-finance,
-  .card-half {
-    grid-column: 1 / -1;
-  }
-
-  .who {
-    display: none;
+@media (max-width: 61.99rem) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -643,7 +669,8 @@ main {
   }
 
   .mainnav,
-  .sidebar {
+  .sidebar,
+  .who-person {
     display: none;
   }
 
@@ -668,6 +695,19 @@ main {
 
   .actions .button {
     flex: 1;
+  }
+
+  .titleblock div {
+    flex-basis: 50%;
+  }
+
+  .titleblock div:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .titleblock div:nth-child(n + 3) {
+    border-top: var(--border-width) solid var(--color-divider);
   }
 
   .section-menu {
@@ -697,61 +737,8 @@ main {
     background: var(--color-selected);
   }
 
-  .card-progress,
-  .card-team {
-    grid-column: 1 / -1;
-  }
-
-  .card {
+  .sheet {
     padding: var(--space-4);
-  }
-
-  .ruler-pair {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  /* tabela vira lista (DESIGN_SYSTEM §6) */
-  .table-stack thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-
-  .table-stack,
-  .table-stack tbody {
-    display: block;
-  }
-
-  .table-stack tr {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    gap: 0 var(--space-3);
-    padding: var(--space-2) 0;
-    border-bottom: var(--border-width) solid var(--color-divider);
-  }
-
-  .table-stack tr:last-child {
-    border-bottom: 0;
-  }
-
-  .table-stack th,
-  .table-stack tbody td {
-    padding: 2px 0;
-    border: 0;
-    text-align: left;
-  }
-
-  .table-stack td:nth-child(2),
-  .table-stack td:nth-child(4) {
-    text-align: right;
-  }
-
-  .table-stack td[data-label]::before {
-    content: attr(data-label) ' ';
-    color: var(--color-text-muted);
   }
 
   .bottombar {
@@ -789,9 +776,3 @@ main {
   }
 }
 
-@media (max-width: 22rem) {
-  .who,
-  .account .icon-button {
-    display: none;
-  }
-}
