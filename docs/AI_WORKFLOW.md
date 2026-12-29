@@ -89,7 +89,7 @@ Não informado
 
 ## 4. Auditoria das skills pedidas
 
-Verificado neste ambiente em 29/12/2026. A tabela é a auditoria feita **antes** da instalação. Depois, a seu pedido, foram instaladas em `.claude/skills/` a `emil-design-eng`, a `interface-review`, a `better-interface` e as sete `better-*` de que ela depende; origem e commit em [.claude/skills/ORIGEM.md](../.claude/skills/ORIGEM.md). Ainda em 29/12/2026 você pediu as demais: entraram as de web do Emil Kowalski, a `web-design-engineer`, a `landing-page-design`, a `figma-designer` e a `build-awwwards-quality-sites`, lidas e sem script. A recomendação da tabela continua valendo como limite de uso. O Unslop não foi instalado.
+Verificado neste ambiente em 29/12/2026. A tabela é a auditoria feita **antes** da instalação. Depois, a seu pedido, foram instaladas em `.claude/skills/` a `emil-design-eng`, a `interface-review`, a `better-interface` e as sete `better-*` de que ela depende; origem e commit em [.claude/skills/ORIGEM.md](../.claude/skills/ORIGEM.md). Ainda em 29/12/2026 você pediu as demais: entraram as de web do Emil Kowalski, a `web-design-engineer`, a `landing-page-design`, a `figma-designer` e a `build-awwwards-quality-sites`, lidas e sem script. A recomendação da tabela continua valendo como limite de uso. Por fim, o UI UX Pro Max e o Unslop (o de interface, `heydamir/unslop`).
 
 | Pedida | Situação encontrada | Leitura | Recomendação |
 |---|---|---|---|
@@ -148,6 +148,8 @@ Instaladas no repositório em 29/12/2026:
 | `web-design-engineer` | Direção e crítica de artefato web | No lugar da `frontend-design` | Junto com ela | B, D | `ux-copy` |
 | `landing-page-design` | Estrutura e conversão | Só a página de apresentação | Telas do app (ela se declara aplicável a tudo) | B, D | `ux-copy` |
 | `figma-designer` | Desenhar dentro do Figma | Com o conector do Figma autorizado | Protótipo em HTML | B | `design-system` |
+| `ui-ux-pro-max` | Consulta a regras, paletas e letras | Conferir um ponto específico | Gerar outro design system por cima do nosso | B, E | `design-system` |
+| `unslop` | Achar sinais de cara de IA | Tela pronta, antes de aprovar | Direção já aprovada | B, E | `frontend-design` |
 | `build-awwwards-quality-sites` | Site de vitrine com movimento | Só a pedido | App e landing com a regra de só CSS | — | — |
 
 **Limite:** no máximo uma skill de direção e uma de acabamento por tarefa. Três opiniões sobre a mesma tela produzem média, não identidade.

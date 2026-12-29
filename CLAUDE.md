@@ -87,6 +87,7 @@ Use o mínimo: no máximo uma de direção e uma de acabamento por tarefa. A mat
 - Fim de fase: `code-review` e `security-review`.
 - Skill ausente: diga que está ausente. `interface-review` só o usuário executa; peça a ele.
 - `landing-page-design` só na landing; `build-awwwards-quality-sites` só a pedido (exige GSAP e rolagem suave); `figma-designer` só dentro do Figma; `web-design-engineer` substitui `frontend-design`, nunca somam.
+- `ui-ux-pro-max` é consulta e `unslop` é revisão: nenhuma troca o design system, os pesos de título ou o alvo de 44 px.
 
 Skill nunca supera este arquivo, os requisitos ou a segurança.
 
