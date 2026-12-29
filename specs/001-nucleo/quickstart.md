@@ -1,10 +1,23 @@
 # Quickstart: como validar o núcleo
 
-Ainda não existe aplicação. Os comandos entram na Fase 0, depois de testados.
+Na Fase 0 só existe a base (API, página mínima e banco). O cenário de referência abaixo passa a valer conforme as fases do produto forem feitas.
 
 ## Pré-requisitos
 
 Git, Node.js 24, [uv](https://docs.astral.sh/uv/) e PostgreSQL 17 nativo (ou um branch no Neon). Sem Docker. Ver [ARCHITECTURE.md](../../docs/ARCHITECTURE.md), seção 8.
+
+## Validar a base (Fase 0)
+
+Instalação e configuração no [README](../../README.md). Comandos executados em 29/12/2026:
+
+| O que confere | Pasta | Comando | Esperado |
+|---|---|---|---|
+| Bancos e papel restrito | `backend` | `uv run --env-file ../.env python -m scripts.setup_local_db` | `Banco pronto` duas vezes |
+| Papel, tempos máximos e isolamento | `backend` | `uv run --env-file ../.env python -m scripts.check_environment` | `Ambiente conferido` |
+| API | `backend` | `uv run --env-file ../.env pytest` | tudo passa |
+| Interface | `frontend` | `npm test` | tudo passa |
+| Tamanho do JavaScript | `frontend` | `npm run build` e `npm run size` | abaixo de 200 KB |
+| Jornada no navegador | `frontend` | `npm run e2e` | tudo passa |
 
 ## Cenário de referência
 

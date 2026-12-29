@@ -58,7 +58,25 @@ Prefira a solução mais simples. Não crie abstração para um único uso.
 
 ## Comandos
 
-Preencher na Fase 0 com comandos testados: rodar API, rodar interface, testes, lint, tipos, migração e geração do cliente.
+Testados em Linux em 29/12/2026. Antes, copie `.env.example` para `.env` e troque as senhas; passo a passo no `README.md`.
+
+| Ação | Pasta | Comando |
+|---|---|---|
+| Instalar | `backend` · `frontend` | `uv sync` · `npm ci` |
+| Criar os bancos locais | `backend` | `uv run --env-file ../.env python -m scripts.setup_local_db` |
+| Migrar | `backend` | `uv run --env-file ../.env alembic upgrade head` |
+| Rodar a API (porta 8000) | `backend` | `uv run --env-file ../.env uvicorn app.main:create_app --factory` |
+| Rodar a interface (porta 5173) | `frontend` | `npm run dev` |
+| Testes | `backend` | `uv run --env-file ../.env pytest` |
+| Testes | `frontend` | `npm test` |
+| Lint e tipos | `backend` | `uv run ruff check .` · `uv run ruff format --check .` · `uv run mypy` |
+| Lint e tipos | `frontend` | `npm run lint` · `npm run format:check` · `npm run typecheck` |
+| Build e tamanho | `frontend` | `npm run build` · `npm run size` |
+| Ponta a ponta (depois do build) | `frontend` | `npm run e2e` |
+| Gerar o cliente da API | `backend` | `uv run python -m scripts.export_openapi` |
+| Auditar dependências | `backend` | `uv run python -m scripts.audit` |
+
+Na sessão na nuvem só há Chromium: `CHROMIUM_PATH=/opt/pw-browsers/chromium npm run e2e -- --project=chromium --trace off`.
 
 ## Skills
 

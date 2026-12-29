@@ -63,13 +63,34 @@ O [plano](specs/001-nucleo/plan.md#critérios-de-qualidade) define critérios pa
 
 ## Como rodar
 
-Testado em Linux, e no CI. As instruções para um computador do zero são conferidas na T048 a T050.
+Os passos abaixo foram repetidos em 29/12/2026 num clone limpo em Linux, com um PostgreSQL 16 recém-criado. No CI rodam com PostgreSQL 17. **Windows e macOS não foram testados.**
 
-É preciso ter [uv](https://docs.astral.sh/uv/), Node.js 24 (mínimo 22.22) e PostgreSQL 17. Copie `.env.example` para `.env` e troque as duas senhas: a de `postgres` é a do seu PostgreSQL, e a de `obraflux_app` você escolhe, sem caracteres especiais.
+### 1. Programas necessários
 
-São dois terminais: um para a API e outro para a interface.
+Instale [Git](https://git-scm.com/downloads), [uv](https://docs.astral.sh/uv/getting-started/installation/) (ele baixa o Python certo), [Node.js 24](https://nodejs.org/) (mínimo 22.22) e [PostgreSQL 17](https://www.postgresql.org/download/). Sem Docker e sem conta paga. Opções por sistema em [ARCHITECTURE.md](docs/ARCHITECTURE.md), seção 8.
 
-### API
+### 2. Baixar e configurar
+
+Enquanto não houver pull request, o código está no ramo `feat/fase-0-fundacao`:
+
+```bash
+git clone --branch feat/fase-0-fundacao https://github.com/ry4nteixeira-dotcom/ObraFlow.git
+```
+
+```bash
+cd ObraFlow
+```
+
+```bash
+cp .env.example .env
+```
+
+Abra o `.env` e troque as duas senhas:
+
+- a de `postgres` é a que você definiu ao instalar o PostgreSQL. Se ela tiver símbolos, escreva-os em código de URL: `@` vira `%40`, `#` vira `%23`, `:` vira `%3A` e `/` vira `%2F`;
+- a de `obraflux_app` você escolhe agora. Use só letras e números.
+
+### 3. API
 
 Na pasta `backend`, instale as dependências:
 
@@ -77,38 +98,52 @@ Na pasta `backend`, instale as dependências:
 uv sync
 ```
 
-Crie os bancos de desenvolvimento e de teste:
+Crie os bancos de desenvolvimento e de teste (pode repetir sem perder dados):
 
 ```bash
 uv run --env-file ../.env python -m scripts.setup_local_db
 ```
 
-Suba a API (responde em <http://localhost:8000/api/v1/health>):
+Suba a API e deixe este terminal aberto:
 
 ```bash
 uv run --env-file ../.env uvicorn app.main:create_app --factory
 ```
 
-### Interface
+Ela responde em <http://localhost:8000/api/v1/health>.
 
-Na pasta `frontend`, instale as dependências:
+### 4. Interface
+
+Em outro terminal, na pasta `frontend`:
 
 ```bash
 npm ci
 ```
 
-Suba a interface em <http://localhost:5173>:
-
 ```bash
 npm run dev
 ```
 
-### Testes
+Abra <http://localhost:5173>. A página deve mostrar que o servidor respondeu.
 
-Na pasta `backend` (o teste da auditoria precisa de internet e das dependências da interface instaladas):
+### Testes e conferências
+
+Na pasta `backend` (o teste da auditoria precisa de internet e da interface já instalada):
 
 ```bash
 uv run --env-file ../.env pytest
+```
+
+```bash
+uv run ruff check .
+```
+
+```bash
+uv run ruff format --check .
+```
+
+```bash
+uv run mypy
 ```
 
 Na pasta `frontend`:
@@ -117,24 +152,44 @@ Na pasta `frontend`:
 npm test
 ```
 
-Para o teste de ponta a ponta, compile antes:
+```bash
+npm run lint
+```
 
 ```bash
-npm run build
+npm run format:check
 ```
+
+```bash
+npm run typecheck
+```
+
+O teste de ponta a ponta usa a interface compilada. Na primeira vez, instale os navegadores (este comando foi executado só no CI):
 
 ```bash
 npx playwright install --with-deps chromium firefox webkit
 ```
 
 ```bash
+npm run build
+```
+
+```bash
 npm run e2e
 ```
 
-Depois de mudar uma rota, gere de novo os tipos da interface, na pasta `backend`:
+### Depois de mudar o código
+
+Mudou uma rota: gere de novo os tipos da interface, na pasta `backend`:
 
 ```bash
 uv run python -m scripts.export_openapi
+```
+
+Chegou uma migração nova: aplique, na pasta `backend`:
+
+```bash
+uv run --env-file ../.env alembic upgrade head
 ```
 
 ## Documentação

@@ -94,7 +94,7 @@ A implementação pode começar na sessão na nuvem, sem esperar o seu computado
 
 ## Phase 6: Seu computador, medição e fechamento
 
-- [ ] T048 Escrever em `README.md` como instalar e rodar, e preencher os comandos em `CLAUDE.md` e `specs/001-nucleo/quickstart.md`, só com comandos executados (RNF-09)
+- [X] T048 Escrever em `README.md` como instalar e rodar, e preencher os comandos em `CLAUDE.md` e `specs/001-nucleo/quickstart.md`, só com comandos executados (RNF-09)
 - [ ] T049 (você) Informar o sistema operacional e a memória do computador e instalar Git, Node.js 24, uv e PostgreSQL 17 conforme `docs/ARCHITECTURE.md`, seção 8 (ou usar um branch no Neon); registrar em `specs/001-nucleo/research.md`
 - [ ] T050 (você) Subir o projeto seguindo apenas o `README.md`, sem Docker e sem custo, e anotar o que faltou em `specs/001-nucleo/research.md` (RNF-09, RNF-10)
 - [ ] T051 (você) Ligar `DIAG_ENABLED` no Render, rodar `measure_latency.py` do seu computador, chamar `/api/v1/diag` com um `X-Forwarded-For` forjado e **desligar em seguida**; registrar em `specs/001-nucleo/research.md` o tempo no servidor, o tempo visto do Brasil, os tempos da subida e qual valor é o IP real (RNF-02, RNF-13, SEC-23). O volume de teste só existe nas Fases 8 e 9; se o tempo já não couber, a decisão sobre o plano pago é sua
