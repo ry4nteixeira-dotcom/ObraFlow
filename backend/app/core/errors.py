@@ -27,6 +27,10 @@ DETAILS = {
 }
 HTTP_CODES = {404: "not_found", 405: "method_not_allowed"}
 
+# a resposta de erro não pode ser muito maior que o pedido
+MAX_ERRORS = 20
+MAX_FIELD = 100
+
 # SQLSTATE do PostgreSQL
 BUSY = {"55P03", "40001", "40P01"}  # trava ocupada, serialização e deadlock
 UNAVAILABLE = {"57014", "25P03"}  # tempo máximo da consulta e da transação parada
@@ -61,7 +65,7 @@ def _field(location: tuple[Any, ...], kind: str) -> str:
     parts = location[1:]
     if kind == "json_invalid" or not parts:
         return str(location[0])
-    return ".".join(str(part) for part in parts)
+    return ".".join(str(part) for part in parts)[:MAX_FIELD]
 
 
 async def _validation(request: Request, error: Exception) -> JSONResponse:
@@ -69,13 +73,16 @@ async def _validation(request: Request, error: Exception) -> JSONResponse:
     # só campo e motivo: nada do que foi enviado volta na resposta
     errors = [
         {"field": _field(tuple(item["loc"]), item["type"]), "code": item["type"]}
-        for item in error.errors()
+        for item in error.errors()[:MAX_ERRORS]
     ]
     return problem(request.scope, 422, "validation_error", errors)
 
 
 async def _http(request: Request, error: Exception) -> JSONResponse:
     assert isinstance(error, HTTPException)
+    if error.status_code == 400:  # o FastAPI não conseguiu ler o corpo
+        errors = [{"field": "body", "code": "body_invalid"}]
+        return problem(request.scope, 422, "validation_error", errors)
     code = HTTP_CODES.get(error.status_code, "request_error")
     headers = dict(error.headers) if error.headers else None
     return problem(request.scope, error.status_code, code, headers=headers)

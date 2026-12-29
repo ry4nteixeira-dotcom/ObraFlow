@@ -240,3 +240,31 @@ def test_log_has_the_route_template_not_the_path(
 
 def test_uvicorn_access_log_is_off(app: FastAPI) -> None:
     assert logging.getLogger("uvicorn.access").disabled
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        json.dumps({"name": "ok", "tags": [1] * 10_000}).encode(),
+        json.dumps({"name": "ok", "k" * 500_000: 1}).encode(),
+    ],
+    ids=["many-errors", "huge-field-name"],
+)
+def test_error_answer_stays_small(client: TestClient, body: bytes) -> None:
+    response = client.post(
+        "/api/v1/__test__/items", content=body, headers={"content-type": "application/json"}
+    )
+
+    assert response.status_code == 422
+    assert 1 <= len(response.json()["errors"]) <= 20
+    assert len(response.content) < 5_000
+
+
+@pytest.mark.parametrize("body", [b"[" * 100_000, b'{"name":"\xff"}'], ids=["too-deep", "not-utf8"])
+def test_unreadable_body_is_422(client: TestClient, body: bytes) -> None:
+    response = client.post(
+        "/api/v1/__test__/items", content=body, headers={"content-type": "application/json"}
+    )
+
+    assert response.status_code == 422
+    assert response.json()["errors"] == [{"field": "body", "code": "body_invalid"}]
