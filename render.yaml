@@ -1,0 +1,31 @@
+# Serviço no Render (docs/ARCHITECTURE.md, seção 9). Quem publica é o CI, nunca o Render.
+services:
+  - type: web
+    name: obraflux
+    runtime: python
+    plan: free
+    region: virginia
+    branch: main
+    autoDeployTrigger: 'off'
+    # npm e Node já vêm no ambiente Python do Render; o uv é instalado na versão do CI
+    buildCommand: >-
+      pip install uv==0.11.32 &&
+      uv sync --project backend --locked --no-dev &&
+      npm ci --include=dev --prefix frontend &&
+      npm run build --prefix frontend
+    startCommand: >-
+      cd backend && uv run --no-sync uvicorn app.main:create_app --factory
+      --host 0.0.0.0 --port $PORT --no-server-header
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.18
+      - key: NODE_VERSION
+        value: '24'
+      - key: APP_ENV
+        value: production
+      # preenchidos no painel do Render; nunca no repositório
+      - key: APP_ORIGIN
+        sync: false
+      - key: DATABASE_URL
+        sync: false
