@@ -84,8 +84,11 @@ create table organizations (
   phone       text,
   email       text,
   timezone    text not null default 'America/Sao_Paulo',
+  cash_opening_balance  numeric(14,2),                -- RN-37
+  cash_opening_date     date,
   created_at  timestamptz not null default now(),
-  updated_at  timestamptz not null default now()
+  updated_at  timestamptz not null default now(),
+  check ((cash_opening_balance is null) = (cash_opening_date is null))
 );
 
 create table users (
@@ -201,6 +204,7 @@ create table projects (
   created_at            timestamptz not null default now(),
   updated_at            timestamptz not null default now(),
   unique (organization_id, id),
+  unique (organization_id, id, client_id),          -- alvo do FK que amarra o cliente do aditivo
   unique (organization_id, number),
   foreign key (organization_id, client_id) references clients (organization_id, id),
   check (due_on is null or starts_on is null or due_on >= starts_on),
@@ -248,6 +252,7 @@ create table budgets (
   decided_by_name    text,                       -- quem aceitou ou recusou
   decided_via        text check (decided_via in ('public_link','internal')),
   decision_note      text,
+  installment_group  uuid,                       -- parcelas já geradas (RN-40)
   lock_version       integer not null default 1,
   created_by         uuid not null references users(id),
   created_at         timestamptz not null default now(),
@@ -255,7 +260,8 @@ create table budgets (
   unique (organization_id, id),
   unique (organization_id, number, revision),
   foreign key (organization_id, client_id) references clients (organization_id, id),
-  foreign key (organization_id, project_id) references projects (organization_id, id),
+  foreign key (organization_id, project_id, client_id)
+    references projects (organization_id, id, client_id),   -- aditivo não troca de cliente
   check (not is_addendum or project_id is not null),
   check (status = 'draft' or sent_at is not null),
   check (status not in ('approved','rejected')
@@ -451,13 +457,15 @@ create table change_requests (                   -- alterações pedidas pelo cl
   created_by       uuid not null references users(id),
   created_at       timestamptz not null default now(),
   unique (organization_id, id),
+  unique (organization_id, project_id, id),
   foreign key (organization_id, project_id) references projects (organization_id, id)
 );
 
 -- O aditivo aponta para o pedido; assim `projects` não precisa conhecer `budgets`.
 alter table budgets add column change_request_id uuid,
-  add foreign key (organization_id, change_request_id)
-    references change_requests (organization_id, id);
+  add foreign key (organization_id, project_id, change_request_id)
+    references change_requests (organization_id, project_id, id),   -- pedido da mesma obra
+  add check (change_request_id is null or is_addendum);
 
 create table project_workers (                   -- atribuição; não dá acesso ao sistema
   organization_id  uuid not null references organizations(id),
@@ -472,12 +480,55 @@ create table project_workers (                   -- atribuição; não dá acess
   check (ends_on is null or starts_on is null or ends_on >= starts_on)
 );
 
--- Atividade do dia e produtividade ficam na própria diária.
-alter table work_logs
-  add column activity text,
-  add column quantity numeric(14,4) check (quantity > 0),
-  add column unit text,
-  add check ((quantity is null) = (unit is null));
+-- Profissional que também usa o sistema (opcional). A tela de atribuição usa isto
+-- para oferecer o acesso de campo junto.
+alter table workers add column membership_id uuid,
+  add unique (organization_id, membership_id),
+  add foreign key (organization_id, membership_id) references memberships (organization_id, id);
+
+create table service_types (                     -- o que se mede: "assentamento de piso, m2"
+  id               uuid primary key default gen_random_uuid(),
+  organization_id  uuid not null references organizations(id),
+  name             text not null check (length(trim(name)) between 2 and 120),
+  unit             text not null,
+  archived_at      timestamptz,
+  unique (organization_id, id)
+);
+create unique index service_types_name_uq on service_types (organization_id, lower(name), unit);
+
+alter table work_logs add unique (organization_id, project_id, work_date, id);
+
+create table activities (                        -- várias por dia e obra (RN-39)
+  id               uuid primary key default gen_random_uuid(),
+  organization_id  uuid not null references organizations(id),
+  project_id       uuid not null,
+  work_date        date not null,
+  stage_id         uuid,
+  service_type_id  uuid,
+  description      text not null check (length(trim(description)) between 2 and 500),
+  quantity         numeric(14,4) check (quantity > 0),
+  created_by       uuid not null references users(id),
+  created_at       timestamptz not null default now(),
+  unique (organization_id, project_id, work_date, id),
+  foreign key (organization_id, project_id) references projects (organization_id, id),
+  foreign key (organization_id, project_id, stage_id)
+    references project_stages (organization_id, project_id, id),
+  foreign key (organization_id, service_type_id) references service_types (organization_id, id),
+  check (quantity is null or service_type_id is not null)   -- a unidade vem do serviço
+);
+
+create table activity_workers (                  -- quem participou; mesma obra e data
+  organization_id  uuid not null references organizations(id),
+  project_id       uuid not null,
+  work_date        date not null,
+  activity_id      uuid not null,
+  work_log_id      uuid not null,
+  primary key (activity_id, work_log_id),
+  foreign key (organization_id, project_id, work_date, activity_id)
+    references activities (organization_id, project_id, work_date, id) on delete cascade,
+  foreign key (organization_id, project_id, work_date, work_log_id)
+    references work_logs (organization_id, project_id, work_date, id) on delete cascade
+);
 
 alter table projects add column portal_nonce bytea, add column portal_token_hash bytea unique;
 
@@ -491,6 +542,8 @@ create table portal_codes (
   used_at          timestamptz,
   foreign key (organization_id, project_id) references projects (organization_id, id)
 );
+-- Um código ativo por obra. Pedir outro apaga o anterior.
+create unique index portal_codes_active_uq on portal_codes (project_id) where used_at is null;
 
 create table portal_sessions (
   token_hash       bytea primary key,
@@ -513,7 +566,8 @@ begin
     'invitations','org_counters','clients','projects','project_members','budgets',
     'budget_stages','budget_items','project_stages','finance_entries','workers',
     'work_logs','audit_log','project_photos','change_requests',
-    'project_workers','portal_codes','portal_sessions'
+    'project_workers','portal_codes','portal_sessions',
+    'service_types','activities','activity_workers'
   ] loop
     execute format('alter table %I enable row level security', t);
     execute format('create policy tenant_isolation on %I
@@ -570,7 +624,8 @@ grant execute on function resolve_portal_token(bytea) to obraflux_app;
 grant select, insert, update on all tables in schema public to obraflux_app;
 grant delete on sessions, user_tokens, auth_throttle, project_members, budgets,
   budget_stages, budget_items, project_stages, work_logs, project_photos,
-  project_workers, portal_codes, portal_sessions to obraflux_app;
+  project_workers, portal_codes, portal_sessions, activities, activity_workers
+  to obraflux_app;
 revoke update on audit_log from obraflux_app;
 ```
 
@@ -585,7 +640,10 @@ RLS isola **empresas**. Papéis dentro da mesma empresa (por exemplo, `field` n�
 | Isolamento entre empresas; referência cruzada impossível | Banco |
 | Uma revisão aberta e uma aprovada por número de orçamento | Banco |
 | Etapa pertence à mesma obra do lançamento | Banco |
-| Diária única por profissional, obra e dia | Banco |
+| Diária única por profissional, obra e dia; várias atividades nela | Banco |
+| Aditivo com o mesmo cliente e pedido da mesma obra | Banco |
+| Participante da atividade tem diária na mesma obra e data | Banco |
+| Um código de portal ativo por obra | Banco |
 | Auditoria sem alteração nem exclusão | Banco (permissões) |
 | Orçamento enviado é imutável; transições de situação | Aplicação, com teste por transição |
 | Totais do orçamento | Aplicação calcula; o valor enviado pelo navegador é ignorado |

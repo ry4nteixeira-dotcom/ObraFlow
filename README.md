@@ -6,52 +6,56 @@ Sistema para empresas de obra e reforma: orçamento, obra, finanças, equipe e p
 
 ## Andamento
 
-**Atualizado em 29/12/2026: planejamento em revisão. Ainda não há código do produto.**
+**Atualizado em 29/12/2026: planejamento revisado, aguardando aprovação. Ainda não há código do produto.**
 
 | Etapa | Situação |
 |---|---|
-| Documentos de planejamento | Escritos, aguardando aprovação |
+| Documentos de planejamento | Revisados após análise |
 | Spec Kit 1.5.1 | Instalado |
+| Constituição do projeto | Proposta |
+| Plano da versão 1 (`specs/001-nucleo`) | Escrito, aguardando aprovação |
+| Tarefas (`tasks.md`) | Não geradas |
+
+### Versão 1 — núcleo
+
+| Fase | Situação |
+|---|---|
 | 0. Fundação | Não iniciada |
 | 1. Direção visual | Não iniciada |
 | 2. Identidade e empresas | Não iniciada |
 | 3. Clientes e orçamentos | Não iniciada |
 | 4. Proposta e aceite | Não iniciada |
-| 5. Obras, fotos e alterações | Não iniciada |
+| 5. Obras e alterações | Não iniciada |
 | 6. Financeiro e fluxo de caixa | Não iniciada |
-| 7. Equipe e produtividade | Não iniciada |
-| 8. Resultado e relatórios | Não iniciada |
-| 9. Portal do cliente | Não iniciada |
-| 10. Landing e piloto | Não iniciada |
+| 7. Equipe e diárias | Não iniciada |
+| 8. Resultado e painel | Não iniciada |
+| 9. Portão do piloto | Não iniciada |
+
+### Versão 2
+
+| Fase | Situação |
+|---|---|
+| 10. Fotos | Não iniciada |
+| 11. Atividades e produtividade | Não iniciada |
+| 12. Relatórios | Não iniciada |
+| 13. Portal do cliente | Não iniciada |
+| 14. Landing | Não iniciada |
 
 ## Funcionalidades planejadas
 
-### Orçamentos
-- [ ] Orçamento com serviços, materiais e mão de obra
-- [ ] Cálculo automático de custos e margem de lucro
-- [ ] PDF, envio da proposta, aprovação e rejeição
+A divisão em versões é uma proposta.
 
-### Obras
-- [ ] Projetos, etapas, prazos e percentual de conclusão
-- [ ] Despesas e fotos de progresso
-- [ ] Alterações solicitadas pelo cliente
-
-### Financeiro
-- [ ] Contas a pagar e receber, com parcelas
-- [ ] Fluxo de caixa e custo estimado × real
-- [ ] Lucro por obra e relatórios
-
-### Equipe
-- [ ] Cadastro e atribuição de trabalhadores
-- [ ] Atividades, produtividade e histórico de serviços
-
-### Portal do cliente
-- [ ] Consulta de orçamento e aprovação de propostas
-- [ ] Andamento, fotos e pagamentos
+| Área | Versão 1 | Versão 2 |
+|---|---|---|
+| Orçamentos | Serviços, materiais e mão de obra, custo e margem automáticos, PDF, envio, aprovação e rejeição | |
+| Obras | Etapas, prazos, conclusão, despesas, alterações do cliente | Fotos de progresso |
+| Financeiro | Contas a pagar e receber, parcelas, fluxo de caixa, custo estimado × real, lucro por obra | Relatórios |
+| Equipe | Cadastro, atribuição, diárias | Atividades, produtividade, histórico |
+| Portal do cliente | | Orçamento, aprovação, andamento, fotos, pagamentos |
 
 ## Tecnologia prevista
 
-React e TypeScript, Python e FastAPI, PostgreSQL. Sem Docker.
+React e TypeScript, Python e FastAPI, PostgreSQL. Sem Docker. Detalhes em [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Como rodar
 
@@ -59,4 +63,4 @@ Ainda não há aplicação para rodar. As instruções entram na Fase 0.
 
 ## Documentação
 
-Comece por [docs/README.md](docs/README.md). Fases e critérios em [docs/ROADMAP.md](docs/ROADMAP.md).
+Comece por [docs/README.md](docs/README.md). Fases em [docs/ROADMAP.md](docs/ROADMAP.md); plano atual em [specs/001-nucleo](specs/001-nucleo/plan.md).

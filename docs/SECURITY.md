@@ -29,18 +29,18 @@
 | SEC-11 | Logs sem corpo, e-mail, documento, cookie ou token. **O caminho do link público contém o token e é mascarado** |
 | SEC-12 | Segredos só no provedor e no GitHub Secrets, distintos por ambiente. Varredura de segredos no CI |
 | SEC-13 | CSP sem script inline, HSTS, `frame-ancestors 'none'`, `nosniff`. React sem HTML bruto |
-| SEC-14 | Backup diário por `pg_dump`, cifrado antes de sair do executor, guardado em R2 por 30 dias. Restauração ensaiada antes do piloto e a cada trimestre |
+| SEC-14 | Backup diário por `pg_dump`, cifrado antes de sair do executor, guardado em R2 por 30 dias. A partir das fotos, cópia semanal delas em um segundo bucket, sem propagar exclusões. Restauração ensaiada antes do piloto e a cada trimestre |
 | SEC-15 | Dependências com lockfile e auditoria no CI. Skills de terceiros são lidas antes de instalar |
 | SEC-16 | CSV: célula iniciada por `=`, `+`, `-` ou `@` é neutralizada, evitando execução de fórmula na planilha |
 | SEC-17 | Ações sensíveis entram na auditoria na mesma transação: papéis, decisão de orçamento, baixa, estorno, cancelamento, fechamento e exportação |
-| SEC-18 | Portal: link com token (como SEC-10) **e** código de 6 dígitos enviado ao e-mail do cliente, válido por 10 minutos e com 5 tentativas. Sessão de 7 dias, restrita a uma obra e revogável |
-| SEC-19 | Fotos: o servidor decodifica e regrava a imagem, remove metadados, gera o nome do arquivo e guarda em bucket privado. Acesso só por URL assinada de curta duração |
+| SEC-18 | Portal: link com token (como SEC-10) **e** código de 6 dígitos enviado ao e-mail do cliente, válido por 10 minutos e com 5 tentativas. Um código ativo por obra; no mínimo 60 s entre pedidos, 5 por hora e 10 por dia, por obra e por IP. Cliente sem e-mail não tem portal. Sessão de 7 dias, restrita a uma obra e revogável. Gerar o acesso e trocar o e-mail de cliente com portal ativo exigem proprietário ou administrador; a troca encerra as sessões e é auditada |
+| SEC-19 | Fotos: recusa arquivo acima de 10 MB ou 40 megapixels antes de decodificar; o servidor regrava a imagem, remove metadados, gera o nome e guarda em bucket privado. Acesso só por URL assinada de curta duração. Excluir apaga o arquivo após o commit, com limpeza periódica de órfãos |
 
-## 3. Riscos aceitos no MVP
+## 3. Riscos aceitos na versão 1
 
 - **Sem segundo fator.** Mitigado por SEC-05 e SEC-06. Entra antes da abertura pública.
 - **`users` sem RLS.** O login precisa buscar por e-mail. Só o módulo `identity` acessa, e a regra de importação é testada.
-- **Quem tem o link público pode aceitar.** É o preço de não exigir conta do cliente final. O nome é declarado, não verificado, e a empresa recebe aviso por e-mail para contestar.
+- **Quem tem o link público pode aceitar.** É o preço de não exigir conta do cliente final. O nome é declarado, não verificado, e a empresa recebe aviso por e-mail para contestar (RF-37). O portal exige código porque mostra mais: pagamentos, fotos e andamento.
 - **Papéis internos dependem da aplicação.** O RLS isola empresas, não cargos.
 
 ## 4. LGPD
@@ -55,7 +55,7 @@ Orientação técnica, **não parecer jurídico**. Termos, política e contrato 
 - **Fotos** podem mostrar pessoas e a casa do cliente. O termo com a empresa precisa cobrir isso, e a localização embutida na imagem é removida (SEC-19).
 - **Minimização:** documento, endereço e telefone são opcionais. Não coletar RG, dado bancário ou de saúde.
 - **Localização:** no plano gratuito os dados ficam nos EUA. Isso precisa constar na política e ter base adequada para transferência internacional.
-- **Direitos:** exportação pelo produto (RF-22); correção na tela; exclusão por solicitação, com anonimização do que o histórico financeiro precise manter.
+- **Direitos:** exportação pelo produto (RF-22); fotos são entregues sob pedido, por script; correção na tela; exclusão por solicitação, com anonimização do que o histórico financeiro precise manter.
 - **Encerramento:** dados exportáveis por 30 dias e depois excluídos. Backups expiram em mais 30.
 - **Incidente:** definir responsável e canal antes do piloto.
 - **Pilotos** precisam saber por escrito que o sistema está em teste e onde os dados ficam.

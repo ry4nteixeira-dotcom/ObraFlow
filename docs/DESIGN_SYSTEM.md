@@ -1,6 +1,6 @@
 # Design system
 
-**Situação: direção proposta.** Vira regra após a aprovação das telas-chave no Figma (Fase 1). As proporções de contraste foram calculadas; o resto precisa ser visto em tela.
+**Situação: direção proposta.** Vira regra após a aprovação das telas-chave e dos padrões no Figma (Fase 1). As proporções de contraste foram calculadas; o resto precisa ser visto em tela.
 
 ## 1. Ideia central
 
@@ -54,7 +54,7 @@ Fundo creme com serifa e terracota; preto com neon; gradiente roxo; cartões id�
 
 O último par **reprova**. A Trena na Régua sempre recebe contorno ou marca em Grafite, e nunca carrega informação sozinha.
 
-Cor nunca é o único sinal: todo estado tem texto ou ícone. Lucro não é verde, para não competir com a Garrafa e não sugerir "tudo bem" sem contexto. Tema escuro fica fora do MVP, mas os tokens são semânticos para permitir adicioná-lo.
+Cor nunca é o único sinal: todo estado tem texto ou ícone. Lucro não é verde, para não competir com a Garrafa e não sugerir "tudo bem" sem contexto. Tema escuro fica fora da versão 1, mas os tokens são semânticos para permitir adicioná-lo.
 
 ## 4. Tipografia
 
@@ -88,13 +88,26 @@ Campos usam 16 px no celular, para evitar zoom automático no iOS. Texto corrido
 
 No celular, tabela vira lista estruturada, não rolagem horizontal. O editor de orçamento é a exceção mais difícil: no celular edita um item por vez, e precisa ser validado antes de codificar.
 
-**Painel:** abre com as obras que pedem atenção, em ordem, e não com quatro cartões de números. Cada linha é uma obra com sua Régua, seguida de vencidos e caixa.
+**Painel:** abre com as obras que pedem atenção, em ordem, com os motivos (custo à frente do progresso, prazo vencido), e não com quatro cartões de números. Cada linha é uma obra com sua Régua, seguida de vencidos e caixa.
 
 **Página pública da proposta:** é a vitrine da empresa cliente, não do ObraFlux. O nome dela vem em primeiro plano, e a nossa marca fica discreta no rodapé.
 
 **Papel de campo:** abre direto em "Hoje", com a obra atribuída, a equipe e o progresso.
 
-## 7. Componentes do MVP
+## 7. Padrões e componentes
+
+As telas-chave têm desenho próprio. Todas as outras usam um destes padrões:
+
+| Padrão | Estrutura | Exemplos |
+|---|---|---|
+| Lista | Título, ação principal, filtros, linhas, paginação | Clientes, lançamentos, profissionais |
+| Formulário | Uma coluna, grupos por assunto, ação fixa no celular | Cliente, obra, lançamento |
+| Detalhe | Resumo no topo, seções, ações do estado atual | Obra, orçamento enviado |
+| Diálogo | Uma decisão, verbo no botão, consequência descrita | Cancelar, gerar parcelas, fechar diárias |
+
+Se uma tela não couber em nenhum, ela vira tela-chave e precisa de desenho.
+
+Componentes da versão 1:
 
 Botão, campo, seletor, data, dinheiro, quantidade, caixa de seleção, diálogo, painel lateral, menu, aviso, abas, tabela/lista, paginação, etiqueta de situação, estado vazio, esqueleto, Régua e resumo de valores.
 

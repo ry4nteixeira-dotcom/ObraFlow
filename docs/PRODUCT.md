@@ -17,7 +17,7 @@ O orçamento nasce numa planilha, a aprovação acontece no WhatsApp, a despesa 
 | Encarregado | Está no canteiro, com celular e internet ruim | Registrar diária e progresso em segundos | Secundário |
 | Cliente final | Contratou a reforma | Entender e aceitar a proposta sem criar conta | Indireto |
 
-**Fora do público no MVP:** incorporadoras, obras públicas e construtoras que exigem SINAPI, medição contratual ou ERP fiscal. Já existem produtos fortes nesse espaço, e atendê-las mudaria o produto inteiro.
+**Fora do público na versão 1:** incorporadoras, obras públicas e construtoras que exigem SINAPI, medição contratual ou ERP fiscal. Já existem produtos fortes nesse espaço, e atendê-las mudaria o produto inteiro.
 
 ## 3. Proposta de valor
 
@@ -25,39 +25,38 @@ O orçamento nasce numa planilha, a aprovação acontece no WhatsApp, a despesa 
 
 O diferencial não é ter mais módulos. É essa ligação funcionar sem redigitação.
 
-## 4. O MVP
+## 4. Versões
 
-A versão 1 é um ciclo completo, entregue em fases:
+A divisão é uma **proposta** e não retira nada do que você pediu; só define a ordem.
+
+**Versão 1, o núcleo.** É o que os pilotos usam primeiro:
 
 ```text
-Cliente → Orçamento → Aceite → Obra → Diárias, despesas e fotos → Margem e relatórios → Portal do cliente
+Cliente → Orçamento → Aceite → Obra → Diárias e despesas → Margem e caixa
 ```
 
-| Dentro do MVP | Por que não pode faltar |
+| Na versão 1 | Por que não pode faltar |
 |---|---|
 | Conta, empresa, convites e 4 papéis | Multi-tenancy e acesso são a base de tudo |
 | Clientes | Destinatário do orçamento |
-| Orçamentos com etapas, itens, BDI/markup e revisões | Entrada do ciclo |
-| Link público com aceite e impressão em PDF pelo navegador | Encurta a venda e registra a decisão |
-| Obras com etapas, progresso e aditivos | Reforma sem aditivo praticamente não existe **[hipótese]** |
-| Contas a pagar e a receber, com parcelas | Metade da conta da margem |
-| Profissionais, diárias e fechamento | Mão de obra é custo relevante e costuma ficar fora do controle **[hipótese]** |
-| Painel de obras e de caixa | É a resposta que o cliente está comprando |
-| Envio da proposta por e-mail | Pedido do produto |
-| Fotos de progresso e alterações pedidas pelo cliente | Registro do que aconteceu na obra |
-| Fluxo de caixa e relatórios financeiros | Visão da empresa, além de cada obra |
-| Atribuição, atividades, produtividade e histórico da equipe | Quem fez o quê, e quanto rendeu |
-| Portal do cliente: orçamento, aceite, andamento, fotos e pagamentos | Menos perguntas por WhatsApp **[hipótese]** |
+| Orçamentos com etapas, itens, markup ou margem e revisões | Entrada do ciclo |
+| Link público com aceite, envio por e-mail e PDF pelo navegador | Encurta a venda e registra a decisão |
+| Obras com etapas, prazos, progresso, alterações pedidas e aditivos | Reforma sem aditivo praticamente não existe **[hipótese]** |
+| Contas a pagar e a receber, parcelas e fluxo de caixa | Metade da conta da margem |
+| Profissionais, atribuição, diárias e fechamento | Mão de obra costuma ficar fora do controle **[hipótese]** |
+| Resultado por obra e painel | É a resposta que o cliente está comprando |
 | Exportação CSV | O cliente precisa poder levar os dados embora |
 
-| Depois do MVP | Gatilho para entrar |
+**Versão 2.** Fotos de progresso, atividades, produtividade e histórico, relatórios financeiros e portal do cliente.
+
+| Depois das duas versões | Gatilho para entrar |
 |---|---|
 | Anexo de comprovantes | Primeiro pedido recorrente dos pilotos (candidato nº 1) |
 | Catálogo de insumos e modelos de orçamento | Duplicar orçamento deixar de bastar |
 | Uso sem internet | Pilotos perderem registro em campo |
 | Cobrança da assinatura | Antes do primeiro cliente pagante |
 | Cronograma Gantt, compras e estoque | Demanda comprovada |
-| SINAPI, NFS-e, conciliação bancária, app nativo | Mudança de público ou receita que justifique |
+| Mais de uma conta de caixa, SINAPI, NFS-e, conciliação bancária, app nativo | Mudança de público ou receita que justifique |
 
 ## 5. Jornadas principais
 
@@ -67,7 +66,7 @@ Cliente → Orçamento → Aceite → Obra → Diárias, despesas e fotos → Ma
 4. **Fechamento da semana.** O gestor revisa as diárias, fecha o período e as contas a pagar são criadas.
 5. **Decisão.** O dono abre o painel, vê que uma etapa consumiu mais custo do que avançou e age.
 6. **Aditivo.** O cliente pede algo a mais. O gestor cria um aditivo, envia o link e, no aceite, contrato e etapas da obra são atualizados.
-7. **Portal.** O cliente abre o link da obra, confirma o código recebido por e-mail e vê andamento, fotos liberadas e pagamentos.
+7. **Portal (versão 2).** O cliente abre o link da obra, confirma o código recebido por e-mail e vê andamento, fotos liberadas e pagamentos.
 
 ## 6. Como saber se funcionou
 

@@ -8,7 +8,7 @@ Fase atual: **0, não iniciada**. Atualize esta linha ao concluir uma fase. Só 
 
 ## Stack oficial
 
-React, TypeScript, Vite, Tailwind, TanStack Query, Base UI · Python, FastAPI, SQLAlchemy síncrono, Alembic, psycopg · PostgreSQL. Sem Docker, Next.js, Redis, fila ou microsserviços. Versões nos lockfiles.
+React, TypeScript 5.9, Vite, Tailwind, TanStack Query, Base UI · Python, FastAPI, SQLAlchemy síncrono, Alembic, psycopg · PostgreSQL. Sem Docker, Next.js, Redis, fila ou microsserviços. Versões nos lockfiles.
 
 ## Leia antes de agir
 
@@ -19,10 +19,12 @@ React, TypeScript, Vite, Tailwind, TanStack Query, Base UI · Python, FastAPI, S
 | Tabela ou migração | `docs/DATABASE.md` |
 | Rota ou contrato | `docs/API.md` |
 | Login, dados pessoais, links ou logs | `docs/SECURITY.md` |
-| Interface | `docs/DESIGN_SYSTEM.md` e `docs/specs/<tela>.md` |
+| Interface | `docs/DESIGN_SYSTEM.md` e `docs/telas/<tela>.md` |
 | Animação | `docs/MOTION_GUIDELINES.md` |
 | Figma ou escolha de skill | `docs/AI_WORKFLOW.md` |
 | Escopo da fase | `docs/ROADMAP.md` |
+| Plano e tarefas atuais | `specs/001-nucleo/` |
+| Princípios | `.specify/memory/constitution.md` |
 
 Leia só o necessário para a tarefa. Se código e documento divergirem, avise; não escolha em silêncio.
 
@@ -43,8 +45,8 @@ Leia só o necessário para a tarefa. Se código e documento divergirem, avise; 
 
 ## Como implementar
 
-1. Cite os IDs de requisito da tarefa. Se não existir, pergunte.
-2. Para interface, confirme a especificação aprovada. Se faltar, pare e peça.
+1. Pegue a tarefa em `tasks.md` e cite os IDs de requisito. Se não existir, pergunte.
+2. Para interface, confirme o desenho (tela-chave) ou o padrão e a especificação curta. Se faltar, pare e peça.
 3. Escreva o teste, veja falhar, implemente o mínimo.
 4. Cubra isolamento, papéis e estados de tela.
 5. Rode as verificações e leia a saída.

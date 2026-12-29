@@ -1,12 +1,14 @@
 # ObraFlux — planejamento
 
-**Situação em 29/12/2026: aguardando aprovação.** Nada foi implementado.
+**Situação em 29/12/2026: revisado após análise, aguardando aprovação.** Nada foi implementado.
+
+Plano da versão 1: [specs/001-nucleo/plan.md](../specs/001-nucleo/plan.md). Princípios: [constitution.md](../.specify/memory/constitution.md).
 
 ## Leitura rápida
 
 | Documento | Responde |
 |---|---|
-| [PRODUCT.md](PRODUCT.md) | Para quem é, o que entra na versão 1 e o que fica fora |
+| [PRODUCT.md](PRODUCT.md) | Para quem é, o que entra em cada versão e o que fica fora |
 | [REQUIREMENTS.md](REQUIREMENTS.md) | O que faz, regras, permissões e critérios |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Como é construído, testado e hospedado sem Docker |
 | [DATABASE.md](DATABASE.md) | Modelo de dados e isolamento |
@@ -18,7 +20,7 @@
 | [ROADMAP.md](ROADMAP.md) | Fases e critérios |
 | [CLAUDE.proposed.md](CLAUDE.proposed.md) | Conteúdo proposto para o `CLAUDE.md` da raiz |
 
-A sua lista foi mantida inteira. Acrescentei só `AI_WORKFLOW.md`, para que a matriz de skills e o processo do Figma não inchem o `CLAUDE.md`.
+A sua lista de documentos foi mantida inteira. Acrescentei `AI_WORKFLOW.md`, para que a matriz de skills e o processo do Figma não inchem o `CLAUDE.md`.
 
 **`AGENTS.md`:** desnecessário enquanto só o Claude Code trabalhar no projeto. Se outro agente entrar, o conteúdo passa para `AGENTS.md` e o `CLAUDE.md` vira uma linha, `@AGENTS.md`. Uma fonte, sem cópia.
 
@@ -29,7 +31,7 @@ A sua lista foi mantida inteira. Acrescentei só `AI_WORKFLOW.md`, para que a ma
 - Figma MCP configurado, porém sem autorização. Nenhum design foi lido.
 - Nenhuma das skills listadas no pedido está instalada; há alternativas instaladas para parte delas.
 
-**Atualização de escopo:** portal do cliente, fotos, alterações pedidas, fluxo de caixa, relatórios, atribuição, atividades e produtividade entraram na versão 1 (RF-23 a RF-35). Comprovantes continuam para depois.
+**Escopo:** todas as funcionalidades pedidas estão especificadas (RF-01 a RF-37). A proposta é construir em duas versões: o núcleo primeiro; depois fotos, produtividade, relatórios e portal. Comprovantes continuam para depois.
 
 ## Contradições no pedido e como foram tratadas
 
@@ -37,7 +39,7 @@ A sua lista foi mantida inteira. Acrescentei só `AI_WORKFLOW.md`, para que a ma
 |---|---|
 | Docker na stack × você não tem Docker | Docker retirado; PostgreSQL nativo ou Neon |
 | "Não altere nada" × "gere os documentos em /docs" | Criados só documentos. O `CLAUDE.md` ficou como proposta, sem efeito |
-| "Crie um MVP" × "não implemente" | MVP definido e planejado, sem código |
+| "Crie um MVP" × "não implemente" | Versão 1 definida e planejada, sem código |
 | "Produto comercial" × "alternativas gratuitas" | Gratuito até o piloto, com regra de saída antes do primeiro pagante |
 | "Quero parallax" × produto de dados financeiros | Só na landing |
 
@@ -46,11 +48,14 @@ A sua lista foi mantida inteira. Acrescentei só `AI_WORKFLOW.md`, para que a ma
 | # | Pergunta | Proposta adotada | Se mudar |
 |---|---|---|---|
 | 1 | O público é pequena empresa de reforma? | Sim, 2 a 10 obras | Construtora maior muda escopo, papéis e concorrência |
-| 2 | O cliente final aceita pelo link? | Sim, no MVP | Sem ele, a Fase 4 encolhe |
+| 2 | O cliente final aceita pelo link? | Sim, na versão 1 | Sem ele, a Fase 4 encolhe |
 | 3 | Como o cliente entra no portal? | Link da obra e código por e-mail | Só o link é mais simples e menos seguro |
 | 4 | Dados nos EUA durante o piloto? | Sim, com aviso | Brasil exige outra hospedagem, provavelmente paga |
 | 5 | A direção visual e a Régua agradam? | Validar na Fase 1 | Só o DESIGN_SYSTEM muda |
 | 6 | Instalar skills de Emil Kowalski e Jakub Krehel? | Sim, as duas coleções | Sem elas, seguem os documentos e as skills atuais |
+| 7 | Núcleo primeiro ou tudo na versão 1? | Núcleo primeiro | Tudo junto adia o primeiro piloto |
+| 8 | Só dono e administrador liberam o portal? | Sim | Gestor liberando pode ver contas a receber |
+| 9 | Nome do produto? | ObraFlux nos documentos; o repositório é ObraFlow | Só textos mudam |
 
 ## Informações que faltam
 
@@ -61,7 +66,7 @@ Sistema operacional do seu computador; marca ou domínio existentes; acesso a em
 | Risco | Probabilidade | Impacto | Resposta |
 |---|---|---|---|
 | Problema suposto, sem conversa com cliente | Alta | Alto | 5 entrevistas durante as Fases 0 e 1 |
-| Escopo amplo para uma pessoa (35 requisitos, 11 fases) | Alta | Alto | Cada fase é demonstrável; após a Fase 5 já é possível testar orçamento e obra com pilotos |
+| Escopo amplo para uma pessoa (37 requisitos, 15 fases) | Alta | Alto | Núcleo primeiro; pilotos com dados reais só depois da Fase 9 |
 | Vazamento entre empresas | Baixa | Crítico | RLS, FK composta e teste por rota |
 | Margem calculada errada | Média | Crítico | Regras exatas e cenário conferido à mão |
 | Progresso não atualizado distorce alertas | Alta | Médio | Mostrar data da última atualização e simplificar o registro |
@@ -76,28 +81,25 @@ Sistema operacional do seu computador; marca ou domínio existentes; acesso a em
 | SQL de DATABASE.md aplicado em PostgreSQL 16 temporário | Passou, sem erro |
 | Leitura e alteração cruzadas entre duas empresas, sob o papel da aplicação | Zero linhas |
 | Inserção cruzada, FK cruzada, alteração da auditoria, revisão duplicada | Rejeitadas pelo banco |
-| IDs citados existem; todo RF tem rota e fase | Conferido por script |
+| IDs citados existem; todo RF tem rota (ou é aviso) e fase; toda RN e SEC está no roadmap | Conferido por script |
 | Contraste da paleta | Calculado; um par reprova e tem regra de uso |
 
 Corrigido durante a revisão: cancelar um fechamento criava dependência circular entre `finance` e `workforce`; e dividir um lançamento de fechamento poderia contar a diária duas vezes. A situação da diária passou a ser derivada, e a divisão foi proibida nesse caso.
 
-Não verificado: funcionamento em Neon e Render, compatibilidade entre as versões, limites de planos gratuitos dentro das contas e o design em tela.
+Não verificado: funcionamento em Neon e Render, a instalação conjunta das versões (só as exigências declaradas foram conferidas), limites de planos gratuitos dentro das contas e o design em tela.
 
-## Prompt para a próxima etapa
+## Próxima etapa
 
-Depois de responder às decisões e colocar esta pasta num repositório:
+Depois de responder às decisões:
 
 ```text
-Aprovo o planejamento em docs/, com estas decisões:
+Aprovo o planejamento, com estas decisões:
 1. Público: <...>  2. Aceite por link: <...>  3. Acesso ao portal: <...>
 4. Dados nos EUA no piloto: <...>  5. Direção visual: <...>  6. Skills: <...>
+7. Versões: <...>  8. Portal só dono e admin: <...>  9. Nome: <...>
 Meu computador usa <Windows | macOS | Linux>.
 
-Atualize os documentos com essas decisões e copie docs/CLAUDE.proposed.md
-para CLAUDE.md. Depois use writing-plans para escrever
-docs/plans/fase-0-fundacao.md, seguindo ROADMAP, ARCHITECTURE e SECURITY.
-
-O plano deve listar arquivos, testes, comandos e como verificar cada tarefa
-no meu sistema, sem Docker. Confira a compatibilidade das versões em fontes
-oficiais. Não escreva código nem instale nada: pare e espere eu aprovar o plano.
+Atualize os documentos, a constituição e specs/001-nucleo com essas decisões
+e copie docs/CLAUDE.proposed.md para CLAUDE.md. Depois rode /speckit-tasks
+só para a Fase 0 e /speckit-analyze. Não escreva código nem instale nada.
 ```

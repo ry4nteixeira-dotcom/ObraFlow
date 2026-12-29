@@ -37,7 +37,9 @@ Base `/api/v1`, JSON, sessão por cookie. O OpenAPI gerado pelo FastAPI é o con
 | 422 | Dados inválidos |
 | 429 | Muitas tentativas, com `Retry-After` |
 
-## Superfície da versão 1
+## Superfície
+
+Inclui as rotas da versão 2 (fotos, atividades, relatórios e portal).
 
 | Método e rota | Requisito |
 |---|---|
@@ -76,13 +78,20 @@ Base `/api/v1`, JSON, sessão por cookie. O OpenAPI gerado pelo FastAPI é o con
 | `POST /projects/{id}/portal-link` · `/portal-link/revoke` | RF-33 |
 | `POST /portal/{token}/code` · `/portal/{token}/session` | RF-33 |
 | `GET /portal/{token}` · `POST /portal/{token}/budgets/{id}/decision` | RF-34, RF-35 |
+| `POST /budgets/{id}/receivables` | RF-36 |
+| `GET POST /service-types` · `PATCH /service-types/{id}` | RF-30 |
+| `GET POST /activities` · `PATCH DELETE /activities/{id}` | RF-30 |
+| `PATCH /organization/cash-opening` | RF-27 |
+| `GET /exports/clients.csv` · `/exports/budgets.csv` | RF-22 |
 | `GET /health` | Operação |
+
+RF-37 não tem rota: o aviso é enviado após o commit da decisão.
 
 ## Contratos que merecem atenção
 
 **Margem desejada (RF-23)** é convertida em `markup_percent` na tela; o contrato de `PUT /budgets/{id}` não muda.
 
-**Atividades (RF-30)** são os campos `activity`, `quantity` e `unit` de `/work-logs`.
+**Atividades (RF-30)** são um recurso próprio, com os IDs das diárias participantes. A unidade vem do serviço.
 
 **`GET /portal/{token}`** exige a sessão do portal e tem esquema próprio, sem nenhum campo de custo.
 

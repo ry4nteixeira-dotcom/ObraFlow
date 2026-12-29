@@ -1,33 +1,45 @@
 # Roadmap
 
-Cada fase termina com algo que funciona e pode ser demonstrado. Nenhuma começa sem sua aprovação e sem plano em `docs/plans/`.
+Cada fase termina com algo que funciona e pode ser demonstrado. Nenhuma começa sem sua aprovação e sem plano e tarefas em `specs/`.
 
-**Pronto, em toda fase:** critérios atendidos; testes de RN, permissão e isolamento (RNF-01) passando no CI; RNF-05, RNF-07 e RNF-08 atendidos nas telas novas; `code-review` e `security-review` sem achado grave; telas conferidas em 360 e 1280 px, com teclado e movimento reduzido; documentação atualizada; demonstração aprovada por você.
+**Pronto, em toda fase:** critérios atendidos; testes de RN, permissão e isolamento (RNF-01) passando no CI; RNF-05, RNF-07 e RNF-08 atendidos nas telas novas; `code-review` e `security-review` sem achado grave; telas conferidas em 360 e 1280 px, com teclado e movimento reduzido; documentação e `README.md` atualizados; demonstração aprovada por você.
+
+**Dados reais:** até o fim da Fase 9, só dados fictícios.
 
 ```mermaid
 flowchart LR
-  F0[0 Fundação] --> F2[2 Identidade]
-  F1[1 Design] --> F2
-  F2 --> F3[3 Clientes e orçamentos] --> F4[4 Aceite público] --> F5[5 Obras] --> F6[6 Financeiro] --> F7[7 Equipe] --> F8[8 Resultado e relatórios] --> F9[9 Portal do cliente] --> F10[10 Landing e piloto]
+  subgraph V1["Versão 1 · núcleo"]
+    F0[0 Fundação] --> F2[2 Identidade]
+    F1[1 Design] --> F2
+    F2 --> F3[3 Orçamentos] --> F4[4 Aceite] --> F5[5 Obras] --> F6[6 Financeiro] --> F7[7 Equipe] --> F8[8 Resultado] --> F9[9 Portão do piloto]
+  end
+  subgraph V2["Versão 2"]
+    F10[10 Fotos] --> F11[11 Produtividade] --> F12[12 Relatórios] --> F13[13 Portal] --> F14[14 Landing]
+  end
+  F9 --> F10
 ```
+
+A divisão em duas versões é uma proposta. A ordem da versão 2 deve ser revista com o que os pilotos pedirem.
+
+# Versão 1 — núcleo (`specs/001-nucleo`)
 
 ## Fase 0 — Fundação
 
 - **Objetivo:** projeto vazio rodando no seu computador, no CI e na internet.
 - **Funcionalidades:** `/health`, página mínima, conexão com o papel restrito, primeira migração.
-- **Dependências:** aprovação deste plano, repositório no GitHub, contas no Neon e no Render.
+- **Dependências:** aprovação do plano, contas no Neon e no Render, seu sistema operacional.
 - **Arquivos:** `backend/app/core/`, `backend/alembic/`, `frontend/`, `.github/workflows/`, `README.md`, `CLAUDE.md`.
-- **Skills:** `writing-plans`, `test-driven-development`.
+- **Skills:** `speckit-tasks`, `test-driven-development`.
 - **Aceitação:** RNF-09 e RNF-10; a API recusa subir com papel que ignora RLS (SEC-03); deploy automático a partir de `main`.
-- **Testes:** SEC-02, SEC-03, geração do cliente da API, fronteiras entre módulos.
-- **Riscos:** incompatibilidade entre versões recentes; compilação do frontend no Render. Ambos são resolvidos aqui, antes de haver produto em cima.
+- **Testes:** SEC-02, SEC-03, SEC-12, SEC-13, SEC-15, geração do cliente da API, fronteiras entre módulos.
+- **Riscos:** incompatibilidade entre versões (ver `specs/001-nucleo/research.md`); compilação do frontend no Render.
 
 ## Fase 1 — Direção visual
 
 - **Objetivo:** provar que a identidade funciona nas telas difíceis. Pode correr em paralelo à Fase 0.
-- **Funcionalidades:** cinco telas no Figma: editor de orçamento, painel, proposta pública, portal do cliente e "Hoje" do campo.
+- **Funcionalidades:** quatro telas-chave no Figma (editor de orçamento, painel, proposta pública e "Hoje" do campo) e os quatro padrões das demais (lista, formulário, detalhe e diálogo).
 - **Dependências:** sua escolha de direção; Figma MCP autorizado ou capturas.
-- **Arquivos:** `docs/specs/`, `docs/DESIGN_SYSTEM.md`. Sem código de produto.
+- **Arquivos:** `docs/telas/`, `docs/DESIGN_SYSTEM.md`. Sem código de produto.
 - **Skills:** `frontend-design`, `dataviz`, `design-critique`, `design-handoff`, `ux-copy`.
 - **Aceitação:** especificações sem valor inventado; a Régua compreendida sem explicação por ao menos 3 de 5 pessoas do público.
 - **Testes:** contraste, conteúdo extremo, leitura a 360 px.
@@ -37,10 +49,10 @@ flowchart LR
 
 - **Objetivo:** pessoas entram e cada empresa fica isolada.
 - **Funcionalidades:** RF-01 a RF-04; componentes base; estrutura de navegação.
-- **Dependências:** Fase 0 e tokens da Fase 1.
+- **Dependências:** Fase 0 e tokens da Fase 1. **Domínio próprio verificado**, para enviar confirmação e convite fora do seu computador (em desenvolvimento, o e-mail aparece no terminal).
 - **Arquivos:** `modules/identity`, `modules/audit`, `features/identity`, `ui/`.
 - **Skills:** `test-driven-development`, `emil-design-eng` (se instalada), `security-review`.
-- **Aceitação:** SEC-01 a SEC-09; remover participante corta o acesso na requisição seguinte.
+- **Aceitação:** SEC-01, SEC-04 a SEC-09 e SEC-11; remover participante corta o acesso na requisição seguinte.
 - **Testes:** isolamento, matriz de papéis, expiração, reutilização de token, limite de tentativas.
 - **Riscos:** erro aqui se espalha para tudo. É a fase de revisão mais rigorosa.
 
@@ -51,85 +63,118 @@ flowchart LR
 - **Dependências:** Fase 2; especificação do editor.
 - **Arquivos:** `modules/clients`, `modules/budgets`, `core/money.py`, `features/budgets`.
 - **Skills:** `test-driven-development`, `ux-copy`, `emil-design-eng`.
-- **Aceitação:** RN-01 a RN-07; orçamento de 40 itens usável só com teclado e possível no celular.
+- **Aceitação:** RN-01 a RN-07 e RN-28; orçamento de 40 itens usável só com teclado e possível no celular.
 - **Testes:** arredondamento, transições, edição simultânea, falha de rede sem perda do digitado.
 - **Riscos:** é a tela mais complexa. Prototipar antes; divergência de cálculo entre tela e servidor é coberta por casos de teste compartilhados.
 
 ## Fase 4 — Proposta e aceite
 
 - **Objetivo:** o cliente final aceita pelo celular.
-- **Funcionalidades:** RF-09, RF-10 e RF-24.
-- **Dependências:** Fase 3; domínio próprio verificado no serviço de e-mail.
+- **Funcionalidades:** RF-09, RF-10, RF-24 e RF-37.
+- **Dependências:** Fase 3.
 - **Arquivos:** `modules/budgets/public.py`, `features/public-budget`.
 - **Skills:** `frontend-design`, `ux-copy`, `accessibility-review`, `security-review`.
-- **Aceitação:** RN-06, RN-08, RN-09, SEC-10, SEC-11; impressão A4 correta.
-- **Testes:** ausência de custo **no corpo da resposta**, token inválido, expirado e substituído, aceite duplo.
+- **Aceitação:** RN-06, RN-08, RN-09, SEC-10 e SEC-11; impressão A4 correta.
+- **Testes:** ausência de custo **no corpo da resposta**, token inválido, expirado e substituído, aceite duplo, falha de e-mail sem desfazer o aceite.
 - **Riscos:** espera do servidor gratuito na primeira impressão do cliente.
 
-## Fase 5 — Obras
+## Fase 5 — Obras e alterações
 
 - **Objetivo:** o aceito vira obra sem redigitação.
-- **Funcionalidades:** RF-11 a RF-14, RF-25 e RF-26; atribuição de campo.
-- **Dependências:** Fase 4; armazenamento de arquivos (Cloudflare R2).
+- **Funcionalidades:** RF-11 a RF-14 e RF-26; acesso de campo por obra.
+- **Dependências:** Fase 4.
 - **Arquivos:** `modules/projects`, `features/projects`, `ui/ruler`.
 - **Skills:** `test-driven-development`, `design-system`.
-- **Aceitação:** RN-10 a RN-12 e RN-14; aditivo aprovado atualiza tudo ou nada. A RN-13 é concluída na Fase 7, quando existirem diárias.
-- **Testes:** cliques e requisições simultâneas, papel de campo sem valores.
+- **Aceitação:** RN-10 a RN-12, RN-14, RN-31 e a parte de obra e etapa da RN-38; aditivo aprovado atualiza tudo ou nada.
+- **Testes:** cliques e requisições simultâneas, aditivo com cliente ou pedido errado, papel de campo sem valores.
 - **Riscos:** etapas virarem um cronograma completo. Manter fora.
 
-## Fase 6 — Financeiro
+## Fase 6 — Financeiro e fluxo de caixa
 
 - **Objetivo:** contas confiáveis por obra e por empresa.
-- **Funcionalidades:** RF-15, RF-16, RF-27 e a parte financeira do RF-22.
+- **Funcionalidades:** RF-15, RF-16, RF-27, RF-36 e a parte financeira do RF-22.
 - **Dependências:** Fase 5.
 - **Arquivos:** `modules/finance`, `features/finance`.
 - **Skills:** `test-driven-development`, `ux-copy`, `security-review`.
-- **Aceitação:** RN-15 a RN-19; soma das parcelas sempre igual ao total.
-- **Testes:** parcelas com valores gerados, virada de dia por fuso, baixa simultânea, fórmula em CSV.
+- **Aceitação:** RN-15 a RN-19, RN-32, RN-37 e RN-40; soma das parcelas sempre igual ao total; SEC-16 e SEC-17.
+- **Testes:** parcelas com valores gerados, gerar duas vezes, virada de dia por fuso, baixa simultânea, saldo inicial, fórmula em CSV.
 - **Riscos:** pressão para virar ERP fiscal.
 
 ## Fase 7 — Equipe e diárias
 
 - **Objetivo:** registrar o dia em menos de 30 segundos.
-- **Funcionalidades:** RF-17 a RF-19, RF-29 a RF-32 e diárias no RF-22.
+- **Funcionalidades:** RF-17 a RF-19, RF-29 e diárias no RF-22.
 - **Dependências:** Fases 5 e 6.
 - **Arquivos:** `modules/workforce`, `features/workforce`, `features/today`.
 - **Skills:** `test-driven-development`, `design-critique`, `accessibility-review`.
-- **Aceitação:** RN-13, RN-20 a RN-22; campo não recebe valores em nenhuma resposta.
-- **Testes:** fechamento simultâneo, prévia desatualizada, cancelamento e novo fechamento, rede lenta.
+- **Aceitação:** RN-13, RN-20 a RN-22, RN-35 e RN-41; campo não recebe valores em nenhuma resposta.
+- **Testes:** fechamento simultâneo, prévia desatualizada, cancelamento e novo fechamento, obra encerrada, rede lenta.
 - **Riscos:** falta de sinal no canteiro. O envio pode ser repetido com segurança; uso offline fica para depois dos pilotos.
 
-## Fase 8 — Resultado e relatórios
+## Fase 8 — Resultado e painel
 
 - **Objetivo:** responder "qual obra precisa de mim?".
-- **Funcionalidades:** RF-20, RF-21 e RF-28.
+- **Funcionalidades:** RF-20, RF-21 e a exportação de clientes e orçamentos (RF-22).
 - **Dependências:** Fases 6 e 7.
 - **Arquivos:** `modules/reports`, `features/dashboard`, `features/project-result`.
 - **Skills:** `dataviz`, `better-interface` (se instalada), `design-critique`.
-- **Aceitação:** RN-23 a RN-27; cada número abre os lançamentos que o formam; RNF-02.
-- **Testes:** cenário de referência calculado à mão, diária sem contagem dupla, volume.
+- **Aceitação:** RN-23 a RN-27, RN-33 e RN-38; cada número abre os lançamentos que o formam; RNF-02.
+- **Testes:** o [cenário de referência](../specs/001-nucleo/quickstart.md), diária sem contagem dupla, volume.
 - **Riscos:** número errado destrói a confiança. O cenário de referência é conferido por você.
 
-## Fase 9 — Portal do cliente
+## Fase 9 — Portão do piloto
 
-- **Objetivo:** o cliente acompanha a obra sem criar conta.
+- **Objetivo:** 3 a 5 empresas usando em obras reais, com segurança.
+- **Funcionalidades:** backup automático, introdução ao produto, termos e política. Nenhuma função de negócio nova.
+- **Dependências:** Fases 2 a 8; textos jurídicos; responsável por incidentes definido.
+- **Arquivos:** `.github/workflows/backup.yml`, páginas de termos e política.
+- **Skills:** `security-review`, `accessibility-review`, `user-research`, `ux-copy`.
+- **Aceitação:** SEC-14 com restauração ensaiada; RNF-03, RNF-04 e RNF-06; `docs/SECURITY.md` conferido item a item.
+- **Testes:** ciclo completo nos três navegadores e em celular real; tentativa manual de cruzar empresas.
+- **Riscos:** pressa para colocar dados reais antes do ensaio de restauração.
+
+# Versão 2
+
+Cada fase ganha sua própria especificação em `specs/` quando chegar a vez.
+
+## Fase 10 — Fotos
+
+- **Funcionalidades:** RF-25.
+- **Dependências:** Fase 9; Cloudflare R2.
+- **Aceitação:** RN-29 e RN-30; **SEC-19 já nesta fase**; cópia das fotos no backup.
+- **Testes:** arquivo enorme, arquivo que não é imagem, localização removida, acesso de outra empresa.
+- **Riscos:** memória do servidor gratuito. A tela reduz a foto antes de enviar.
+
+## Fase 11 — Atividades e produtividade
+
+- **Funcionalidades:** RF-30 a RF-32.
+- **Dependências:** Fase 9.
+- **Aceitação:** RN-34 e RN-39.
+- **Testes:** cenário calculado à mão com várias atividades no dia; serviços distintos nunca somados.
+- **Riscos:** registrar demais cansa a equipe. Atividade é sempre opcional.
+
+## Fase 12 — Relatórios
+
+- **Funcionalidades:** RF-28.
+- **Dependências:** Fase 9.
+- **Aceitação:** totais dos relatórios iguais aos das telas de origem.
+- **Testes:** CSV e impressão; períodos vazios.
+- **Riscos:** criar relatórios que ninguém pediu. Começar pelos três do requisito.
+
+## Fase 13 — Portal do cliente
+
 - **Funcionalidades:** RF-33 a RF-35.
-- **Dependências:** Fases 4, 5 e 6; e-mail com domínio próprio.
-- **Arquivos:** `modules/portal`, `features/portal`.
-- **Skills:** `frontend-design`, `ux-copy`, `accessibility-review`, `security-review`.
-- **Aceitação:** RN-36, SEC-18, SEC-19.
-- **Testes:** custo ausente no corpo da resposta, código errado e expirado, revogação, acesso a outra obra.
+- **Dependências:** Fases 10 e 12; desenho da tela do portal aprovado.
+- **Aceitação:** RN-36 e SEC-18.
+- **Testes:** custo ausente no corpo da resposta, código errado e expirado, limite de pedidos, revogação, acesso a outra obra.
 - **Riscos:** expor dado interno. É a segunda revisão mais rigorosa, depois da Fase 2.
 
-## Fase 10 — Landing e piloto
+## Fase 14 — Landing
 
-- **Objetivo:** 3 a 5 empresas usando em obras reais.
-- **Funcionalidades:** landing com parallax conforme MOTION_GUIDELINES; introdução ao produto; backup; termos e política.
-- **Dependências:** todas as anteriores; textos jurídicos.
-- **Arquivos:** `landing/`, `.github/workflows/backup.yml`.
-- **Skills:** `frontend-design`, `emil-design-eng`, `accessibility-review`, `security-review`, `user-research`.
-- **Aceitação:** RNF-03, RNF-04, RNF-06; restauração ensaiada; SECURITY conferido item a item.
-- **Testes:** ciclo completo nos três navegadores, celular real, landing sem suporte ao efeito.
+- **Funcionalidades:** landing com parallax conforme MOTION_GUIDELINES.
+- **Dependências:** telas reais do produto.
+- **Aceitação:** RNF-03 e RNF-04; página completa sem o efeito.
+- **Testes:** celular, movimento reduzido, navegador sem suporte.
 - **Riscos:** animar a landing antes de o produto convencer. Por isso é a última.
 
 ## Depois do piloto

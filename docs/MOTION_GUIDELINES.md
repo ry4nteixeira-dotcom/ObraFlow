@@ -18,16 +18,21 @@ Base: a filosofia de Emil Kowalski, lida na [skill original](https://github.com/
 --dur-small: 160ms;
 --dur-menu: 200ms;
 --dur-panel: 280ms;
+--dur-dialog: 240ms;
+--dur-toast: 220ms;
+--dur-exit: 180ms;        /* saída de diálogo, aviso e painel */
+--dur-menu-exit: 150ms;
+--dur-rare: 600ms;        /* teto do momento raro */
 ```
 
-## 3. Catálogo permitido no MVP
+## 3. Catálogo permitido
 
 | Elemento | Propósito | Propriedades | Entrada / saída | Interrupção |
 |---|---|---|---|---|
 | Botão pressionado | Retorno | `scale(.97)` | 140 ms | Transição CSS |
 | Menu e seletor | Origem espacial | Opacidade e escala desde .96, a partir do gatilho | 200 / 150 ms | Reverte do ponto atual |
 | Diálogo | Evitar salto | Opacidade e escala desde .97 | 240 / 180 ms | Reverte |
-| Painel lateral | Origem espacial | `translateX` | 280 / 220 ms, curva de gaveta | Reverte |
+| Painel lateral | Origem espacial | `translateX` | 280 / 180 ms, curva de gaveta | Reverte |
 | Aviso | Retorno | `translateY` e opacidade | 220 / 180 ms | Transição, nunca keyframes |
 | Régua após atualizar progresso | Mostrar a mudança | `scaleX` do preenchimento | 280 ms | Continua do valor atual |
 | Orçamento aceito pelo cliente | Momento raro | Uma sequência única | Até 600 ms | Não bloqueia a leitura |

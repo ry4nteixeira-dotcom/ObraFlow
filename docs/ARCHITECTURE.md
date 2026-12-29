@@ -29,7 +29,7 @@ flowchart LR
 | D-04 | SQLAlchemy **síncrono** com psycopg 3 | Mais simples de escrever, testar e depurar. O FastAPI executa rotas `def` em threads | Muitas conexões longas simultâneas |
 | D-05 | Sessão opaca no banco, em cookie | Revogação imediata. JWT exigiria lista de bloqueio para fazer o mesmo | App nativo ou API de terceiros |
 | D-06 | RLS + filtro na aplicação | Duas barreiras para o pior erro possível num SaaS | Não rever |
-| D-07 | Sem fila, Redis ou worker | Nada no MVP exige processamento longo. E-mail é enviado após o commit e pode ser reenviado | Importações, PDF em lote, cobrança |
+| D-07 | Sem fila, Redis ou worker | Nada na versão 1 exige processamento longo. E-mail é enviado após o commit e pode ser reenviado | Importações, PDF em lote, cobrança |
 | D-08 | PDF pela impressão do navegador | Sem dependência. WeasyPrint exige bibliotecas de sistema difíceis no Windows | Pilotos pedirem arquivo anexado; então avaliar `fpdf2`, que é Python puro |
 | D-09 | Tipos do frontend gerados do OpenAPI | O contrato quebra na compilação, não em produção | Não rever |
 | D-10 | Sem Docker | Restrição informada. Todas as peças rodam nativamente | Quando houver mais de um serviço |
@@ -42,7 +42,7 @@ Versões estáveis consultadas em 29/12/2026 no npm e no PyPI. A Fase 0 fixa as 
 
 | Camada | Escolha |
 |---|---|
-| Interface | React 19, TypeScript, Vite 8, Tailwind CSS 4 |
+| Interface | React 19, **TypeScript 5.9**, Vite 8, Tailwind CSS 4 |
 | Rotas e dados | React Router 8, TanStack Query 5 |
 | Formulários | React Hook Form + Zod 4 |
 | Primitivos acessíveis | Base UI (`@base-ui/react`), sem estilo pronto |
@@ -55,7 +55,7 @@ Versões estáveis consultadas em 29/12/2026 no npm e no PyPI. A Fase 0 fixa as 
 | Qualidade | Ruff, mypy, ESLint, Prettier |
 | Ferramentas | uv e npm |
 
-TypeScript 7 é recente; se alguma ferramenta da cadeia ainda não o suportar na Fase 0, fixa-se a 6.x. Não há biblioteca de estado global: estado do servidor fica no TanStack Query, filtros na URL e o resto no componente.
+**TypeScript fica em 5.9**, embora já exista a 7: `openapi-typescript` só aceita a 5.x e `typescript-eslint` não aceita a 7. Rever quando as duas suportarem. Não há biblioteca de estado global: estado do servidor fica no TanStack Query, filtros na URL e o resto no componente.
 
 ## 4. Diretórios
 
@@ -65,8 +65,8 @@ obraflux/
 ├── README.md                  # como rodar
 ├── .github/workflows/
 ├── docs/
-│   ├── specs/                 # uma especificação visual por tela aprovada
-│   └── plans/                 # um plano por fase
+│   └── telas/                 # uma especificação visual por tela
+├── specs/                     # Spec Kit: especificação, plano e tarefas por versão
 ├── backend/
 │   ├── pyproject.toml
 │   ├── alembic/
@@ -79,7 +79,7 @@ obraflux/
 │   │       ├── budgets/       # inclui o link público
 │   │       ├── projects/      # obras, etapas, acesso de campo
 │   │       ├── finance/
-│   │       ├── workforce/     # profissionais, diárias, fechamento
+│   │       ├── workforce/     # profissionais, diárias, fechamento, atividades
 │   │       ├── portal/        # acesso e visão do cliente final
 │   │       ├── reports/       # painel e resultado: só leitura
 │   │       └── audit/
@@ -104,11 +104,11 @@ Cada módulo do backend contém `router.py` (HTTP), `schemas.py` (contratos), `s
 
 ```text
 identity ← clients ← projects ← finance ← workforce
-              ↑          ↑
-              └─ budgets ┘        audit ← todos      reports → leitura
+              ↑          ↑          ↑
+              └──────── budgets ────┘        audit ← todos      reports → leitura
 ```
 
-`budgets` conhece `projects`, pois iniciar obra e aprovar aditivo partem do orçamento. `projects` não conhece `budgets`. `portal` chama os serviços de `budgets`, `projects` e `finance`; ninguém chama `portal`. Fotos e alterações pedidas pertencem a `projects`; atribuição e atividades, a `workforce`. Um teste de importação garante essas regras.
+`budgets` conhece `projects`, pois iniciar obra e aprovar aditivo partem do orçamento, e chama `finance` para gerar as parcelas (RF-36). Nem `projects` nem `finance` conhecem `budgets`. `portal` chama os serviços de `budgets`, `projects` e `finance`; ninguém chama `portal`. Fotos e alterações pedidas pertencem a `projects`; atribuição e atividades, a `workforce`. Um teste de importação garante essas regras.
 
 ## 6. Requisição e transação
 
@@ -146,7 +146,7 @@ Instalação do PostgreSQL 17:
 - macOS: [Postgres.app](https://postgresapp.com/)
 - Linux: pacote da distribuição
 
-São necessários também Git, Node.js 22 ou superior e [uv](https://docs.astral.sh/uv/), que instala o próprio Python. No dia a dia são dois terminais: API e Vite, com o Vite encaminhando `/api`.
+São necessários também Git, Node.js 24 (o mínimo é 22.22, exigido pelo React Router 8) e [uv](https://docs.astral.sh/uv/), que instala o próprio Python. No dia a dia são dois terminais: API e Vite, com o Vite encaminhando `/api`.
 
 O CI pode usar o PostgreSQL fornecido pelos executores do GitHub. Nada disso exige Docker no seu computador.
 
@@ -218,6 +218,6 @@ Tudo é validado ao iniciar; valor ausente impede a subida. O repositório cont�
 | Permissão | Matriz de REQUIREMENTS, seção 3, papel por papel | pytest parametrizado |
 | Concorrência | Aprovar duas vezes, iniciar duas vezes, fechar duas vezes | pytest com duas conexões |
 | Componente | Estados e formulários | Vitest + Testing Library |
-| Ponta a ponta | O ciclo do MVP e os acessos negados | Playwright + axe |
+| Ponta a ponta | O ciclo do núcleo e os acessos negados | Playwright + axe |
 
 Testes nunca rodam como dono do banco: nesse papel o RLS é ignorado e o teste de isolamento passaria sem provar nada. Não há meta de cobertura geral; há obrigação de cobrir toda RN e todo SEC.
