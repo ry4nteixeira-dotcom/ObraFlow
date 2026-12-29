@@ -196,11 +196,17 @@ Achados menores, deixados para depois:
 - `/health` e `/diag` não declaram `public`; a marcação nasce com as permissões, na Fase 2.
 - Os itens já listados no segundo marco.
 
-Corrigidos antes da primeira publicação, com teste que falhou antes: um `RENDER_DEPLOY_HOOK` sem `https://` aparecia com a chave no rastro de erro, e uma resposta de saúde cortada durante a troca de versão encerrava a publicação como falha.
+Corrigidos antes da primeira publicação, com teste que falhou antes: um `RENDER_DEPLOY_HOOK` sem `https://` aparecia com a chave no rastro de erro, uma resposta de saúde cortada durante a troca de versão encerrava a publicação como falha, e um `APP_URL` digitado errado fazia a publicação esperar 15 minutos e culpar o log do Render.
 
 A página foi vista em 360 e 1280 px, com sucesso e erro. Teclado e movimento reduzido são cobertos pelo teste de ponta a ponta.
 
 **Não verificado:** Windows, macOS, Render, Neon, `deploy.yml`, leitor de tela e celular de verdade.
+
+## Primeira ida à `main` (2026-12-29)
+
+O pull request 1 foi mesclado (`b2b75f3`), com a sua autorização para lançar. O `deploy.yml` rodou pela primeira vez: o CI chamado por ele funcionou (API 176, interface 24, ponta a ponta 42), o job de segredos reprovou pelo segredo falso do ramo `tmp/t040-verificacao-ci` e o job **Migrar, conferir e publicar** foi pulado. **Nada foi publicado.**
+
+Para publicar: apagar o ramo descartável, fazer a T045 e a T046 e, na aba Actions, mandar rodar de novo todos os jobs da execução **Publicar**. O `render.yaml` já está na `main` e descreve o serviço.
 
 ## Pendências que só a Fase 0 resolve
 

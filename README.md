@@ -71,10 +71,8 @@ Instale [Git](https://git-scm.com/downloads), [uv](https://docs.astral.sh/uv/get
 
 ### 2. Baixar e configurar
 
-Enquanto não houver pull request, o código está no ramo `feat/fase-0-fundacao`:
-
 ```bash
-git clone --branch feat/fase-0-fundacao https://github.com/ry4nteixeira-dotcom/ObraFlow.git
+git clone https://github.com/ry4nteixeira-dotcom/ObraFlow.git
 ```
 
 ```bash

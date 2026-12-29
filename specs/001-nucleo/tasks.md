@@ -2,7 +2,7 @@
 
 **Entrada**: [plan.md](plan.md), [spec.md](spec.md), [research.md](research.md), [data-model.md](data-model.md), [contracts/http-api.md](contracts/http-api.md), [quickstart.md](quickstart.md)
 
-**Situação**: 44 de 53 feitas em 29/12/2026, no ramo `feat/fase-0-fundacao`. Na T040 falta apagar o ramo descartável no GitHub (a sessão não tem permissão). T044 a T047 e T049 a T051 dependem das suas contas e do seu computador. A T053 fecha a fase depois delas.
+**Situação**: 44 de 53 feitas em 29/12/2026, já na `main` (pull request 1). Da T047, o pull request está feito; falta o primeiro deploy. Na T040 falta apagar o ramo descartável no GitHub (a sessão não tem permissão). T044 a T047 e T049 a T051 dependem das suas contas e do seu computador. A T053 fecha a fase depois delas.
 
 **Objetivo da fase**: projeto vazio rodando no seu computador, no CI e na internet ([ROADMAP](../../docs/ROADMAP.md), Fase 0). As próximas fases são acrescentadas aqui quando chegar a vez.
 
