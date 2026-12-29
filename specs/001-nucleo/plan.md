@@ -139,7 +139,7 @@ Objetivo, aceitação e riscos de cada uma estão no [ROADMAP.md](../../docs/ROA
 | 8 Resultado | Margem e painel | 6, 7 |
 | 9 Portão do piloto | Backup, termos, revisão final | 2 a 8 |
 
-[tasks.md](tasks.md) é gerado fase a fase; hoje contém a Fase 0.
+[tasks.md](tasks.md) é gerado fase a fase; hoje contém a Fase 0 e a Fase 1, esta ainda não aprovada. Detalhe da Fase 1: [fase-1-design.md](fase-1-design.md).
 
 ## Complexity Tracking
 
