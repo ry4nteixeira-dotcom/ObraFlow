@@ -208,6 +208,19 @@ O pull request 1 foi mesclado (`b2b75f3`), com a sua autorização para lançar.
 
 Para publicar: apagar o ramo descartável, fazer a T045 e a T046 e, na aba Actions, mandar rodar de novo todos os jobs da execução **Publicar**. O `render.yaml` já está na `main` e descreve o serviço.
 
+## Primeiro deploy (2026-12-29)
+
+Contas no Neon e no Render criadas, ambas no leste dos EUA (N. Virginia e Virginia). Papel `obraflux_app` criado pelo editor SQL e segredos e variável cadastrados no GitHub. O serviço nasceu do `render.yaml` (Blueprint), e o Render compilou a interface: o plano B não foi necessário. O `deploy.yml` passou inteiro, com a conferência de papel, tempos máximos e isolamento pelo pooler, e o site respondeu à saúde no commit `b2b75f3`.
+
+Problemas no caminho:
+
+- Valores recusados na subida (`DATABASE_URL` e `APP_ORIGIN` digitados errados).
+- Senha trocada no Neon sem as aspas, e depois refeita.
+- Um deploy disparado pela troca de variável ficou 18 minutos sem abrir a porta e falhou, sem erro no log. Causa não identificada; a tentativa seguinte ficou Live.
+- A espera do `deploy.py` compara só o commit: republicar o mesmo commit passa mesmo que a versão antiga ainda responda.
+
+Falta conferir: se ativar o R2 pede cartão e se o banco é PostgreSQL 17.
+
 ## Pendências que só a Fase 0 resolve
 
 | Pendência | Como resolver | Plano B |

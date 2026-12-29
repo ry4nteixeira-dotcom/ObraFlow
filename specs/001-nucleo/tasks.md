@@ -2,7 +2,7 @@
 
 **Entrada**: [plan.md](plan.md), [spec.md](spec.md), [research.md](research.md), [data-model.md](data-model.md), [contracts/http-api.md](contracts/http-api.md), [quickstart.md](quickstart.md)
 
-**Situação**: 45 de 53 feitas em 29/12/2026, já na `main` (pull request 1). Da T047, o pull request está feito; falta o primeiro deploy. T044 a T047 e T049 a T051 dependem das suas contas e do seu computador. A T053 fecha a fase depois delas.
+**Situação**: 47 de 53 feitas em 29/12/2026, com o primeiro deploy no ar. Faltam a T044 (conferir o cartão do R2), a T045 (confirmar a versão do PostgreSQL), T049 a T051 (seu computador e medição) e a T053, que fecha a fase.
 
 **Objetivo da fase**: projeto vazio rodando no seu computador, no CI e na internet ([ROADMAP](../../docs/ROADMAP.md), Fase 0). As próximas fases são acrescentadas aqui quando chegar a vez.
 
@@ -89,8 +89,8 @@ A implementação pode começar na sessão na nuvem, sem esperar o seu computado
 - [X] T043 Criar o script de 10 requisições simultâneas a `/api/v1/health` e `/api/v1/diag` em `backend/scripts/measure_latency.py` (RNF-02)
 - [ ] T044 (você) Criar as contas no Neon e no Render, ambas no leste dos EUA, conferir se o R2 pede cartão e anotar o resultado, sem segredos, em `specs/001-nucleo/research.md`
 - [ ] T045 (você) Criar no Neon o banco em PostgreSQL 17 e, no editor SQL, o papel de `backend/scripts/create_app_role.sql`, colocando a senha à mão; cadastrar `DATABASE_URL` e `MIGRATION_DATABASE_URL` nos segredos do GitHub e registrar, sem segredos, em `specs/001-nucleo/research.md`
-- [ ] T046 (você) Criar no Render o serviço apontando para `main`, com os comandos de `render.yaml`, e **desligar a publicação automática** (um primeiro build com erro é esperado, pois a `main` ainda não tem código); cadastrar as variáveis de `docs/ARCHITECTURE.md`, seção 10, e guardar o endereço de deploy (deploy hook) nos segredos do GitHub; registrar em `specs/001-nucleo/research.md`
-- [ ] T047 (você) Autorizar o pull request para `main`, fazer o primeiro deploy e conferir o resultado de `check_environment.py` e que no Render só o CI publica; se o Render não compilar a interface, aplicar o plano B de `docs/ARCHITECTURE.md`, seção 9, e registrar em `specs/001-nucleo/research.md`
+- [X] T046 (você) Criar no Render o serviço apontando para `main`, com os comandos de `render.yaml`, e **desligar a publicação automática** (um primeiro build com erro é esperado, pois a `main` ainda não tem código); cadastrar as variáveis de `docs/ARCHITECTURE.md`, seção 10, e guardar o endereço de deploy (deploy hook) nos segredos do GitHub; registrar em `specs/001-nucleo/research.md`
+- [X] T047 (você) Autorizar o pull request para `main`, fazer o primeiro deploy e conferir o resultado de `check_environment.py` e que no Render só o CI publica; se o Render não compilar a interface, aplicar o plano B de `docs/ARCHITECTURE.md`, seção 9, e registrar em `specs/001-nucleo/research.md`
 
 ## Phase 6: Seu computador, medição e fechamento
 
