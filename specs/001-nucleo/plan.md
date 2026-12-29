@@ -40,7 +40,7 @@ Constituição v1.0.0. Conferida antes e depois do desenho.
 | IV. Dinheiro e papéis | `numeric`, texto no JSON, esquemas sem valor para campo | Passa no desenho |
 | V. Teste antes | Testes por fase no ROADMAP | A verificar na execução |
 | VI. Monólito | Uma API, um banco; dependências sem ciclo | Passa |
-| VII. Design aprovado | Quatro telas-chave e quatro padrões na Fase 1 | **Pendente**: Figma sem autorização |
+| VII. Design aprovado | Quatro telas-chave e quatro padrões na Fase 1 | Em andamento: protótipos em HTML |
 | VIII. Gratuito | Só o domínio é pago | Passa |
 
 Nenhuma violação a justificar.
@@ -129,7 +129,7 @@ Objetivo, aceitação e riscos de cada uma estão no [ROADMAP.md](../../docs/ROA
 | Fase | Entrega demonstrável | Depende de |
 |---|---|---|
 | 0 Fundação | Projeto vazio rodando local, no CI e publicado | Sistema operacional, contas |
-| 1 Design | Telas-chave aprovadas | Figma ou capturas |
+| 1 Design | Telas-chave aprovadas | Sua escolha de direção |
 | 2 Identidade | Entrar, convidar, isolar | 0, tokens da 1, domínio |
 | 3 Orçamentos | Montar e revisar | 2 |
 | 4 Aceite | Cliente aceita pelo celular | 3 |
@@ -139,7 +139,7 @@ Objetivo, aceitação e riscos de cada uma estão no [ROADMAP.md](../../docs/ROA
 | 8 Resultado | Margem e painel | 6, 7 |
 | 9 Portão do piloto | Backup, termos, revisão final | 2 a 8 |
 
-[tasks.md](tasks.md) é gerado fase a fase; hoje contém a Fase 0.
+[tasks.md](tasks.md) é gerado fase a fase; hoje contém a Fase 0 e a Fase 1. Detalhe da Fase 1: [fase-1-design.md](fase-1-design.md).
 
 ## Complexity Tracking
 

@@ -65,7 +65,7 @@ Ainda em aberto:
 | Sistema operacional do computador | Primeira tarefa da Fase 0 |
 | Direção visual e Régua | Validadas na Fase 1 |
 | Instalar as skills de Emil Kowalski e Jakub Krehel? Pede autorização própria | Antes da Fase 2 |
-| Nome do produto: ObraFlux nos documentos, ObraFlow no repositório | Antes da Fase 1 |
+| Nome do produto | Decidido em 29/12/2026: ObraFlux (o repositório é ObraFlow) |
 
 ## Informações que faltam
 

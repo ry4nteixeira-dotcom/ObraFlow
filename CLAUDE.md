@@ -4,7 +4,7 @@ SaaS multiempresa para pequenas empresas de obra e reforma. Liga orçamento, ace
 
 ## Estado
 
-Fase atual: **0, em andamento** (autorizadas T001 a T053; as marcadas com "(você)" em `tasks.md` dependem do usuário). Atualize esta linha ao concluir uma fase. Só implemente fases aprovadas pelo usuário.
+Fase atual: **0, em andamento** (autorizadas T001 a T053; as marcadas com "(você)" em `tasks.md` dependem do usuário). **Fase 1 aprovada** em 29/12/2026 (T054 a T085), em paralelo, sem código de produto. Atualize esta linha ao concluir uma fase. Só implemente fases aprovadas pelo usuário.
 
 ## Stack oficial
 
@@ -91,7 +91,7 @@ Skill nunca supera este arquivo, os requisitos ou a segurança.
 
 ## Figma
 
-O Figma Make explora, o MCP extrai e a especificação autoriza. Confirme que o MCP responde antes de citá-lo. Não invente valores nem copie código do protótipo. Elemento sem requisito vira pergunta.
+Na Fase 1 o desenho é feito em protótipos HTML (`docs/telas/prototipos/`); o Figma é opcional. Quando usado, o Figma Make explora, o MCP extrai e a especificação autoriza. Confirme que o MCP responde antes de citá-lo. Não invente valores nem copie código do protótipo. Elemento sem requisito vira pergunta.
 
 ## Antes de dizer que terminou
 

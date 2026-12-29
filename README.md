@@ -2,11 +2,11 @@
 
 Sistema para empresas de obra e reforma: orçamento, obra, finanças, equipe e portal do cliente.
 
-> Os documentos em `docs/` usam o nome **ObraFlux**. O nome final ainda será confirmado.
+> O nome do produto é **ObraFlux**; o repositório se chama ObraFlow.
 
 ## Andamento
 
-**Atualizado em 29/12/2026: na Fase 0, está pronto tudo o que não depende de contas nem do seu computador. Nada foi publicado ainda e não há funcionalidades do produto.**
+**Atualizado em 29/12/2026: a base da Fase 0 está publicada em <https://obraflux.onrender.com>. Faltam o teste no seu computador e a medição de velocidade. Ainda não há funcionalidades do produto.**
 
 | Etapa | Situação |
 |---|---|
@@ -14,14 +14,14 @@ Sistema para empresas de obra e reforma: orçamento, obra, finanças, equipe e p
 | Spec Kit 1.5.1 | Instalado |
 | Constituição do projeto | Aprovada |
 | Plano da versão 1 (`specs/001-nucleo`) | Aprovado |
-| Tarefas (`tasks.md`) | Fase 0: 44 de 53 feitas |
+| Tarefas (`tasks.md`) | Fase 0: 48 de 53 feitas · Fase 1: 5 de 32 feitas |
 
 ### Versão 1 — núcleo
 
 | Fase | Situação |
 |---|---|
-| 0. Fundação | Em andamento: API, página mínima, CI e instruções prontos; faltam as contas, a publicação e o teste no seu computador |
-| 1. Direção visual | Não iniciada |
+| 0. Fundação | Em andamento: API, página mínima, CI e instruções prontos; publicados; faltam o teste no seu computador, a medição e a sua aprovação |
+| 1. Direção visual | Em andamento: [plano](specs/001-nucleo/fase-1-design.md) aprovado; [tela de exemplo](docs/telas/prototipos/obra.html) e [amostra](docs/telas/prototipos/amostra.html) aguardando a sua aprovação. No site: `/prototipos/obra.html` |
 | 2. Identidade e empresas | Não iniciada |
 | 3. Clientes e orçamentos | Não iniciada |
 | 4. Proposta e aceite | Não iniciada |
@@ -71,10 +71,8 @@ Instale [Git](https://git-scm.com/downloads), [uv](https://docs.astral.sh/uv/get
 
 ### 2. Baixar e configurar
 
-Enquanto não houver pull request, o código está no ramo `feat/fase-0-fundacao`:
-
 ```bash
-git clone --branch feat/fase-0-fundacao https://github.com/ry4nteixeira-dotcom/ObraFlow.git
+git clone https://github.com/ry4nteixeira-dotcom/ObraFlow.git
 ```
 
 ```bash

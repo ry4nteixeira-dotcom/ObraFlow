@@ -48,6 +48,25 @@ test('works with reduced motion, without animations', async ({ page }) => {
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0)
 })
 
+test('the published prototypes work under the content security policy', async ({ page }) => {
+  const problems: string[] = []
+  page.on('pageerror', (error) => problems.push(error.message))
+  page.on('requestfailed', (request) => problems.push(request.url()))
+  page.on('console', (message) => {
+    if (message.type() === 'error' && !message.location().url.endsWith('/favicon.ico')) {
+      problems.push(message.text())
+    }
+  })
+
+  await page.goto('/prototipos/obra.html')
+
+  // a Régua é desenhada por script e a fonte vem do próprio site
+  await expect(page.getByText('Atenção na etapa Alvenaria')).toBeVisible()
+  expect(await page.evaluate(() => document.fonts.check('16px Archivo'))).toBe(true)
+  await expectAccessibleAndFitting(page)
+  expect(problems).toEqual([])
+})
+
 for (const width of WIDTHS) {
   test.describe(`${width} px`, () => {
     test.use({ viewport: { width, height: 800 } })

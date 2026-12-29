@@ -196,11 +196,44 @@ Achados menores, deixados para depois:
 - `/health` e `/diag` não declaram `public`; a marcação nasce com as permissões, na Fase 2.
 - Os itens já listados no segundo marco.
 
-Corrigidos antes da primeira publicação, com teste que falhou antes: um `RENDER_DEPLOY_HOOK` sem `https://` aparecia com a chave no rastro de erro, e uma resposta de saúde cortada durante a troca de versão encerrava a publicação como falha.
+Corrigidos antes da primeira publicação, com teste que falhou antes: um `RENDER_DEPLOY_HOOK` sem `https://` aparecia com a chave no rastro de erro, uma resposta de saúde cortada durante a troca de versão encerrava a publicação como falha, e um `APP_URL` digitado errado fazia a publicação esperar 15 minutos e culpar o log do Render.
 
 A página foi vista em 360 e 1280 px, com sucesso e erro. Teclado e movimento reduzido são cobertos pelo teste de ponta a ponta.
 
 **Não verificado:** Windows, macOS, Render, Neon, `deploy.yml`, leitor de tela e celular de verdade.
+
+## Primeira ida à `main` (2026-12-29)
+
+O pull request 1 foi mesclado (`b2b75f3`), com a sua autorização para lançar. O `deploy.yml` rodou pela primeira vez: o CI chamado por ele funcionou (API 176, interface 24, ponta a ponta 42), o job de segredos reprovou pelo segredo falso do ramo `tmp/t040-verificacao-ci` e o job **Migrar, conferir e publicar** foi pulado. **Nada foi publicado.**
+
+Para publicar: apagar o ramo descartável, fazer a T045 e a T046 e, na aba Actions, mandar rodar de novo todos os jobs da execução **Publicar**. O `render.yaml` já está na `main` e descreve o serviço.
+
+## Primeiro deploy (2026-12-29)
+
+Contas no Neon e no Render criadas, ambas no leste dos EUA (N. Virginia e Virginia). Papel `obraflux_app` criado pelo editor SQL e segredos e variável cadastrados no GitHub. O serviço nasceu do `render.yaml` (Blueprint), e o Render compilou a interface: o plano B não foi necessário. O `deploy.yml` passou inteiro, com a conferência de papel, tempos máximos e isolamento pelo pooler, e o site respondeu à saúde no commit `b2b75f3`.
+
+Problemas no caminho:
+
+- Valores recusados na subida (`DATABASE_URL` e `APP_ORIGIN` digitados errados).
+- Senha trocada no Neon sem as aspas, e depois refeita.
+- Um deploy disparado pela troca de variável ficou 18 minutos sem abrir a porta e falhou, sem erro no log. Causa não identificada; a tentativa seguinte ficou Live.
+- A espera do `deploy.py` compara só o commit: republicar o mesmo commit passa mesmo que a versão antiga ainda responda.
+
+O banco é PostgreSQL 17.12 (`show server_version`). Falta conferir se ativar o R2 pede cartão.
+
+## Computador de desenvolvimento (2026-12-29)
+
+Windows, 6 GB de RAM. Usar o PostgreSQL 17 nativo (opção A de `docs/ARCHITECTURE.md`, seção 8). Programas ainda não instalados.
+
+### Onde paramos para rodar no computador
+
+Passou-se a preferir um branch `dev` no Neon (opção B) em vez do PostgreSQL nativo. O branch copia tabelas, papéis e senhas do principal, sem mexer no banco do site. Falta:
+
+1. No Neon, criar o branch `dev` e copiar o endereço em **Connect**.
+2. Clonar o repositório (`git clone -b feat/fase-0-fundacao`), copiar `.env.example` para `.env` e preencher `DATABASE_URL` (`obraflux_app`) e `MIGRATION_DATABASE_URL` (`neondb_owner`) com esse endereço. O `.env` não vai para o repositório.
+3. Em `backend`: `uv sync` e `uv run --env-file ../.env uvicorn app.main:create_app --factory`.
+
+Não usar `scripts.setup_local_db`, que só aceita banco local. Nada disto foi testado no Windows.
 
 ## Pendências que só a Fase 0 resolve
 

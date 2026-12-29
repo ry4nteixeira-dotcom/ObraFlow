@@ -1,10 +1,10 @@
-# Tasks: Núcleo da versão 1 · Fase 0 (Fundação)
+# Tasks: Núcleo da versão 1 · Fases 0 e 1
 
 **Entrada**: [plan.md](plan.md), [spec.md](spec.md), [research.md](research.md), [data-model.md](data-model.md), [contracts/http-api.md](contracts/http-api.md), [quickstart.md](quickstart.md)
 
-**Situação**: 44 de 53 feitas em 29/12/2026, no ramo `feat/fase-0-fundacao`. Na T040 falta apagar o ramo descartável no GitHub (a sessão não tem permissão). T044 a T047 e T049 a T051 dependem das suas contas e do seu computador. A T053 fecha a fase depois delas.
+**Situação**: 48 de 53 feitas em 29/12/2026, com o primeiro deploy no ar. Faltam a T044 (conferir o cartão do R2), T049 a T051 (seu computador e medição) e a T053, que fecha a fase.
 
-**Objetivo da fase**: projeto vazio rodando no seu computador, no CI e na internet ([ROADMAP](../../docs/ROADMAP.md), Fase 0). As próximas fases são acrescentadas aqui quando chegar a vez.
+**Objetivo da fase**: projeto vazio rodando no seu computador, no CI e na internet ([ROADMAP](../../docs/ROADMAP.md), Fase 0). As próximas fases são acrescentadas aqui quando chegar a vez. A [Fase 1](#fase-1-direção-visual) está no fim, aprovada em 29/12/2026.
 
 ## Como ler
 
@@ -83,14 +83,14 @@ A implementação pode começar na sessão na nuvem, sem esperar o seu computado
 - [X] T037 Criar o portão de auditoria (`pip-audit` e `npm audit --audit-level=high`), com exceção só com motivo escrito, em `backend/scripts/audit.py` (SEC-15)
 - [X] T038 Criar o CI com PostgreSQL 17 do executor, papel restrito, migração, testes, Ruff, mypy, ESLint, build, tamanho do JavaScript, ponta a ponta e cliente da API sem diferença, em `.github/workflows/ci.yml`, com ações de terceiros fixadas por commit
 - [X] T039 Acrescentar ao CI a varredura de segredos (gitleaks em versão fixa) e o portão de auditoria, que bloqueiam a entrega, em `.github/workflows/ci.yml` (SEC-12, SEC-15)
-- [ ] T040 Conferir, em um ramo descartável apagado em seguida, que o CI reprova um segredo falso, um teste quebrado e um SQL montado com texto (SEC-12, SEC-27), e registrar o resultado em `specs/001-nucleo/research.md`
+- [X] T040 Conferir, em um ramo descartável apagado em seguida, que o CI reprova um segredo falso, um teste quebrado e um SQL montado com texto (SEC-12, SEC-27), e registrar o resultado em `specs/001-nucleo/research.md`
 - [X] T041 Criar o script que confere papel, tempos máximos e isolamento com uma tabela temporária, e apaga a tabela ao final, em `backend/scripts/check_environment.py` (SEC-02, SEC-03)
 - [X] T042 Criar a publicação (mesmos testes, migração com o papel dono, `check_environment.py` pelo pooler do Neon, chamada do deploy no Render e espera até `/api/v1/health` mostrar o novo commit) em `.github/workflows/deploy.yml`, com os comandos de build e início em `render.yaml`, com a publicação automática do Render desligada
 - [X] T043 Criar o script de 10 requisições simultâneas a `/api/v1/health` e `/api/v1/diag` em `backend/scripts/measure_latency.py` (RNF-02)
 - [ ] T044 (você) Criar as contas no Neon e no Render, ambas no leste dos EUA, conferir se o R2 pede cartão e anotar o resultado, sem segredos, em `specs/001-nucleo/research.md`
-- [ ] T045 (você) Criar no Neon o banco em PostgreSQL 17 e, no editor SQL, o papel de `backend/scripts/create_app_role.sql`, colocando a senha à mão; cadastrar `DATABASE_URL` e `MIGRATION_DATABASE_URL` nos segredos do GitHub e registrar, sem segredos, em `specs/001-nucleo/research.md`
-- [ ] T046 (você) Criar no Render o serviço apontando para `main`, com os comandos de `render.yaml`, e **desligar a publicação automática** (um primeiro build com erro é esperado, pois a `main` ainda não tem código); cadastrar as variáveis de `docs/ARCHITECTURE.md`, seção 10, e guardar o endereço de deploy (deploy hook) nos segredos do GitHub; registrar em `specs/001-nucleo/research.md`
-- [ ] T047 (você) Autorizar o pull request para `main`, fazer o primeiro deploy e conferir o resultado de `check_environment.py` e que no Render só o CI publica; se o Render não compilar a interface, aplicar o plano B de `docs/ARCHITECTURE.md`, seção 9, e registrar em `specs/001-nucleo/research.md`
+- [X] T045 (você) Criar no Neon o banco em PostgreSQL 17 e, no editor SQL, o papel de `backend/scripts/create_app_role.sql`, colocando a senha à mão; cadastrar `DATABASE_URL` e `MIGRATION_DATABASE_URL` nos segredos do GitHub e registrar, sem segredos, em `specs/001-nucleo/research.md`
+- [X] T046 (você) Criar no Render o serviço apontando para `main`, com os comandos de `render.yaml`, e **desligar a publicação automática** (um primeiro build com erro é esperado, pois a `main` ainda não tem código); cadastrar as variáveis de `docs/ARCHITECTURE.md`, seção 10, e guardar o endereço de deploy (deploy hook) nos segredos do GitHub; registrar em `specs/001-nucleo/research.md`
+- [X] T047 (você) Autorizar o pull request para `main`, fazer o primeiro deploy e conferir o resultado de `check_environment.py` e que no Render só o CI publica; se o Render não compilar a interface, aplicar o plano B de `docs/ARCHITECTURE.md`, seção 9, e registrar em `specs/001-nucleo/research.md`
 
 ## Phase 6: Seu computador, medição e fechamento
 
@@ -131,3 +131,72 @@ Cada marco pode ser demonstrado e é um bom ponto para você revisar.
 ## Fora desta fase
 
 Contas de usuário e empresas (Fase 2), qualquer tabela de negócio, design das telas (Fase 1, pode correr em paralelo), fotos e portal.
+
+# Fase 1: Direção visual
+
+**Situação**: aprovada em 29/12/2026. T054 a T058 feitas; a T059 é sua.
+
+**Objetivo e critérios**: [fase-1-design.md](fase-1-design.md). Sem código de produto. Os marcadores `[US2]`, `[US5]` e `[US6]` são as jornadas de [spec.md](spec.md). Nas telas, o papel do teste que vem antes é cumprido pelos critérios de aceitação, escritos antes do desenho.
+
+## Marco 1: Direção
+
+**Teste independente**: uma página de amostra mostra cores, tipos, espaços e a Régua em todos os casos.
+
+- [X] T054 (você) Confirmar o nome do produto e onde desenhar (protótipos em HTML ou Figma Make); registrar em `specs/001-nucleo/fase-1-design.md` e, se mudar o processo, atualizar `docs/ROADMAP.md` e `docs/AI_WORKFLOW.md`
+- [X] T055 Baixar a fonte Archivo, guardar a licença junto e conferir o `tnum`, em `docs/telas/prototipos/fonts/`
+- [X] T056 Escrever os tokens de `docs/DESIGN_SYSTEM.md`, seções 3 a 5, e de `docs/MOTION_GUIDELINES.md`, seção 2, em `docs/telas/prototipos/tokens.css`, completando os que faltam (sobre, pressionado, desabilitado, situação, sombra e ícones), cada valor novo marcado como proposta
+- [X] T057 Calcular o contraste de todo par de cores usado, inclusive os novos, e registrar em `docs/DESIGN_SYSTEM.md`, seção 3
+- [X] T058 Criar a amostra em `docs/telas/prototipos/amostra.html`, com a Régua em: zero; atenção (40% e 59%); 100%; custo de 130% e de 400%; sem custo previsto; só progresso, para o campo, que nunca vê dinheiro (REQUIREMENTS §3); e 360 px (RN-26)
+- [ ] T059 (você) Aprovar ou pedir ajuste da direção, vendo a amostra no celular e no computador. 29/12/2026: primeiro ajuste pedido (seguir o modelo enviado); feito em `obra.html` e nos tokens
+
+## Marco 2: Componentes e padrões (libera a Fase 2)
+
+**Teste independente**: cada padrão mostra carregando, vazio, erro, sem permissão e conteúdo, só com tokens.
+
+- [ ] T060 Escrever os textos de ações, erros, vazios e confirmações em `docs/telas/textos.md` (REQUIREMENTS §5, RNF-11, RNF-12)
+- [ ] T061 Documentar os componentes e seus estados em `docs/telas/componentes.md`, com amostra em `docs/telas/prototipos/componentes.html` (RNF-04)
+- [ ] T062 Definir a navegação por largura e por papel, inclusive os quatro destinos da barra inferior, em `docs/telas/navegacao.md` e `docs/telas/prototipos/navegacao.html` (RNF-05)
+- [ ] T063 [P] Desenhar o padrão de lista em `docs/telas/padrao-lista.md` e `docs/telas/prototipos/padrao-lista.html`
+- [ ] T064 [P] Desenhar o padrão de formulário em `docs/telas/padrao-formulario.md` e `docs/telas/prototipos/padrao-formulario.html`
+- [ ] T065 [P] Desenhar o padrão de detalhe em `docs/telas/padrao-detalhe.md` e `docs/telas/prototipos/padrao-detalhe.html`
+- [ ] T066 [P] Desenhar o padrão de diálogo em `docs/telas/padrao-dialogo.md` e `docs/telas/prototipos/padrao-dialogo.html`
+- [ ] T067 (você) Aprovar tokens, componentes, navegação e padrões; essas partes de `docs/DESIGN_SYSTEM.md` passam de proposta a regra
+
+## Marco 3: Telas-chave e teste da Régua
+
+**Teste independente**: cada tela é escolhida entre duas composições e ganha uma especificação sem valor inventado, no modelo de `docs/AI_WORKFLOW.md`, seção 3.
+
+- [ ] T068 [US6] Escrever critérios, estados e permissões e criar as duas composições do painel em `docs/telas/prototipos/painel-a.html` e `painel-b.html`, revisadas e conferidas (RF-21, RN-26, RN-38, RN-44)
+- [ ] T069 [US6] (você) Escolher e ajustar a composição do painel
+- [ ] T070 [US6] Escrever a especificação em `docs/telas/painel.md`
+- [ ] T071 [US6] Escrever o roteiro e a ficha do teste da Régua em `docs/telas/teste-regua.md`
+- [ ] T072 [US6] (você) Aplicar o teste a 5 pessoas do público e anotar as respostas em `docs/telas/teste-regua.md`, sem nome nem contato
+- [ ] T073 [US6] Ajustar a Régua conforme o resultado; com menos de 3 de 5, propor outra ideia em `docs/DESIGN_SYSTEM.md`, seção 1
+- [ ] T074 [US2] Escrever critérios, estados e permissões e criar as duas composições da proposta pública, com impressão A4 e o momento do aceite, em `docs/telas/prototipos/proposta-a.html` e `proposta-b.html`, revisadas e conferidas (RF-09, RF-10, RN-06, RN-08, RN-09, RN-45)
+- [ ] T075 [US2] (você) Escolher e ajustar a composição da proposta
+- [ ] T076 [US2] Escrever a especificação em `docs/telas/proposta-publica.md`
+- [ ] T077 [US2] Escrever critérios, estados e permissões e criar as duas composições do editor de orçamento em `docs/telas/prototipos/editor-a.html` e `editor-b.html`, revisadas e conferidas (RF-06, RF-23, RN-01 a RN-07, RN-28)
+- [ ] T078 [US2] (você) Escolher e ajustar a composição do editor
+- [ ] T079 [US2] Escrever a especificação em `docs/telas/editor-orcamento.md`
+- [ ] T080 [US5] Escrever critérios, estados e permissões e criar as duas composições de "Hoje" em `docs/telas/prototipos/hoje-a.html` e `hoje-b.html`, revisadas e conferidas (RF-18, RF-39, RN-20, RN-41, RN-43)
+- [ ] T081 [US5] (você) Escolher e ajustar a composição de "Hoje"
+- [ ] T082 [US5] Escrever a especificação em `docs/telas/hoje.md`
+
+## Marco 4: Fechamento
+
+- [ ] T083 Revisar o conjunto: WCAG 2.2, 320, 360, 768 e 1280 px, teclado, movimento reduzido e conteúdo extremo; registrar o não verificado em `specs/001-nucleo/research.md` (RNF-04, RNF-05)
+- [ ] T084 Conferir que todo valor das especificações vem de um token e que todo RF e RN citado existe; registrar em `specs/001-nucleo/research.md`
+- [ ] T085 Atualizar `docs/DESIGN_SYSTEM.md`, `docs/ROADMAP.md` e `README.md` e pedir a sua aprovação da fase
+
+## Dependências da Fase 1
+
+```text
+Direção → Componentes e padrões → Telas-chave e teste da Régua → Fechamento
+```
+
+- A Fase 1 não depende das tarefas abertas da Fase 0.
+- T054 antes de todas. T055 antes de T056. T056 antes de T057 e T058. T059 antes do marco 2.
+- T060 e T061 antes de T063 a T066. T067 libera a Fase 2.
+- Em cada tela: criar, escolher, especificar, nessa ordem. As telas seguem a ordem painel, proposta, editor e "Hoje".
+- T068 antes de T071; T071 antes de T072; T072 antes de T073. O teste pode correr enquanto as outras telas são feitas.
+
