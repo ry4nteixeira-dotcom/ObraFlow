@@ -2,7 +2,7 @@
 
 **Entrada**: [plan.md](plan.md), [spec.md](spec.md), [research.md](research.md), [data-model.md](data-model.md), [contracts/http-api.md](contracts/http-api.md), [quickstart.md](quickstart.md)
 
-**Situação**: primeiro marco (T001 a T025) implementado em 29/12/2026, no ramo `feat/fase-0-fundacao`. T026 em diante **ainda não autorizadas**.
+**Situação**: primeiro e segundo marcos (T001 a T043) implementados em 29/12/2026, no ramo `feat/fase-0-fundacao`. Na T040 falta apagar o ramo descartável no GitHub: a sessão não tem permissão. T044 em diante **ainda não autorizadas**.
 
 **Objetivo da fase**: projeto vazio rodando no seu computador, no CI e na internet ([ROADMAP](../../docs/ROADMAP.md), Fase 0). As próximas fases são acrescentadas aqui quando chegar a vez.
 
@@ -64,29 +64,29 @@ A implementação pode começar na sessão na nuvem, sem esperar o seu computado
 
 **Teste independente**: a página mínima mostra carregando, sucesso e erro com nova tentativa.
 
-- [ ] T026 Gerar o cliente da API a partir do OpenAPI com `backend/scripts/export_openapi.py`, gravando em `frontend/src/lib/api/schema.d.ts`
-- [ ] T027 Escrever testes dos estados carregando, sucesso e erro com nova tentativa, do aviso após 5 s, da desistência após 90 s e da tela geral de erro, em `frontend/src/app/App.test.tsx` (RNF-12, RNF-15)
-- [ ] T028 Escrever teste que roda o ESLint sobre um trecho com HTML bruto (`dangerouslySetInnerHTML` e `innerHTML`) e espera reprovação, em `frontend/src/lint.test.ts` (SEC-13)
-- [ ] T029 Criar a regra `no-restricted-syntax` que proíbe HTML bruto, sem dependência nova, em `frontend/eslint.config.js` (SEC-13)
-- [ ] T030 Criar o cliente HTTP com tempo máximo de 90 s em `frontend/src/lib/api/client.ts` (RNF-12)
-- [ ] T031 Criar a página mínima, com os estados carregando, sucesso e erro com nova tentativa, o aviso de que o servidor pode estar acordando após 5 s, `lang="pt-BR"` e tela geral de erro, sem cor, espaço ou fonte inventados, em `frontend/index.html`, `frontend/src/app/App.tsx` e `frontend/src/app/ErrorBoundary.tsx` (constituição VII, RNF-08, RNF-15)
-- [ ] T032 Escrever testes de cache dos arquivos e de rota inexistente, em `backend/tests/integration/test_static.py` (RNF-15)
-- [ ] T033 Servir a interface compilada pela API em `backend/app/core/static.py`: arquivos com hash com `Cache-Control: public, max-age=31536000, immutable`, `index.html` com `no-cache` e rota desconhecida de `/api` como `404`
-- [ ] T034 [P] Criar a conferência do JavaScript inicial, que falha acima de 200 KB comprimidos, provando a falha com um limite menor, em `frontend/scripts/check-bundle-size.mjs` (RNF-15)
-- [ ] T035 [P] Criar o teste de ponta a ponta com axe nos três navegadores, em 320, 360, 768 e 1280 px, com teclado e movimento reduzido, em `frontend/e2e/smoke.spec.ts` (RNF-04, RNF-05, RNF-07)
+- [X] T026 Gerar o cliente da API a partir do OpenAPI com `backend/scripts/export_openapi.py`, gravando em `frontend/src/lib/api/schema.d.ts`
+- [X] T027 Escrever testes dos estados carregando, sucesso e erro com nova tentativa, do aviso após 5 s, da desistência após 90 s e da tela geral de erro, em `frontend/src/app/App.test.tsx` (RNF-12, RNF-15)
+- [X] T028 Escrever teste que roda o ESLint sobre um trecho com HTML bruto (`dangerouslySetInnerHTML` e `innerHTML`) e espera reprovação, em `frontend/src/lint.test.ts` (SEC-13)
+- [X] T029 Criar a regra `no-restricted-syntax` que proíbe HTML bruto, sem dependência nova, em `frontend/eslint.config.js` (SEC-13)
+- [X] T030 Criar o cliente HTTP com tempo máximo de 90 s em `frontend/src/lib/api/client.ts` (RNF-12)
+- [X] T031 Criar a página mínima, com os estados carregando, sucesso e erro com nova tentativa, o aviso de que o servidor pode estar acordando após 5 s, `lang="pt-BR"` e tela geral de erro, sem cor, espaço ou fonte inventados, em `frontend/index.html`, `frontend/src/app/App.tsx` e `frontend/src/app/ErrorBoundary.tsx` (constituição VII, RNF-08, RNF-15)
+- [X] T032 Escrever testes de cache dos arquivos e de rota inexistente, em `backend/tests/integration/test_static.py` (RNF-15)
+- [X] T033 Servir a interface compilada pela API em `backend/app/core/static.py`: arquivos com hash com `Cache-Control: public, max-age=31536000, immutable`, `index.html` com `no-cache` e rota desconhecida de `/api` como `404`
+- [X] T034 [P] Criar a conferência do JavaScript inicial, que falha acima de 200 KB comprimidos, provando a falha com um limite menor, em `frontend/scripts/check-bundle-size.mjs` (RNF-15)
+- [X] T035 [P] Criar o teste de ponta a ponta com axe nos três navegadores, em 320, 360, 768 e 1280 px, com teclado e movimento reduzido, em `frontend/e2e/smoke.spec.ts` (RNF-04, RNF-05, RNF-07)
 
 ## Phase 5: CI e publicação
 
 **Teste independente**: uma alteração em `main` chega à internet só pelo CI aprovado; uma falha de teste impede a publicação.
 
-- [ ] T036 Escrever teste que roda a auditoria sobre arquivos de exemplo com uma versão de vulnerabilidade publicada, sem instalá-la, e espera reprovação nos dois ecossistemas, em `backend/tests/integration/test_audit_gate.py` e `backend/tests/fixtures/audit/` (SEC-15)
-- [ ] T037 Criar o portão de auditoria (`pip-audit` e `npm audit --audit-level=high`), com exceção só com motivo escrito, em `backend/scripts/audit.py` (SEC-15)
-- [ ] T038 Criar o CI com PostgreSQL 17 do executor, papel restrito, migração, testes, Ruff, mypy, ESLint, build, tamanho do JavaScript, ponta a ponta e cliente da API sem diferença, em `.github/workflows/ci.yml`, com ações de terceiros fixadas por commit
-- [ ] T039 Acrescentar ao CI a varredura de segredos (gitleaks em versão fixa) e o portão de auditoria, que bloqueiam a entrega, em `.github/workflows/ci.yml` (SEC-12, SEC-15)
+- [X] T036 Escrever teste que roda a auditoria sobre arquivos de exemplo com uma versão de vulnerabilidade publicada, sem instalá-la, e espera reprovação nos dois ecossistemas, em `backend/tests/integration/test_audit_gate.py` e `backend/tests/fixtures/audit/` (SEC-15)
+- [X] T037 Criar o portão de auditoria (`pip-audit` e `npm audit --audit-level=high`), com exceção só com motivo escrito, em `backend/scripts/audit.py` (SEC-15)
+- [X] T038 Criar o CI com PostgreSQL 17 do executor, papel restrito, migração, testes, Ruff, mypy, ESLint, build, tamanho do JavaScript, ponta a ponta e cliente da API sem diferença, em `.github/workflows/ci.yml`, com ações de terceiros fixadas por commit
+- [X] T039 Acrescentar ao CI a varredura de segredos (gitleaks em versão fixa) e o portão de auditoria, que bloqueiam a entrega, em `.github/workflows/ci.yml` (SEC-12, SEC-15)
 - [ ] T040 Conferir, em um ramo descartável apagado em seguida, que o CI reprova um segredo falso, um teste quebrado e um SQL montado com texto (SEC-12, SEC-27), e registrar o resultado em `specs/001-nucleo/research.md`
-- [ ] T041 Criar o script que confere papel, tempos máximos e isolamento com uma tabela temporária, e apaga a tabela ao final, em `backend/scripts/check_environment.py` (SEC-02, SEC-03)
-- [ ] T042 Criar a publicação (mesmos testes, migração com o papel dono, `check_environment.py` pelo pooler do Neon, chamada do deploy no Render e espera até `/api/v1/health` mostrar o novo commit) em `.github/workflows/deploy.yml`, com os comandos de build e início em `render.yaml`, com a publicação automática do Render desligada
-- [ ] T043 Criar o script de 10 requisições simultâneas a `/api/v1/health` e `/api/v1/diag` em `backend/scripts/measure_latency.py` (RNF-02)
+- [X] T041 Criar o script que confere papel, tempos máximos e isolamento com uma tabela temporária, e apaga a tabela ao final, em `backend/scripts/check_environment.py` (SEC-02, SEC-03)
+- [X] T042 Criar a publicação (mesmos testes, migração com o papel dono, `check_environment.py` pelo pooler do Neon, chamada do deploy no Render e espera até `/api/v1/health` mostrar o novo commit) em `.github/workflows/deploy.yml`, com os comandos de build e início em `render.yaml`, com a publicação automática do Render desligada
+- [X] T043 Criar o script de 10 requisições simultâneas a `/api/v1/health` e `/api/v1/diag` em `backend/scripts/measure_latency.py` (RNF-02)
 - [ ] T044 (você) Criar as contas no Neon e no Render, ambas no leste dos EUA, conferir se o R2 pede cartão e anotar o resultado, sem segredos, em `specs/001-nucleo/research.md`
 - [ ] T045 (você) Criar no Neon o banco em PostgreSQL 17 e, no editor SQL, o papel de `backend/scripts/create_app_role.sql`, colocando a senha à mão; cadastrar `DATABASE_URL` e `MIGRATION_DATABASE_URL` nos segredos do GitHub e registrar, sem segredos, em `specs/001-nucleo/research.md`
 - [ ] T046 (você) Criar no Render o serviço apontando para `main`, com os comandos de `render.yaml`, e **desligar a publicação automática** (um primeiro build com erro é esperado, pois a `main` ainda não tem código); cadastrar as variáveis de `docs/ARCHITECTURE.md`, seção 10, e guardar o endereço de deploy (deploy hook) nos segredos do GitHub; registrar em `specs/001-nucleo/research.md`

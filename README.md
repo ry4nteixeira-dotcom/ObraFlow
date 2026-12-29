@@ -6,7 +6,7 @@ Sistema para empresas de obra e reforma: orçamento, obra, finanças, equipe e p
 
 ## Andamento
 
-**Atualizado em 29/12/2026: primeiro marco da Fase 0 pronto, a base da API com o isolamento testado. Ainda não há telas nem funcionalidades do produto.**
+**Atualizado em 29/12/2026: segundo marco da Fase 0 pronto, com a página mínima, o CI e a publicação preparada. Nada foi publicado ainda e não há funcionalidades do produto.**
 
 | Etapa | Situação |
 |---|---|
@@ -14,13 +14,13 @@ Sistema para empresas de obra e reforma: orçamento, obra, finanças, equipe e p
 | Spec Kit 1.5.1 | Instalado |
 | Constituição do projeto | Aprovada |
 | Plano da versão 1 (`specs/001-nucleo`) | Aprovado |
-| Tarefas (`tasks.md`) | Fase 0: 25 de 53 feitas |
+| Tarefas (`tasks.md`) | Fase 0: 42 de 53 feitas |
 
 ### Versão 1 — núcleo
 
 | Fase | Situação |
 |---|---|
-| 0. Fundação | Em andamento: API base pronta; faltam interface, CI e publicação |
+| 0. Fundação | Em andamento: API, página mínima e CI prontos; faltam as contas, a publicação e o seu computador |
 | 1. Direção visual | Não iniciada |
 | 2. Identidade e empresas | Não iniciada |
 | 3. Clientes e orçamentos | Não iniciada |
@@ -59,21 +59,19 @@ React e TypeScript, Python e FastAPI, PostgreSQL. Sem Docker. Detalhes em [docs/
 
 ## Qualidade
 
-O [plano](specs/001-nucleo/plan.md#critérios-de-qualidade) define critérios para tratamento de erros, segurança e velocidade. Os de erro e segurança da base da API têm teste. Velocidade ainda não foi medida no servidor de destino.
+O [plano](specs/001-nucleo/plan.md#critérios-de-qualidade) define critérios para tratamento de erros, segurança e velocidade. Os de erro e segurança da base têm teste, e o CI reprova segredo no repositório, dependência vulnerável, teste quebrado e SQL montado com texto. Velocidade ainda não foi medida no servidor de destino.
 
 ## Como rodar
 
-Por enquanto roda só a API. Testado apenas em Linux; as instruções completas, com a interface, entram na T048.
+Testado em Linux, e no CI. As instruções para um computador do zero são conferidas na T048 a T050.
 
-É preciso ter [uv](https://docs.astral.sh/uv/) e PostgreSQL 17 (a API foi testada com o 16). Copie `.env.example` para `.env` e troque as duas senhas: a de `postgres` é a do seu PostgreSQL, e a de `obraflux_app` você escolhe, sem caracteres especiais.
+É preciso ter [uv](https://docs.astral.sh/uv/), Node.js 24 (mínimo 22.22) e PostgreSQL 17. Copie `.env.example` para `.env` e troque as duas senhas: a de `postgres` é a do seu PostgreSQL, e a de `obraflux_app` você escolhe, sem caracteres especiais.
 
-Entre na pasta `backend`:
+São dois terminais: um para a API e outro para a interface.
 
-```bash
-cd backend
-```
+### API
 
-Instale as dependências:
+Na pasta `backend`, instale as dependências:
 
 ```bash
 uv sync
@@ -85,19 +83,59 @@ Crie os bancos de desenvolvimento e de teste:
 uv run --env-file ../.env python -m scripts.setup_local_db
 ```
 
-Rode os testes:
-
-```bash
-uv run --env-file ../.env pytest
-```
-
-Suba a API:
+Suba a API (responde em <http://localhost:8000/api/v1/health>):
 
 ```bash
 uv run --env-file ../.env uvicorn app.main:create_app --factory
 ```
 
-Ela responde em <http://localhost:8000/api/v1/health>.
+### Interface
+
+Na pasta `frontend`, instale as dependências:
+
+```bash
+npm ci
+```
+
+Suba a interface em <http://localhost:5173>:
+
+```bash
+npm run dev
+```
+
+### Testes
+
+Na pasta `backend` (o teste da auditoria precisa de internet e das dependências da interface instaladas):
+
+```bash
+uv run --env-file ../.env pytest
+```
+
+Na pasta `frontend`:
+
+```bash
+npm test
+```
+
+Para o teste de ponta a ponta, compile antes:
+
+```bash
+npm run build
+```
+
+```bash
+npx playwright install --with-deps chromium firefox webkit
+```
+
+```bash
+npm run e2e
+```
+
+Depois de mudar uma rota, gere de novo os tipos da interface, na pasta `backend`:
+
+```bash
+uv run python -m scripts.export_openapi
+```
 
 ## Documentação
 

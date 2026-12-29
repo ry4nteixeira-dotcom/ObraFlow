@@ -122,6 +122,60 @@ Para a T042: iniciar o Uvicorn com `--no-server-header`. O limite de 4 cálculos
 
 **Não verificado:** PostgreSQL 17, Windows, macOS, o pooler do Neon e o Render.
 
+## Segundo marco (T026 a T043, 2026-12-29)
+
+O CI no GitHub passou com PostgreSQL 17.12, Node 24.22.3 e Chromium, Firefox e WebKit. Primeira página: 80,1 KB de JavaScript comprimido, para um limite de 200 KB.
+
+### O CI reprova o que deve (T040)
+
+Três defeitos plantados de uma vez no ramo descartável `tmp/t040-verificacao-ci` (commit `9b0c2af`):
+
+| Defeito | Quem reprovou |
+|---|---|
+| Segredo falso, gerado na hora | gitleaks, regra `generic-api-key` |
+| Teste que afirma `1 + 1 == 3` | pytest |
+| Consulta montada com texto | Ruff, regra S608 |
+
+A varredura olha o histórico de **todos os ramos**: enquanto o ramo descartável existir, todos os ramos são reprovados. O proxy da sessão recusou apagá-lo (HTTP 403).
+
+### Escolhas feitas durante a implementação
+
+| Escolha | Motivo | Se estiver errada |
+|---|---|---|
+| A página usa só o estilo padrão do navegador | Não há design aprovado (constituição VII) | Fica crua até a Fase 1 |
+| A tela mostra os 7 primeiros caracteres da versão | Um commit inteiro quase estoura 320 px | Nenhum custo |
+| Sem repetição automática; consulta mesmo quando o navegador se diz offline | Repetir somaria prazos de 90 s; pausar deixaria "Carregando" para sempre | A pessoa toca em "Tentar de novo" |
+| A API serve a interface por código próprio, não por `app.frontend()` do FastAPI | O embutido daria a página para um endereço desconhecido de `/api` aberto no navegador | Cerca de 30 linhas a manter |
+| Em produção a API não sobe sem a interface compilada | Sem isso o site ficaria em branco com a saúde em dia | Um build quebrado mantém a versão anterior no ar |
+| Auditoria Python reprova qualquer falha que já tenha correção | O `pip-audit` não informa a gravidade; é mais estrito que a SEC-15 | Uma falha leve bloqueia até atualizar ou registrar exceção com motivo |
+| "KB" da conferência de tamanho são 1000 bytes | Igual ao que o Vite mostra | Limite 2,4% mais apertado |
+| O CI instala o PostgreSQL 17 no executor, sem Docker | Decisão D-10 | Cerca de 40 s a mais por bloco |
+| O CI roda a cada push, menos na `main`, que passa pelo `deploy.yml` | Não rodar duas vezes | Gasta cerca de 8 minutos da cota do GitHub Actions por push |
+| No Render, o `uv` é instalado pelo comando de build | O `uv.lock` fica em `backend/`, e o Render só o detecta na raiz | O build falha no primeiro deploy (T047) |
+
+### Para as tarefas com as suas contas (T044 a T047)
+
+| Onde | Nome | Conteúdo |
+|---|---|---|
+| Segredo no GitHub | `DATABASE_URL` | Papel `obraflux_app`, pelo pooler do Neon |
+| Segredo no GitHub | `MIGRATION_DATABASE_URL` | Papel dono, conexão direta |
+| Segredo no GitHub | `RENDER_DEPLOY_HOOK` | Endereço de deploy do Render |
+| Variável no GitHub | `APP_URL` | Endereço público do site |
+| Variável no Render | `APP_ORIGIN` | O mesmo endereço, com `https` |
+| Variável no Render | `DATABASE_URL` | O mesmo valor do segredo |
+
+A documentação do Render não abre nesta sessão. O que o `render.yaml` supõe (`autoDeployTrigger`, o parâmetro `ref` do endereço de deploy, Node no ambiente Python) veio de resultados de busca e se confirma no primeiro deploy.
+
+Menores, deixados para depois:
+
+- Depois de "Tentar de novo", o foco do teclado volta para o início da página.
+- `measure_latency` com número de rodadas inválido mostra um erro técnico.
+- Publicar de novo o mesmo commit é dado como concluído antes de o novo deploy terminar.
+- `check_environment` interrompido à força pode deixar uma tabela `env_check_*` no banco.
+- A página não tem ícone (depende do design).
+
+**Não verificado:** Render, Neon e o `deploy.yml`, que só roda na `main`; Windows e macOS; leitor de tela e celular de verdade.
+
 ## Pendências que só a Fase 0 resolve
 
 | Pendência | Como resolver | Plano B |

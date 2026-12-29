@@ -4,7 +4,7 @@ SaaS multiempresa para pequenas empresas de obra e reforma. Liga orçamento, ace
 
 ## Estado
 
-Fase atual: **0, em andamento** (autorizadas T001 a T025). Atualize esta linha ao concluir uma fase. Só implemente fases aprovadas pelo usuário.
+Fase atual: **0, em andamento** (autorizadas T001 a T043). Atualize esta linha ao concluir uma fase. Só implemente fases aprovadas pelo usuário.
 
 ## Stack oficial
 
