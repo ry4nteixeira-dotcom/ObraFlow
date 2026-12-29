@@ -6,7 +6,7 @@
 
 | Documento | Responde |
 |---|---|
-| [PRODUCT.md](PRODUCT.md) | Para quem é, o que entra no MVP e o que fica fora |
+| [PRODUCT.md](PRODUCT.md) | Para quem é, o que entra na versão 1 e o que fica fora |
 | [REQUIREMENTS.md](REQUIREMENTS.md) | O que faz, regras, permissões e critérios |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Como é construído, testado e hospedado sem Docker |
 | [DATABASE.md](DATABASE.md) | Modelo de dados e isolamento |
@@ -29,6 +29,8 @@ A sua lista foi mantida inteira. Acrescentei só `AI_WORKFLOW.md`, para que a ma
 - Figma MCP configurado, porém sem autorização. Nenhum design foi lido.
 - Nenhuma das skills listadas no pedido está instalada; há alternativas instaladas para parte delas.
 
+**Atualização de escopo:** portal do cliente, fotos, alterações pedidas, fluxo de caixa, relatórios, atribuição, atividades e produtividade entraram na versão 1 (RF-23 a RF-35). Comprovantes continuam para depois.
+
 ## Contradições no pedido e como foram tratadas
 
 | Contradição | Tratamento |
@@ -45,7 +47,7 @@ A sua lista foi mantida inteira. Acrescentei só `AI_WORKFLOW.md`, para que a ma
 |---|---|---|---|
 | 1 | O público é pequena empresa de reforma? | Sim, 2 a 10 obras | Construtora maior muda escopo, papéis e concorrência |
 | 2 | O cliente final aceita pelo link? | Sim, no MVP | Sem ele, a Fase 4 encolhe |
-| 3 | Fotos e comprovantes ficam para depois? | Sim, primeiro item pós-piloto | Incluir exige armazenamento já na Fase 6 |
+| 3 | Como o cliente entra no portal? | Link da obra e código por e-mail | Só o link é mais simples e menos seguro |
 | 4 | Dados nos EUA durante o piloto? | Sim, com aviso | Brasil exige outra hospedagem, provavelmente paga |
 | 5 | A direção visual e a Régua agradam? | Validar na Fase 1 | Só o DESIGN_SYSTEM muda |
 | 6 | Instalar skills de Emil Kowalski e Jakub Krehel? | Sim, as duas coleções | Sem elas, seguem os documentos e as skills atuais |
@@ -59,7 +61,7 @@ Sistema operacional do seu computador; marca ou domínio existentes; acesso a em
 | Risco | Probabilidade | Impacto | Resposta |
 |---|---|---|---|
 | Problema suposto, sem conversa com cliente | Alta | Alto | 5 entrevistas durante as Fases 0 e 1 |
-| MVP amplo para uma pessoa | Alta | Alto | Cada fase é demonstrável; após a Fase 5 já é possível testar orçamento e obra com pilotos |
+| Escopo amplo para uma pessoa (35 requisitos, 11 fases) | Alta | Alto | Cada fase é demonstrável; após a Fase 5 já é possível testar orçamento e obra com pilotos |
 | Vazamento entre empresas | Baixa | Crítico | RLS, FK composta e teste por rota |
 | Margem calculada errada | Média | Crítico | Regras exatas e cenário conferido à mão |
 | Progresso não atualizado distorce alertas | Alta | Médio | Mostrar data da última atualização e simplificar o registro |
@@ -87,7 +89,7 @@ Depois de responder às decisões e colocar esta pasta num repositório:
 
 ```text
 Aprovo o planejamento em docs/, com estas decisões:
-1. Público: <...>  2. Aceite por link: <...>  3. Fotos depois: <...>
+1. Público: <...>  2. Aceite por link: <...>  3. Acesso ao portal: <...>
 4. Dados nos EUA no piloto: <...>  5. Direção visual: <...>  6. Skills: <...>
 Meu computador usa <Windows | macOS | Linux>.
 

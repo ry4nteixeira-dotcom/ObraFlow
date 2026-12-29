@@ -50,6 +50,7 @@ Versões estáveis consultadas em 29/12/2026 no npm e no PyPI. A Fase 0 fixa as 
 | API | Python 3.13, FastAPI, Pydantic 2, Uvicorn |
 | Dados | SQLAlchemy 2.1, Alembic, psycopg 3 |
 | Senhas | argon2-cffi |
+| Fotos | Pillow e boto3 (API compatível com S3 do R2) |
 | Testes | pytest, Vitest, Playwright |
 | Qualidade | Ruff, mypy, ESLint, Prettier |
 | Ferramentas | uv e npm |
@@ -79,6 +80,7 @@ obraflux/
 │   │       ├── projects/      # obras, etapas, acesso de campo
 │   │       ├── finance/
 │   │       ├── workforce/     # profissionais, diárias, fechamento
+│   │       ├── portal/        # acesso e visão do cliente final
 │   │       ├── reports/       # painel e resultado: só leitura
 │   │       └── audit/
 │   └── tests/
@@ -106,7 +108,7 @@ identity ← clients ← projects ← finance ← workforce
               └─ budgets ┘        audit ← todos      reports → leitura
 ```
 
-`budgets` conhece `projects`, pois iniciar obra e aprovar aditivo partem do orçamento. `projects` não conhece `budgets`. Um teste de importação garante essas regras.
+`budgets` conhece `projects`, pois iniciar obra e aprovar aditivo partem do orçamento. `projects` não conhece `budgets`. `portal` chama os serviços de `budgets`, `projects` e `finance`; ninguém chama `portal`. Fotos e alterações pedidas pertencem a `projects`; atribuição e atividades, a `workforce`. Um teste de importação garante essas regras.
 
 ## 6. Requisição e transação
 
@@ -158,7 +160,7 @@ O CI pode usar o PostgreSQL fornecido pelos executores do GitHub. Nada disso exi
 | Banco | Neon Free | [1 GB e 100 CU-h por projeto; suspende após 5 min](https://neon.com/faqs/free-plan-limits-and-quotas) |
 | Landing | Cloudflare Pages | [500 builds/mês](https://developers.cloudflare.com/pages/platform/limits) |
 | E-mail | Resend Free | [100 por dia, 3.000 por mês](https://resend.com/docs/knowledge-base/resend-sending-limits) |
-| Backup e, no futuro, anexos | Cloudflare R2 | [10 GB](https://developers.cloudflare.com/r2/pricing/) |
+| Backup e fotos | Cloudflare R2 | [10 GB](https://developers.cloudflare.com/r2/pricing/) |
 | CI | GitHub Actions | Cota mensal em repositório privado |
 
 Alternativas descartadas:
@@ -168,6 +170,10 @@ Alternativas descartadas:
 - **Supabase:** bom produto, mas traria autenticação e API próprias, duplicando o que a stack pedida já faz.
 
 **A espera de cerca de 1 minuto é aceitável num piloto combinado e inaceitável para cliente pagante.** O link público de orçamento é o ponto mais sensível, pois é a primeira impressão do cliente final. Não se deve burlar a suspensão com pings artificiais.
+
+**Custo que não é zero:** para enviar e-mail a clientes, o Resend exige um [domínio próprio verificado](https://resend.com/docs/dashboard/domains/introduction). Proposta, convite, confirmação de conta e código do portal dependem disso. O domínio é um custo anual pequeno e a única exceção ao RNF-10; em desenvolvimento não é necessário.
+
+**Fotos:** 10 GB comportam cerca de 30 mil fotos de 300 KB. A CSP libera imagens do R2. Confirmar na Fase 5 se a ativação do R2 pede cartão.
 
 ### Regra de saída do gratuito
 
@@ -198,6 +204,7 @@ main → os mesmos testes → migração com papel dono → deploy no Render →
 | `APP_ENV`, `APP_ORIGIN` | App | Ambiente e origem permitida |
 | `PUBLIC_LINK_KEY`, `THROTTLE_KEY` | App | Chaves HMAC, distintas por ambiente |
 | `RESEND_API_KEY`, `EMAIL_FROM` | App | Vazias em desenvolvimento: o e-mail é impresso no terminal |
+| `STORAGE_ENDPOINT`, `STORAGE_BUCKET`, `STORAGE_KEY_ID`, `STORAGE_SECRET` | App | R2. Vazias em desenvolvimento: fotos vão para uma pasta local |
 
 Tudo é validado ao iniciar; valor ausente impede a subida. O repositório contém apenas `.env.example`.
 

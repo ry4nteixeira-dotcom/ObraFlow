@@ -3,7 +3,7 @@
 Os IDs são estáveis e devem ser citados em planos, testes e revisões.
 Origem: **P** = pedido recebido; **A** = proposta do arquiteto, válida somente após sua aprovação.
 
-## 1. Requisitos funcionais do MVP
+## 1. Requisitos funcionais da versão 1
 
 | ID | Requisito | Critério de aceitação | Origem |
 |---|---|---|---|
@@ -29,6 +29,19 @@ Origem: **P** = pedido recebido; **A** = proposta do arquiteto, válida somente 
 | RF-20 | Ver resultado da obra | Contratado, previsto, comprometido, pago e margem projetada, com acesso aos lançamentos que formam cada número | P |
 | RF-21 | Ver painel da empresa | Obras ordenadas por atenção necessária, vencidos e caixa dos próximos 30 dias | P |
 | RF-22 | Exportar CSV | Lançamentos e diárias filtrados; abre corretamente em planilha em português | A |
+| RF-23 | Definir o preço pela margem desejada | A margem informada vira markup (RN-28); a tela mostra os dois | P |
+| RF-24 | Enviar a proposta por e-mail | Envia o link ao e-mail do cliente e registra o envio; copiar o link continua disponível | P |
+| RF-25 | Anexar fotos de progresso | Várias por vez, pelo celular, com obra, etapa e legenda (RN-29, RN-30) | P |
+| RF-26 | Registrar alterações pedidas pelo cliente | Descrição, data e situação; pode virar aditivo (RN-31) | P |
+| RF-27 | Ver fluxo de caixa | Realizado e previsto por período, com saldo acumulado (RN-32) | P |
+| RF-28 | Emitir relatórios financeiros | Resultado por obra, despesas por categoria e contas vencidas, com CSV e impressão | P |
+| RF-29 | Atribuir trabalhadores às obras | Com função e período; aparecem primeiro no registro do dia (RN-35) | P |
+| RF-30 | Registrar atividades | Descrição do que foi feito e, se houver, quantidade e unidade, junto da diária | P |
+| RF-31 | Acompanhar produtividade | Por profissional, obra e unidade (RN-34) | P |
+| RF-32 | Consultar histórico de serviços | Por profissional e por obra, com filtro de período | P |
+| RF-33 | Acessar o portal do cliente | Link da obra mais código enviado por e-mail; a empresa revoga quando quiser (SEC-18) | P |
+| RF-34 | Consultar orçamentos e aprovar propostas no portal | Contrato e aditivos na visão do cliente; decidir segue RF-10 | P |
+| RF-35 | Acompanhar obra no portal | Progresso por etapa, fotos liberadas e pagamentos (RN-36) | P |
 
 ## 2. Regras de negócio
 
@@ -89,6 +102,18 @@ Origem: **P** = pedido recebido; **A** = proposta do arquiteto, válida somente 
 
 **Limite conhecido:** a margem projetada só piora quando o custo total previsto é ultrapassado. O aviso antecipado vem da RN-26, que depende de progresso informado com honestidade. A interface deve mostrar quando o progresso foi atualizado pela última vez.
 
+### Funcionalidades adicionais
+
+- **RN-28** Markup = margem ÷ (100 − margem) × 100, com duas casas. Margem aceita de 0 a 90,90%. Com desconto ou arredondamento, a tela mostra a margem efetiva.
+- **RN-29** Foto em JPEG, PNG ou WebP, reduzida a no máximo 1600 px no maior lado, com até 2 MB e sem metadados (inclusive localização). Limite inicial de 200 por obra.
+- **RN-30** Toda foto nasce interna. Só aparece no portal depois que alguém a libera.
+- **RN-31** Alteração pedida não muda o contrato. Só um aditivo aprovado muda (RN-10).
+- **RN-32** No fluxo de caixa, o realizado usa a data da baixa e o previsto usa o vencimento das contas em aberto. Canceladas ficam fora; vencidas aparecem separadas.
+- **RN-33** Lucro realizado da obra = recebido − pago. É diferente da margem projetada (RN-25) e não inclui diárias ainda não fechadas.
+- **RN-34** Produtividade = soma das quantidades ÷ soma das diárias, por profissional e unidade, só em registros com quantidade. Unidades diferentes nunca se somam.
+- **RN-35** A atribuição organiza o registro, mas não impede lançar diária de quem não foi atribuído.
+- **RN-36** O portal mostra progresso, orçamentos enviados e aprovados (RN-08), fotos liberadas e contas a receber da obra. Nunca mostra custo, margem, contas a pagar ou equipe.
+
 ## 3. Permissões
 
 | Ação | Proprietário | Administrador | Gestor | Campo |
@@ -103,6 +128,10 @@ Origem: **P** = pedido recebido; **A** = proposta do arquiteto, válida somente 
 | Cancelar lançamento | ✓ | ✓ | | |
 | Profissionais e fechamento | ✓ | ✓ | ✓ | |
 | Progresso e diárias | ✓ | ✓ | ✓ | Só nas obras atribuídas |
+| Enviar fotos e registrar atividades | ✓ | ✓ | ✓ | Só nas obras atribuídas |
+| Liberar foto ao cliente, alterações pedidas, atribuir equipe | ✓ | ✓ | ✓ | |
+| Gerar e revogar acesso ao portal | ✓ | ✓ | ✓ | |
+| Fluxo de caixa e relatórios financeiros | ✓ | ✓ | | |
 | Ver qualquer valor em dinheiro | ✓ | ✓ | Só de obras e orçamentos | **Nunca** |
 | Exportar | ✓ | ✓ | | |
 

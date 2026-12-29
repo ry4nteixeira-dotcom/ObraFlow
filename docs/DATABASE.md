@@ -420,6 +420,89 @@ create index audit_entity_idx on audit_log (organization_id, entity_type, entity
 
 **Diária em aberto** é a que não tem `finance_entry_id` ou aponta para um lançamento cancelado. A situação é derivada, e um novo fechamento apenas troca a referência. Assim, `finance` cancela sem precisar conhecer `workforce`, o que evita dependência circular entre os módulos.
 
+### Fotos, alterações, equipe e portal
+
+```sql
+create table project_photos (                    -- o arquivo fica no armazenamento, não no banco
+  id                 uuid primary key default gen_random_uuid(),
+  organization_id    uuid not null references organizations(id),
+  project_id         uuid not null,
+  stage_id           uuid,
+  storage_key        text not null unique,
+  caption            text,
+  taken_on           date not null,
+  visible_to_client  boolean not null default false,
+  size_bytes         integer not null check (size_bytes between 1 and 2097152),
+  created_by         uuid not null references users(id),
+  created_at         timestamptz not null default now(),
+  foreign key (organization_id, project_id) references projects (organization_id, id),
+  foreign key (organization_id, project_id, stage_id)
+    references project_stages (organization_id, project_id, id)
+);
+create index project_photos_idx on project_photos (organization_id, project_id, taken_on);
+
+create table change_requests (                   -- alterações pedidas pelo cliente
+  id               uuid primary key default gen_random_uuid(),
+  organization_id  uuid not null references organizations(id),
+  project_id       uuid not null,
+  description      text not null check (length(trim(description)) between 2 and 2000),
+  requested_on     date not null,
+  status           text not null default 'open' check (status in ('open','declined','done')),
+  created_by       uuid not null references users(id),
+  created_at       timestamptz not null default now(),
+  unique (organization_id, id),
+  foreign key (organization_id, project_id) references projects (organization_id, id)
+);
+
+-- O aditivo aponta para o pedido; assim `projects` não precisa conhecer `budgets`.
+alter table budgets add column change_request_id uuid,
+  add foreign key (organization_id, change_request_id)
+    references change_requests (organization_id, id);
+
+create table project_workers (                   -- atribuição; não dá acesso ao sistema
+  organization_id  uuid not null references organizations(id),
+  project_id       uuid not null,
+  worker_id        uuid not null,
+  role_note        text,
+  starts_on        date,
+  ends_on          date,
+  primary key (project_id, worker_id),
+  foreign key (organization_id, project_id) references projects (organization_id, id),
+  foreign key (organization_id, worker_id) references workers (organization_id, id),
+  check (ends_on is null or starts_on is null or ends_on >= starts_on)
+);
+
+-- Atividade do dia e produtividade ficam na própria diária.
+alter table work_logs
+  add column activity text,
+  add column quantity numeric(14,4) check (quantity > 0),
+  add column unit text,
+  add check ((quantity is null) = (unit is null));
+
+alter table projects add column portal_nonce bytea, add column portal_token_hash bytea unique;
+
+create table portal_codes (
+  id               uuid primary key default gen_random_uuid(),
+  organization_id  uuid not null references organizations(id),
+  project_id       uuid not null,
+  code_hash        bytea not null,               -- HMAC do código
+  attempts         integer not null default 0 check (attempts between 0 and 5),
+  expires_at       timestamptz not null,
+  used_at          timestamptz,
+  foreign key (organization_id, project_id) references projects (organization_id, id)
+);
+
+create table portal_sessions (
+  token_hash       bytea primary key,
+  organization_id  uuid not null references organizations(id),
+  project_id       uuid not null,
+  expires_at       timestamptz not null,
+  foreign key (organization_id, project_id) references projects (organization_id, id)
+);
+```
+
+Revogar o portal troca o nonce e apaga as sessões da obra.
+
 ## 9. Isolamento
 
 ```sql
@@ -429,7 +512,8 @@ begin
   foreach t in array array[
     'invitations','org_counters','clients','projects','project_members','budgets',
     'budget_stages','budget_items','project_stages','finance_entries','workers',
-    'work_logs','audit_log'
+    'work_logs','audit_log','project_photos','change_requests',
+    'project_workers','portal_codes','portal_sessions'
   ] loop
     execute format('alter table %I enable row level security', t);
     execute format('create policy tenant_isolation on %I
@@ -474,10 +558,19 @@ create function resolve_invitation_token(p_hash bytea)
 revoke all on function resolve_budget_token(bytea), resolve_invitation_token(bytea) from public;
 grant execute on function resolve_budget_token(bytea), resolve_invitation_token(bytea) to obraflux_app;
 
+create function resolve_portal_token(p_hash bytea)
+  returns table (organization_id uuid, project_id uuid)
+  language sql stable security definer set search_path = pg_catalog, public
+  as $$ select p.organization_id, p.id from public.projects p where p.portal_token_hash = p_hash $$;
+
+revoke all on function resolve_portal_token(bytea) from public;
+grant execute on function resolve_portal_token(bytea) to obraflux_app;
+
 -- Privilégio mínimo: DELETE só onde a regra de negócio permite apagar.
 grant select, insert, update on all tables in schema public to obraflux_app;
 grant delete on sessions, user_tokens, auth_throttle, project_members, budgets,
-  budget_stages, budget_items, project_stages, work_logs to obraflux_app;
+  budget_stages, budget_items, project_stages, work_logs, project_photos,
+  project_workers, portal_codes, portal_sessions to obraflux_app;
 revoke update on audit_log from obraflux_app;
 ```
 

@@ -36,7 +36,7 @@ Leia só o necessário para a tarefa. Se código e documento divergirem, avise; 
 6. O servidor calcula totais. Regra de negócio fica no `service`, não na rota nem no componente.
 7. Uma transação por requisição. E-mail só após o commit.
 8. Módulo não importa `models` de outro; somente `reports` lê todos.
-9. O papel `field` nunca recebe dinheiro na resposta da API.
+9. O papel `field` nunca recebe dinheiro na resposta da API, e o portal do cliente nunca recebe custo ou margem.
 10. Logs não contêm dado pessoal, cookie ou token.
 11. Tipos da API são gerados. Não os escreva à mão.
 12. Cor, espaço e duração vêm de tokens.
@@ -48,7 +48,7 @@ Leia só o necessário para a tarefa. Se código e documento divergirem, avise; 
 3. Escreva o teste, veja falhar, implemente o mínimo.
 4. Cubra isolamento, papéis e estados de tela.
 5. Rode as verificações e leia a saída.
-6. Atualize a documentação se a decisão mudou.
+6. Atualize a documentação se a decisão mudou, e o andamento no `README.md` da raiz.
 
 Prefira a solução mais simples. Não crie abstração para um único uso.
 

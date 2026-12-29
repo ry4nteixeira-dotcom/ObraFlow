@@ -37,7 +37,7 @@ Base `/api/v1`, JSON, sessão por cookie. O OpenAPI gerado pelo FastAPI é o con
 | 422 | Dados inválidos |
 | 429 | Muitas tentativas, com `Retry-After` |
 
-## Superfície do MVP
+## Superfície da versão 1
 
 | Método e rota | Requisito |
 |---|---|
@@ -66,9 +66,25 @@ Base `/api/v1`, JSON, sessão por cookie. O OpenAPI gerado pelo FastAPI é o con
 | `GET /dashboard` | RF-21 |
 | `GET /exports/finance.csv` · `/exports/work-logs.csv` | RF-22 |
 | `GET /public/budgets/{token}` · `POST /public/budgets/{token}/decision` | RF-09, RF-10 |
+| `POST /budgets/{id}/send-email` | RF-24 |
+| `GET POST /projects/{id}/photos` · `PATCH DELETE /photos/{id}` | RF-25 |
+| `GET POST /projects/{id}/change-requests` · `PATCH /change-requests/{id}` | RF-26 |
+| `GET /finance/cash-flow` | RF-27 |
+| `GET /reports/{name}` · `GET /reports/{name}.csv` | RF-28 |
+| `PUT /projects/{id}/workers` | RF-29 |
+| `GET /productivity` · `GET /work-history` | RF-31, RF-32 |
+| `POST /projects/{id}/portal-link` · `/portal-link/revoke` | RF-33 |
+| `POST /portal/{token}/code` · `/portal/{token}/session` | RF-33 |
+| `GET /portal/{token}` · `POST /portal/{token}/budgets/{id}/decision` | RF-34, RF-35 |
 | `GET /health` | Operação |
 
 ## Contratos que merecem atenção
+
+**Margem desejada (RF-23)** é convertida em `markup_percent` na tela; o contrato de `PUT /budgets/{id}` não muda.
+
+**Atividades (RF-30)** são os campos `activity`, `quantity` e `unit` de `/work-logs`.
+
+**`GET /portal/{token}`** exige a sessão do portal e tem esquema próprio, sem nenhum campo de custo.
 
 **`PUT /budgets/{id}`** substitui o rascunho inteiro (etapas e itens) numa transação. É mais simples e seguro que dezenas de rotas por item. Envia `lock_version`; versão antiga recebe `409 stale_version`. Totais enviados são rejeitados, pois só o servidor os calcula.
 

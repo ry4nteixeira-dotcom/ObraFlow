@@ -33,6 +33,8 @@
 | SEC-15 | Dependências com lockfile e auditoria no CI. Skills de terceiros são lidas antes de instalar |
 | SEC-16 | CSV: célula iniciada por `=`, `+`, `-` ou `@` é neutralizada, evitando execução de fórmula na planilha |
 | SEC-17 | Ações sensíveis entram na auditoria na mesma transação: papéis, decisão de orçamento, baixa, estorno, cancelamento, fechamento e exportação |
+| SEC-18 | Portal: link com token (como SEC-10) **e** código de 6 dígitos enviado ao e-mail do cliente, válido por 10 minutos e com 5 tentativas. Sessão de 7 dias, restrita a uma obra e revogável |
+| SEC-19 | Fotos: o servidor decodifica e regrava a imagem, remove metadados, gera o nome do arquivo e guarda em bucket privado. Acesso só por URL assinada de curta duração |
 
 ## 3. Riscos aceitos no MVP
 
@@ -50,6 +52,7 @@ Orientação técnica, **não parecer jurídico**. Termos, política e contrato 
 | Conta de quem usa o sistema | Controlador |
 | Clientes e profissionais cadastrados pelas empresas | Operador, em nome da empresa |
 
+- **Fotos** podem mostrar pessoas e a casa do cliente. O termo com a empresa precisa cobrir isso, e a localização embutida na imagem é removida (SEC-19).
 - **Minimização:** documento, endereço e telefone são opcionais. Não coletar RG, dado bancário ou de saúde.
 - **Localização:** no plano gratuito os dados ficam nos EUA. Isso precisa constar na política e ter base adequada para transferência internacional.
 - **Direitos:** exportação pelo produto (RF-22); correção na tela; exclusão por solicitação, com anonimização do que o histórico financeiro precise manter.

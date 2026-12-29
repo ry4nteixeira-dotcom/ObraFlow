@@ -8,7 +8,7 @@ Cada fase termina com algo que funciona e pode ser demonstrado. Nenhuma começa 
 flowchart LR
   F0[0 Fundação] --> F2[2 Identidade]
   F1[1 Design] --> F2
-  F2 --> F3[3 Clientes e orçamentos] --> F4[4 Aceite público] --> F5[5 Obras] --> F6[6 Financeiro] --> F7[7 Equipe] --> F8[8 Resultado e painel] --> F9[9 Landing e piloto]
+  F2 --> F3[3 Clientes e orçamentos] --> F4[4 Aceite público] --> F5[5 Obras] --> F6[6 Financeiro] --> F7[7 Equipe] --> F8[8 Resultado e relatórios] --> F9[9 Portal do cliente] --> F10[10 Landing e piloto]
 ```
 
 ## Fase 0 — Fundação
@@ -25,7 +25,7 @@ flowchart LR
 ## Fase 1 — Direção visual
 
 - **Objetivo:** provar que a identidade funciona nas telas difíceis. Pode correr em paralelo à Fase 0.
-- **Funcionalidades:** quatro telas no Figma: editor de orçamento, painel, proposta pública e "Hoje" do campo.
+- **Funcionalidades:** cinco telas no Figma: editor de orçamento, painel, proposta pública, portal do cliente e "Hoje" do campo.
 - **Dependências:** sua escolha de direção; Figma MCP autorizado ou capturas.
 - **Arquivos:** `docs/specs/`, `docs/DESIGN_SYSTEM.md`. Sem código de produto.
 - **Skills:** `frontend-design`, `dataviz`, `design-critique`, `design-handoff`, `ux-copy`.
@@ -47,7 +47,7 @@ flowchart LR
 ## Fase 3 — Clientes e orçamentos
 
 - **Objetivo:** montar um orçamento real mais rápido que na planilha.
-- **Funcionalidades:** RF-05 a RF-08.
+- **Funcionalidades:** RF-05 a RF-08 e RF-23.
 - **Dependências:** Fase 2; especificação do editor.
 - **Arquivos:** `modules/clients`, `modules/budgets`, `core/money.py`, `features/budgets`.
 - **Skills:** `test-driven-development`, `ux-copy`, `emil-design-eng`.
@@ -58,8 +58,8 @@ flowchart LR
 ## Fase 4 — Proposta e aceite
 
 - **Objetivo:** o cliente final aceita pelo celular.
-- **Funcionalidades:** RF-09 e RF-10.
-- **Dependências:** Fase 3; e-mail configurado.
+- **Funcionalidades:** RF-09, RF-10 e RF-24.
+- **Dependências:** Fase 3; domínio próprio verificado no serviço de e-mail.
 - **Arquivos:** `modules/budgets/public.py`, `features/public-budget`.
 - **Skills:** `frontend-design`, `ux-copy`, `accessibility-review`, `security-review`.
 - **Aceitação:** RN-06, RN-08, RN-09, SEC-10, SEC-11; impressão A4 correta.
@@ -69,8 +69,8 @@ flowchart LR
 ## Fase 5 — Obras
 
 - **Objetivo:** o aceito vira obra sem redigitação.
-- **Funcionalidades:** RF-11 a RF-14; atribuição de campo.
-- **Dependências:** Fase 4.
+- **Funcionalidades:** RF-11 a RF-14, RF-25 e RF-26; atribuição de campo.
+- **Dependências:** Fase 4; armazenamento de arquivos (Cloudflare R2).
 - **Arquivos:** `modules/projects`, `features/projects`, `ui/ruler`.
 - **Skills:** `test-driven-development`, `design-system`.
 - **Aceitação:** RN-10 a RN-12 e RN-14; aditivo aprovado atualiza tudo ou nada. A RN-13 é concluída na Fase 7, quando existirem diárias.
@@ -80,7 +80,7 @@ flowchart LR
 ## Fase 6 — Financeiro
 
 - **Objetivo:** contas confiáveis por obra e por empresa.
-- **Funcionalidades:** RF-15, RF-16 e a parte financeira do RF-22.
+- **Funcionalidades:** RF-15, RF-16, RF-27 e a parte financeira do RF-22.
 - **Dependências:** Fase 5.
 - **Arquivos:** `modules/finance`, `features/finance`.
 - **Skills:** `test-driven-development`, `ux-copy`, `security-review`.
@@ -91,7 +91,7 @@ flowchart LR
 ## Fase 7 — Equipe e diárias
 
 - **Objetivo:** registrar o dia em menos de 30 segundos.
-- **Funcionalidades:** RF-17 a RF-19 e diárias no RF-22.
+- **Funcionalidades:** RF-17 a RF-19, RF-29 a RF-32 e diárias no RF-22.
 - **Dependências:** Fases 5 e 6.
 - **Arquivos:** `modules/workforce`, `features/workforce`, `features/today`.
 - **Skills:** `test-driven-development`, `design-critique`, `accessibility-review`.
@@ -99,10 +99,10 @@ flowchart LR
 - **Testes:** fechamento simultâneo, prévia desatualizada, cancelamento e novo fechamento, rede lenta.
 - **Riscos:** falta de sinal no canteiro. O envio pode ser repetido com segurança; uso offline fica para depois dos pilotos.
 
-## Fase 8 — Resultado e painel
+## Fase 8 — Resultado e relatórios
 
 - **Objetivo:** responder "qual obra precisa de mim?".
-- **Funcionalidades:** RF-20 e RF-21.
+- **Funcionalidades:** RF-20, RF-21 e RF-28.
 - **Dependências:** Fases 6 e 7.
 - **Arquivos:** `modules/reports`, `features/dashboard`, `features/project-result`.
 - **Skills:** `dataviz`, `better-interface` (se instalada), `design-critique`.
@@ -110,7 +110,18 @@ flowchart LR
 - **Testes:** cenário de referência calculado à mão, diária sem contagem dupla, volume.
 - **Riscos:** número errado destrói a confiança. O cenário de referência é conferido por você.
 
-## Fase 9 — Landing e piloto
+## Fase 9 — Portal do cliente
+
+- **Objetivo:** o cliente acompanha a obra sem criar conta.
+- **Funcionalidades:** RF-33 a RF-35.
+- **Dependências:** Fases 4, 5 e 6; e-mail com domínio próprio.
+- **Arquivos:** `modules/portal`, `features/portal`.
+- **Skills:** `frontend-design`, `ux-copy`, `accessibility-review`, `security-review`.
+- **Aceitação:** RN-36, SEC-18, SEC-19.
+- **Testes:** custo ausente no corpo da resposta, código errado e expirado, revogação, acesso a outra obra.
+- **Riscos:** expor dado interno. É a segunda revisão mais rigorosa, depois da Fase 2.
+
+## Fase 10 — Landing e piloto
 
 - **Objetivo:** 3 a 5 empresas usando em obras reais.
 - **Funcionalidades:** landing com parallax conforme MOTION_GUIDELINES; introdução ao produto; backup; termos e política.
@@ -123,4 +134,4 @@ flowchart LR
 
 ## Depois do piloto
 
-Decidir com dados entre anexos e diário de obra, uso offline, catálogo e cobrança. **Antes de cobrar:** infraestrutura paga, segundo fator, revisão jurídica e canal de suporte.
+Decidir com dados entre anexo de comprovantes, uso offline, catálogo e cobrança. **Antes de cobrar:** infraestrutura paga, segundo fator, revisão jurídica e canal de suporte.
