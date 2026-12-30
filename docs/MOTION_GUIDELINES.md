@@ -95,8 +95,10 @@ A profundidade deve contar algo: a obra em camadas, do orçamento ao resultado.
 - Até 3 camadas em movimento, só no eixo vertical, só `transform`.
 - Texto e chamadas não se movem e nunca ficam sobre área de contraste variável.
 - Sem sequestro de rolagem, sem rolagem suave por JavaScript, sem seção presa.
-- Implementação: CSS `animation-timeline: scroll()` / `view()` dentro de `@supports`. Sem suporte, a página fica estática e completa. Zero JavaScript.
+- Implementação: GSAP com ScrollTrigger, servido pela própria landing (`landing/vendor/`), liberado em 30/12/2026 só para ela. Sem script, a página fica estática e completa.
 - Deslocamento reservado no layout, para CLS zero.
+- Entradas, uma vez, em três níveis (pedido de 30/12/2026): forte na promessa, na margem, na trena e no aviso; médio em títulos de seção, telas e convite final; leve em textos, cabeçalho e rodapé. Na landing, o texto também entra em movimento. Saem com movimento reduzido. Nenhum número faz contagem.
+- Three.js também está liberado na landing, ainda sem uso.
 
 ### Celular e movimento reduzido
 

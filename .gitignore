@@ -27,3 +27,7 @@ Thumbs.db
 *.swp
 .vscode/
 .idea/
+
+# skills: arquivos pesados e a que não tem licença ficam só na máquina
+.claude/skills/design-taste-frontend/assets/
+.claude/skills/prospectar-empresas-locais/

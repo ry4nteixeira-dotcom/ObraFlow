@@ -126,6 +126,37 @@ a:focus-visible {
   text-decoration: none;
 }
 
+.button {
+  transition:
+    transform var(--dur-press) var(--ease-out),
+    box-shadow var(--dur-hover) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .button:hover {
+    box-shadow: var(--shadow-float);
+  }
+
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}
+
+::selection {
+  background: var(--color-trena);
+  color: var(--color-tinta);
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -134,13 +165,16 @@ a:focus-visible {
 }
 
 .hero {
+  display: grid;
+  gap: var(--space-5);
   overflow: hidden;
-  padding-top: var(--space-7);
+  padding-block: var(--space-5) var(--space-7);
 }
 
 .hero-text {
   display: grid;
-  gap: var(--space-5);
+  align-content: start;
+  gap: var(--space-4);
   max-width: 40rem;
 }
 
@@ -150,12 +184,11 @@ a:focus-visible {
   line-height: var(--text-title-3-line);
 }
 
-/* três camadas: a obra ao fundo, a escala da trena e a tela do produto */
+/* três camadas: a obra ao fundo, a escala da trena e, na frente, a margem e a tela */
 .stage {
   position: relative;
-  padding-top: var(--space-8);
-  /* lugar do deslocamento, para nada pular nem cortar */
-  padding-bottom: var(--space-7);
+  min-width: 0;
+  padding-block: var(--space-6) var(--space-3);
 }
 
 .layer-back,
@@ -165,7 +198,7 @@ a:focus-visible {
 }
 
 .layer-back {
-  inset: var(--space-6) 0 0;
+  inset: 0;
   opacity: 0.25;
   background:
     repeating-linear-gradient(
@@ -181,7 +214,7 @@ a:focus-visible {
 }
 
 .layer-scale {
-  inset: var(--space-5) 0 auto;
+  inset: 0 0 auto;
   height: var(--space-5);
   border-bottom: 2px solid var(--color-on-frame-line);
   background:
@@ -201,19 +234,102 @@ a:focus-visible {
 
 .layer-front {
   position: relative;
-  display: block;
+  display: grid;
+  gap: var(--space-3);
 }
 
-@media (max-width: 40rem) {
-  .layer-front .shot {
-    width: min(18rem, 100%);
-    margin-inline: auto;
-  }
+/* a promessa do título em número, antes da tela que a explica */
+.margin {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius-float);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+  box-shadow: var(--shadow-float);
+}
+
+.margin div:first-child {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.margin dt {
+  color: var(--color-text-muted);
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-line);
+}
+
+.margin dd {
+  font-weight: 700;
+}
+
+.margin .margin-value {
+  font-stretch: var(--width-narrow);
+  font-size: var(--text-display-size);
+  font-weight: 800;
+  line-height: var(--text-display-line);
 }
 
 .shot {
   border-radius: var(--radius-float);
   box-shadow: var(--shadow-float);
+}
+
+/* borda branca: é uma foto do produto, não um pedaço clicável da página */
+.frame-shot {
+  display: block;
+  padding: var(--float-padding);
+  background: var(--color-surface);
+}
+
+.frame-shot img {
+  width: 100%;
+  border-radius: var(--radius-control);
+}
+
+@media (max-width: 47.99rem) {
+  .hero h1 {
+    font-size: var(--text-title-1-size);
+    line-height: var(--text-title-1-line);
+  }
+}
+
+@media (min-width: 64rem) {
+  .proof {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-7);
+    align-items: center;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-7);
+    align-items: center;
+    padding-block: var(--space-7) var(--space-8);
+  }
+
+  .hero h1 {
+    font-size: 3.5rem;
+    line-height: 3.75rem;
+  }
+
+  .margin {
+    grid-template-columns: auto auto auto;
+    justify-content: space-between;
+    align-items: end;
+  }
+
+  .margin div:first-child {
+    display: block;
+    grid-column: auto;
+  }
 }
 
 .sheet {
@@ -259,11 +375,89 @@ a:focus-visible {
   background: var(--color-band);
 }
 
+.proof {
+  display: grid;
+  gap: var(--space-6);
+  margin-top: var(--space-4);
+}
+
+/* a etapa que pede atenção, desenhada como no produto */
+.stage-tape {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-5);
+  border-radius: var(--radius-float);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-float);
+}
+
+.stage-tape figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.track {
+  position: relative;
+  height: var(--space-7);
+  border-bottom: 2px solid var(--color-steel);
+}
+
+.track span {
+  position: absolute;
+  inset: 0 auto 0 0;
+}
+
+.track .track-cost {
+  width: 72%;
+  border-right: 3px solid var(--color-danger);
+  background: repeating-linear-gradient(
+    135deg,
+    var(--color-danger-soft) 0 6px,
+    var(--color-danger) 6px 7px
+  );
+}
+
+.track .track-done {
+  width: 40%;
+  border-right: 3px solid var(--color-text);
+  background: var(--color-tape);
+}
+
+.track .track-ticks {
+  right: 0;
+  background:
+    repeating-linear-gradient(
+        90deg,
+        var(--color-text) 0 1px,
+        transparent 1px 10%
+      )
+      bottom / 100% 50% no-repeat,
+    repeating-linear-gradient(
+        90deg,
+        var(--color-steel) 0 1px,
+        transparent 1px 2%
+      )
+      bottom / 100% 25% no-repeat;
+}
+
+.spent strong {
+  font-stretch: var(--width-narrow);
+  font-size: var(--text-title-2-size);
+}
+
+.warning {
+  color: var(--color-danger);
+  font-weight: 700;
+}
+
 .sum {
   display: grid;
   gap: var(--space-4);
   max-width: 34rem;
-  margin-top: var(--space-4);
   font-variant-numeric: tabular-nums;
 }
 
@@ -295,6 +489,8 @@ a:focus-visible {
 }
 
 .note {
+  margin-top: var(--space-4);
+  color: var(--color-text-muted);
   font-size: var(--text-caption-size);
   line-height: var(--text-caption-line);
 }
@@ -325,39 +521,4 @@ a:focus-visible {
     grid-row: span 2;
   }
 
-  .hero-text {
-    max-width: 46rem;
-  }
-}
-
-/* profundidade só com rolagem do navegador, sem script; sem suporte, a página fica parada */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .layer {
-      animation: depth linear both;
-      animation-timeline: view();
-    }
-
-    .layer-back {
-      --depth: 32px;
-    }
-
-    .layer-scale {
-      --depth: 16px;
-    }
-
-    .layer-front {
-      --depth: 6px;
-    }
-
-    @keyframes depth {
-      from {
-        transform: translateY(var(--depth));
-      }
-
-      to {
-        transform: translateY(calc(-1 * var(--depth)));
-      }
-    }
-  }
 }

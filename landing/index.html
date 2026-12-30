@@ -19,6 +19,10 @@
     />
     <link rel="stylesheet" href="tokens.css" />
     <link rel="stylesheet" href="style.css" />
+    <script src="vendor/gsap.min.js" defer></script>
+    <script src="vendor/ScrollTrigger.min.js" defer></script>
+    <script src="vendor/SplitText.min.js" defer></script>
+    <script src="main.js" defer></script>
   </head>
   <body>
     <header class="frame top">
@@ -44,21 +48,36 @@
         <div class="stage">
           <div class="layer layer-back" aria-hidden="true"></div>
           <div class="layer layer-scale" aria-hidden="true"></div>
-          <picture class="layer layer-front">
-            <source
-              media="(max-width: 40rem)"
-              srcset="img/obra-celular.webp"
-              width="780"
-              height="1520"
-            />
-            <img
-              class="shot"
-              src="img/obra.webp"
-              width="2560"
-              height="1600"
-              alt="Tela de uma obra no ObraFlux: 21% do serviço feito, 37% do custo previsto já comprometido e um aviso de que a alvenaria pede atenção."
-            />
-          </picture>
+          <div class="layer layer-front">
+            <dl class="margin">
+              <div>
+                <dt>Margem projetada</dt>
+                <dd class="margin-value">24,39%</dd>
+              </div>
+              <div>
+                <dt>Contratado</dt>
+                <dd>R$ 8.200,00</dd>
+              </div>
+              <div>
+                <dt>Custo previsto</dt>
+                <dd>R$ 6.200,00</dd>
+              </div>
+            </dl>
+            <picture class="shot frame-shot">
+              <source
+                media="(max-width: 40rem)"
+                srcset="img/trena-celular.webp"
+                width="780"
+                height="438"
+              />
+              <img
+                src="img/trena.webp"
+                width="1720"
+                height="472"
+                alt="Tela de uma obra no ObraFlux: aviso de que a alvenaria pede atenção, 21% do serviço feito e 37% do custo previsto já comprometido."
+              />
+            </picture>
+          </div>
         </div>
       </section>
 
@@ -126,6 +145,23 @@
           Cada pagamento e cada diária entram na obra certa. Quando o custo
           corre na frente do serviço, a etapa avisa.
         </p>
+        <div class="proof">
+          <figure class="stage-tape">
+            <figcaption>
+              <strong>Alvenaria</strong>
+              <span>40% do serviço feito</span>
+            </figcaption>
+            <div class="track" aria-hidden="true">
+              <span class="track-cost"></span>
+              <span class="track-done"></span>
+              <span class="track-ticks"></span>
+            </div>
+            <p class="spent">
+              <strong>72%</strong> do custo previsto da etapa já comprometido
+            </p>
+            <p class="warning">Atenção: custo 32 pontos à frente do progresso</p>
+          </figure>
+          <div>
         <dl class="sum">
           <div>
             <dt>Contratado</dt>
@@ -143,6 +179,8 @@
         <p class="note">
           Exemplo com os números da obra que aparece nas telas.
         </p>
+          </div>
+        </div>
       </section>
 
       <section class="frame close" aria-labelledby="h-fim">
