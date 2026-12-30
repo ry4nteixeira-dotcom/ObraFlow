@@ -1,6 +1,6 @@
 # Teste da Régua
 
-**Situação: roteiro pronto (T071). Quem aplica é você (T072).** Precisa passar antes da Fase 5, onde a Régua é construída.
+**Situação: aplicado (T072) e aprovado.** A Régua fica.
 
 **O que queremos saber:** alguém do público entende a trena sem explicação? Se menos de 3 em 5 entenderem, mudamos a ideia, não a pessoa.
 
@@ -65,4 +65,4 @@ Não anote nome, telefone nem empresa. Só o papel.
 
 Mande a ficha para mim do jeito que estiver, pode ser foto. Eu junto as respostas, digo o que mudou e registro aqui.
 
-**Resultado:** ainda não aplicado.
+**Resultado (informado por você em 30/12/2026):** 5 de 5 entenderam. A Régua fica; T073 (propor outra ideia) não se aplica. A ficha com as respostas de cada pessoa não foi registrada.

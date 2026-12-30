@@ -21,7 +21,7 @@ Sistema para empresas de obra e reforma: orçamento, obra, finanças, equipe e p
 | Fase | Situação |
 |---|---|
 | 0. Fundação | Concluída e aprovada em 29/12/2026. Publicada, testada no seu computador e medida (o p95 passou da meta de 400 ms) |
-| 1. Direção visual | Direção aprovada e composição B escolhida nas quatro telas-chave ([índice](docs/telas/prototipos/index.html)). Falta o [teste da Régua](docs/telas/teste-regua.md), que é seu |
+| 1. Direção visual | Direção aprovada e composição B escolhida nas quatro telas-chave ([índice](docs/telas/prototipos/index.html)). O [teste da Régua](docs/telas/teste-regua.md) passou (5 de 5); falta a sua aprovação |
 | 2. Identidade e empresas | Publicada em 30/12/2026; falta a sua aprovação |
 | 3. Clientes e orçamentos | Publicada em 30/12/2026; falta a sua aprovação |
 | 4. Proposta e aceite | Publicada em 30/12/2026; falta a sua aprovação |

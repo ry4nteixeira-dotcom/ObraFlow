@@ -170,7 +170,7 @@ Contas de usuário e empresas (Fase 2), qualquer tabela de negócio, design das 
 - [X] T069 [US6] (você) Escolher e ajustar a composição do painel. **Escolhida a B, em 30/12/2026**
 - [X] T070 [US6] Escrever a especificação em `docs/telas/painel.md`. Fechada com a versão B, em 30/12/2026
 - [X] T071 [US6] Escrever o roteiro e a ficha do teste da Régua em `docs/telas/teste-regua.md`
-- [ ] T072 [US6] (você) Aplicar o teste a 5 pessoas do público e anotar as respostas em `docs/telas/teste-regua.md`, sem nome nem contato
+- [x] T072 [US6] (você) Aplicar o teste a 5 pessoas do público e anotar as respostas em `docs/telas/teste-regua.md`, sem nome nem contato
 - [ ] T073 [US6] Ajustar a Régua conforme o resultado; com menos de 3 de 5, propor outra ideia em `docs/DESIGN_SYSTEM.md`, seção 1
 - [X] T074 [US2] Escrever critérios, estados e permissões e criar as duas composições da proposta pública, com impressão A4 e o momento do aceite, em `docs/telas/prototipos/proposta-a.html` e `proposta-b.html`, revisadas e conferidas (RF-09, RF-10, RN-06, RN-08, RN-09, RN-45)
 - [X] T075 [US2] (você) Escolher e ajustar a composição da proposta. **Escolhida a B, em 30/12/2026**
