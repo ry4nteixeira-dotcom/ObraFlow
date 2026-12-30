@@ -225,6 +225,96 @@
   }
 }
 
+/*
+ * Ao abrir a tela, a trena é puxada do gancho até a leitura e leva o corpo dela junto; quando ela
+ * está quase parando, a hachura sai da boca e o risco do custo é traçado de cima para baixo. Só o
+ * desenho se move: nomes, valores e frases já estão no lugar. Vale uma vez por tela.
+ */
+.ruler-pulling {
+  --pull: var(--dur-tape-row);
+}
+
+.ruler-pulling[data-layout='hero'] {
+  --pull: var(--dur-tape);
+}
+
+.ruler-pulling :is(.ruler-tape, .ruler-lip, .ruler-read-done) {
+  animation: ruler-tape var(--pull) var(--ease-out) var(--pull-delay, 0ms) backwards;
+}
+
+.ruler-pulling .ruler-lip {
+  animation-name: ruler-lip;
+}
+
+.ruler-pulling .ruler-read-done {
+  animation-name: ruler-body;
+}
+
+.ruler-pulling :is(.ruler-excess, .ruler-cost, .ruler-read-cost) {
+  animation: ruler-tape calc(var(--pull) * 0.6) var(--ease-out)
+    calc(var(--pull-delay, 0ms) + var(--pull) * 0.45) backwards;
+}
+
+.ruler-pulling .ruler-cost {
+  animation-name: ruler-mark;
+}
+
+/* os números de giz só somem quando a fita ou a hachura chega em cima deles */
+.ruler-pulling .ruler-ghost.ruler-covered {
+  animation: ruler-ghost calc(var(--pull) * 0.45) linear var(--pull-delay, 0ms) backwards;
+}
+
+.ruler-pulling .ruler-read-cost {
+  animation-name: ruler-fade;
+}
+
+@keyframes ruler-tape {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+@keyframes ruler-lip {
+  from {
+    transform: translateX(0);
+  }
+}
+
+/* a leitura anda presa à boca: 1cqw é 1% da largura da escala */
+@keyframes ruler-body {
+  from {
+    transform: translateX(calc(var(--ruler-at) * -1cqw));
+  }
+}
+
+@keyframes ruler-mark {
+  from {
+    clip-path: inset(0 0 100% -8px);
+  }
+
+  to {
+    clip-path: inset(0 0 0 -8px);
+  }
+}
+
+@keyframes ruler-ghost {
+  from {
+    visibility: visible;
+  }
+}
+
+@keyframes ruler-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ruler-pulling :is(.ruler-scale > *, .ruler-read, .ruler-ghost.ruler-covered) {
+    animation: none;
+  }
+}
+
 /* em alto contraste o sistema apaga os fundos: a trena leva as cores e o fundo dela */
 @media (forced-colors: active) {
   .ruler-scale,

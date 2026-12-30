@@ -364,3 +364,39 @@ td.right {
   padding-right: 0;
   text-align: right;
 }
+
+/*
+ * Troca de tela (MOTION_GUIDELINES §3). A moldura não se move: a folha desliza do lugar antigo ao
+ * novo, abrindo mais ou menos azul, e o conteúdo troca por transparência. Sem suporte do navegador,
+ * a tela troca na hora.
+ */
+.app-top,
+.topbar {
+  view-transition-name: moldura;
+}
+
+.paper {
+  view-transition-name: folha;
+}
+
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: var(--dur-screen);
+  animation-timing-function: var(--ease-out);
+}
+
+/* a folha muda de altura entre as telas: o desenho dela não pode esticar junto */
+::view-transition-old(folha),
+::view-transition-new(folha) {
+  width: 100%;
+  height: 100%;
+  object-fit: none;
+  object-position: left top;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*) {
+    animation: none;
+  }
+}

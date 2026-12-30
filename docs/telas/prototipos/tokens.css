@@ -1,7 +1,7 @@
 /*
  * Tokens do ObraFlux para os protótipos da Fase 1 (T056).
  * Terceira direção, de 29/12/2026: moldura azul, folha branca e a Régua desenhada como trena.
- * Ainda é proposta até a T059. Os valores estão em docs/DESIGN_SYSTEM.md e docs/MOTION_GUIDELINES.md.
+ * Aprovada em 30/12/2026 (T059). Os valores estão em docs/DESIGN_SYSTEM.md e docs/MOTION_GUIDELINES.md.
  */
 :root {
   /* Cores base (DESIGN_SYSTEM §3) */
@@ -118,6 +118,7 @@
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-hover: 120ms;
   --dur-press: 140ms;
   --dur-small: 160ms;
   --dur-menu: 200ms;
@@ -126,6 +127,10 @@
   --dur-toast: 220ms;
   --dur-exit: 180ms;
   --dur-menu-exit: 150ms;
+  --dur-screen: 260ms; /* a folha vai do lugar antigo ao novo, na troca de tela */
+  --dur-tape-row: 560ms; /* puxar a trena: na linha e, maior, na obra inteira */
+  --dur-tape: 800ms;
+  --dur-fresh: 900ms; /* o realce do valor que acabou de mudar se apaga */
   --dur-rare: 600ms;
 }
 

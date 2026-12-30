@@ -8,22 +8,30 @@
 //   data-level="work"  linha de obra: o alerta vem das etapas (RN-26), em data-alert-stage
 //   data-layout="hero" a obra inteira, grande, com cada leitura presa à sua ponta
 //   data-layout="row"  só o desenho e a frase, para linha de tabela que já traz nome e números
+//   data-layout="list" o desenho e os dois números, para lista em que a linha explica o motivo
+//   data-layout="pull" a trena que se puxa com o dedo (ruler-input.js): grande, sem custo, até 100
 //
 // Depois de mudar um desses atributos, dispare "ruler:update" no elemento: a trena vai do valor
-// antigo ao novo.
+// antigo ao novo. Quem criar réguas por script dispara "ruler:draw" no documento.
+//
+// Ao abrir a tela, as trenas que já aparecem são puxadas do zero até a leitura (MOTION_GUIDELINES §3).
 ;(() => {
   const SVG = 'http://www.w3.org/2000/svg'
-  // a escala vai até 100 e reserva um trecho até 120; além disso, marca de corte
+  // a escala vai até 100 e reserva um trecho até 120; além disso, marca de corte. Sem custo, não há
+  // o que reservar
   const SCALE_END = 120
+  const PULL_END = 100
   const TENS = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
   // medidas em px: altura da fita, dos traços de 1 e de 5, base e folga do número, seta do custo
   const LARGE = { tape: 48, one: 9, five: 16, numeral: 25, gap: 6, arrow: 14 }
   const SMALL = { tape: 26, one: 5, five: 9, numeral: 15, gap: 4, arrow: 12 }
   const ALERT_ICON = 'M10 3 18 17H2L10 3Zm0 5v4m0 2.5v.5'
+  // atraso de cada trena na abertura: os intervalos encolhem, e da sexta em diante vão juntas
+  const PULL_DELAYS = [0, 70, 130, 180, 220, 250]
   const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })
 
-  const share = (value) => (Math.min(Math.max(value, 0), SCALE_END) / SCALE_END) * 100
-  const at = (value) => `${share(value)}%`
+  const share = (value, end) => (Math.min(Math.max(value, 0), end) / end) * 100
+  const at = (value, end) => `${share(value, end)}%`
   const toCents = (text) => Math.round(Number(text) * 100)
   const reais = (cents) => money.format(cents / 100)
   const points = (value) => `${value} ${value === 1 ? 'ponto' : 'pontos'}`
@@ -42,23 +50,23 @@
     return node
   }
 
-  const upright = (className, value, y1, y2) =>
-    shape('line', { class: className, x1: at(value), x2: at(value), y1, y2 })
+  const upright = (className, value, end, y1, y2) =>
+    shape('line', { class: className, x1: at(value, end), x2: at(value, end), y1, y2 })
 
   // como na trena de verdade, o número fica logo antes do traço dele
-  const numeral = (className, value, size) =>
-    shape('text', { class: className, x: at(value), dx: -size.gap, y: size.numeral }, value)
+  const numeral = (className, value, end, size) =>
+    shape('text', { class: className, x: at(value, end), dx: -size.gap, y: size.numeral }, value)
 
   /** A linha de giz de 0 a 100, que aparece onde a trena ainda não chegou. */
-  function drawChalk(size) {
+  function drawChalk(size, end) {
     const svg = shape('svg', { class: 'ruler-chalk' })
-    svg.append(shape('line', { x1: 0, x2: at(100), y1: size.tape - 1, y2: size.tape - 1 }))
+    svg.append(shape('line', { x1: 0, x2: at(100, end), y1: size.tape - 1, y2: size.tape - 1 }))
     const shown = size === LARGE ? TENS : [100]
     for (const value of TENS.slice(0, -1)) {
-      svg.append(upright('ruler-tick', value, size.tape - size.five + 3, size.tape - 1))
+      svg.append(upright('ruler-tick', value, end, size.tape - size.five + 3, size.tape - 1))
     }
     for (const value of shown) {
-      const label = numeral('ruler-ghost', value, size)
+      const label = numeral('ruler-ghost', value, end, size)
       label.dataset.value = value
       svg.append(label)
     }
@@ -66,16 +74,16 @@
   }
 
   /** A fita inteira, impressa até 100; o que aparece dela depende do progresso. */
-  function drawTape(size) {
+  function drawTape(size, end) {
     const svg = shape('svg', {})
     for (let value = 1; value <= 100; value++) {
       if (value % 10 === 0) {
         const name = value === 100 ? 'ruler-numeral ruler-hundred' : 'ruler-numeral'
-        svg.append(upright('ruler-ten', value, 0, size.tape), numeral(name, value, size))
+        svg.append(upright('ruler-ten', value, end, 0, size.tape), numeral(name, value, end, size))
       } else if (value % 5 === 0) {
-        svg.append(upright('ruler-five', value, size.tape - size.five, size.tape))
+        svg.append(upright('ruler-five', value, end, size.tape - size.five, size.tape))
       } else {
-        svg.append(upright('ruler-one', value, size.tape - size.one, size.tape))
+        svg.append(upright('ruler-one', value, end, size.tape - size.one, size.tape))
       }
     }
     return element('div', 'ruler-tape', svg)
@@ -160,14 +168,15 @@
   }
 
   /** Prende a leitura à ponta que ela descreve; perto do fim, ela vira para a esquerda. */
-  function anchor(node, value) {
-    const flipped = share(value) > 50
+  function anchor(node, value, end) {
+    const flipped = share(value, end) > 50
     node.classList.toggle('ruler-read-flipped', flipped)
-    node.style.marginLeft = flipped ? '' : at(value)
-    node.style.marginRight = flipped ? `${100 - share(value)}%` : ''
+    node.style.marginLeft = flipped ? '' : at(value, end)
+    node.style.marginRight = flipped ? `${100 - share(value, end)}%` : ''
+    node.style.setProperty('--ruler-at', share(value, end))
   }
 
-  function readings(host) {
+  function readings(host, end) {
     const done = element('p', 'ruler-read ruler-read-done num')
     const cost = element('p', 'ruler-read ruler-read-cost num')
     const update = ({ progress, cost: spent }) => {
@@ -175,7 +184,7 @@
         element('b', '', `${Math.round(progress)}%`),
         element('span', '', 'do serviço feito'),
       )
-      anchor(done, progress)
+      anchor(done, progress, end)
       cost.hidden = spent === undefined
       if (cost.hidden) return
       cost.replaceChildren(
@@ -188,24 +197,29 @@
           'já comprometido',
         ),
       )
-      anchor(cost, spent)
+      anchor(cost, spent, end)
     }
     host.prepend(done)
     host.append(cost)
     return update
   }
 
-  function details(host) {
+  function heading(host) {
     const amounts = element('p', 'ruler-amounts num')
-    const values = element('p', 'ruler-values num')
     host.prepend(
       element('div', 'ruler-head', element('h3', 'ruler-name', host.dataset.name), amounts),
     )
-    host.append(values)
-    return ({ progress, cost, planned, committed }) => {
+    return ({ planned, committed }) => {
       amounts.hidden = planned === 0 && committed === 0
       amounts.textContent =
         planned > 0 ? `${reais(committed)} de ${reais(planned)}` : reais(committed)
+    }
+  }
+
+  function keys(host) {
+    const values = element('p', 'ruler-values num')
+    host.append(values)
+    return ({ progress, cost }) => {
       const done = element(
         'span',
         '',
@@ -241,14 +255,16 @@
 
   function draw(host) {
     const { layout } = host.dataset
-    const size = layout === 'hero' ? LARGE : SMALL
-    const chalk = drawChalk(size)
+    const large = layout === 'hero' || layout === 'pull'
+    const size = large ? LARGE : SMALL
+    const limit = layout === 'pull' ? PULL_END : SCALE_END
+    const chalk = drawChalk(size, limit)
     const excess = drawExcess()
-    const tape = drawTape(size)
+    const tape = drawTape(size, limit)
     const lip = element('div', 'ruler-slide ruler-lip', element('i'))
     const [cost, tip] = drawCost(size)
     const end = shape('svg', { class: 'ruler-end' })
-    end.append(upright('', 100, 0, size.tape + 8))
+    end.append(upright('', 100, limit, 0, size.tape + 8))
 
     const scale = element('div', 'ruler-scale')
     scale.setAttribute('aria-hidden', 'true')
@@ -274,10 +290,10 @@
       // risco no zero é só ruído: a frase já diz que não há custo
       const spent = committed > 0 ? state.cost : undefined
       const covered = Math.max(progress, spent ?? 0)
-      tape.style.clipPath = `inset(0 ${100 - share(progress)}% 0 0)`
-      lip.style.transform = `translateX(${at(progress)})`
-      excess.style.clipPath = `inset(0 ${100 - share(spent ?? 0)}% 0 0)`
-      for (const part of [cost, tip]) part.style.transform = `translateX(${at(spent ?? 0)})`
+      tape.style.clipPath = `inset(0 ${100 - share(progress, limit)}% 0 0)`
+      lip.style.transform = `translateX(${at(progress, limit)})`
+      excess.style.clipPath = `inset(0 ${100 - share(spent ?? 0, limit)}% 0 0)`
+      for (const part of [cost, tip]) part.style.transform = `translateX(${at(spent ?? 0, limit)})`
       host.classList.toggle('ruler-behind', spent !== undefined && spent <= progress)
       host.classList.toggle('ruler-empty', progress === 0)
       host.classList.toggle('ruler-no-cost', spent === undefined)
@@ -285,16 +301,48 @@
       for (const label of chalk.querySelectorAll('.ruler-ghost')) {
         label.classList.toggle('ruler-covered', Number(label.dataset.value) - 8 < covered)
       }
+      // a boca da trena nunca corta um número ao meio: ele só aparece quando ela passa do traço dele
+      for (const label of tape.querySelectorAll('.ruler-numeral')) {
+        label.classList.toggle('ruler-covered', Number(label.textContent) > progress)
+      }
       for (const part of text) part(state)
     }
 
     host.append(scale)
-    if (layout === 'hero') text.push(readings(host))
-    else if (layout !== 'row') text.push(details(host))
-    if (layout !== 'hero') text.push(sentence(host))
+    if (large) text.push(readings(host, limit))
+    else if (layout === 'list') text.push(keys(host))
+    else if (layout === 'row') text.push(sentence(host))
+    else text.push(heading(host), keys(host), sentence(host))
     update()
     host.addEventListener('ruler:update', update)
   }
 
-  document.querySelectorAll('.ruler').forEach(draw)
+  /** Puxa a trena do zero. O movimento é do CSS; a classe sai no fim, para ele não se repetir. */
+  function pull(host, delay) {
+    host.style.setProperty('--pull-delay', `${delay}ms`)
+    host.classList.add('ruler-pulling')
+    const moves = host.getAnimations({ subtree: true }).map((move) => move.finished)
+    void Promise.allSettled(moves).then(() => host.classList.remove('ruler-pulling'))
+  }
+
+  function drawAll() {
+    const fresh = [...document.querySelectorAll('.ruler:not([data-drawn])')]
+    for (const host of fresh) {
+      host.dataset.drawn = ''
+      draw(host)
+    }
+    return fresh
+  }
+
+  /** Só na abertura, e só o que já aparece: quem rola a página encontra o resto no lugar. */
+  function open() {
+    const seen = drawAll().filter((host) => {
+      const { top, height } = host.getBoundingClientRect()
+      return height > 0 && top < innerHeight
+    })
+    seen.forEach((host, index) => pull(host, PULL_DELAYS[Math.min(index, PULL_DELAYS.length - 1)]))
+  }
+
+  document.addEventListener('ruler:draw', drawAll)
+  open()
 })()

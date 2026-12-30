@@ -100,6 +100,9 @@
   align-items: end;
   justify-content: space-between;
   gap: var(--space-4);
+  width: 100%;
+  /* a mesma largura da folha: o que fica à direita não passa do fim dos dados */
+  max-width: calc(var(--content-width) + 2 * var(--space-6));
   padding: var(--space-5) var(--space-6);
   color: var(--color-on-frame);
 }
@@ -338,6 +341,23 @@ a.button {
   overflow-wrap: anywhere;
 }
 
+/* o aviso que responde a uma ação chega de cima; o texto dele já nasce legível */
+.notice:is([role='status'], [role='alert']) {
+  transition: transform var(--dur-toast) var(--ease-out);
+}
+
+@starting-style {
+  .notice:is([role='status'], [role='alert']) {
+    transform: translateY(calc(-1 * var(--space-2)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notice:is([role='status'], [role='alert']) {
+    transition: none;
+  }
+}
+
 .notice-danger {
   background: var(--color-danger-soft);
 }
@@ -374,6 +394,131 @@ a.button {
 
 .status-danger {
   color: var(--color-danger);
+}
+
+/*
+ * Escolha de uma entre poucas opções, todas à vista. A marca desliza até a escolhida; as opções têm
+ * a mesma largura, então basta saber qual é a posição dela.
+ */
+.choice {
+  --choice-count: 2;
+  --choice-at: 0;
+  --choice-mark: var(--color-action);
+  --choice-mark-text: var(--color-on-action);
+  --choice-text: var(--color-text);
+  --choice-edge: var(--color-border);
+
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  box-shadow: inset 0 0 0 var(--border-width) var(--choice-edge);
+}
+
+.on-frame .choice {
+  --choice-mark: var(--color-on-frame);
+  --choice-mark-text: var(--color-action);
+  --choice-text: var(--color-on-frame);
+  --choice-edge: var(--color-on-frame-line);
+}
+
+.choice.has-3 {
+  --choice-count: 3;
+}
+
+.choice.has-4 {
+  --choice-count: 4;
+}
+
+.choice:has(label:nth-of-type(2) :checked) {
+  --choice-at: 1;
+}
+
+.choice:has(label:nth-of-type(3) :checked) {
+  --choice-at: 2;
+}
+
+.choice:has(label:nth-of-type(4) :checked) {
+  --choice-at: 3;
+}
+
+.choice::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(100% / var(--choice-count));
+  border-radius: inherit;
+  background: var(--choice-mark);
+  transform: translateX(calc(var(--choice-at) * 100%));
+  transition: transform var(--dur-small) var(--ease-out);
+}
+
+.choice label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-control);
+  color: var(--choice-text);
+  font-size: var(--text-ui-size);
+  line-height: var(--text-ui-line);
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.choice label:has(:checked) {
+  color: var(--choice-mark-text);
+}
+
+.choice input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.choice label:has(:focus-visible) {
+  outline: var(--focus-width) solid var(--focus-color, var(--color-focus));
+  outline-offset: var(--focus-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .choice::before {
+    transition: none;
+  }
+}
+
+/* em alto contraste o fundo some: a escolhida ganha contorno */
+@media (forced-colors: active) {
+  .choice label:has(:checked) {
+    outline: var(--focus-width) solid Highlight;
+    outline-offset: -4px;
+  }
+}
+
+/* o valor que a edição acabou de mudar acende e se apaga devagar; o número nunca conta sozinho */
+.is-fresh {
+  border-radius: 4px;
+  animation: fresh var(--dur-fresh) var(--ease-out);
+}
+
+@keyframes fresh {
+  from {
+    background-color: var(--fresh-color, var(--color-selected));
+    box-shadow: 0 0 0 4px var(--fresh-color, var(--color-selected));
+  }
 }
 
 /* lista */
@@ -492,10 +637,46 @@ a.button {
   background: var(--color-surface);
   color: var(--color-text);
   box-shadow: var(--shadow-float);
+  opacity: 0;
+  transform: scale(0.96);
+  /* nasce do botão que o abriu, no canto de cima à direita */
+  transform-origin: top right;
+  transition:
+    opacity var(--dur-menu-exit) var(--ease-out),
+    transform var(--dur-menu-exit) var(--ease-out),
+    overlay var(--dur-menu-exit) allow-discrete,
+    display var(--dur-menu-exit) allow-discrete;
+}
+
+.menu:popover-open {
+  opacity: 1;
+  transform: none;
+  transition-duration: var(--dur-menu);
+}
+
+@starting-style {
+  .menu:popover-open {
+    opacity: 0;
+    transform: scale(0.96);
+  }
 }
 
 .menu.is-bottom {
   inset: auto var(--space-4) calc(var(--bottombar-height) + var(--space-2)) auto;
+  transform-origin: bottom right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu,
+  .menu:popover-open {
+    transform: none;
+  }
+
+  @starting-style {
+    .menu:popover-open {
+      transform: none;
+    }
+  }
 }
 
 .menu a,
@@ -550,24 +731,43 @@ a.button {
   color: var(--color-text);
   box-shadow: var(--shadow-float);
   overscroll-behavior: contain;
-}
-
-.dialog::backdrop {
-  background: var(--color-scrim);
+  opacity: 0;
+  transform: scale(0.97);
+  transition:
+    opacity var(--dur-exit) var(--ease-out),
+    transform var(--dur-exit) var(--ease-out),
+    overlay var(--dur-exit) allow-discrete,
+    display var(--dur-exit) allow-discrete;
 }
 
 .dialog[open] {
   opacity: 1;
   transform: none;
+  transition-duration: var(--dur-dialog);
+}
+
+/* o fundo escurece junto com o diálogo: são uma coisa só */
+.dialog::backdrop {
+  background: transparent;
   transition:
-    opacity var(--dur-dialog) var(--ease-out),
-    transform var(--dur-dialog) var(--ease-out);
+    background-color var(--dur-exit) var(--ease-out),
+    overlay var(--dur-exit) allow-discrete,
+    display var(--dur-exit) allow-discrete;
+}
+
+.dialog[open]::backdrop {
+  background: var(--color-scrim);
+  transition-duration: var(--dur-dialog);
 }
 
 @starting-style {
   .dialog[open] {
     opacity: 0;
     transform: scale(0.97);
+  }
+
+  .dialog[open]::backdrop {
+    background: transparent;
   }
 }
 
@@ -577,6 +777,13 @@ a.button {
     max-width: 100%;
     margin: auto 0 0;
     border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+    transform: translateY(100%);
+    transition-timing-function: var(--ease-drawer);
+  }
+
+  .dialog[open] {
+    transform: none;
+    transition-duration: var(--dur-panel);
   }
 
   @starting-style {
@@ -586,9 +793,11 @@ a.button {
   }
 }
 
+/* sem deslocamento nem escala: só a transparência */
 @media (prefers-reduced-motion: reduce) {
+  .dialog,
   .dialog[open] {
-    transition: opacity var(--dur-dialog) var(--ease-out);
+    transform: none;
   }
 
   @starting-style {
@@ -663,4 +872,8 @@ a.button {
   .app-nav.is-wide-only {
     display: none;
   }
+}
+
+.skeleton.is-row {
+  height: calc(var(--space-8) + var(--space-5));
 }
