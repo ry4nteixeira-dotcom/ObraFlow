@@ -11,12 +11,15 @@ from sqlalchemy import Engine, text
 
 from app.core.auth import public
 from app.core.config import ConfigError, Settings, load_settings
-from app.core.db import check_role, create_app_engine
+from app.core.db import check_role, create_app_engine, create_session_factory
+from app.core.email import ConsoleMailer, DisabledMailer, Mailer, ResendMailer
 from app.core.errors import register_error_handlers
 from app.core.logging import configure_logging, log
 from app.core.middleware import add_middlewares
 from app.core.security import hash_password
 from app.core.static import serve_interface
+from app.modules.identity.router import router as identity_router
+from app.modules.identity.throttle import Throttle
 
 # `npm run build` grava aqui
 INTERFACE_DIR = Path(__file__).resolve().parents[2] / "frontend" / "dist"
@@ -71,6 +74,12 @@ def _operation_routes(settings: Settings, engine: Engine) -> APIRouter:
     return router
 
 
+def _mailer(settings: Settings) -> Mailer:
+    if settings.resend_api_key and settings.email_from:
+        return ResendMailer(settings.resend_api_key.get_secret_value(), settings.email_from)
+    return DisabledMailer() if settings.app_env == "production" else ConsoleMailer()
+
+
 def create_app(settings: Settings | None = None, interface_dir: Path | None = None) -> FastAPI:
     settings = settings or load_settings()
     configure_logging()
@@ -99,9 +108,14 @@ def create_app(settings: Settings | None = None, interface_dir: Path | None = No
         openapi_url=None if production else "/openapi.json",
     )
     app.state.engine = engine
+    app.state.settings = settings
+    app.state.sessions = create_session_factory(engine)
+    app.state.throttle = Throttle(engine, settings.throttle_key.get_secret_value())
+    app.state.mailer = _mailer(settings)
     register_error_handlers(app)
     add_middlewares(app, production, settings.app_origin)
     app.include_router(_operation_routes(settings, engine))
+    app.include_router(identity_router)
     if built:
         serve_interface(app, interface_dir)
     return app

@@ -1,5 +1,6 @@
 from collections.abc import Callable, Iterator
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pytest
 from fastapi import FastAPI
@@ -7,6 +8,9 @@ from sqlalchemy.engine import URL
 
 from app.core.config import Settings, load_settings
 from app.main import create_app
+
+if TYPE_CHECKING:
+    from tests.integration.accounts import Outbox
 
 ORIGIN = "http://localhost:5173"
 THROTTLE_KEY = "chave-de-teste-" + "x" * 32
@@ -52,3 +56,17 @@ def make_app(make_settings: MakeSettings, interface_dir: Path) -> Iterator[MakeA
     yield build
     for application in built:
         application.state.engine.dispose()
+
+
+@pytest.fixture
+def outbox() -> "Outbox":
+    from tests.integration.accounts import Outbox
+
+    return Outbox()
+
+
+@pytest.fixture
+def identity_app(make_app: MakeApp, outbox: "Outbox") -> FastAPI:
+    app = make_app(CLIENT_IP_HOPS="1")
+    app.state.mailer = outbox
+    return app

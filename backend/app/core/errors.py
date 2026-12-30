@@ -21,10 +21,20 @@ TITLES = {
     "unavailable": "Serviço indisponível",
     "internal_error": "Erro inesperado",
     "bad_origin": "Origem não permitida",
+    "unauthenticated": "Entre para continuar",
+    "forbidden": "Sem permissão",
+    "invalid_credentials": "E-mail ou senha não conferem",
+    "email_in_use": "E-mail já cadastrado",
+    "invalid_token": "Link inválido ou vencido",
+    "too_many_attempts": "Muitas tentativas",
+    "already_exists": "Este registro já existe",
 }
 DETAILS = {
     "busy": "Outra ação está alterando este registro. Tente de novo.",
     "unavailable": "Não foi possível concluir agora. Tente de novo.",
+    "forbidden": "Você não tem acesso a esta ação. Peça a um administrador.",
+    "invalid_token": "Este link não vale mais. Peça um novo.",
+    "too_many_attempts": "Espere um pouco e tente de novo.",
 }
 HTTP_CODES = {404: "not_found", 405: "method_not_allowed"}
 
@@ -61,6 +71,32 @@ def problem(
     )
 
 
+class AppError(Exception):
+    """Recusa prevista por uma regra: vira problem+json com um `code` estável."""
+
+    def __init__(
+        self,
+        status: int,
+        code: str,
+        errors: list[dict[str, str]] | None = None,
+        headers: dict[str, str] | None = None,
+    ) -> None:
+        super().__init__(code)
+        self.status = status
+        self.code = code
+        self.errors = errors
+        self.headers = headers
+
+
+def field_error(field: str, code: str) -> AppError:
+    return AppError(422, "validation_error", [{"field": field, "code": code}])
+
+
+async def _app_error(request: Request, error: Exception) -> JSONResponse:
+    assert isinstance(error, AppError)
+    return problem(request.scope, error.status, error.code, error.errors, error.headers)
+
+
 def _field(location: tuple[Any, ...], kind: str) -> str:
     # o primeiro item é a origem (body, query, path); em JSON quebrado o resto é a posição
     parts = location[1:]
@@ -94,6 +130,8 @@ async def _database(request: Request, error: Exception) -> JSONResponse:
     sqlstate: str | None = getattr(error.orig, "sqlstate", None)
     if sqlstate in BUSY:
         return problem(request.scope, 409, "busy")
+    if sqlstate == "23505":  # repetição do mesmo envio, ou dois ao mesmo tempo
+        return problem(request.scope, 409, "already_exists")
     lost = error.connection_invalidated or (
         sqlstate is None and isinstance(error.orig, psycopg.OperationalError)
     )
@@ -107,6 +145,7 @@ async def _pool_exhausted(request: Request, error: Exception) -> JSONResponse:
 
 
 def register_error_handlers(app: FastAPI) -> None:
+    app.add_exception_handler(AppError, _app_error)
     app.add_exception_handler(RequestValidationError, _validation)
     app.add_exception_handler(HTTPException, _http)
     app.add_exception_handler(DBAPIError, _database)

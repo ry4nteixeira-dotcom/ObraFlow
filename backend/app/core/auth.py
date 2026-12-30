@@ -1,11 +1,18 @@
-"""Permissão declarada em toda rota (SEC-09; docs/REQUIREMENTS.md, seção 3)."""
+"""Sessão da requisição e permissão declarada em toda rota (SEC-04, SEC-09)."""
 
-from collections.abc import Callable
-from typing import Any
+from collections.abc import Callable, Iterator
+from typing import Annotated, Any
 
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI, Request, Response
 from fastapi.dependencies.models import Dependant
 from fastapi.routing import APIRoute, iter_route_contexts
+
+from app.core.config import Settings
+from app.core.db import AppSession
+from app.core.errors import AppError
+from app.modules.identity import service
+from app.modules.identity.schemas import Role
+from app.modules.identity.service import SESSION_LIFETIME, Actor
 
 MARK = "obraflux_permission"
 
@@ -21,6 +28,87 @@ def declares(permission: str) -> Callable[[Callable[..., Any]], Callable[..., An
 @declares("public")
 def public() -> None:
     """Rota aberta de propósito. Use em `dependencies=[Depends(public)]`."""
+
+
+def database(request: Request) -> Iterator[AppSession]:
+    """Uma transação por requisição, gravada antes de a resposta sair."""
+    with request.app.state.sessions() as session, session.begin():
+        yield session
+
+
+Db = Annotated[AppSession, Depends(database, scope="function")]
+
+
+def settings_of(request: Request) -> Settings:
+    settings: Settings = request.app.state.settings
+    return settings
+
+
+def client_ip(request: Request) -> str:
+    """O IP que o proxy da hospedagem informa, nunca o que o visitante escreve (SEC-23)."""
+    hops = settings_of(request).client_ip_hops
+    if hops:
+        chain = ",".join(request.headers.getlist("x-forwarded-for")).split(",")
+        if len(chain) >= hops and chain[-hops].strip():
+            return chain[-hops].strip()
+    return request.client.host if request.client else "unknown"
+
+
+def _secure(settings: Settings) -> bool:
+    return settings.app_origin.startswith("https://")
+
+
+def cookie_name(settings: Settings) -> str:
+    # __Host- exige https: no computador, sem ele
+    return "__Host-session" if _secure(settings) else "session"
+
+
+def session_token(request: Request) -> str | None:
+    return request.cookies.get(cookie_name(settings_of(request)))
+
+
+def set_session_cookie(response: Response, request: Request, token: str) -> None:
+    settings = settings_of(request)
+    response.set_cookie(
+        cookie_name(settings),
+        token,
+        max_age=int(SESSION_LIFETIME.total_seconds()),
+        path="/",
+        secure=_secure(settings),
+        httponly=True,
+        samesite="lax",
+    )
+
+
+def clear_session_cookie(response: Response, request: Request) -> None:
+    settings = settings_of(request)
+    response.delete_cookie(
+        cookie_name(settings), path="/", secure=_secure(settings), httponly=True, samesite="lax"
+    )
+
+
+@declares("signed_in")
+def signed_in(request: Request, db: Db) -> Actor:
+    token = session_token(request)
+    actor = service.resolve_session(db, token) if token else None
+    if actor is None:
+        raise AppError(401, "unauthenticated")
+    return actor
+
+
+SignedIn = Annotated[Actor, Depends(signed_in)]
+
+
+def require(*roles: Role) -> Callable[..., Actor]:
+    """Só quem tem um destes papéis na empresa ativa."""
+
+    @declares(",".join(roles))
+    def permission(actor: SignedIn) -> Actor:
+        if actor.role not in roles:
+            raise AppError(403, "forbidden")
+        return actor
+
+    return permission
 
 
 def _declared(dependant: Dependant) -> bool:

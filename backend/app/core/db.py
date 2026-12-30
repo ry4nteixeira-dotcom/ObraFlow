@@ -6,7 +6,7 @@ from uuid import UUID
 
 from sqlalchemy import Connection, Engine, create_engine, event, text
 from sqlalchemy.engine import URL, make_url
-from sqlalchemy.orm import Session, SessionTransaction, sessionmaker
+from sqlalchemy.orm import DeclarativeBase, Session, SessionTransaction, sessionmaker
 
 
 class UnsafeDatabaseRole(RuntimeError):
@@ -17,6 +17,10 @@ class UnsafeDatabaseRole(RuntimeError):
 class RequestContext:
     user_id: UUID
     organization_id: UUID | None
+
+
+class Base(DeclarativeBase):
+    """Base das tabelas. O esquema é criado pelas migrações, nunca por aqui."""
 
 
 class AppSession(Session):
@@ -85,6 +89,22 @@ def create_session_factory(engine: Engine) -> sessionmaker[AppSession]:
     return sessionmaker(engine, class_=AppSession)
 
 
+SET_CONTEXT = text(
+    "select set_config('app.user_id', :user_id, true), set_config('app.org_id', :org_id, true)"
+)
+
+
+def _context_values(context: RequestContext) -> dict[str, str]:
+    return {"user_id": str(context.user_id), "org_id": str(context.organization_id or "")}
+
+
+def set_context(session: Session, user_id: UUID, organization_id: UUID | None) -> None:
+    """Define quem pede e em que empresa, no meio de uma transação já aberta."""
+    context = RequestContext(user_id, organization_id)
+    session.info["context"] = context  # uma segunda transação também recebe
+    session.execute(SET_CONTEXT, _context_values(context))
+
+
 @event.listens_for(AppSession, "after_begin")
 def _apply_context(
     session: Session, transaction: SessionTransaction, connection: Connection
@@ -92,13 +112,4 @@ def _apply_context(
     context: RequestContext | None = session.info.get("context")
     if context is None:
         return
-    connection.execute(
-        text(
-            "select set_config('app.user_id', :user_id, true), "
-            "set_config('app.org_id', :org_id, true)"
-        ),
-        {
-            "user_id": str(context.user_id),
-            "org_id": str(context.organization_id or ""),
-        },
-    )
+    connection.execute(SET_CONTEXT, _context_values(context))
