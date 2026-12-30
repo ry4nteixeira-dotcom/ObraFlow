@@ -71,5 +71,6 @@ export async function logsChanged(queries: QueryClient) {
     queries.invalidateQueries({ queryKey: ['work-logs', 'closing'] }),
     queries.invalidateQueries({ queryKey: ['finance'] }),
     queries.invalidateQueries({ queryKey: ['projects'], refetchType: 'none' }),
+    queries.invalidateQueries({ queryKey: ['dashboard'], refetchType: 'none' }),
   ])
 }

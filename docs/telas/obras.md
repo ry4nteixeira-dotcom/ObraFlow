@@ -15,7 +15,11 @@
 ## Regras de tela
 
 1. A obra nasce do orçamento aceito, em "Iniciar obra". Repetir o clique abre a mesma obra (RN-11).
-2. A lista mostra uma trena por obra, só com o serviço feito. O custo entra na visão geral, na Fase 8.
+2. A lista mostra uma trena por obra, só com o serviço feito. O custo aparece na visão geral, na trena da obra e na de cada etapa.
+   - A etapa que pede atenção (RN-26) fica vermelha e diz por quê. O aviso no alto leva até ela. Quem decide é o servidor.
+   - "Até hoje" (recebido, pago, lucro realizado) é só de proprietário e administrador. "Até o fim" (contratado, custo, margem projetada) é de todo o escritório.
+   - Todo número leva aos lançamentos que o formam. Custo sem etapa tem linha própria (RN-27).
+   - Quando as parcelas não batem com o contrato, a tela diz quanto e para que lado (RN-45).
 3. A situação muda em um diálogo que só oferece o que a obra permite agora, com a consequência de cada escolha (RN-43). Reabrir só aparece para proprietário e administrador.
 4. O progresso é salvo quando a trena é solta. Se falhar, ela volta para o valor do servidor e a tela diz o motivo. Obra encerrada mostra a trena parada.
 5. Custo e presença das etapas que vieram do orçamento não mudam em "Editar etapas": a tela diz que isso é aditivo ou supressão (RN-31).

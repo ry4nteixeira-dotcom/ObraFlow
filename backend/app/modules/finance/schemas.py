@@ -20,6 +20,8 @@ Category = Literal[
 ]
 PaymentMethod = Literal["pix", "cash", "transfer", "card", "boleto", "other"]
 EntryStatus = Literal["open", "overdue", "paid", "canceled"]
+# `not_canceled`: tudo o que vale, pago ou não; é o que forma o comprometido (RF-20)
+StatusFilter = Literal["open", "overdue", "paid", "canceled", "not_canceled"]
 
 Description = Annotated[str, StringConstraints(strip_whitespace=True, min_length=2, max_length=200)]
 Counterparty = Annotated[str, StringConstraints(strip_whitespace=True, max_length=160)]

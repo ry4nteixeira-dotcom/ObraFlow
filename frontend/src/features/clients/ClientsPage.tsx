@@ -1,6 +1,9 @@
 /** Clientes (RF-05; padrão de lista). */
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router'
+import { api } from '../../lib/api/client'
+import { useAdmin } from '../../lib/session'
+import { ExportButton } from '../../ui/ExportButton'
 import { Select } from '../../ui/Field'
 import { Icon } from '../../ui/icons'
 import { Page } from '../../ui/Page'
@@ -8,6 +11,7 @@ import { Empty, Results, SearchBox, useFilters } from '../../ui/Results'
 import { clientsQuery } from './api'
 
 export function ClientsPage() {
+  const admin = useAdmin()
   const filters = useFilters()
   const search = filters.get('busca')
   const archived = filters.get('situacao') === 'arquivados'
@@ -91,6 +95,12 @@ export function ClientsPage() {
           </ul>
         )}
       </Results>
+      {admin && (
+        <ExportButton
+          name="clientes.csv"
+          file={() => api.GET('/api/v1/exports/clients.csv', { parseAs: 'blob' })}
+        />
+      )}
     </Page>
   )
 }

@@ -41,22 +41,15 @@ export function carryRuler(row: Element | null) {
   if (scale) scale.style.viewTransitionName = 'trena'
 }
 
-/** A frase da etapa e se ela pede atenção (RN-26). */
-export function judge(progress: number, planned: bigint, committed: bigint) {
+/** O que o desenho mostra, em uma frase. Se isso pede atenção, quem decide é o servidor (RN-26). */
+export function describeCost(progress: number, planned: bigint, committed: bigint): string {
   if (planned === 0n) {
-    return committed > 0n
-      ? { alert: true, text: `${reais(committed)} de custo sem previsão` }
-      : { alert: false, text: 'Sem custo previsto' }
+    return committed > 0n ? `Custo de ${reais(committed)} sem previsão` : 'Sem custo previsto'
   }
-  if (committed > planned) {
-    return { alert: true, text: `custo ${reais(committed - planned)} acima do previsto` }
-  }
-  if (committed === 0n) return { alert: false, text: 'Nenhum custo lançado ainda' }
-  // arredonda antes de comparar: 10 pontos exatos não são "mais de 10"
-  const gap = Math.round((ratio(planned, committed)! - progress) * 1e4) / 1e4
-  if (gap <= 0) return { alert: false, text: 'Custo não passou do progresso' }
-  const phrase = `custo ${points(Math.round(gap))} à frente do progresso`
-  return gap > 10 ? { alert: true, text: phrase } : { alert: false, text: `C${phrase.slice(1)}` }
+  if (committed > planned) return `Custo ${reais(committed - planned)} acima do previsto`
+  if (committed === 0n) return 'Nenhum custo lançado ainda'
+  const gap = Math.round(ratio(planned, committed)! - progress)
+  return gap > 0 ? `Custo ${points(gap)} à frente do progresso` : 'Custo não passou do progresso'
 }
 
 /** A fita inteira, impressa até 100; o que aparece dela depende do progresso. */
@@ -257,8 +250,8 @@ type Props = {
   /** Em centavos. Sem previsto, a trena mostra só o serviço (é a única que o campo vê). */
   planned?: bigint
   committed?: bigint
-  /** Na obra inteira a trena não fica vermelha: o alerta é de uma etapa, e o aviso diz qual. */
-  quiet?: boolean
+  /** Só na trena de uma etapa: na obra inteira, o aviso diz qual delas (RN-26). */
+  attention?: boolean
   /** Puxada do zero ao abrir a tela, na ordem em que aparece. */
   pull?: number | false
   scaleRef?: Ref<HTMLDivElement>
@@ -270,7 +263,7 @@ export function Ruler({
   progress,
   planned,
   committed = 0n,
-  quiet = false,
+  attention = false,
   pull = 0,
   scaleRef,
   handlers,
@@ -281,8 +274,7 @@ export function Ruler({
   const cost = planned === undefined ? undefined : ratio(planned, committed)
   // risco no zero é só ruído: a frase já diz que não há custo
   const spent = committed > 0n ? cost : undefined
-  const verdict = planned === undefined ? null : judge(progress, planned, committed)
-  const alert = Boolean(verdict?.alert) && !quiet
+  const said = planned === undefined ? null : describeCost(progress, planned, committed)
 
   // só na abertura, e só o que já aparece: quem rola a página encontra o resto no lugar
   useLayoutEffect(() => {
@@ -300,8 +292,8 @@ export function Ruler({
 
   const names = [
     'ruler',
-    alert && 'ruler-alert',
-    alert && layout === 'row' && 'ruler-over',
+    attention && 'ruler-alert',
+    attention && layout === 'row' && 'ruler-over',
     spent !== undefined && spent <= progress && 'ruler-behind',
     progress === 0 && 'ruler-empty',
     spent === undefined && 'ruler-no-cost',
@@ -340,15 +332,15 @@ export function Ruler({
           )}
         </p>
       )}
-      {layout === 'row' && verdict && (
+      {layout === 'row' && said && (
         <p className="ruler-note num">
-          {alert ? (
+          {attention ? (
             <>
               <Icon name="atencao" />
-              <span>Atenção: {verdict.text}</span>
+              <span>Atenção: {said.charAt(0).toLowerCase() + said.slice(1)}</span>
             </>
           ) : (
-            verdict.text
+            said
           )}
         </p>
       )}

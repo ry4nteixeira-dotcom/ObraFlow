@@ -116,7 +116,7 @@ O aviso do RF-37 é enviado após o commit da decisão; a rota `notify-decision`
 
 **Aditivo e supressão** são orçamentos (`kind`: `contract`, `addition` ou `suppression`) ligados à obra. Seguem o mesmo caminho de rascunho, envio e aceite; o aceite muda contrato e etapas na mesma transação, e dá por feito o pedido do cliente que os originou.
 
-**`POST /finance/entries`** cria uma conta, ou de 2 a 60 parcelas mensais quando vem `installments`: o `amount` é o total, e o centavo que sobra vai para as primeiras (RN-16). `GET` aceita `direction`, `status` (`open` inclui as vencidas), `project_id`, `stage_id`, `due_from`, `due_to` e `search`, e devolve `amount_total`, a soma de tudo o que o filtro pegou.
+**`POST /finance/entries`** cria uma conta, ou de 2 a 60 parcelas mensais quando vem `installments`: o `amount` é o total, e o centavo que sobra vai para as primeiras (RN-16). `GET` aceita `direction`, `status` (`open` inclui as vencidas; `not_canceled`, tudo o que vale), `project_id`, `stage_id`, `due_from`, `due_to` e `search`, e devolve `amount_total`, a soma de tudo o que o filtro pegou.
 
 **Conta paga** não muda valor, obra, etapa nem categoria (`409 entry_paid`), e conta que veio do fechamento de diárias também não (`409 entry_from_closing`). Obra encerrada não recebe conta nova, mas as que já estavam lá ainda se pagam e se corrigem.
 

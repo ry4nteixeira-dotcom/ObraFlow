@@ -114,6 +114,8 @@ function Editor({ budget }: { budget: Budget }) {
   const [failure, setFailure] = useState<ReactNode>(null)
   const [pending, setPending] = useState<string[]>([])
   const [asking, setAsking] = useState<Asking | null>(null)
+  // quem está saindo só fecha a si mesmo: a pessoa pode já ter aberto outro
+  const closeAsking = () => setAsking((now) => (now === asking ? null : now))
   const [openStage, setOpenStage] = useState(draft.stages[0]?.id ?? null)
   const [openItem, setOpenItem] = useState<string | null>(null)
   const [toast, setToast] = useState<{ key: number; text: string; undo: () => void } | null>(null)
@@ -512,15 +514,12 @@ function Editor({ budget }: { budget: Budget }) {
       {asking === 'data' && (
         <DataDialog
           draft={draft}
-          onClose={() => setAsking(null)}
+          onClose={closeAsking}
           onUse={(data) => edit({ type: 'data', data })}
         />
       )}
       {asking === 'send' && (
-        <Dialog
-          title={`Enviar a proposta para ${draft.client.name}?`}
-          onClose={() => setAsking(null)}
-        >
+        <Dialog title={`Enviar a proposta para ${draft.client.name}?`} onClose={closeAsking}>
           {(leave) => (
             <>
               {failure && <Notice tone="danger">{failure}</Notice>}
@@ -558,7 +557,7 @@ function Editor({ budget }: { budget: Budget }) {
         </Dialog>
       )}
       {asking === 'delete' && (
-        <Dialog title="Excluir este rascunho?" onClose={() => setAsking(null)}>
+        <Dialog title="Excluir este rascunho?" onClose={closeAsking}>
           {(leave) => (
             <>
               {failure && <Notice tone="danger">{failure}</Notice>}
@@ -585,7 +584,7 @@ function Editor({ budget }: { budget: Budget }) {
       {typeof asking === 'object' && asking && (
         <ConflictDialog
           theirs={asking.conflict}
-          onClose={() => setAsking(null)}
+          onClose={closeAsking}
           onLoad={() => {
             const theirs = asking.conflict
             const next = draftOf(theirs)

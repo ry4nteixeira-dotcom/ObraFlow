@@ -120,6 +120,7 @@ A divisão em duas versões foi aprovada. A ordem da versão 2 deve ser revista 
 
 ## Fase 8 — Resultado e painel
 
+- **Situação (30/12/2026):** pronta no ramo `feat/fase-8-resultado`, sem publicar. T140 a T145 feitas. O cenário de referência é conferido por testes na API e no navegador; falta a sua conferência.
 - **Objetivo:** responder "qual obra precisa de mim?".
 - **Funcionalidades:** RF-20, RF-21 e a exportação de clientes e orçamentos (RF-22).
 - **Dependências:** Fases 6 e 7.

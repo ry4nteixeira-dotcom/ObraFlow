@@ -2,7 +2,7 @@
 // A Régua (DESIGN_SYSTEM §1; RN-26): o desenho acompanha os números, e a frase diz o que fazer.
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, test, vi } from 'vitest'
-import { judge, PullRuler, Ruler } from './Ruler'
+import { describeCost, PullRuler, Ruler } from './Ruler'
 
 afterEach(cleanup)
 
@@ -11,28 +11,20 @@ const text = (node: Element) => node.textContent!.replaceAll('\u00a0', ' ')
 
 test.each([
   // o cenário de referência: 59,38% do previsto contra 40% de progresso
-  [40, 3200, 1900, true, 'custo 19 pontos à frente do progresso'],
-  [40, 3200, 1600, false, 'Custo 10 pontos à frente do progresso'], // 50 − 40 = 10, e o limite é "mais de 10"
-  [40, 3200, 1600.33, true, 'custo 10 pontos à frente do progresso'],
-  [40, 3200, 1200, false, 'Custo não passou do progresso'],
-  [90, 3200, 3201, true, 'custo R$ 1,00 acima do previsto'],
-  [0, 3200, 0, false, 'Nenhum custo lançado ainda'],
-  [50, 0, 0, false, 'Sem custo previsto'],
-  [50, 0, 10, true, 'R$ 10,00 de custo sem previsão'],
-])(
-  'at %d% with %d planned and %d committed: alert is %s',
-  (progress, planned, spent, alert, say) => {
-    const verdict = judge(progress, cents(planned), cents(spent))
+  [40, 3200, 1900, 'Custo 19 pontos à frente do progresso'],
+  [40, 3200, 1600, 'Custo 10 pontos à frente do progresso'],
+  [40, 3200, 1200, 'Custo não passou do progresso'],
+  [90, 3200, 3201, 'Custo R$ 1,00 acima do previsto'],
+  [0, 3200, 0, 'Nenhum custo lançado ainda'],
+  [50, 0, 0, 'Sem custo previsto'],
+  [50, 0, 10, 'Custo de R$ 10,00 sem previsão'],
+])('at %d% with %d planned and %d committed says "%s"', (progress, planned, spent, said) => {
+  expect(describeCost(progress, cents(planned), cents(spent)).replaceAll('\u00a0', ' ')).toBe(said)
+})
 
-    expect(verdict.alert).toBe(alert)
-    expect(verdict.text.replaceAll('\u00a0', ' ')).toBe(say)
-  },
-)
-
-test('a stage row draws the tape and says why it needs attention', () => {
-  const { container } = render(
-    <Ruler layout="row" progress={40} planned={cents(3200)} committed={cents(1900)} />,
-  )
+test('a stage row draws the tape, and the server decides if it needs attention', () => {
+  const stage = { progress: 40, planned: cents(3200), committed: cents(1900) }
+  const { container, rerender } = render(<Ruler layout="row" {...stage} attention />)
 
   const ruler = container.querySelector('.ruler')!
   expect(ruler.classList.contains('ruler-alert')).toBe(true)
@@ -42,6 +34,10 @@ test('a stage row draws the tape and says why it needs attention', () => {
   )
   // o desenho fica escondido de quem usa leitor de tela: os números estão em texto
   expect(ruler.querySelector('.ruler-scale')!.getAttribute('aria-hidden')).toBe('true')
+
+  rerender(<Ruler layout="row" {...stage} />)
+  expect(ruler.classList.contains('ruler-alert')).toBe(false)
+  expect(text(ruler.querySelector('.ruler-note')!)).toBe('Custo 19 pontos à frente do progresso')
 })
 
 test('without money there is only the work done', () => {

@@ -6,6 +6,7 @@ import { useState, type ReactNode } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, NavLink, Outlet, useMatch, useOutletContext, useParams } from 'react-router'
 import { days, daysUntil, showDay } from '../../lib/dates'
+import { fromText } from '../../lib/money'
 import type { Me } from '../../lib/session'
 import { Failure, Loading } from '../../ui/feedback'
 import { Icon, type IconName } from '../../ui/icons'
@@ -14,11 +15,13 @@ import { Ruler } from '../../ui/Ruler'
 import {
   isOpen,
   projectQuery,
+  resultQuery,
   rowInCache,
   seesMoney,
   STATUS,
   type FieldProject,
   type Project,
+  type Result,
 } from './api'
 import { FieldProjectView } from './FieldProjectView'
 import { ProjectDataDialog } from './ProjectDataDialog'
@@ -137,6 +140,10 @@ function Head({
   arriving: boolean
 }) {
   const [asking, setAsking] = useState<'status' | 'data' | null>(null)
+  // quem está saindo só fecha a si mesmo: a pessoa pode já ter aberto outro
+  const close = () => setAsking((now) => (now === asking ? null : now))
+  // o custo entra na trena quando chega; o lugar dele já está guardado
+  const result = useQuery({ ...resultQuery(id), enabled: overview })
   return (
     <header className="work on-frame">
       <div className="work-top">
@@ -190,19 +197,48 @@ function Head({
               <Icon name="atencao" /> Entrega venceu há {days(-daysUntil(project.due_on!))}
             </span>
           )}
+          {overview && result.data && <Attention project={project} result={result.data} />}
         </div>
       )}
       {overview && progress !== null && (
-        <Ruler layout="hero" progress={Number(progress)} pull={arriving ? false : 0} />
+        <Ruler
+          layout="hero"
+          progress={Number(progress)}
+          planned={result.data && fromText(result.data.planned_cost, 2)}
+          committed={result.data && fromText(result.data.committed, 2)}
+          pull={arriving ? false : 0}
+        />
       )}
       {overview && project && <Period project={project} />}
-      {asking === 'status' && project && (
-        <StatusDialog project={project} onClose={() => setAsking(null)} />
-      )}
-      {asking === 'data' && project && (
-        <ProjectDataDialog project={project} onClose={() => setAsking(null)} />
-      )}
+      {asking === 'status' && project && <StatusDialog project={project} onClose={close} />}
+      {asking === 'data' && project && <ProjectDataDialog project={project} onClose={close} />}
     </header>
+  )
+}
+
+/** Qual etapa puxou o aviso, e o caminho até ela (RN-26). */
+function Attention({ project, result }: { project: Project; result: Result }) {
+  const asking = result.stages.filter((stage) => stage.attention.length > 0)
+  const [first] = asking
+  if (!first) return null
+  const nameOf = (id: string) => project.stages.find((stage) => stage.id === id)?.name
+  const one = asking.length === 1
+  return (
+    // âncora comum, e não <Link>: é ela que acende a linha da etapa (:target)
+    <a className="notice" href={one ? `#etapa-${first.id}` : '#etapas'}>
+      <Icon name="atencao" />
+      <span>
+        {one ? `${nameOf(first.id)} pede atenção` : `${asking.length} etapas pedem atenção`}
+        {one && (
+          <span className="notice-why">
+            {first.attention[0] === 'over_planned'
+              ? ': custo acima do previsto'
+              : ': custo na frente do serviço'}
+          </span>
+        )}
+      </span>
+      <span className="notice-go">{one ? 'Ver etapa' : 'Ver etapas'}</span>
+    </a>
   )
 }
 

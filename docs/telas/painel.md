@@ -1,6 +1,6 @@
 # Painel da empresa
 
-**Situação: composição B escolhida em 30/12/2026 (T069).** O que vale está em [Composição B, a escolhida](#composição-b-a-escolhida); a descrição da A fica como registro, e os critérios, estados, textos e limites valem para as duas.
+**Situação: composição B escolhida (T069) e construída em 30/12/2026 (T070, T143).** O que vale está em [Composição B, a escolhida](#composição-b-a-escolhida); a descrição da A fica como registro, e os critérios, estados, textos e limites valem para as duas.
 
 [Composição A](prototipos/painel-a.html) · [Composição B](prototipos/painel-b.html) · Requisitos: RF-21; RN-17, RN-24 a RN-26, RN-37, RN-38, RN-42 e RN-44.
 
@@ -76,11 +76,19 @@ Nome comprido quebra em linhas, sem cortar. Valores até R$ 999.999.999,99.
 
 A moldura passa a ser da obra em foco: contagem pequena, nome, motivo em frase, margem, trena da obra inteira, entrega embaixo do 100 e "Abrir obra". À direita (embaixo, no celular), a fila com até cinco nomes. Escolher outro nome leva a mesma trena até o valor dele. A folha tem as obras em dia em lista compacta, o caixa em pé e as contas vencidas.
 
+## Como ficou no produto
+
+- Os números, os motivos e a ordem vêm prontos de `GET /dashboard`; a tela só escreve a frase.
+- "Atenção primeiro | Menor margem" fica no alto da moldura e no endereço (`?ordem=margem`). Na segunda, a fila tem todas as obras, da menor margem para a maior, com o número ao lado do nome, e a lista "em dia" some, porque já está na fila.
+- A fila mostra cinco nomes; "Ver as outras 3" abre o resto ali mesmo.
+- De cada lado das contas vencidas aparecem as cinco mais antigas, com o total de todas e o caminho para a lista.
+- O gestor não recebe o caixa nem o que se tem a receber: os dois não existem na resposta.
+- Empresa nova vê "Nenhuma obra ainda" com criar orçamento, cadastrar obra e convidar a equipe.
+
 ## Diferenças entre o protótipo e o produto
 
 - Só a "Reforma do apartamento 302" abre; as outras não têm tela.
 - Os valores são calculados na tela. No produto vêm prontos de `GET /dashboard`.
-- A ordem ainda não vai para o endereço.
 
 ## Não informado
 

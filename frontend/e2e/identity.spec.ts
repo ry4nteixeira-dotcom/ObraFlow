@@ -14,7 +14,7 @@ async function signUp(page: Page, company: string) {
   await page.getByLabel('E-mail').fill(email)
   await page.getByLabel('Senha').fill(PASSWORD)
   await page.getByRole('button', { name: 'Criar conta' }).click()
-  await expect(page.getByRole('heading', { name: 'Olá, Ana' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Painel' })).toBeVisible()
   return email
 }
 
@@ -26,7 +26,7 @@ const openAccount = (page: Page) =>
 
 test('a person creates the company, leaves and comes back', async ({ page }) => {
   const email = await signUp(page, 'Reformas Souza')
-  await expect(page.getByText('Seu papel: Proprietário')).toBeVisible()
+  await expect(page.getByText('Nenhuma obra ainda')).toBeVisible() // o painel de quem acabou de chegar
   await expectAccessibleAndFitting(page)
 
   await openAccount(page)
@@ -36,7 +36,7 @@ test('a person creates the company, leaves and comes back', async ({ page }) => 
   await page.getByLabel('E-mail').fill(email)
   await page.getByLabel('Senha').fill(PASSWORD)
   await page.getByLabel('Senha').press('Enter')
-  await expect(page.getByRole('heading', { name: 'Olá, Ana' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Painel' })).toBeVisible()
 })
 
 test('the company data is saved and the long name does not break the screen', async ({ page }) => {

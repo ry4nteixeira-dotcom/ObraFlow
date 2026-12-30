@@ -39,10 +39,32 @@
   min-height: 0;
 }
 
-/* aqui a trena já nasce desenhada: não há lugar a guardar */
-.work .ruler,
-.stages .ruler {
+/* sem custo, a trena do campo não tem a leitura de baixo: não há lugar a guardar */
+.work.is-field .ruler {
   min-height: 0;
+}
+
+/* o custo sem etapa, na mesma tabela, sem trena (RN-27) */
+.stages .is-unstaged th {
+  color: var(--color-text-muted);
+}
+
+.stage-money a {
+  color: inherit;
+}
+
+.account-notes {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.columns .list,
+.column-more {
+  margin-top: var(--space-3);
+}
+
+.stack > .toolbar {
+  width: 100%;
 }
 
 /* o ícone fica na linha do texto, mesmo quando a coluna é estreita */
@@ -75,6 +97,13 @@
 
 .work-top .back-link {
   margin: 0 0 0 -4px;
+}
+
+/* no computador o aviso é do tamanho dele, na linha dos dados da obra */
+@media (min-width: 48rem) {
+  .work .notice {
+    width: auto;
+  }
 }
 
 @media (max-width: 47.99rem) {

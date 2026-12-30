@@ -21,6 +21,7 @@ const InvitationPage = screenOf(
 )
 const ProposalPage = screenOf(() => import('../features/proposal/ProposalPage'), 'ProposalPage')
 const HomePage = screenOf(() => import('../features/identity/HomePage'), 'HomePage')
+const DashboardPage = screenOf(() => import('../features/dashboard/DashboardPage'), 'DashboardPage')
 const PeoplePage = screenOf(() => import('../features/identity/PeoplePage'), 'PeoplePage')
 const CompanyPage = screenOf(() => import('../features/identity/CompanyPage'), 'CompanyPage')
 const clientForm = () => import('../features/clients/ClientFormPage')
@@ -60,7 +61,7 @@ const LogsPage = screenOf(() => import('../features/projects/LogsPage'), 'LogsPa
 
 /** As telas de quem entrou, baixadas de antemão. */
 export const insideScreens = [
-  HomePage,
+  DashboardPage,
   ProjectsPage,
   ProjectLayout,
   Overview,
@@ -125,7 +126,7 @@ function Home() {
   const me = useOutletContext<Me>()
   // o campo começa pelo registro do dia (navegacao.md)
   if (me.organization?.role === 'field') return <Navigate to="/hoje" replace />
-  return <HomePage me={me} />
+  return me.organization ? <DashboardPage /> : <HomePage me={me} />
 }
 
 function Today() {

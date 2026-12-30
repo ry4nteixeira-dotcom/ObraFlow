@@ -446,6 +446,8 @@ def test_the_list_filters_sums_and_uses_few_queries(identity_app: FastAPI, outbo
     assert names(status="overdue") == ["Cimento"]
     assert names(status="paid") == ["Areia"]
     assert names(status="canceled") == ["Brita"]
+    assert "Brita" not in names(status="not_canceled")
+    assert {"Cimento", "Areia"} <= set(names(status="not_canceled", direction="payable"))
     assert names(status="open", direction="payable") == [
         "Cimento",
         *(f"Conta {index}" for index in range(8)),

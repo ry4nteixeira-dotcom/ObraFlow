@@ -51,7 +51,7 @@ test('shows the error with its code and lets the person try again', async () => 
   expect(alert.textContent).toContain('Código abc123')
 
   click('Tentar de novo')
-  expect(await screen.findByRole('heading', { name: 'Olá, Ana' })).toBeTruthy()
+  expect(await screen.findByRole('heading', { name: 'Painel' })).toBeTruthy()
 })
 
 test('shows the error without a code when the network fails', async () => {
@@ -190,10 +190,22 @@ test('the home shows who is in, and in which company', async () => {
 
   render(<App />)
 
-  expect(await screen.findByRole('heading', { name: 'Olá, Ana' })).toBeTruthy()
+  expect(await screen.findByRole('heading', { name: 'Painel' })).toBeTruthy()
   expect(screen.getAllByText('Reformas Souza').length).toBeGreaterThan(0)
   expect(screen.getByRole('link', { name: 'Pessoas e convites', hidden: true })).toBeTruthy()
   expect(screen.getAllByRole('link', { name: 'Orçamentos' })).toHaveLength(2) // no alto e embaixo
+})
+
+test('who is in no company knows whom to ask', async () => {
+  serve({
+    'GET /api/v1/me': answer(200, { ...me('owner'), organization: null, organizations: [] }),
+  })
+
+  render(<App />)
+
+  expect(await screen.findByRole('heading', { name: 'Olá, Ana' })).toBeTruthy()
+  expect(screen.getByText('Você não está em nenhuma empresa')).toBeTruthy()
+  expect(screen.queryByRole('link', { name: 'Obras' })).toBeNull()
 })
 
 test('the field role sees no administration, and the address answers the same', async () => {
@@ -216,7 +228,7 @@ test('an e-mail not confirmed yet is warned about, and can be sent again', async
   })
 
   render(<App />)
-  await screen.findByRole('heading', { name: 'Olá, Ana' })
+  await screen.findByRole('heading', { name: 'Painel' })
   click('Reenviar e-mail')
 
   expect(await screen.findByText('E-mail enviado. Confira a caixa de entrada.')).toBeTruthy()
@@ -225,7 +237,7 @@ test('an e-mail not confirmed yet is warned about, and can be sent again', async
 test('the account menu opens next to the button that called it', async () => {
   serve(signedIn())
   render(<App />)
-  await screen.findByRole('heading', { name: 'Olá, Ana' })
+  await screen.findByRole('heading', { name: 'Painel' })
   const menu = document.getElementById('conta')!
 
   click('Mais')
@@ -239,7 +251,7 @@ test('signing out goes back to the start', async () => {
   serve({ ...signedIn(), 'POST /api/v1/auth/logout': answer(204) })
 
   render(<App />)
-  await screen.findByRole('heading', { name: 'Olá, Ana' })
+  await screen.findByRole('heading', { name: 'Painel' })
   fireEvent.click(screen.getByText('Sair'))
 
   expect(await screen.findByRole('heading', { name: 'Entrar' })).toBeTruthy()
@@ -257,7 +269,7 @@ test('switching company drops what was on the screen', async () => {
   })
 
   render(<App />)
-  await screen.findByRole('heading', { name: 'Olá, Ana' })
+  await screen.findByRole('heading', { name: 'Painel' })
   fireEvent.click(screen.getByText('Outra Empresa'))
 
   // o campo começa pelo registro do dia
@@ -459,7 +471,7 @@ test('choosing a destination slides the sheet to the new screen', async () => {
     'GET /api/v1/invitations': answer(200, { items: [] }),
   })
   render(<App />)
-  await screen.findByRole('heading', { name: 'Olá, Ana' })
+  await screen.findByRole('heading', { name: 'Painel' })
   expect(started).not.toHaveBeenCalled()
 
   fireEvent.click(screen.getByRole('link', { name: 'Pessoas e convites', hidden: true }))
@@ -471,7 +483,7 @@ test('choosing a destination slides the sheet to the new screen', async () => {
 test('a new screen starts at its top', async () => {
   serve({ ...signedIn(), 'GET /api/v1/organization': problem(500, 'internal_error') })
   render(<App />)
-  await screen.findByRole('heading', { name: 'Olá, Ana' })
+  await screen.findByRole('heading', { name: 'Painel' })
   vi.mocked(window.scrollTo).mockClear()
 
   fireEvent.click(screen.getByRole('link', { name: 'Dados da empresa', hidden: true }))
@@ -490,7 +502,7 @@ test('signing in grows the sheet of the form into the app', async () => {
   type('Senha', 'telhado azul de agosto')
   click('Entrar')
 
-  expect(await screen.findByRole('heading', { name: 'Olá, Ana' })).toBeTruthy()
+  expect(await screen.findByRole('heading', { name: 'Painel' })).toBeTruthy()
   expect(started).toHaveBeenCalledOnce()
 })
 

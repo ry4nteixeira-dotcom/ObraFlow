@@ -11,6 +11,10 @@ export type ProjectRow = components['schemas']['ProjectRow']
 export type FieldProjectRow = components['schemas']['FieldProjectRow']
 export type Stage = components['schemas']['ProjectStageOut']
 export type Status = Project['status']
+type OwnerResult = components['schemas']['ResultOut']
+/** O gestor recebe sem o que vem de contas a receber. */
+export type Result = components['schemas']['ManagerResultOut'] &
+  Partial<Pick<OwnerResult, 'received' | 'realized_profit' | 'contract_receivables_gap'>>
 type Query = NonNullable<operations['list_projects_api_v1_projects_get']['parameters']['query']>
 export type StatusFilter = NonNullable<Query['status']>
 
@@ -41,6 +45,18 @@ export const projectQuery = (project_id: string) => ({
     call(api.GET('/api/v1/projects/{project_id}', { params: { path: { project_id } }, signal })),
 })
 
+/** Quanto custou, quanto sobra e o que pede atenção (RF-20). */
+export const resultQuery = (project_id: string) => ({
+  queryKey: ['projects', project_id, 'result'],
+  queryFn: ({ signal }: { signal: AbortSignal }): Promise<Result> =>
+    call(
+      api.GET('/api/v1/projects/{project_id}/result', {
+        params: { path: { project_id } },
+        signal,
+      }),
+    ),
+})
+
 export const projectsQuery = (query: Query) => ({
   queryKey: ['projects', 'list', query],
   queryFn: ({ signal }: { signal: AbortSignal }) =>
@@ -67,5 +83,9 @@ export function rowInCache(queries: QueryClient, id: string): ProjectRow | Field
 /** Guarda a obra que voltou de uma ação e esquece as listas, que mudaram. */
 export async function keepProject(queries: QueryClient, project: Project | FieldProject) {
   queries.setQueryData(projectQuery(project.id).queryKey, project)
-  await queries.invalidateQueries({ queryKey: ['projects', 'list'] })
+  await Promise.all([
+    queries.invalidateQueries({ queryKey: ['projects', 'list'] }),
+    queries.invalidateQueries({ queryKey: resultQuery(project.id).queryKey }),
+    queries.invalidateQueries({ queryKey: ['dashboard'] }),
+  ])
 }

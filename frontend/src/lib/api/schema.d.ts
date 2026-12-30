@@ -4866,7 +4866,7 @@ export interface operations {
         parameters: {
             query?: {
                 direction?: ("payable" | "receivable") | null;
-                status?: ("open" | "overdue" | "paid" | "canceled") | null;
+                status?: ("open" | "overdue" | "paid" | "canceled" | "not_canceled") | null;
                 project_id?: string | null;
                 stage_id?: string | null;
                 due_from?: string | null;

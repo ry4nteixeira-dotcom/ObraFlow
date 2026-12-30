@@ -168,7 +168,7 @@ Contas de usuário e empresas (Fase 2), qualquer tabela de negócio, design das 
 
 - [X] T068 [US6] Escrever critérios, estados e permissões e criar as duas composições do painel em `docs/telas/prototipos/painel-a.html` e `painel-b.html`, revisadas e conferidas (RF-21, RN-26, RN-38, RN-44)
 - [X] T069 [US6] (você) Escolher e ajustar a composição do painel. **Escolhida a B, em 30/12/2026**
-- [ ] T070 [US6] Escrever a especificação em `docs/telas/painel.md`. Escrita para a versão A, que é provisória; fecha com a T069
+- [X] T070 [US6] Escrever a especificação em `docs/telas/painel.md`. Fechada com a versão B, em 30/12/2026
 - [X] T071 [US6] Escrever o roteiro e a ficha do teste da Régua em `docs/telas/teste-regua.md`
 - [ ] T072 [US6] (você) Aplicar o teste a 5 pessoas do público e anotar as respostas em `docs/telas/teste-regua.md`, sem nome nem contato
 - [ ] T073 [US6] Ajustar a Régua conforme o resultado; com menos de 3 de 5, propor outra ideia em `docs/DESIGN_SYSTEM.md`, seção 1
@@ -307,8 +307,8 @@ Ramo `feat/fase-8-resultado`. RF-20 a RF-22; RN-23 a RN-27, RN-33, RN-38 e RN-44
 - [X] T140 Resultado da obra, com cada parcela da conta (RF-20; RN-23 a RN-27, RN-33)
 - [X] T141 Painel na ordem da RN-44 e caixa dos próximos 30 dias (RF-21)
 - [X] T142 CSV de clientes e de orçamentos (RF-22)
-- [ ] T143 Painel, composição B, com a ordem pela margem (T070)
-- [ ] T144 Resultado na tela da obra, com cada número levando aos lançamentos
-- [ ] T145 Cenário de referência inteiro, da proposta à supressão, na API e no navegador
+- [X] T143 Painel, composição B, com a ordem pela margem (T070)
+- [X] T144 Resultado na tela da obra, com cada número levando aos lançamentos
+- [X] T145 Cenário de referência inteiro, da proposta à supressão, na API e no navegador
 - [ ] T146 Carga com 200 obras e 20 mil lançamentos (RNF-02, RNF-13)
 - [ ] T147 Revisão final de código e de segurança, documentação e pedido da sua aprovação

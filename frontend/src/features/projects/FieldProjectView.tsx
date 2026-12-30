@@ -16,7 +16,7 @@ export function FieldProjectView({ project }: { project: FieldProject }) {
   ].filter(([, value]) => value)
   return (
     <>
-      <header className="work on-frame">
+      <header className="work is-field on-frame">
         <div className="work-top">
           <Link className="back-link" to="/obras" viewTransition>
             <Icon name="voltar" /> Obras

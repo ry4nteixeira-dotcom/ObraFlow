@@ -5,7 +5,9 @@ import { expect, test, vi } from 'vitest'
 import { App } from '../../app/App'
 import { referenceBudget } from '../../test/budgets'
 import { answer, listOf, me, problem, requests, serve } from '../../test/fake-server'
+import { entriesOf } from '../../test/finance'
 import { fieldProject, projectRow, referenceProject, stage } from '../../test/projects'
+import { referenceResult } from '../../test/results'
 import { click, open, prepareScreen, type } from '../../test/screen'
 
 prepareScreen()
@@ -16,6 +18,8 @@ function start(path: string, routes: Routes = {}, role: Parameters<typeof me>[0]
   serve({
     'GET /api/v1/me': answer(200, me(role)),
     'GET /api/v1/projects/o1': answer(200, referenceProject()),
+    'GET /api/v1/projects/o1/result': answer(200, referenceResult()),
+    'GET /api/v1/finance/entries': entriesOf([]),
     ...routes,
   })
   open(path)
@@ -65,18 +69,83 @@ test('the field sees its projects without any amount', async () => {
 
 // visão geral
 
-test('the overview tells the stages and the contract', async () => {
-  start('/obras/o1')
+test('the overview tells the stages, what was spent and what is left', async () => {
+  start('/obras/o1', {}, 'owner')
 
   const table = await screen.findByRole('table')
-  expect(screen.getByRole('heading', { name: 'Reforma do apartamento 302', level: 1 })).toBeTruthy()
-  expect(within(table).getAllByRole('row')).toHaveLength(3)
-  expect(plain(within(table).getAllByRole('row')[1]!)).toContain('40% feito')
-  const accounts = screen.getByRole('region', { name: 'Contas da obra' })
-  expect(plain(accounts)).toContain('ContratadoR$ 8.200,00')
-  expect(plain(accounts)).toContain('Custo previstoR$ 6.200,00')
-  expect(plain(accounts)).toContain('24,39%')
+  await waitFor(() =>
+    expect(plain(within(table).getAllByRole('row')[1]!)).toContain('59% de R$ 3.200,00'),
+  )
+  const rows = within(table).getAllByRole('row').map(plain)
+  expect(rows).toHaveLength(3)
+  expect(rows[1]).toContain('Atenção: custo 19 pontos à frente do progresso')
+  expect(rows[1]).toContain('R$ 1.900,00')
+  expect(rows[2]).toContain('Nenhum custo lançado ainda')
+  // o aviso no alto diz qual etapa, e leva até ela
+  const notice = screen.getByRole('link', { name: /Alvenaria pede atenção/ })
+  expect(notice.getAttribute('href')).toBe('#etapa-e1')
+  const accounts = plain(screen.getByRole('region', { name: 'Contas da obra' }))
+  expect(accounts).toContain('RecebidoR$ 2.733,34')
+  expect(accounts).toContain('PagoR$ 1.300,00')
+  expect(accounts).toContain('Lucro realizadoR$ 1.433,34')
+  expect(accounts).toContain('ContratadoR$ 8.200,00')
+  expect(accounts).toContain('Custo previstoR$ 6.200,00')
+  expect(accounts).toContain('24,39%')
+  expect(accounts).toContain('R$ 1.900,00 já estão comprometidos')
   expect(screen.getByText('Progresso informado em 27/12/2026')).toBeTruthy()
+})
+
+test('each number leads to the entries behind it', async () => {
+  start('/obras/o1', {}, 'owner')
+  const accounts = await screen.findByRole('region', { name: 'Contas da obra' })
+  await waitFor(() => expect(plain(accounts)).toContain('Recebido'))
+
+  const to = (name: string) => within(accounts).getByRole('link', { name }).getAttribute('href')
+  expect(to('Recebido')).toBe('/obras/o1/lancamentos?ver=recebidos')
+  expect(to('Pago')).toBe('/obras/o1/lancamentos?ver=pagos')
+  expect(
+    screen
+      .getByRole('link', { name: 'R$\u00a01.900,00 comprometidos em Alvenaria' })
+      .getAttribute('href'),
+  ).toBe('/obras/o1/lancamentos?ver=custos&etapa=e1')
+})
+
+test('the manager sees the cost and the margin, not what was received', async () => {
+  const { received, realized_profit, contract_receivables_gap, ...rest } = referenceResult()
+  expect([received, realized_profit, contract_receivables_gap]).toHaveLength(3)
+  start('/obras/o1', { 'GET /api/v1/projects/o1/result': answer(200, rest) })
+
+  const accounts = await screen.findByRole('region', { name: 'Contas da obra' })
+  await waitFor(() => expect(plain(accounts)).toContain('Margem projetada'))
+  expect(plain(accounts)).not.toContain('Recebido')
+  expect(plain(accounts)).not.toContain('Lucro realizado')
+})
+
+test('a cost over the plan, or without a stage, changes what the sum shows', async () => {
+  start(
+    '/obras/o1',
+    {
+      'GET /api/v1/projects/o1/result': answer(
+        200,
+        referenceResult({
+          committed: '7000.00',
+          projected_margin: '14.63',
+          unstaged_cost: '300.00',
+          contract_receivables_gap: '1066.64',
+        }),
+      ),
+    },
+    'owner',
+  )
+
+  const accounts = await screen.findByRole('region', { name: 'Contas da obra' })
+  await waitFor(() => expect(plain(accounts)).toContain('Custo comprometidoR$ 7.000,00'))
+  expect(plain(accounts)).toContain('14,63%')
+  expect(plain(accounts)).toContain('No contrato, a margem prevista era 24,39%')
+  expect(plain(accounts)).toContain('R$ 1.066,64 parcelados a mais que o contratado')
+  const table = screen.getByRole('table')
+  expect(plain(within(table).getAllByRole('row').at(-1)!)).toContain('Sem etapa')
+  expect(plain(within(table).getAllByRole('row').at(-1)!)).toContain('R$ 300,00')
 })
 
 test('only the allowed situations are offered, with what each one does', async () => {

@@ -1,6 +1,9 @@
 /** Orçamentos (RF-06; padrão de lista). */
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router'
+import { api } from '../../lib/api/client'
+import { useAdmin } from '../../lib/session'
+import { ExportButton } from '../../ui/ExportButton'
 import { Select } from '../../ui/Field'
 import { Page } from '../../ui/Page'
 import { Empty, Results, SearchBox, useFilters } from '../../ui/Results'
@@ -16,6 +19,7 @@ const FILTERS: Record<string, { status: StatusFilter; label: string }> = {
 }
 
 export function BudgetsPage() {
+  const admin = useAdmin()
   const filters = useFilters()
   const search = filters.get('busca')
   const chosen = FILTERS[filters.get('situacao')]
@@ -81,6 +85,12 @@ export function BudgetsPage() {
       >
         {(items) => <BudgetRows budgets={items} />}
       </Results>
+      {admin && (
+        <ExportButton
+          name="orcamentos.csv"
+          file={() => api.GET('/api/v1/exports/budgets.csv', { parseAs: 'blob' })}
+        />
+      )}
     </Page>
   )
 }

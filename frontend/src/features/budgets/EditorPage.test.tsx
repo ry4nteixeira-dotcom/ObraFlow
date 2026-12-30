@@ -191,6 +191,27 @@ test('sending asks first, saves what is pending and freezes the budget', async (
   expect(row(/Blocos de concreto/).hasAttribute('disabled')).toBe(true)
 })
 
+test('a dialog that is still leaving does not close the next one', async () => {
+  let finish = () => {}
+  HTMLDialogElement.prototype.getAnimations = () => [
+    { finished: new Promise<void>((resolve) => (finish = resolve)) } as unknown as Animation,
+  ]
+  await openEditor()
+  click('Dados da proposta')
+  click('Usar estes dados')
+
+  click('Enviar proposta')
+  await act(async () => {
+    finish()
+    await Promise.resolve()
+  })
+
+  expect(
+    await screen.findByRole('dialog', { name: 'Enviar a proposta para Marina Costa?' }),
+  ).toBeTruthy()
+  Reflect.deleteProperty(HTMLDialogElement.prototype, 'getAnimations')
+})
+
 test('a removed item can come back', async () => {
   await openEditor()
   fireEvent.click(row(/Blocos de concreto/))

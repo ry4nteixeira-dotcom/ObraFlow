@@ -82,7 +82,8 @@ function Details({ entry }: { entry: Entry }) {
     ['Origem', entry.origin === 'closing' && 'Fechamento de diárias'],
     ['Motivo do cancelamento', entry.cancel_reason],
   ]
-  const close = () => setAsking(null)
+  // quem está saindo só fecha a si mesmo: a pessoa pode já ter aberto outro
+  const close = () => setAsking((now) => (now === asking ? null : now))
   return (
     <section className="stack" aria-label="Dados da conta">
       <dl className="facts num">

@@ -80,5 +80,6 @@ export async function entriesChanged(queries: QueryClient, entry?: Entry) {
     queries.invalidateQueries({ queryKey: ['finance', 'list'] }),
     queries.invalidateQueries({ queryKey: ['finance', 'cash'] }),
     queries.invalidateQueries({ queryKey: ['projects'] }),
+    queries.invalidateQueries({ queryKey: ['dashboard'] }),
   ])
 }

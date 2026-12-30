@@ -27,6 +27,7 @@ from app.modules.finance.schemas import (
     PayIn,
     SplitIn,
     StageRef,
+    StatusFilter,
 )
 from app.modules.identity.service import Actor
 from app.modules.projects import service as projects
@@ -104,7 +105,7 @@ def read(db: Session, actor: Actor, entry_id: UUID) -> EntryOut:
     return _out(db, actor, _find(db, actor, entry_id))
 
 
-def _with_status(status: EntryStatus | None, today: date) -> list[ColumnElement[bool]]:
+def _with_status(status: StatusFilter | None, today: date) -> list[ColumnElement[bool]]:
     if status == "open":  # o vencido continua em aberto
         return [OPEN]
     if status == "overdue":
@@ -113,6 +114,8 @@ def _with_status(status: EntryStatus | None, today: date) -> list[ColumnElement[
         return [FinanceEntry.paid_on.is_not(None)]
     if status == "canceled":
         return [FinanceEntry.canceled_at.is_not(None)]
+    if status == "not_canceled":
+        return [FinanceEntry.canceled_at.is_(None)]
     return []
 
 
@@ -120,7 +123,7 @@ def entries(
     db: Session,
     actor: Actor,
     direction: Direction | None,
-    status: EntryStatus | None,
+    status: StatusFilter | None,
     project_id: UUID | None,
     stage_id: UUID | None,
     due_from: date | None,

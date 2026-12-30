@@ -14,10 +14,10 @@ from app.modules.finance.schemas import (
     EntryChange,
     EntryIn,
     EntryOut,
-    EntryStatus,
     NewEntriesOut,
     PayIn,
     SplitIn,
+    StatusFilter,
 )
 
 router = APIRouter(prefix="/api/v1/finance/entries")
@@ -29,7 +29,7 @@ def list_entries(
     db: Db,
     pages: Pages,
     direction: Direction | None = None,
-    status: EntryStatus | None = None,
+    status: StatusFilter | None = None,
     project_id: UUID | None = None,
     stage_id: UUID | None = None,
     due_from: Day | None = None,
