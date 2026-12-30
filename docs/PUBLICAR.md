@@ -29,8 +29,11 @@ Sem domínio próprio, a Resend só entrega para o e-mail da própria conta: ser
 
 Levo o ramo para a `main`. O andamento aparece em **Actions**, no GitHub, fluxo "Publicar". Se faltar algum segredo do GitHub, o passo para e diz qual, antes de mexer no banco.
 
-## 4. Landing no Cloudflare Pages (você, depois do site no ar)
+## 4. Landing no Cloudflare (feito em 30/12/2026)
 
-1. Crie uma conta gratuita em <https://dash.cloudflare.com>.
-2. **Workers & Pages** > **Create** > **Pages** > **Connect to Git** e escolha o repositório `ObraFlow`.
-3. Ramo de produção: `main`. **Build command**: vazio. **Build output directory**: `landing`.
+No ar em <https://obraflow.ry4nteixeira.workers.dev>, como Worker de arquivos estáticos ligado ao GitHub (ramo `main`).
+
+- **Build command:** vazio.
+- **Deploy command:** `npx wrangler deploy --assets=landing --name=obraflow --compatibility-date=2026-12-30`
+
+O `--assets=landing` é obrigatório: sem ele o Cloudflare publica arquivos do código em vez da página.

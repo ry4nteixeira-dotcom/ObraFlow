@@ -6,7 +6,7 @@ Sistema para empresas de obra e reforma: orçamento, obra, finanças, equipe e p
 
 ## Andamento
 
-**Atualizado em 30/12/2026: as Fases 0 e 2 a 8 estão publicadas em <https://obraflux.onrender.com>. A landing (Fase 14) ainda não.**
+**Atualizado em 30/12/2026: as Fases 0 e 2 a 8 estão publicadas em <https://obraflux.onrender.com>. A landing (Fase 14) está em <https://obraflow.ry4nteixeira.workers.dev>.**
 
 | Etapa | Situação |
 |---|---|
@@ -39,7 +39,7 @@ Sistema para empresas de obra e reforma: orçamento, obra, finanças, equipe e p
 | 11. Atividades e produtividade | Não iniciada |
 | 12. Relatórios | Não iniciada |
 | 13. Portal do cliente | Não iniciada |
-| 14. Landing | Primeira versão em `landing/`, aprovada em 30/12/2026; falta colocar no Cloudflare Pages |
+| 14. Landing | Primeira versão em `landing/`, aprovada e publicada em 30/12/2026 |
 
 ## Funcionalidades planejadas
 
