@@ -1,12 +1,13 @@
 """Quanto cada obra custa, quanto sobra e quem precisa de atenção (RF-20, RF-21)."""
 
 from collections import defaultdict
-from collections.abc import Collection
-from datetime import date, timedelta
+from collections.abc import Sequence
+from datetime import date, datetime, timedelta
 from decimal import ROUND_HALF_UP, Decimal
+from typing import NamedTuple
 from uuid import UUID
 
-from sqlalchemy import and_, func, select, union_all
+from sqlalchemy import Select, and_, func, select, union_all
 from sqlalchemy.orm import Session
 
 from app.core.errors import AppError
@@ -38,9 +39,20 @@ NEXT_DAYS = 30
 SHOWN = 5  # vencidas de cada lado; o resto está no financeiro
 
 type Spent = dict[UUID, dict[UUID | None, Decimal]]
+# uma obra só, ou a consulta que escolhe quais: o banco cruza sem receber a lista de volta
+type Projects = Sequence[UUID] | Select[UUID]
 
 
-def _spent(db: Session, company: UUID, projects: Collection[UUID]) -> Spent:
+class Stage(NamedTuple):
+    id: UUID
+    name: str
+    planned_cost: Decimal
+    progress: int
+    progress_updated_at: datetime | None
+    due_on: date | None
+
+
+def _spent(db: Session, company: UUID, projects: Projects) -> Spent:
     """Comprometido por obra e etapa: contas não canceladas e diárias ainda abertas (RN-23)."""
     bills = select(
         FinanceEntry.project_id.label("project"),
@@ -68,16 +80,14 @@ def _spent(db: Session, company: UUID, projects: Collection[UUID]) -> Spent:
     return found
 
 
-def _stages(
-    db: Session, company: UUID, projects: Collection[UUID]
-) -> dict[UUID, list[ProjectStage]]:
-    found: dict[UUID, list[ProjectStage]] = defaultdict(list)
-    for stage in db.scalars(
-        select(ProjectStage)
+def _stages(db: Session, company: UUID, projects: Projects) -> dict[UUID, list[Stage]]:
+    found: dict[UUID, list[Stage]] = defaultdict(list)
+    for project, *stage in db.execute(
+        select(ProjectStage.project_id, *(getattr(ProjectStage, name) for name in Stage._fields))
         .where(ProjectStage.organization_id == company, ProjectStage.project_id.in_(projects))
         .order_by(ProjectStage.project_id, ProjectStage.position)
     ):
-        found[stage.project_id].append(stage)
+        found[project].append(Stage(*stage))
     return found
 
 
@@ -96,7 +106,7 @@ def _points(planned: Decimal, committed: Decimal, progress: int) -> int:
     return int(ahead.quantize(Decimal(1), ROUND_HALF_UP))
 
 
-def _progress(stages: list[ProjectStage]) -> Decimal | None:
+def _progress(stages: list[Stage]) -> Decimal | None:
     """RN-12, a mesma conta de `projects`."""
     if not stages:
         return None
@@ -177,7 +187,7 @@ def result(
 
 
 def _reasons(
-    stages: list[ProjectStage], spent: dict[UUID | None, Decimal], due_on: date | None, today: date
+    stages: list[Stage], spent: dict[UUID | None, Decimal], due_on: date | None, today: date
 ) -> list[ReasonOut]:
     found = []
     for stage in stages:
@@ -198,6 +208,7 @@ def _reasons(
 
 
 def _works(db: Session, company: UUID, today: date) -> list[WorkOut]:
+    running = and_(Project.organization_id == company, Project.status.in_(RUNNING))
     approved = approved_totals(company).subquery()
     rows = db.execute(
         select(
@@ -212,10 +223,10 @@ def _works(db: Session, company: UUID, today: date) -> list[WorkOut]:
         )
         .join(Client, and_(Client.organization_id == company, Client.id == Project.client_id))
         .outerjoin(approved, approved.c.project_id == Project.id)
-        .where(Project.organization_id == company, Project.status.in_(RUNNING))
+        .where(running)
     ).all()
-    ids = [row.id for row in rows]
-    stages, spent = _stages(db, company, ids), _spent(db, company, ids)
+    these = select(Project.id).where(running)
+    stages, spent = _stages(db, company, these), _spent(db, company, these)
     works = []
     for row in rows:
         own, costs = stages[row.id], spent[row.id]

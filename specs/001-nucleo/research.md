@@ -263,6 +263,24 @@ O que faltou ou atrapalhou (T050):
 
 **Aprovação:** você aprovou a Fase 0 em 29/12/2026.
 
+## Fase 8: carga (T146)
+
+Medido em 30/12/2026 no ambiente de desenvolvimento (4 núcleos, API e banco na mesma máquina), com 200 obras, 20 mil lançamentos e 2.400 diárias numa empresa só, 100 requisições por rota, 10 por vez:
+
+| Leitura | p50 | p95 |
+|---|---|---|
+| Painel (160 obras em andamento) | 239 ms | 324 ms |
+| Lista de obras | 134 ms | 200 ms |
+| Resultado de uma obra | 96 ms | 107 ms |
+| Contas em aberto | 92 ms | 107 ms |
+| Busca nas contas | 256 ms | 285 ms |
+| Fluxo de caixa do ano | 110 ms | 122 ms |
+| Folha do dia | 91 ms | 106 ms |
+
+- Todas dentro da meta de 400 ms (RNF-02). Na primeira medição o painel deu 465 ms; ele carregava objetos inteiros e mandava a lista de obras de volta ao banco. Corrigido, com o mesmo resultado.
+- RNF-13: entrar, p95 de 70 ms (4 por vez, porque o limite de tentativas recusa mais); planilha com 20 mil linhas, 2,6 s (meta de 5 s); fechar 500 diárias, 0,2 s (meta de 2 s).
+- **Isto não vale para o servidor gratuito**, que tem 0,1 CPU e já passava da meta sem nenhuma conta para fazer. Medir lá depois de publicar.
+
 ## Pendências que só a Fase 0 resolvia
 
 | Pendência | Resposta |

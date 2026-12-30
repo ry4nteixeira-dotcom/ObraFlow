@@ -75,6 +75,7 @@ Testados em Linux em 29/12/2026. Antes, copie `.env.example` para `.env` e troqu
 | Ponta a ponta (depois do build) | `frontend` | `npm run e2e` |
 | Gerar o cliente da API | `backend` | `uv run python -m scripts.export_openapi` |
 | Auditar dependências | `backend` | `uv run python -m scripts.audit` |
+| Medir com volume (só banco local) | `backend` | `uv run --env-file ../.env python -m scripts.measure_volume` |
 
 Na sessão na nuvem só há Chromium: `CHROMIUM_PATH=/opt/pw-browsers/chromium npm run e2e -- --project=chromium --trace off`. Para ver os protótipos com a troca de tela, sirva a pasta por HTTP: `python3 -m http.server` em `docs/telas/prototipos`; abertos como arquivo, a transição entre páginas não acontece.
 

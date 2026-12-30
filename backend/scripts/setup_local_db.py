@@ -40,7 +40,7 @@ def check_urls(app_url: URL, owner_url: URL) -> None:
         sys.exit("As duas URLs precisam apontar para o mesmo banco e a mesma porta.")
 
 
-def _libpq(url: URL) -> str:
+def libpq(url: URL) -> str:
     return url.set(drivername="postgresql").render_as_string(hide_password=False)
 
 
@@ -48,7 +48,7 @@ def _create_database(owner_url: URL) -> None:
     """Cria o banco em UTF8, seja qual for o padrão do servidor."""
     assert owner_url.database
     # client_encoding: em um servidor SQL_ASCII o texto chegaria como bytes
-    admin = _libpq(owner_url.set(database="postgres"))
+    admin = libpq(owner_url.set(database="postgres"))
     with psycopg.connect(admin, autocommit=True, client_encoding="utf8") as conn:
         found = conn.execute(
             "select pg_encoding_to_char(encoding) from pg_database where datname = %s",
@@ -69,7 +69,7 @@ def _create_database(owner_url: URL) -> None:
 
 def _create_role(owner_url: URL, password: str) -> None:
     script = (BACKEND / "scripts" / "create_app_role.sql").read_text(encoding="utf-8")
-    with psycopg.connect(_libpq(owner_url), autocommit=True) as conn:
+    with psycopg.connect(libpq(owner_url), autocommit=True) as conn:
         literal = sql.Literal(password).as_string(conn)
         conn.execute(script.replace(PASSWORD_MARK, literal).encode())
 

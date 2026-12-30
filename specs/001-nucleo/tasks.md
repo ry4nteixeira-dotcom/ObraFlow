@@ -310,5 +310,5 @@ Ramo `feat/fase-8-resultado`. RF-20 a RF-22; RN-23 a RN-27, RN-33, RN-38 e RN-44
 - [X] T143 Painel, composição B, com a ordem pela margem (T070)
 - [X] T144 Resultado na tela da obra, com cada número levando aos lançamentos
 - [X] T145 Cenário de referência inteiro, da proposta à supressão, na API e no navegador
-- [ ] T146 Carga com 200 obras e 20 mil lançamentos (RNF-02, RNF-13)
+- [X] T146 Carga com 200 obras e 20 mil lançamentos, com `backend/scripts/measure_volume.py`; números em `research.md` (RNF-02, RNF-13)
 - [ ] T147 Revisão final de código e de segurança, documentação e pedido da sua aprovação
