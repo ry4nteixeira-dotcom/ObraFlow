@@ -29,3 +29,5 @@ O ensaio de recuperação é feito antes do piloto e a cada trimestre; a tarefa 
 ## Onde fica
 
 No próprio GitHub (decidido em 30/12/2026), porque o Cloudflare R2 pede cartão. Quem tem acesso ao repositório consegue baixar o arquivo, mas não abri-lo sem a senha.
+
+**Antes de tornar o repositório público:** as cópias ficariam baixáveis por qualquer pessoa com conta no GitHub. A tarefa se recusa a copiar se o repositório não for privado, mas as cópias já guardadas precisam ser apagadas em **Actions**, e a cópia precisa ir para outro lugar.

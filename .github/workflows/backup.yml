@@ -29,7 +29,13 @@ jobs:
         env:
           MIGRATION_DATABASE_URL: ${{ secrets.MIGRATION_DATABASE_URL }}
           BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+          GH_TOKEN: ${{ github.token }}
         run: |
+          # num repositório público qualquer pessoa com conta baixa o artefato: melhor não copiar
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)" != true ]; then
+            echo "::error::O repositório não é privado: a cópia do banco não será guardada aqui (docs/BACKUP.md)."
+            exit 1
+          fi
           missing=0
           for name in MIGRATION_DATABASE_URL BACKUP_PASSPHRASE; do
             if [ -z "${!name}" ]; then
