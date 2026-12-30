@@ -198,9 +198,8 @@ a {
   font-weight: 600;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition:
-    transform var(--dur-press) var(--ease-out),
-    background-color var(--dur-small) ease;
+  /* sem transição de cor: ao reabilitar, o texto branco apareceria sobre o fundo cinza */
+  transition: transform var(--dur-press) var(--ease-out);
 }
 
 .button-secondary {
