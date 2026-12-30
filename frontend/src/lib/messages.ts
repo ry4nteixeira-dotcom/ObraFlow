@@ -40,6 +40,12 @@ const MESSAGES: Record<string, string> = {
   budget_superseded: 'Existe uma versão mais nova desta proposta.',
   client_without_email: 'Este cliente não tem e-mail cadastrado. Copie o link.',
   nothing_to_notify: 'Não há aviso para enviar.',
+  budget_not_ready: 'Só orçamento aceito, que não seja aditivo, inicia uma obra.',
+  project_closed: 'Esta obra está concluída ou cancelada e não recebe mudanças.',
+  invalid_transition: 'A situação desta obra já mudou. Atualize a página e escolha de novo.',
+  stage_from_budget: 'Etapa do contrato só sai com uma supressão aceita pelo cliente.',
+  stage_in_use: 'Esta etapa tem lançamento, diária ou supressão, e por isso fica.',
+  suppression_exceeds: 'A supressão passa do que está contratado ou do previsto da etapa.',
   validation_error: 'Confira os campos marcados.',
 }
 
@@ -63,6 +69,9 @@ export function fieldMessage(field: string, code: string): string {
   if (code === 'decimal_text') return 'Escreva um valor como 1.250,90.'
   if (code === 'must_be_positive') return 'Precisa ser maior que zero.'
   if (code === 'amount_too_large') return 'O máximo é R$ 999.999.999,99.'
+  if (code === 'due_before_start') return 'A entrega precisa vir depois do começo.'
+  if (code === 'wrong_stage') return 'Escolha uma etapa desta obra.'
+  if (code === 'planned_from_budget') return 'Este custo só muda por aditivo ou supressão.'
   if (code.startsWith('date')) return 'Escolha uma data válida.'
   if (code === 'string_too_short' || code === 'missing') return 'Preencha este campo.'
   return 'Confira este campo.'

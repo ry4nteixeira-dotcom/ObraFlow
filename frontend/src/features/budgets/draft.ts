@@ -38,8 +38,10 @@ export type Line = {
   quantity: string
   cost: string
 }
-export type Stage = { id: string; name: string; items: Line[] }
+/** `target`: a etapa da obra que uma supressão encolhe (RN-45). */
+export type Stage = { id: string; name: string; target: string | null; items: Line[] }
 export type Draft = {
+  kind: Budget['kind']
   client: { id: string; name: string }
   title: string
   validUntil: string
@@ -52,6 +54,7 @@ export type Draft = {
 
 export function draftOf(budget: Budget): Draft {
   return {
+    kind: budget.kind,
     client: { id: budget.client.id, name: budget.client.name },
     title: budget.title,
     validUntil: budget.valid_until ?? '',
@@ -62,6 +65,7 @@ export function draftOf(budget: Budget): Draft {
     stages: budget.stages.map((stage) => ({
       id: stage.id,
       name: stage.name,
+      target: stage.target_stage_id,
       items: stage.items.map((line) => ({
         id: line.id,
         category: line.category,
@@ -83,6 +87,7 @@ type Change =
   | { type: 'margin' | 'markup' | 'discount'; value: bigint }
   | { type: 'stage.add'; id: string }
   | { type: 'stage.name'; id: string; name: string }
+  | { type: 'stage.target'; id: string; target: string; name: string }
   | { type: 'stage.remove'; id: string }
   | { type: 'stage.insert'; index: number; stage: Stage }
   | { type: 'item.add'; stage: string; id: string; after?: string }
@@ -133,12 +138,22 @@ export function change(draft: Draft, action: Change): Draft {
     case 'discount':
       return action.value === draft.discount ? draft : { ...draft, discount: action.value }
     case 'stage.add':
-      return { ...draft, stages: [...draft.stages, { id: action.id, name: '', items: [] }] }
+      return {
+        ...draft,
+        stages: [...draft.stages, { id: action.id, name: '', target: null, items: [] }],
+      }
     case 'stage.name':
       return inStage(
         draft,
         (stage) => stage.id === action.id,
         (stage) => ({ ...stage, name: action.name }),
+      )
+    case 'stage.target':
+      // o cliente lê o nome que a etapa tem na obra
+      return inStage(
+        draft,
+        (stage) => stage.id === action.id,
+        (stage) => ({ ...stage, target: action.target, name: action.name }),
       )
     case 'stage.remove':
       return { ...draft, stages: draft.stages.filter((stage) => stage.id !== action.id) }
@@ -240,7 +255,10 @@ export function missing(draft: Draft, totals: Totals, today: string): string[] {
   const items = draft.stages.flatMap((stage) => stage.items)
   return [
     items.length === 0 && 'Coloque ao menos um item.',
-    draft.stages.some((stage) => !stage.name.trim()) && 'Dê um nome a cada etapa.',
+    draft.kind === 'suppression'
+      ? draft.stages.some((stage) => !stage.target) &&
+        'Escolha de qual etapa da obra sai cada item.'
+      : draft.stages.some((stage) => !stage.name.trim()) && 'Dê um nome a cada etapa.',
     items.some((line) => !line.description.trim()) && 'Há item sem descrição.',
     totals.invalid && 'Há item com quantidade ou custo que não se entende.',
     items.length > 0 && totals.total <= 0n && 'O total precisa ser maior que zero.',
@@ -261,6 +279,7 @@ export function bodyOf(draft: Draft, lock_version: number): Body {
     stages: draft.stages.map((stage) => ({
       id: stage.id,
       name: stage.name,
+      target_stage_id: stage.target,
       items: stage.items.map((line) => ({
         id: line.id,
         category: line.category,

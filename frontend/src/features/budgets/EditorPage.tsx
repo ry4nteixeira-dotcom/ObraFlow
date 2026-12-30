@@ -16,8 +16,10 @@ import { Icon } from '../../ui/icons'
 import { useTitle } from '../../ui/Page'
 import { Toast } from '../../ui/Toast'
 import { EmailBanner } from '../identity/EmailBanner'
+import { projectQuery } from '../projects/api'
+import { StartProject } from '../projects/StartProject'
 import { budgetQuery, statusOf } from './api'
-import { numberOf } from './BudgetRows'
+import { KINDS, numberOf } from './BudgetRows'
 import { DataDialog } from './DataDialog'
 import {
   bodyOf,
@@ -63,18 +65,27 @@ export function EditorPage() {
 function Frame({
   title,
   head,
+  addendumOf,
   children,
 }: {
   title: string
   head?: ReactNode
+  /** A obra de um aditivo: é para os aditivos dela que se volta. */
+  addendumOf?: string
   children: ReactNode
 }) {
   return (
     <>
       <div className="editor-head on-frame">
-        <Link className="back-link" to={LIST} viewTransition>
-          <Icon name="voltar" /> Orçamentos
-        </Link>
+        {addendumOf ? (
+          <Link className="back-link" to={`/obras/${addendumOf}/aditivos`} viewTransition>
+            <Icon name="voltar" /> Aditivos da obra
+          </Link>
+        ) : (
+          <Link className="back-link" to={LIST} viewTransition>
+            <Icon name="voltar" /> Orçamentos
+          </Link>
+        )}
         <h1 className="text-title-1">{title}</h1>
         {head}
       </div>
@@ -109,6 +120,13 @@ function Editor({ budget }: { budget: Budget }) {
   const [emailNow, setEmailNow] = useState(true)
 
   const locked = budget.status !== 'draft'
+  const addendum = budget.kind !== 'contract'
+  const suppression = budget.kind === 'suppression'
+  // a supressão escolhe entre as etapas que a obra tem hoje
+  const project = useQuery({
+    ...projectQuery(budget.project?.id ?? ''),
+    enabled: suppression && !locked,
+  })
   const dirty = !locked && draft !== saved
   const totals = calculate(draft)
   const path = { budget_id: budget.id }
@@ -219,7 +237,8 @@ function Editor({ budget }: { budget: Budget }) {
       await call(api.DELETE('/api/v1/budgets/{budget_id}', { params: { path } }))
       setSaved(draft) // não há mais o que salvar: sair não pergunta
       await forgetLists()
-      await navigate(LIST, { replace: true, viewTransition: true })
+      const back = addendum ? `/obras/${budget.project!.id}/aditivos` : LIST
+      await navigate(back, { replace: true, viewTransition: true })
     })
 
   // ---- etapas e itens ----
@@ -298,7 +317,7 @@ function Editor({ budget }: { budget: Budget }) {
           <dd>{draft.client.name}</dd>
         </div>
         <div className="is-detail">
-          <dt>Orçamento</dt>
+          <dt>{KINDS[budget.kind]}</dt>
           <dd>{numberOf(budget)}</dd>
         </div>
         <div className="is-detail">
@@ -332,6 +351,7 @@ function Editor({ budget }: { budget: Budget }) {
     <>
       <Frame
         title={draft.title}
+        addendumOf={addendum ? budget.project?.id : undefined}
         head={
           <>
             <div className="editor-actions">
@@ -365,6 +385,7 @@ function Editor({ budget }: { budget: Budget }) {
                   Criar revisão
                 </button>
               )}
+              <StartProject budget={budget} />
               {budget.status === 'superseded' && (
                 <Link className="button" to={`${LIST}/${newest.id}`} viewTransition>
                   Abrir a revisão {newest.revision}
@@ -402,15 +423,20 @@ function Editor({ budget }: { budget: Budget }) {
             onDecided={(next) => {
               store(next)
               void forgetLists()
+              // o aditivo aceito mudou o contrato e as etapas da obra
+              if (next.project) void queries.invalidateQueries({ queryKey: ['projects'] })
             }}
           />
         )}
         {draft.stages.length === 0 && !locked && (
           <div className="empty">
-            <h2 className="text-title-3">Comece pela primeira etapa</h2>
+            <h2 className="text-title-3">
+              {suppression ? 'O que sai da obra?' : 'Comece pela primeira etapa'}
+            </h2>
             <p>
-              Divida o serviço como a obra vai andar: demolição, alvenaria, pintura. As etapas do
-              orçamento viram as etapas da obra.
+              {suppression
+                ? 'Escolha a etapa e liste o que deixa de ser feito, com o custo de cada item.'
+                : 'Divida o serviço como a obra vai andar: demolição, alvenaria, pintura. As etapas do orçamento viram as etapas da obra.'}
             </p>
             <button type="button" className="button" onClick={addStage}>
               Adicionar etapa
@@ -430,6 +456,10 @@ function Editor({ budget }: { budget: Budget }) {
                   openItem={openItem}
                   onToggle={() => setOpenStage(openStage === stage.id ? null : stage.id)}
                   onRename={(name) => edit({ type: 'stage.name', id: stage.id, name })}
+                  targets={suppression ? (project.data?.stages ?? []) : null}
+                  onTarget={({ id, name }) =>
+                    edit({ type: 'stage.target', id: stage.id, target: id, name })
+                  }
                   onRemove={() => removeStage(stage)}
                   onAdd={() => addItem(stage.id)}
                   onOpen={(id) => {
@@ -593,7 +623,15 @@ function Editor({ budget }: { budget: Budget }) {
 
 /** Por que não dá para editar, e o que fazer. */
 function Situation({ budget }: { budget: Budget }) {
-  if (budget.status === 'draft') return null
+  if (budget.status === 'draft') {
+    if (budget.kind === 'contract') return null
+    return (
+      <Notice>
+        {budget.kind === 'suppression' ? 'Supressão' : 'Aditivo'} da obra {budget.project?.name}. O
+        contrato só muda quando {budget.client.name} aceitar.
+      </Notice>
+    )
+  }
   const sent = budget.sent_at ? ` em ${showDate(budget.sent_at)}` : ''
   const text = budget.expired
     ? `A proposta venceu em ${showDay(budget.valid_until!)} sem resposta. Para mandar de novo, crie uma revisão.`
@@ -615,6 +653,8 @@ function Fold({
   openItem,
   onToggle,
   onRename,
+  targets,
+  onTarget,
   onRemove,
   onAdd,
   onOpen,
@@ -626,13 +666,16 @@ function Fold({
   openItem: string | null
   onToggle: () => void
   onRename: (name: string) => void
+  /** Na supressão, as etapas da obra para escolher; nos outros, nulo. */
+  targets: { id: string; name: string }[] | null
+  onTarget: (target: { id: string; name: string }) => void
   onRemove: () => void
   onAdd: () => void
   onOpen: (id: string) => void
 }) {
   const own = totals.stages.get(stage.id)!
   const count = stage.items.length
-  const name = useRef<HTMLInputElement>(null)
+  const name = useRef<HTMLInputElement & HTMLSelectElement>(null)
   // etapa nova começa pelo nome; só ao nascer
   useEffect(() => {
     if (!stage.name && count === 0) name.current?.focus()
@@ -665,7 +708,29 @@ function Fold({
         </span>
       </summary>
       <div className="fold-body">
-        {!locked && (
+        {!locked && targets && (
+          <label className="control fold-name">
+            <span className="field-label">Etapa da obra</span>
+            <select
+              ref={name}
+              className="field"
+              value={stage.target ?? ''}
+              onChange={(event) =>
+                onTarget(targets.find((item) => item.id === event.target.value)!)
+              }
+            >
+              <option value="" disabled>
+                De onde sai?
+              </option>
+              {targets.map((target) => (
+                <option key={target.id} value={target.id}>
+                  {target.name}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+        {!locked && !targets && (
           <label className="control fold-name">
             <span className="field-label">Nome da etapa</span>
             <input

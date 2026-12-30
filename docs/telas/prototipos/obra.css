@@ -130,7 +130,7 @@ html {
 }
 
 /* conteúdo */
-main {
+.shell > main {
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -148,7 +148,7 @@ main {
   color: var(--color-on-frame);
 }
 
-.actions {
+.work .actions {
   display: flex;
   align-self: start;
   gap: var(--space-2);
@@ -163,40 +163,40 @@ main {
   margin-top: var(--space-2);
 }
 
-.facts {
+.work .facts {
   display: flex;
   flex-wrap: wrap;
   gap: 0 var(--space-5);
   font-size: var(--text-ui-size);
 }
 
-.facts div {
+.work .facts div {
   display: flex;
   gap: 6px;
 }
 
-.facts dt,
+.work .facts dt,
 .period dt {
   flex: none;
   color: var(--color-on-frame-muted);
 }
 
-.facts dd,
+.work .facts dd,
 .period dd {
   font-weight: 600;
 }
 
 /* nomes vêm do usuário: um nome sem espaços quebra em vez de alargar a página */
-h1,
-.facts dd,
+.work h1,
+.work .facts dd,
 .stage-name,
 .crew th,
 .entry-what,
-.notice {
+.work .notice {
   overflow-wrap: anywhere;
 }
 
-.notice {
+.work .notice {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
@@ -215,7 +215,7 @@ h1,
   transition: transform var(--dur-press) var(--ease-out);
 }
 
-.notice .icon {
+.work .notice .icon {
   color: var(--color-danger);
 }
 
@@ -226,12 +226,12 @@ h1,
   color: var(--color-action);
 }
 
-.notice:active {
+.work .notice:active {
   transform: scale(0.97);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .notice:hover .notice-go {
+  .work .notice:hover .notice-go {
     text-decoration: underline;
   }
 }
@@ -314,7 +314,7 @@ h1,
 }
 
 /* a faixa vai até a borda da folha, mesmo em tela larga */
-.paper > .accounts {
+.shell .paper > .accounts {
   max-width: none;
 }
 
@@ -754,7 +754,7 @@ h1,
     padding: var(--space-2) var(--space-4) var(--space-5);
   }
 
-  .notice {
+  .work .notice {
     width: 100%;
   }
 
@@ -776,7 +776,7 @@ h1,
   }
 
   /* as ações flutuam sobre a folha, com as cores dela */
-  .actions {
+  .work .actions {
     position: fixed;
     right: var(--space-3);
     bottom: calc(var(--bottombar-height) + env(safe-area-inset-bottom) + var(--space-2));
@@ -809,7 +809,7 @@ h1,
     --button-pressed: var(--color-selected);
   }
 
-  .paper {
+  .shell .paper {
     /* o fim da folha passa por trás das barras fixas */
     padding-bottom: calc(
       var(--bottombar-height) + env(safe-area-inset-bottom) + 72px + var(--space-4)
@@ -898,7 +898,7 @@ h1,
 
 /* sem deslocamento nem escala; o menu ainda aparece em transparência */
 @media (prefers-reduced-motion: reduce) {
-  .notice:active,
+  .work .notice:active,
   .sidebar,
   .sidebar:popover-open {
     transform: none;

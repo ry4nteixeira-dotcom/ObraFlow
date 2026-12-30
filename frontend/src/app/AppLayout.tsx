@@ -29,6 +29,7 @@ function destinations(me: Me): { main: Destination[]; more: { to: string; label:
   return {
     main: [
       { to: '/', label: 'Início', icon: 'inicio' },
+      ...(role ? ([{ to: '/obras', label: 'Obras', icon: 'obras' }] as const) : []),
       ...(office
         ? ([{ to: '/orcamentos', label: 'Orçamentos', icon: 'orcamentos' }] as const)
         : []),

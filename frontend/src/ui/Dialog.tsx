@@ -3,6 +3,7 @@
  * recebe `leave`, que fecha e só avisa quem abriu quando a saída termina.
  */
 import { useId, useLayoutEffect, useRef, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 
 export function Dialog({
   title,
@@ -33,7 +34,8 @@ export function Dialog({
     void Promise.allSettled(moves).then(onClose)
   }
 
-  return (
+  // fora de onde foi chamado: a moldura azul muda as cores de tudo o que está dentro dela
+  return createPortal(
     <dialog
       ref={ref}
       className="dialog on-surface"
@@ -49,6 +51,7 @@ export function Dialog({
         </h2>
         {children(leave)}
       </div>
-    </dialog>
+    </dialog>,
+    document.body,
   )
 }

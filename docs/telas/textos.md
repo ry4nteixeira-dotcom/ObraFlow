@@ -22,7 +22,7 @@
 | Salvar dados da empresa | Salvar dados | Salvando… | Dados salvos. |
 | Trocar de empresa | {nome da empresa} | Trocando… | — |
 
-Os textos das telas-chave estão na especificação de cada uma: [painel](painel.md), [proposta](proposta-publica.md), [editor](editor-orcamento.md) e [Hoje](hoje.md).
+Os textos das telas-chave estão na especificação de cada uma: [painel](painel.md), [proposta](proposta-publica.md), [editor](editor-orcamento.md), [obras](obras.md) e [Hoje](hoje.md).
 
 ## Papéis
 
@@ -52,6 +52,12 @@ A tela escolhe o texto pelo `code` da API. Erro de campo aparece junto ao campo.
 | `budget_not_editable` | Este orçamento já foi enviado. Para mudar, crie uma revisão. |
 | `budget_not_deletable` | Só se exclui rascunho da primeira revisão. Os demais são histórico. |
 | `budget_not_revisable` | Este orçamento não aceita revisão. Abra a versão mais nova. |
+| `budget_not_ready` | Só orçamento aceito, que não seja aditivo, inicia uma obra. |
+| `project_closed` | Esta obra está concluída ou cancelada e não recebe mudanças. |
+| `invalid_transition` | A situação desta obra já mudou. Atualize a página e escolha de novo. |
+| `stage_from_budget` | Etapa do contrato só sai com uma supressão aceita pelo cliente. |
+| `stage_in_use` | Esta etapa tem lançamento, diária ou supressão, e por isso fica. |
+| `suppression_exceeds` | A supressão passa do que está contratado ou do previsto da etapa. |
 | `already_member` | Esta pessoa já faz parte da empresa. |
 | `invitation_pending` | Já há um convite esperando este e-mail. Cancele o anterior para enviar outro. |
 | `owner_protected` | O proprietário só muda pela passagem de propriedade. |
@@ -64,13 +70,13 @@ A tela escolhe o texto pelo `code` da API. Erro de campo aparece junto ao campo.
 | `validation_error` | Confira os campos marcados. |
 | Outro, ou sem resposta | Não foi possível concluir. Confira a conexão e tente de novo. Código {request_id}. |
 
-Erros de campo: `missing` e `string_too_short` → "Preencha este campo." (senha: "Use pelo menos 12 caracteres."); `string_too_long` → "Texto longo demais."; e-mail inválido → "Escreva o e-mail completo, como nome@empresa.com.br."
+Erros de campo: `missing` e `string_too_short` → "Preencha este campo." (senha: "Use pelo menos 12 caracteres."); `string_too_long` → "Texto longo demais."; e-mail inválido → "Escreva o e-mail completo, como nome@empresa.com.br."; `due_before_start` → "A entrega precisa vir depois do começo."; `wrong_stage` → "Escolha uma etapa desta obra."; `planned_from_budget` → "Este custo só muda por aditivo ou supressão."
 
 ## Vazios
 
 | Onde | Título | Texto | Ação |
 |---|---|---|---|
-| Início, sem obras | Nenhuma obra ainda | Obras e orçamentos chegam nas próximas fases. | Convidar a equipe |
+| Obras, sem nenhuma | Nenhuma obra ainda | Quando um cliente aceita um orçamento, ele vira obra em um clique. Também dá para cadastrar uma obra que já está em andamento. | Cadastrar obra |
 | Pessoas, só você | Só você por aqui | Convide a equipe para dividir o trabalho. | Convidar pessoa |
 | Convites | Nenhum convite esperando | — | — |
 

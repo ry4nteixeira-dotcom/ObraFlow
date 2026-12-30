@@ -24,23 +24,27 @@ export function Money({
 }) {
   const [dragging, setDragging] = useState(false)
   const total = reais(totals.total)
+  const words =
+    draft.kind === 'suppression'
+      ? { total: 'Valor a abater', cost: 'Custo que sai', profit: 'Lucro que sai' }
+      : { total: 'Total para o cliente', cost: 'Custo', profit: 'Lucro previsto' }
   return (
     <div className={total.length > 15 ? 'money is-long' : 'money'}>
       <dl className="money-sum">
         <div className="is-total">
-          <dt>Total para o cliente</dt>
+          <dt>{words.total}</dt>
           <dd className="text-figure-1">
             <Fresh quiet={dragging}>{total}</Fresh>
           </dd>
         </div>
         <div>
-          <dt>Custo</dt>
+          <dt>{words.cost}</dt>
           <dd className="text-figure-2">
             <Fresh>{reais(totals.cost)}</Fresh>
           </dd>
         </div>
         <div>
-          <dt>Lucro previsto</dt>
+          <dt>{words.profit}</dt>
           <dd className="text-figure-2">
             <Fresh quiet={dragging}>{reais(totals.profit)}</Fresh>
           </dd>

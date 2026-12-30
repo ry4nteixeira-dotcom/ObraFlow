@@ -105,6 +105,8 @@ test('the client page shows what was budgeted, and archiving is one click', asyn
     'GET /api/v1/budgets': listOf([
       {
         id: 'b1',
+        kind: 'contract',
+        project_id: null,
         number: 14,
         revision: 2,
         title: 'Reforma do apartamento 302',

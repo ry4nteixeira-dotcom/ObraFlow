@@ -1,6 +1,5 @@
 /** Aceitar ou recusar, com o nome de quem decide (RF-10, RN-09). */
 import { useRef, useState, type FormEvent } from 'react'
-import { createPortal } from 'react-dom'
 import { Dialog } from '../../ui/Dialog'
 import { Notice } from '../../ui/feedback'
 import { Field, TextArea } from '../../ui/Field'
@@ -20,7 +19,16 @@ function Failed({ reason }: { reason: string }) {
   )
 }
 
-export function AnswerForm({ company, onAnswer }: { company: string; onAnswer: OnAnswer }) {
+export function AnswerForm({
+  company,
+  noun,
+  onAnswer,
+}: {
+  company: string
+  /** "proposta", ou "supressão" quando o que se aceita é tirar serviço (RN-45). */
+  noun: string
+  onAnswer: OnAnswer
+}) {
   const field = useRef<HTMLInputElement>(null)
   const [name, setName] = useState('')
   const [error, setError] = useState('')
@@ -58,11 +66,11 @@ export function AnswerForm({ company, onAnswer }: { company: string; onAnswer: O
         />
         <div className="form-actions">
           <button className="button" disabled={sending} aria-busy={sending || undefined}>
-            {sending ? 'Registrando…' : 'Aceitar proposta'}
+            {sending ? 'Registrando…' : `Aceitar ${noun}`}
           </button>
           {!sending && (
             <button type="button" className="link-button" onClick={() => setRefusing(true)}>
-              Recusar proposta
+              Recusar {noun}
             </button>
           )}
         </div>
@@ -70,28 +78,28 @@ export function AnswerForm({ company, onAnswer }: { company: string; onAnswer: O
           Ficam registrados o nome, a data e a concordância. Não é assinatura digital certificada.
         </p>
       </form>
-      {/* fora da capa azul, para não herdar as cores dela */}
-      {refusing &&
-        createPortal(
-          <RefuseDialog
-            company={company}
-            name={name}
-            onAnswer={onAnswer}
-            onClose={() => setRefusing(false)}
-          />,
-          document.body,
-        )}
+      {refusing && (
+        <RefuseDialog
+          company={company}
+          noun={noun}
+          name={name}
+          onAnswer={onAnswer}
+          onClose={() => setRefusing(false)}
+        />
+      )}
     </>
   )
 }
 
 function RefuseDialog({
   company,
+  noun,
   name: typed,
   onAnswer,
   onClose,
 }: {
   company: string
+  noun: string
   name: string
   onAnswer: OnAnswer
   onClose: () => void
@@ -114,7 +122,7 @@ function RefuseDialog({
   }
 
   return (
-    <Dialog title="Recusar a proposta?" onClose={onClose}>
+    <Dialog title={`Recusar a ${noun}?`} onClose={onClose}>
       {(leave) => (
         <form className="stack" onSubmit={(event) => void refuse(event)} noValidate>
           {failure !== null && <Failed reason={failure} />}
@@ -136,7 +144,7 @@ function RefuseDialog({
           />
           <div className="form-actions">
             <button className="button button-danger" disabled={sending}>
-              {sending ? 'Registrando…' : 'Recusar proposta'}
+              {sending ? 'Registrando…' : `Recusar ${noun}`}
             </button>
             <button type="button" className="button button-secondary" onClick={leave}>
               Voltar

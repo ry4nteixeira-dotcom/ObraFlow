@@ -1,7 +1,7 @@
 // Quem usa o sistema nos testes: conta nova, e-mail confirmado e dados criados pela própria API.
 import { randomUUID } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { expect, type Page } from '@playwright/test'
+import { expect, type Browser, type Page } from '@playwright/test'
 import { API_LOG } from '../playwright.config'
 
 export const PASSWORD = 'telhado azul de agosto'
@@ -109,4 +109,32 @@ export async function referenceBudget(send: Send, title = 'Reforma do apartament
     },
     'put',
   )
+}
+
+type Project = { id: string; stages: { id: string; name: string }[] }
+
+/** O orçamento de referência aceito e já virado obra: contratado de 8.200,00, custo de 6.200,00. */
+export async function referenceProject(send: Send, title?: string): Promise<Project> {
+  const budget = await referenceBudget(send, title)
+  await send(`/budgets/${budget.id}/send`, { lock_version: budget.lock_version })
+  await send(`/budgets/${budget.id}/decision`, { decision: 'approved', name: 'Marina Costa' })
+  return send<Project>(`/budgets/${budget.id}/start-project`, {
+    starts_on: '2026-12-01',
+    due_on: '2099-02-26',
+  })
+}
+
+/** Alguém convidado para a empresa, já dentro, em outra janela. */
+export async function invited(browser: Browser, send: Send, role: string): Promise<Page> {
+  const email = `convite-${randomUUID()}@exemplo.com`
+  await send('/invitations', { email, role })
+  const page = await (await browser.newContext()).newPage()
+  await ownAddress(page)
+  await page.goto('/entrar')
+  await sender(page)('/invitations/accept', {
+    token: await lastToken(email),
+    name: 'Carlos Souza',
+    password: PASSWORD,
+  })
+  return page
 }

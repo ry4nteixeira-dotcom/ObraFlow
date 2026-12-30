@@ -272,9 +272,9 @@ Ramo `feat/fase-5-obras`. RF-11 a RF-14, RF-26, RF-38 e RF-39; RN-10 a RN-12, RN
 - [X] T120 Etapas, prazos, progresso e situações (RF-13; RN-12, RN-14, RN-43)
 - [X] T121 Aditivo e supressão, aplicados na mesma transação do aceite (RF-14, RF-38; RN-10, RN-11, RN-45)
 - [X] T122 Alterações pedidas e acesso de campo por obra, sem valores (RF-26, RF-39; SEC-09)
-- [ ] T123 Régua em React, lista de obras e visão geral da obra
-- [ ] T124 Telas de etapas, aditivos, alterações pedidas, acesso de campo e obra nova
-- [ ] T125 Concorrência, isolamento, papéis e ponta a ponta do aceite até a obra
+- [X] T123 Régua em React, lista de obras e visão geral da obra
+- [X] T124 Telas de etapas, aditivos, alterações pedidas, acesso de campo e obra nova
+- [X] T125 Concorrência, isolamento, papéis e ponta a ponta do aceite até a obra
 
 ## Fase 6: Financeiro e fluxo de caixa
 

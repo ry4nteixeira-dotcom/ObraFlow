@@ -36,7 +36,7 @@ class Dates(InputModel):
         return value
 
 
-class StageIn(Dates):
+class ProjectStageIn(Dates):
     id: UUID
     name: StageName
     # vazio mantém o que já estava; o previsto que veio do orçamento não muda por aqui (RN-31)
@@ -44,7 +44,7 @@ class StageIn(Dates):
 
 
 class StagesIn(InputModel):
-    stages: Annotated[list[StageIn], Field(max_length=MAX_STAGES)]
+    stages: Annotated[list[ProjectStageIn], Field(max_length=MAX_STAGES)]
 
 
 class NewProjectIn(Dates, IdIn):
@@ -55,7 +55,7 @@ class NewProjectIn(Dates, IdIn):
     address: Address | None = None
     status: Literal["planned", "active"] = "planned"
     base_contract_amount: Money = Decimal("0.00")
-    stages: Annotated[list[StageIn], Field(max_length=MAX_STAGES)] = []
+    stages: Annotated[list[ProjectStageIn], Field(max_length=MAX_STAGES)] = []
 
 
 class StartProjectIn(Dates, IdIn):
@@ -127,7 +127,7 @@ class ChangeRequestsOut(BaseModel):
 # o que o campo vê
 
 
-class FieldStageOut(BaseModel):
+class FieldProjectStageOut(BaseModel):
     id: UUID
     name: str
     progress: int
@@ -148,7 +148,7 @@ class FieldProjectOut(BaseModel):
     due_on: date | None
     overdue: bool
     progress: MoneyOut | None
-    stages: list[FieldStageOut]
+    stages: list[FieldProjectStageOut]
 
 
 class FieldProjectRow(BaseModel):
@@ -169,7 +169,7 @@ class FieldProjectsOut(Page[FieldProjectRow]):
 # o que o escritório vê
 
 
-class StageOut(FieldStageOut):
+class ProjectStageOut(FieldProjectStageOut):
     planned_cost: MoneyOut
     from_budget: bool
 
@@ -191,7 +191,7 @@ class ProjectOut(BaseModel):
     planned_cost: MoneyOut
     planned_margin: MoneyOut | None
     progress: MoneyOut | None
-    stages: list[StageOut]
+    stages: list[ProjectStageOut]
 
 
 class ProjectRow(FieldProjectRow):

@@ -27,17 +27,17 @@ from app.modules.projects.schemas import (
     FieldProjectOut,
     FieldProjectRow,
     FieldProjectsOut,
-    FieldStageOut,
+    FieldProjectStageOut,
     NewProjectIn,
     ProjectChange,
     ProjectOut,
     ProjectRef,
     ProjectRow,
     ProjectsOut,
+    ProjectStageIn,
+    ProjectStageOut,
     ProjectStatus,
     RequestStatus,
-    StageIn,
-    StageOut,
     StartProjectIn,
     StatusFilter,
 )
@@ -125,7 +125,7 @@ def _out(db: Session, actor: Actor, project: Project) -> ProjectOut | FieldProje
     stages = _stages(db, company, [project.id])
     client = clients.refs(db, company, [project.client_id])[project.client_id]
     seen = [
-        FieldStageOut(
+        FieldProjectStageOut(
             id=stage.id,
             name=stage.name,
             progress=stage.progress,
@@ -170,7 +170,7 @@ def _out(db: Session, actor: Actor, project: Project) -> ProjectOut | FieldProje
         planned_margin=margin_of(contracted, planned),
         progress=_measure(stages),
         stages=[
-            StageOut(
+            ProjectStageOut(
                 **shown.model_dump(),
                 planned_cost=stage.planned_cost,
                 from_budget=stage.budget_stage_id is not None,
@@ -281,7 +281,7 @@ def _new(
     return project
 
 
-def _refuse_repeated(stages: list[StageIn]) -> None:
+def _refuse_repeated(stages: list[ProjectStageIn]) -> None:
     seen: set[UUID] = set()
     for index, stage in enumerate(stages):
         if stage.id in seen:
@@ -353,7 +353,7 @@ def change_status(
 # etapas
 
 
-def _keep_contract(index: int, stage: ProjectStage, data: StageIn) -> None:
+def _keep_contract(index: int, stage: ProjectStage, data: ProjectStageIn) -> None:
     """O previsto que veio do orçamento só muda por aditivo ou supressão (RN-31, RN-45)."""
     changed = data.planned_cost is not None and data.planned_cost != stage.planned_cost
     if changed and stage.budget_stage_id is not None:
@@ -361,7 +361,7 @@ def _keep_contract(index: int, stage: ProjectStage, data: StageIn) -> None:
 
 
 def save_stages(
-    db: Session, actor: Actor, project_id: UUID, stages: list[StageIn]
+    db: Session, actor: Actor, project_id: UUID, stages: list[ProjectStageIn]
 ) -> ProjectOut | FieldProjectOut:
     """Troca a lista inteira, na ordem enviada. O progresso de cada uma continua."""
     _refuse_repeated(stages)

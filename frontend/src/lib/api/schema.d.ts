@@ -813,7 +813,7 @@ export interface components {
             /** Terms */
             terms: string | null;
             /** Stages */
-            stages: components["schemas"]["app__modules__budgets__schemas__StageIn"][];
+            stages: components["schemas"]["StageIn"][];
         };
         /** BudgetOut */
         BudgetOut: {
@@ -863,7 +863,7 @@ export interface components {
             /** Terms */
             terms: string | null;
             /** Stages */
-            stages: components["schemas"]["app__modules__budgets__schemas__StageOut"][];
+            stages: components["schemas"]["StageOut"][];
             /** Sent At */
             sent_at: string | null;
             /** Email Sent At */
@@ -1151,7 +1151,7 @@ export interface components {
             /** Progress */
             progress: string | null;
             /** Stages */
-            stages: components["schemas"]["FieldStageOut"][];
+            stages: components["schemas"]["FieldProjectStageOut"][];
         };
         /** FieldProjectRow */
         FieldProjectRow: {
@@ -1178,19 +1178,8 @@ export interface components {
             /** Progress */
             progress: string | null;
         };
-        /** FieldProjectsOut */
-        FieldProjectsOut: {
-            /** Items */
-            items: components["schemas"]["FieldProjectRow"][];
-            /** Total */
-            total: number;
-            /** Page */
-            page: number;
-            /** Page Size */
-            page_size: number;
-        };
-        /** FieldStageOut */
-        FieldStageOut: {
+        /** FieldProjectStageOut */
+        FieldProjectStageOut: {
             /**
              * Id
              * Format: uuid
@@ -1208,6 +1197,17 @@ export interface components {
             due_on: string | null;
             /** Overdue */
             overdue: boolean;
+        };
+        /** FieldProjectsOut */
+        FieldProjectsOut: {
+            /** Items */
+            items: components["schemas"]["FieldProjectRow"][];
+            /** Total */
+            total: number;
+            /** Page */
+            page: number;
+            /** Page Size */
+            page_size: number;
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -1434,7 +1434,7 @@ export interface components {
              * Stages
              * @default []
              */
-            stages: components["schemas"]["app__modules__projects__schemas__StageIn"][];
+            stages: components["schemas"]["ProjectStageIn"][];
         };
         /** OpenProposalIn */
         OpenProposalIn: {
@@ -1547,7 +1547,7 @@ export interface components {
             /** Progress */
             progress: string | null;
             /** Stages */
-            stages: components["schemas"]["app__modules__projects__schemas__StageOut"][];
+            stages: components["schemas"]["ProjectStageOut"][];
         };
         /**
          * ProjectRef
@@ -1595,6 +1595,46 @@ export interface components {
             contracted: string;
             /** Planned Cost */
             planned_cost: string;
+        };
+        /** ProjectStageIn */
+        ProjectStageIn: {
+            /** Starts On */
+            starts_on?: string | null;
+            /** Due On */
+            due_on?: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Planned Cost */
+            planned_cost?: string | null;
+        };
+        /** ProjectStageOut */
+        ProjectStageOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Progress */
+            progress: number;
+            /** Progress Updated At */
+            progress_updated_at: string | null;
+            /** Starts On */
+            starts_on: string | null;
+            /** Due On */
+            due_on: string | null;
+            /** Overdue */
+            overdue: boolean;
+            /** Planned Cost */
+            planned_cost: string;
+            /** From Budget */
+            from_budget: boolean;
         };
         /** ProjectsOut */
         ProjectsOut: {
@@ -1741,10 +1781,42 @@ export interface components {
             /** Organization Name */
             organization_name: string;
         };
+        /** StageIn */
+        StageIn: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Target Stage Id */
+            target_stage_id?: string | null;
+            /** Items */
+            items: components["schemas"]["ItemIn"][];
+        };
+        /** StageOut */
+        StageOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Target Stage Id */
+            target_stage_id: string | null;
+            /** Cost */
+            cost: string;
+            /** Price */
+            price: string;
+            /** Items */
+            items: components["schemas"]["ItemOut"][];
+        };
         /** StagesIn */
         StagesIn: {
             /** Stages */
-            stages: components["schemas"]["app__modules__projects__schemas__StageIn"][];
+            stages: components["schemas"]["ProjectStageIn"][];
         };
         /**
          * StartProjectIn
@@ -1809,78 +1881,6 @@ export interface components {
             input?: unknown;
             /** Context */
             ctx?: Record<string, never>;
-        };
-        /** StageIn */
-        app__modules__budgets__schemas__StageIn: {
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Name */
-            name: string;
-            /** Target Stage Id */
-            target_stage_id?: string | null;
-            /** Items */
-            items: components["schemas"]["ItemIn"][];
-        };
-        /** StageOut */
-        app__modules__budgets__schemas__StageOut: {
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Name */
-            name: string;
-            /** Target Stage Id */
-            target_stage_id: string | null;
-            /** Cost */
-            cost: string;
-            /** Price */
-            price: string;
-            /** Items */
-            items: components["schemas"]["ItemOut"][];
-        };
-        /** StageIn */
-        app__modules__projects__schemas__StageIn: {
-            /** Starts On */
-            starts_on?: string | null;
-            /** Due On */
-            due_on?: string | null;
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Name */
-            name: string;
-            /** Planned Cost */
-            planned_cost?: string | null;
-        };
-        /** StageOut */
-        app__modules__projects__schemas__StageOut: {
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Name */
-            name: string;
-            /** Progress */
-            progress: number;
-            /** Progress Updated At */
-            progress_updated_at: string | null;
-            /** Starts On */
-            starts_on: string | null;
-            /** Due On */
-            due_on: string | null;
-            /** Overdue */
-            overdue: boolean;
-            /** Planned Cost */
-            planned_cost: string;
-            /** From Budget */
-            from_budget: boolean;
         };
     };
     responses: never;

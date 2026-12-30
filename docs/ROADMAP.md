@@ -84,6 +84,7 @@ A divisão em duas versões foi aprovada. A ordem da versão 2 deve ser revista 
 
 ## Fase 5 — Obras e alterações
 
+- **Situação (30/12/2026):** pronta no ramo `feat/fase-5-obras`, sem publicar. T118 a T125 feitas. A Régua foi construída antes do teste dela, a seu pedido.
 - **Objetivo:** o aceito vira obra sem redigitação.
 - **Funcionalidades:** RF-11 a RF-14, RF-26, RF-38 e RF-39.
 - **Dependências:** Fase 4; Régua aprovada no teste da Fase 1.

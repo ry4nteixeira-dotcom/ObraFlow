@@ -19,6 +19,12 @@ import './proposal.css'
 
 type Proposal = components['schemas']['ProposalOut']
 
+const WORDS = {
+  contract: { name: 'Orçamento', noun: 'proposta' },
+  addition: { name: 'Aditivo', noun: 'proposta' },
+  suppression: { name: 'Supressão', noun: 'supressão' },
+}
+
 /** Os tamanhos e a grade desta página são do <body>, para valerem também no papel. */
 function useProposalBody() {
   useLayoutEffect(() => {
@@ -127,7 +133,7 @@ function Sheet({
   onStale: () => Promise<void>
 }) {
   useOpenOnPaper()
-  const { company, situation } = proposal
+  const { company, situation, kind } = proposal
   // só quem acabou de decidir vê o nome ser escrito; reabrir o link mostra tudo pronto
   const [justSigned, setJustSigned] = useState(false)
   const decided = situation === 'approved' || situation === 'rejected'
@@ -169,7 +175,9 @@ function Sheet({
         >
           {proposal.title}
         </h1>
-        <p className="proposal-for">Para {proposal.client_name}</p>
+        <p className="proposal-for">
+          {kind !== 'contract' && `${WORDS[kind].name} do contrato. `}Para {proposal.client_name}
+        </p>
         <Totals proposal={proposal} />
         <dl className="proposal-facts">
           <div>
@@ -190,7 +198,7 @@ function Sheet({
             {decided ? (
               <Signed proposal={proposal} now={justSigned} />
             ) : (
-              <AnswerForm company={company.name} onAnswer={answer} />
+              <AnswerForm company={company.name} noun={WORDS[kind].noun} onAnswer={answer} />
             )}
             <div className="print-only print-sign">
               <span>Nome e assinatura</span>
@@ -202,7 +210,7 @@ function Sheet({
       <main id="conteudo" className="paper on-surface" tabIndex={-1}>
         <section aria-labelledby="incluido">
           <h2 id="incluido" className="text-title-2">
-            O que está incluído
+            {kind === 'suppression' ? 'O que sai da obra' : 'O que está incluído'}
           </h2>
           {proposal.stages.map((stage, index) => (
             <details key={index} className="stage-fold" open={index === 0}>
@@ -260,7 +268,7 @@ function Totals({ proposal }: { proposal: Proposal }) {
         </>
       )}
       <div className="is-total">
-        <dt>Total</dt>
+        <dt>{proposal.kind === 'suppression' ? 'Valor a abater do contrato' : 'Total'}</dt>
         <dd>
           {/* a letra encolhe conforme o número de sinais: nenhum valor sai da página */}
           <span className="big-amount num" style={{ '--chars': total.length } as CSSProperties}>
@@ -305,20 +313,26 @@ function Lines({ items }: { items: Proposal['stages'][number]['items'] }) {
 
 /** Por que não dá para decidir por este link, e o que fazer (RN-06, RF-08). */
 function Closed({ proposal }: { proposal: Proposal }) {
-  const { company } = proposal
-  const expired = proposal.situation === 'expired'
+  const { company, situation } = proposal
+  const { title, lead } = {
+    expired: {
+      title: `Esta proposta venceu em ${showDay(proposal.valid_until)}`,
+      lead: 'Peça uma versão nova:',
+    },
+    superseded: {
+      title: 'Existe uma versão mais nova desta proposta',
+      lead: `Peça o link novo à ${company.name}:`,
+    },
+    closed: {
+      title: 'A obra desta proposta já foi encerrada',
+      lead: `Em caso de dúvida, fale com a ${company.name}:`,
+    },
+  }[situation as 'expired' | 'superseded' | 'closed']
   return (
     <div className="closed on-surface" role="status">
-      <h2 className="text-title-3">
-        {expired
-          ? `Esta proposta venceu em ${showDay(proposal.valid_until)}`
-          : 'Existe uma versão mais nova desta proposta'}
-      </h2>
+      <h2 className="text-title-3">{title}</h2>
       <p>
-        <ReachCompany
-          lead={expired ? 'Peça uma versão nova:' : `Peça o link novo à ${company.name}:`}
-          company={company}
-        />
+        <ReachCompany lead={lead} company={company} />
       </p>
     </div>
   )

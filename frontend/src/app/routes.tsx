@@ -31,10 +31,29 @@ const EditClientPage = screenOf(clientForm, 'EditClientPage')
 const BudgetsPage = screenOf(() => import('../features/budgets/BudgetsPage'), 'BudgetsPage')
 const NewBudgetPage = screenOf(() => import('../features/budgets/NewBudgetPage'), 'NewBudgetPage')
 const EditorPage = screenOf(() => import('../features/budgets/EditorPage'), 'EditorPage')
+const ProjectsPage = screenOf(() => import('../features/projects/ProjectsPage'), 'ProjectsPage')
+const NewProjectPage = screenOf(
+  () => import('../features/projects/NewProjectPage'),
+  'NewProjectPage',
+)
+const ProjectLayout = screenOf(() => import('../features/projects/ProjectLayout'), 'ProjectLayout')
+const Overview = screenOf(() => import('../features/projects/Overview'), 'Overview')
+const StagesPage = screenOf(() => import('../features/projects/StagesPage'), 'StagesPage')
+const AddendaPage = screenOf(() => import('../features/projects/AddendaPage'), 'AddendaPage')
+const RequestsPage = screenOf(() => import('../features/projects/RequestsPage'), 'RequestsPage')
+const AccessPage = screenOf(() => import('../features/projects/AccessPage'), 'AccessPage')
 
 /** As telas de quem entrou, baixadas de antemão. */
 export const insideScreens = [
   HomePage,
+  ProjectsPage,
+  ProjectLayout,
+  Overview,
+  StagesPage,
+  AddendaPage,
+  RequestsPage,
+  AccessPage,
+  NewProjectPage,
   BudgetsPage,
   EditorPage,
   NewBudgetPage,
@@ -80,6 +99,10 @@ function Home() {
   return <HomePage me={useOutletContext<Me>()} />
 }
 
+function Projects() {
+  return <ProjectsPage me={useOutletContext<Me>()} />
+}
+
 function NotFound() {
   return (
     <AuthSheet title="Página não encontrada">
@@ -99,6 +122,12 @@ const open = (path: string, element: ReactNode, inside?: boolean): RouteObject =
 
 const office = (path: string, element: ReactNode) =>
   open(path, <OfficeOnly>{element}</OfficeOnly>, true)
+
+/** Uma seção da obra: a moldura dela já está na tela, então só a folha espera. */
+const section = (path: string, element: ReactNode): RouteObject => ({
+  ...(path ? { path } : { index: true }),
+  element: <Suspense fallback={<Loading />}>{element}</Suspense>,
+})
 
 export const routes: RouteObject[] = [
   open('/entrar', <LoginPage />),
@@ -128,6 +157,23 @@ export const routes: RouteObject[] = [
       office('/orcamentos', <BudgetsPage />),
       office('/orcamentos/novo', <NewBudgetPage />),
       office('/orcamentos/:id', <EditorPage />),
+      open('/obras', <Projects />, true),
+      office('/obras/nova', <NewProjectPage />),
+      {
+        path: '/obras/:id',
+        element: (
+          <Waiting inside>
+            <ProjectLayout />
+          </Waiting>
+        ),
+        children: [
+          section('', <Overview />),
+          section('etapas', <StagesPage />),
+          section('aditivos', <AddendaPage />),
+          section('alteracoes', <RequestsPage />),
+          section('acesso', <AccessPage />),
+        ],
+      },
     ],
   },
   { path: '*', element: <NotFound /> },

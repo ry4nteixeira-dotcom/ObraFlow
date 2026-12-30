@@ -3,6 +3,8 @@ import { reais } from '../../lib/money'
 import { Icon } from '../../ui/icons'
 import { statusOf, type BudgetRow } from './api'
 
+export const KINDS = { contract: 'Orçamento', addition: 'Aditivo', suppression: 'Supressão' }
+
 export function numberOf({ number, revision }: { number: number; revision: number }) {
   return revision > 1 ? `${number}, revisão ${revision}` : String(number)
 }
@@ -26,11 +28,15 @@ export function BudgetRows({
               </Link>
               <span className="hint num">
                 {withClient && `${budget.client_name}, `}
-                {withClient ? 'orçamento' : 'Orçamento'} {numberOf(budget)}
+                {withClient ? KINDS[budget.kind].toLowerCase() : KINDS[budget.kind]}{' '}
+                {numberOf(budget)}
               </span>
             </span>
             <span className="list-aside">
-              <b>{reais(budget.price_total)}</b>
+              <b>
+                {budget.kind === 'suppression' && '−\u00a0'}
+                {reais(budget.price_total)}
+              </b>
               <span className={`status ${status.tone}`}>
                 <Icon name={status.icon} /> {status.label}
               </span>
