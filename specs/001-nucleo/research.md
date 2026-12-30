@@ -339,7 +339,7 @@ Corrigidos com teste: contrato negativo ao baixar o valor-base; obra com mais de
 1. `EditorPage.tsx`: o diálogo de envio mostra o e-mail do cliente anterior quando o cliente foi trocado e não salvo.
 2. `Results.tsx` (`SearchBox`): o texto da busca volta ao anterior e perde letras em celular lento.
 3. ~~Formulários que abrem com dado velho do cache~~ (corrigido).
-4. `AppLayout.tsx`: trocar de empresa ou sair com algo por salvar perde o trabalho sem perguntar.
+4. ~~Trocar de empresa ou sair perdia o que não foi salvo~~ (corrigido).
 5. ~~"Valor do dia" vazio vira R$ 0,00~~ (corrigido).
 6. `EditorPage.tsx`: excluir rascunho alterado pergunta "Salvar antes de sair?" sobre o que já foi excluído.
 7. `BalanceChart.tsx`: a tela do caixa quebra ao trocar o período com o ponteiro sobre o gráfico.

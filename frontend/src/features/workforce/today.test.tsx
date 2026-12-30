@@ -3,7 +3,7 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { beforeEach, expect, test, vi } from 'vitest'
 import { App } from '../../app/App'
-import { answer, held, listOf, me, problem, requests, serve } from '../../test/fake-server'
+import { answer, company, held, listOf, me, problem, requests, serve } from '../../test/fake-server'
 import { fieldProject, projectRow } from '../../test/projects'
 import { click, open, prepareScreen } from '../../test/screen'
 import { dayLog, daySheet, dayWorker } from '../../test/workforce'
@@ -333,4 +333,26 @@ test('without projects the field knows whom to ask', async () => {
   start({ 'GET /api/v1/projects': listOf([]) })
 
   expect(await screen.findByText('Nenhuma obra para você ainda')).toBeTruthy()
+})
+
+test.each([
+  ['switching company', 'Outra Empresa', 'POST /api/v1/me/active-organization'],
+  ['signing out', 'Sair', 'POST /api/v1/auth/logout'],
+])('%s with marks not saved asks first', async (_what, button, route) => {
+  const two = me('field')
+  two.organizations.push(company('field', 'Outra Empresa', 'other-id'))
+  start({
+    'GET /api/v1/me': answer(200, two),
+    'POST /api/v1/me/active-organization': answer(200, two),
+    'POST /api/v1/auth/logout': answer(204),
+  })
+  await screen.findByText('Nada marcado ainda')
+  add('João Pereira')
+
+  fireEvent.click(screen.getByText(button))
+
+  const dialog = await screen.findByRole('dialog', { name: 'Salvar antes de sair?' })
+  expect(await requests(route)).toEqual([])
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Sair sem salvar' }))
+  await waitFor(async () => expect(await requests(route)).toHaveLength(1))
 })

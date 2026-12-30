@@ -16,6 +16,7 @@ import { useMe, useReplaceSession, type Me } from '../lib/session'
 import { AuthSheet } from '../ui/AuthSheet'
 import { Failure, Loading, Notice } from '../ui/feedback'
 import { Icon, type IconName } from '../ui/icons'
+import { mayLeave } from '../ui/LeaveGuard'
 
 const hideMenu = () => document.getElementById('conta')?.hidePopover?.()
 
@@ -105,9 +106,11 @@ function Shell({ me }: { me: Me }) {
   async function run(action: () => Promise<Me | null>) {
     setFailure(null)
     hideMenu()
+    if (!(await mayLeave())) return
     try {
-      replace(await action())
+      // a tela sai antes da sessão: com outra empresa, ela perguntaria por dados que não são dela
       await navigate('/')
+      replace(await action())
     } catch (error) {
       setFailure(messageFor(error))
     }
