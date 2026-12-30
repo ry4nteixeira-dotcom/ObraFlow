@@ -1,12 +1,12 @@
 """Entradas e saídas de identidade (specs/001-nucleo/data-model.md, "Limites de entrada")."""
 
-from datetime import datetime
+from datetime import date, datetime
 from typing import Annotated, Literal
 from uuid import UUID
 
 from pydantic import BaseModel, StringConstraints, field_validator
 
-from app.core.schemas import InputModel
+from app.core.schemas import Balance, Day, InputModel, MoneyOut
 
 Role = Literal["owner", "admin", "manager", "field"]
 
@@ -83,6 +83,18 @@ class OrganizationOut(BaseModel):
     document: str | None
     phone: str | None
     email: str | None
+
+
+class CashOpening(InputModel):
+    """Quanto havia no caixa ao começar aquele dia (RN-37)."""
+
+    balance: Balance
+    date: Day
+
+
+class CashOpeningOut(BaseModel):
+    balance: MoneyOut
+    date: date
 
 
 class OrganizationIn(InputModel):

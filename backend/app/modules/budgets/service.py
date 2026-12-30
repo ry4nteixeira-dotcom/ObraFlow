@@ -39,6 +39,8 @@ from app.modules.budgets.schemas import (
 )
 from app.modules.clients import service as clients
 from app.modules.clients.schemas import ClientRef
+from app.modules.finance import service as finance
+from app.modules.finance.schemas import InstallmentOut, ReceivablesIn, ReceivablesOut
 from app.modules.identity import service as identity
 from app.modules.identity.service import Actor
 from app.modules.projects import service as projects
@@ -106,6 +108,14 @@ def _stage_out(stage: BudgetStage, items: list[BudgetItem]) -> StageOut:
     )
 
 
+def _awaits_receivables(db: Session, budget: Budget) -> bool:
+    """Aceito, já em obra e sem parcela valendo. Supressão não gera (RN-40, RN-45)."""
+    if budget.status != "approved" or budget.project_id is None or budget.is_deduction:
+        return False
+    group = budget.installment_group
+    return group is None or not finance.has_active(db, budget.organization_id, group)
+
+
 def kind_of(budget: Budget) -> Kind:
     if not budget.is_addendum:
         return "contract"
@@ -147,6 +157,8 @@ def _out(
         if budget.project_id
         else None,
         change_request_id=budget.change_request_id,
+        can_generate_receivables=actor.role in ("owner", "admin")
+        and _awaits_receivables(db, budget),
         title=budget.title,
         client=client,
         markup_percent=budget.markup_percent,
@@ -676,6 +688,40 @@ def start_project(db: Session, actor: Actor, budget_id: UUID, data: StartProject
         budget.project_id = project.id
         db.flush()
     return projects.out(db, actor, budget.project_id)
+
+
+def generate_receivables(
+    db: Session, actor: Actor, budget_id: UUID, data: ReceivablesIn
+) -> ReceivablesOut:
+    """As parcelas do que o cliente aceitou, uma vez por orçamento (RF-36, RN-40)."""
+    budget = _locked(db, actor, budget_id)
+    if budget.status != "approved" or budget.project_id is None or budget.is_deduction:
+        raise AppError(409, "budget_not_ready")
+    if not _awaits_receivables(db, budget):
+        raise AppError(409, "already_generated")
+    client = clients.refs(db, actor.company, [budget.client_id])[budget.client_id]
+    group, made = finance.add_receivables(
+        db,
+        actor,
+        budget.project_id,
+        budget.title,
+        client.name,
+        budget.price_total,
+        data.count,
+        data.first_due_on,
+    )
+    budget.installment_group = group
+    db.flush()
+    return ReceivablesOut(
+        installment_group=group,
+        entries=[
+            InstallmentOut(
+                installment_no=entry.installment_no, amount=entry.amount, due_on=entry.due_on
+            )
+            for entry in made
+            if entry.installment_no
+        ],
+    )
 
 
 def decide(db: Session, actor: Actor, budget_id: UUID, data: DecisionIn) -> BudgetOut:

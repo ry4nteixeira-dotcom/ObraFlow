@@ -12,13 +12,15 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.db import set_context
-from app.core.errors import AppError
+from app.core.errors import AppError, field_error
 from app.core.security import new_token, token_hash
 from app.modules.audit import service as audit
 from app.modules.identity import service
 from app.modules.identity.models import Invitation, Membership, Organization, User
 from app.modules.identity.schemas import (
     AcceptInvitationIn,
+    CashOpening,
+    CashOpeningOut,
     InvitationIn,
     InvitationOut,
     InvitationPreview,
@@ -58,6 +60,27 @@ def update_organization(db: Session, actor: Actor, data: OrganizationIn) -> Orga
     found.updated_at = datetime.now(UTC)
     db.flush()
     return _organization_out(found)
+
+
+def set_cash_opening(db: Session, actor: Actor, data: CashOpening) -> CashOpeningOut:
+    """O saldo do caixa conta a partir daqui (RF-27, RN-37)."""
+    if data.date > actor.today:
+        raise field_error("date", "future_day")
+    found = db.get_one(Organization, actor.company)
+    found.cash_opening_balance = data.balance
+    found.cash_opening_date = data.date
+    found.updated_at = datetime.now(UTC)
+    audit.record(
+        db,
+        actor.company,
+        actor.user_id,
+        "cash.opening_changed",
+        "organization",
+        found.id,
+        {"balance": f"{data.balance:.2f}", "date": data.date.isoformat()},
+    )
+    db.flush()
+    return CashOpeningOut(balance=data.balance, date=data.date)
 
 
 # pessoas

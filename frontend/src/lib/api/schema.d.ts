@@ -192,6 +192,23 @@ export interface paths {
         patch: operations["change_organization_api_v1_organization_patch"];
         trace?: never;
     };
+    "/api/v1/organization/cash-opening": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Set Cash Opening */
+        patch: operations["set_cash_opening_api_v1_organization_cash_opening_patch"];
+        trace?: never;
+    };
     "/api/v1/organization/transfer-ownership": {
         parameters: {
             query?: never;
@@ -555,6 +572,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/budgets/{budget_id}/receivables": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Generate Receivables */
+        post: operations["generate_receivables_api_v1_budgets__budget_id__receivables_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/public/budgets": {
         parameters: {
             query?: never;
@@ -746,6 +780,144 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/finance/entries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Entries */
+        get: operations["list_entries_api_v1_finance_entries_get"];
+        put?: never;
+        /** Create Entry */
+        post: operations["create_entry_api_v1_finance_entries_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/finance/entries/{entry_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Entry */
+        get: operations["read_entry_api_v1_finance_entries__entry_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Change Entry */
+        patch: operations["change_entry_api_v1_finance_entries__entry_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/finance/entries/{entry_id}/pay": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Pay Entry */
+        post: operations["pay_entry_api_v1_finance_entries__entry_id__pay_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/finance/entries/{entry_id}/unpay": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Unpay Entry */
+        post: operations["unpay_entry_api_v1_finance_entries__entry_id__unpay_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/finance/entries/{entry_id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel Entry */
+        post: operations["cancel_entry_api_v1_finance_entries__entry_id__cancel_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/finance/entries/{entry_id}/split": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Split Entry */
+        post: operations["split_entry_api_v1_finance_entries__entry_id__split_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/finance/cash-flow": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Cash Flow */
+        get: operations["cash_flow_api_v1_finance_cash_flow_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/exports/finance.csv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Export Finance */
+        get: operations["export_finance_api_v1_exports_finance_csv_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -841,6 +1013,8 @@ export interface components {
             project: components["schemas"]["ProjectRef"] | null;
             /** Change Request Id */
             change_request_id: string | null;
+            /** Can Generate Receivables */
+            can_generate_receivables: boolean;
             /** Title */
             title: string;
             client: components["schemas"]["ClientRef"];
@@ -930,6 +1104,50 @@ export interface components {
             page: number;
             /** Page Size */
             page_size: number;
+        };
+        /** CancelIn */
+        CancelIn: {
+            /** Reason */
+            reason: string;
+        };
+        /** CashFlowOut */
+        CashFlowOut: {
+            opening: components["schemas"]["OpeningOut"] | null;
+            /** Today Balance */
+            today_balance: string | null;
+            /** Periods */
+            periods: components["schemas"]["PeriodOut"][];
+            overdue: components["schemas"]["OverdueOut"];
+            /** Canceled Projects In */
+            canceled_projects_in: string;
+            /** Unclosed Work Logs */
+            unclosed_work_logs: string;
+        };
+        /**
+         * CashOpening
+         * @description Quanto havia no caixa ao começar aquele dia (RN-37).
+         */
+        CashOpening: {
+            /**
+             * Balance
+             * @example -1250.90
+             */
+            balance: string;
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+        };
+        /** CashOpeningOut */
+        CashOpeningOut: {
+            /** Balance */
+            balance: string;
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
         };
         /** ChangeRequestChange */
         ChangeRequestChange: {
@@ -1105,6 +1323,140 @@ export interface components {
             /** Email */
             email: string;
         };
+        /** EntriesOut */
+        EntriesOut: {
+            /** Items */
+            items: components["schemas"]["EntryOut"][];
+            /** Total */
+            total: number;
+            /** Page */
+            page: number;
+            /** Page Size */
+            page_size: number;
+            /** Amount Total */
+            amount_total: string;
+        };
+        /**
+         * EntryChange
+         * @description Só o que vier é alterado.
+         */
+        EntryChange: {
+            /** Project Id */
+            project_id?: string | null;
+            /** Stage Id */
+            stage_id?: string | null;
+            /** Category */
+            category?: ("material" | "labor" | "equipment" | "subcontract" | "tax" | "overhead" | "contract" | "other") | null;
+            /** Description */
+            description?: string | null;
+            /** Counterparty */
+            counterparty?: string | null;
+            /** Amount */
+            amount?: string | null;
+            /** Issued On */
+            issued_on?: string | null;
+            /** Due On */
+            due_on?: string | null;
+        };
+        /**
+         * EntryIn
+         * @description Uma conta, ou várias iguais mês a mês quando `installments` passa de 1.
+         */
+        EntryIn: {
+            /** Id */
+            id?: string | null;
+            /**
+             * Direction
+             * @enum {string}
+             */
+            direction: "payable" | "receivable";
+            /** Project Id */
+            project_id?: string | null;
+            /** Stage Id */
+            stage_id?: string | null;
+            /**
+             * Category
+             * @enum {string}
+             */
+            category: "material" | "labor" | "equipment" | "subcontract" | "tax" | "overhead" | "contract" | "other";
+            /** Description */
+            description: string;
+            /** Counterparty */
+            counterparty?: string | null;
+            /**
+             * Amount
+             * @example 1250.90
+             */
+            amount: string;
+            /** Issued On */
+            issued_on?: string | null;
+            /**
+             * Due On
+             * Format: date
+             */
+            due_on: string;
+            /**
+             * Installments
+             * @default 1
+             */
+            installments: number;
+        };
+        /** EntryOut */
+        EntryOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Direction
+             * @enum {string}
+             */
+            direction: "payable" | "receivable";
+            /**
+             * Origin
+             * @enum {string}
+             */
+            origin: "manual" | "closing";
+            project: components["schemas"]["ProjectRef"] | null;
+            stage: components["schemas"]["StageRef"] | null;
+            /**
+             * Category
+             * @enum {string}
+             */
+            category: "material" | "labor" | "equipment" | "subcontract" | "tax" | "overhead" | "contract" | "other";
+            /** Description */
+            description: string;
+            /** Counterparty */
+            counterparty: string | null;
+            /** Amount */
+            amount: string;
+            /**
+             * Issued On
+             * Format: date
+             */
+            issued_on: string;
+            /**
+             * Due On
+             * Format: date
+             */
+            due_on: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "open" | "overdue" | "paid" | "canceled";
+            /** Paid On */
+            paid_on: string | null;
+            /** Payment Method */
+            payment_method: ("pix" | "cash" | "transfer" | "card" | "boleto" | "other") | null;
+            /** Installment No */
+            installment_no: number | null;
+            /** Installment Count */
+            installment_count: number | null;
+            /** Cancel Reason */
+            cancel_reason: string | null;
+        };
         /** FieldMember */
         FieldMember: {
             /**
@@ -1220,6 +1572,18 @@ export interface components {
             status: string;
             /** Version */
             version: string;
+        };
+        /** InstallmentOut */
+        InstallmentOut: {
+            /** Installment No */
+            installment_no: number;
+            /** Amount */
+            amount: string;
+            /**
+             * Due On
+             * Format: date
+             */
+            due_on: string;
         };
         /** InvitationIn */
         InvitationIn: {
@@ -1398,6 +1762,11 @@ export interface components {
             /** Valid Until */
             valid_until?: string | null;
         };
+        /** NewEntriesOut */
+        NewEntriesOut: {
+            /** Entries */
+            entries: components["schemas"]["EntryOut"][];
+        };
         /**
          * NewProjectIn
          * @description Obra que já estava em andamento, sem orçamento no ObraFlux (RF-12).
@@ -1440,6 +1809,16 @@ export interface components {
         OpenProposalIn: {
             /** Token */
             token: string;
+        };
+        /** OpeningOut */
+        OpeningOut: {
+            /** Balance */
+            balance: string;
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
         };
         /**
          * OrganizationIn
@@ -1485,6 +1864,46 @@ export interface components {
              * @enum {string}
              */
             role: "owner" | "admin" | "manager" | "field";
+        };
+        /** OverdueOut */
+        OverdueOut: {
+            /** In */
+            in: string;
+            /** Out */
+            out: string;
+        };
+        /** PayIn */
+        PayIn: {
+            /**
+             * Paid On
+             * Format: date
+             */
+            paid_on: string;
+            /**
+             * Payment Method
+             * @enum {string}
+             */
+            payment_method: "pix" | "cash" | "transfer" | "card" | "boleto" | "other";
+        };
+        /** PeriodOut */
+        PeriodOut: {
+            /**
+             * Start
+             * Format: date
+             */
+            start: string;
+            /** Realized In */
+            realized_in: string;
+            /** Realized Out */
+            realized_out: string;
+            /** Expected In */
+            expected_in: string;
+            /** Expected Out */
+            expected_out: string;
+            /** Balance */
+            balance: string | null;
+            /** Projected Balance */
+            projected_balance: string | null;
         };
         /** ProgressIn */
         ProgressIn: {
@@ -1738,6 +2157,26 @@ export interface components {
             /** Items */
             items: components["schemas"]["ProposalItem"][];
         };
+        /** ReceivablesIn */
+        ReceivablesIn: {
+            /** Count */
+            count: number;
+            /**
+             * First Due On
+             * Format: date
+             */
+            first_due_on: string;
+        };
+        /** ReceivablesOut */
+        ReceivablesOut: {
+            /**
+             * Installment Group
+             * Format: uuid
+             */
+            installment_group: string;
+            /** Entries */
+            entries: components["schemas"]["InstallmentOut"][];
+        };
         /** ResetPasswordIn */
         ResetPasswordIn: {
             /** Token */
@@ -1781,6 +2220,27 @@ export interface components {
             /** Organization Name */
             organization_name: string;
         };
+        /**
+         * SplitIn
+         * @description `amount` vai para o lançamento novo e sai do original (RN-15).
+         */
+        SplitIn: {
+            /**
+             * New Id
+             * Format: uuid
+             */
+            new_id: string;
+            /**
+             * Amount
+             * @example 1250.90
+             */
+            amount: string;
+            /**
+             * Due On
+             * Format: date
+             */
+            due_on: string;
+        };
         /** StageIn */
         StageIn: {
             /**
@@ -1812,6 +2272,16 @@ export interface components {
             price: string;
             /** Items */
             items: components["schemas"]["ItemOut"][];
+        };
+        /** StageRef */
+        StageRef: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
         };
         /** StagesIn */
         StagesIn: {
@@ -2199,6 +2669,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["OrganizationOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    set_cash_opening_api_v1_organization_cash_opening_patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CashOpening"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CashOpeningOut"];
                 };
             };
             /** @description Validation Error */
@@ -3077,6 +3580,41 @@ export interface operations {
             };
         };
     };
+    generate_receivables_api_v1_budgets__budget_id__receivables_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                budget_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReceivablesIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReceivablesOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     open_proposal_api_v1_public_budgets_post: {
         parameters: {
             query?: never;
@@ -3573,6 +4111,343 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["BudgetOut"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_entries_api_v1_finance_entries_get: {
+        parameters: {
+            query?: {
+                direction?: ("payable" | "receivable") | null;
+                status?: ("open" | "overdue" | "paid" | "canceled") | null;
+                project_id?: string | null;
+                stage_id?: string | null;
+                due_from?: string | null;
+                due_to?: string | null;
+                search?: string;
+                page?: number;
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EntriesOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_entry_api_v1_finance_entries_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EntryIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NewEntriesOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_entry_api_v1_finance_entries__entry_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entry_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EntryOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    change_entry_api_v1_finance_entries__entry_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entry_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EntryChange"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EntryOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    pay_entry_api_v1_finance_entries__entry_id__pay_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entry_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PayIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EntryOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    unpay_entry_api_v1_finance_entries__entry_id__unpay_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entry_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EntryOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cancel_entry_api_v1_finance_entries__entry_id__cancel_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entry_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CancelIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EntryOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    split_entry_api_v1_finance_entries__entry_id__split_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entry_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SplitIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EntryOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cash_flow_api_v1_finance_cash_flow_get: {
+        parameters: {
+            query: {
+                from: string;
+                to: string;
+                group?: "week" | "month";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CashFlowOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    export_finance_api_v1_exports_finance_csv_get: {
+        parameters: {
+            query?: {
+                due_from?: string | null;
+                due_to?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {

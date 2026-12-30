@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 
 from app.core.money import ZERO
 from app.modules.budgets.models import Budget, BudgetStage
+from app.modules.finance.models import FinanceEntry
 from app.modules.projects.models import Project
 
 
@@ -30,10 +31,14 @@ def contracted(db: Session, company: UUID, projects: Collection[UUID]) -> dict[U
 
 
 def stages_in_use(db: Session, company: UUID, stages: Collection[UUID]) -> set[UUID]:
-    """Etapas que alguma supressão aponta (RN-14)."""
+    """Etapas com lançamento, mesmo cancelado, ou que alguma supressão aponta (RN-14)."""
     pointed = db.scalars(
-        select(BudgetStage.target_stage_id).where(
-            BudgetStage.organization_id == company, BudgetStage.target_stage_id.in_(stages)
+        select(BudgetStage.target_stage_id)
+        .where(BudgetStage.organization_id == company, BudgetStage.target_stage_id.in_(stages))
+        .union(
+            select(FinanceEntry.stage_id).where(
+                FinanceEntry.organization_id == company, FinanceEntry.stage_id.in_(stages)
+            )
         )
     )
     return {stage for stage in pointed if stage}

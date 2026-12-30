@@ -18,7 +18,7 @@ CALLS = {
     "finance": {"identity", "clients", "projects"},
     "workforce": {"identity", "clients", "projects", "finance"},
     "budgets": {"identity", "clients", "projects", "finance"},
-    "reports": set(),  # só lê: importa models, não chama serviços
+    "reports": set(),  # só lê: importa models; dos serviços, só chama audit (SEC-17)
     "audit": set(),
 }
 EVERYONE_MAY_CALL = {"audit", "reports"}
@@ -38,7 +38,7 @@ def _imported_names(tree: ast.AST, package: list[str]) -> Iterator[tuple[int, li
 
 
 def _problem(source: str, target: str, part: str | None) -> str | None:
-    if source == "reports":
+    if source == "reports" and target != "audit":
         return None if part == "models" else "reports só lê models"
     if part not in PUBLIC_PARTS:
         return f"só se importa service ou schemas de {target}"

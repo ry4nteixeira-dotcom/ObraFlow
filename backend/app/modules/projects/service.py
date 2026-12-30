@@ -6,7 +6,7 @@ from datetime import UTC, date, datetime
 from decimal import Decimal
 from uuid import UUID, uuid4
 
-from sqlalchemy import ColumnElement, String, cast, delete, func, or_, select
+from sqlalchemy import ColumnElement, Select, String, cast, delete, func, or_, select
 from sqlalchemy.orm import Session
 
 from app.core.auth import Paging
@@ -570,6 +570,20 @@ def lock_for_contract(db: Session, company: UUID, project_id: UUID) -> Project:
     return project
 
 
+def for_new_work(db: Session, company: UUID, project_id: UUID) -> Project:
+    """A obra que vai receber conta ou diária: ela não pode ser encerrada no mesmo instante."""
+    project = db.scalar(
+        select(Project)
+        .where(Project.id == project_id, Project.organization_id == company)
+        .with_for_update(read=True)
+    )
+    if project is None:
+        raise AppError(404, "not_found")
+    if project.status not in OPEN:
+        raise AppError(409, "project_closed")
+    return project
+
+
 def grow(db: Session, project: Project, stages: Iterable[PlannedStage]) -> None:
     """Aditivo de acréscimo aprovado: as etapas dele entram na obra (RF-14)."""
     _append(db, project, stages)
@@ -598,6 +612,22 @@ def shrink(
 
 def stage_ids(db: Session, company: UUID, project_id: UUID) -> set[UUID]:
     return {stage.id for stage in _stages(db, company, [project_id])}
+
+
+def stage_names(db: Session, company: UUID, ids: Collection[UUID]) -> dict[UUID, str]:
+    rows = db.execute(
+        select(ProjectStage.id, ProjectStage.name).where(
+            ProjectStage.organization_id == company, ProjectStage.id.in_(ids)
+        )
+    )
+    return {row.id: row.name for row in rows}
+
+
+def ids_named(company: UUID, term: str) -> Select[UUID]:
+    """Para a busca dos outros módulos, sem trazer a lista para cá."""
+    return select(Project.id).where(
+        Project.organization_id == company, contains(term, Project.name)
+    )
 
 
 def request_of(db: Session, project: Project, request_id: UUID) -> UUID:

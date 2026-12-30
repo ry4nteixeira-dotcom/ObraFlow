@@ -148,6 +148,8 @@ class BudgetOut(BaseModel):
     kind: Kind
     project: ProjectRef | None
     change_request_id: UUID | None
+    # só para quem pode: aceito, já em obra e sem parcelas valendo (RF-36)
+    can_generate_receivables: bool
     title: str
     client: ClientRef
     markup_percent: MoneyOut

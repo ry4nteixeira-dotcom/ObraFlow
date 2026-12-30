@@ -5,7 +5,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, BackgroundTasks, Request, Response
 
-from app.core.auth import Db, Office, Pages, links_of, settings_of, throttle_of
+from app.core.auth import Admin, Db, Office, Pages, links_of, settings_of, throttle_of
 from app.core.schemas import Search
 from app.modules.budgets import notices, service
 from app.modules.budgets.schemas import (
@@ -20,6 +20,7 @@ from app.modules.budgets.schemas import (
     ShareLinkOut,
     StatusFilter,
 )
+from app.modules.finance.schemas import ReceivablesIn, ReceivablesOut
 from app.modules.projects.schemas import ProjectOut, StartProjectIn
 
 router = APIRouter(prefix="/api/v1/budgets")
@@ -118,6 +119,13 @@ def notify_decision(
 @router.post("/{budget_id}/start-project")
 def start_project(budget_id: UUID, data: StartProjectIn, actor: Office, db: Db) -> ProjectOut:
     return service.start_project(db, actor, budget_id, data)
+
+
+@router.post("/{budget_id}/receivables", status_code=201)
+def generate_receivables(
+    budget_id: UUID, data: ReceivablesIn, actor: Admin, db: Db
+) -> ReceivablesOut:
+    return service.generate_receivables(db, actor, budget_id, data)
 
 
 @addenda_router.post("/{project_id}/addenda", status_code=201)

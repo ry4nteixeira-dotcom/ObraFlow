@@ -280,11 +280,11 @@ Ramo `feat/fase-5-obras`. RF-11 a RF-14, RF-26, RF-38 e RF-39; RN-10 a RN-12, RN
 
 Ramo `feat/fase-6-financeiro`. RF-15, RF-16, RF-22 (lançamentos), RF-27 e RF-36; RN-15 a RN-19, RN-32, RN-37, RN-40 e RN-42; SEC-16 e SEC-17.
 
-- [ ] T126 Migração `0006`: `finance_entries` e o grupo de parcelas do orçamento
-- [ ] T127 Lançar, parcelar, editar, dar baixa, estornar, cancelar e dividir (RF-15, RF-16)
-- [ ] T128 Parcelas do orçamento aprovado e saldo inicial do caixa (RF-36, RF-27)
-- [ ] T129 Fluxo de caixa realizado e previsto (RF-27; RN-32, RN-37, RN-42)
-- [ ] T130 CSV de lançamentos, sem fórmula escondida (RF-22; SEC-16)
+- [X] T126 Migração `0006`: `finance_entries` e o grupo de parcelas do orçamento
+- [X] T127 Lançar, parcelar, editar, dar baixa, estornar, cancelar e dividir (RF-15, RF-16)
+- [X] T128 Parcelas do orçamento aprovado e saldo inicial do caixa (RF-36, RF-27)
+- [X] T129 Fluxo de caixa realizado e previsto (RF-27; RN-32, RN-37, RN-42)
+- [X] T130 CSV de lançamentos, sem fórmula escondida (RF-22; SEC-16)
 - [ ] T131 Telas: contas a pagar e a receber, lançamento, caixa e lançamentos da obra
 - [ ] T132 Concorrência, papéis (gestor só vê contas a pagar de obra), isolamento e ponta a ponta
 

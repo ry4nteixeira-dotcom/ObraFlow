@@ -50,12 +50,17 @@ TITLES = {
     "budget_superseded": "Existe uma versão mais nova",
     "client_without_email": "Cliente sem e-mail",
     "nothing_to_notify": "Não há aviso para enviar",
-    "budget_not_ready": "Este orçamento não pode iniciar obra",
+    "budget_not_ready": "Orçamento ainda não permite isso",
     "project_closed": "Obra encerrada",
     "invalid_transition": "A obra não pode mudar para esta situação",
     "stage_from_budget": "Etapa do contrato",
     "stage_in_use": "Etapa em uso",
     "suppression_exceeds": "Supressão maior que a obra",
+    "already_generated": "As parcelas já foram geradas",
+    "entry_paid": "Lançamento já pago",
+    "entry_not_paid": "Lançamento ainda não pago",
+    "entry_canceled": "Lançamento cancelado",
+    "entry_from_closing": "Lançamento de diárias",
 }
 DETAILS = {
     "busy": "Outra ação está alterando este registro. Tente de novo.",
@@ -76,11 +81,15 @@ DETAILS = {
     "budget_expired": "Peça uma versão nova.",
     "budget_superseded": "Peça o link novo.",
     "client_without_email": "Cadastre o e-mail do cliente ou copie o link.",
-    "budget_not_ready": "Só orçamento aceito, que não seja aditivo, inicia uma obra.",
+    "budget_not_ready": "Só orçamento aceito inicia obra, e só depois dela gera parcelas.",
     "project_closed": "Obra concluída ou cancelada não recebe mudanças.",
     "stage_from_budget": "Para tirar uma etapa do contrato, faça uma supressão.",
     "stage_in_use": "Esta etapa tem lançamento, diária ou supressão.",
     "suppression_exceeds": "Ela passa do contratado ou do previsto da etapa.",
+    "already_generated": "Para gerar de novo, cancele todas as parcelas deste orçamento.",
+    "entry_paid": "Estorne a baixa antes de mudar valor, obra ou categoria.",
+    "entry_canceled": "Lançamento cancelado fica só no histórico.",
+    "entry_from_closing": "Ele representa diárias. Para mudar, cancele e feche de novo.",
 }
 HTTP_CODES = {404: "not_found", 405: "method_not_allowed"}
 

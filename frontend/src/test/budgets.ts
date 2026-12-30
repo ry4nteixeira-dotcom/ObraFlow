@@ -24,6 +24,7 @@ export function referenceBudget(changes: Partial<Budget> = {}): Budget {
     kind: 'contract',
     project: null,
     change_request_id: null,
+    can_generate_receivables: false,
     title: 'Reforma do apartamento 302',
     client: { id: 'c1', name: 'Marina Costa', email: 'marina@exemplo.com' },
     markup_percent: '33.33',

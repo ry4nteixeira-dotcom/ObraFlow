@@ -55,14 +55,17 @@ class InputModel(BaseModel):
 # dinheiro e quantidade viajam como texto: número do JSON vira ponto flutuante no navegador
 
 
-def _decimal(places: int, maximum: Decimal, above_zero: bool = False) -> Callable[[Any], Decimal]:
-    pattern = re.compile(rf"[0-9]{{1,12}}(\.[0-9]{{1,{places}}})?")
+def _decimal(
+    places: int, maximum: Decimal, above_zero: bool = False, signed: bool = False
+) -> Callable[[Any], Decimal]:
+    sign = "-?" if signed else ""
+    pattern = re.compile(rf"{sign}[0-9]{{1,12}}(\.[0-9]{{1,{places}}})?")
 
     def parse(value: Any) -> Decimal:
         if not isinstance(value, str) or not pattern.fullmatch(value):
             raise PydanticCustomError("decimal_text", "precisa ser um texto como 1250.90")
         number = Decimal(value)
-        if number > maximum:
+        if abs(number) > maximum:
             raise PydanticCustomError("amount_too_large", "acima do máximo")
         if above_zero and number == 0:
             raise PydanticCustomError("must_be_positive", "precisa ser maior que zero")
@@ -81,6 +84,10 @@ def plain(value: Decimal) -> str:
 
 
 Money = Annotated[Decimal, BeforeValidator(_decimal(2, MAX_AMOUNT)), _text("1250.90")]
+# saldo de conta pode estar no vermelho
+Balance = Annotated[
+    Decimal, BeforeValidator(_decimal(2, MAX_AMOUNT, signed=True)), _text("-1250.90")
+]
 Price = Annotated[Decimal, BeforeValidator(_decimal(2, MAX_AMOUNT, True)), _text("1250.90")]
 Markup = Annotated[Decimal, BeforeValidator(_decimal(2, Decimal("999.99"))), _text("33.33")]
 Quantity = Annotated[Decimal, BeforeValidator(_decimal(4, Decimal(1_000_000), True)), _text("12.5")]

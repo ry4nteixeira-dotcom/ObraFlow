@@ -15,6 +15,7 @@ from app.core.auth import MARK
 from tests.integration.accounts import Outbox, Person, browser, invite, member, new_email, owner
 from tests.integration.builders import (
     in_days,
+    new_entry,
     new_id,
     ok,
     reference_budget,
@@ -89,6 +90,19 @@ MATRIX = {
     "GET /projects/{project_id}/change-requests": OFFICE,
     "POST /projects/{project_id}/change-requests": OFFICE,
     "PATCH /change-requests/{request_id}": OFFICE,
+    # financeiro: o gestor só trata de contas a pagar de obra (test_finance.py)
+    "GET /finance/entries": OFFICE,
+    "POST /finance/entries": OFFICE,
+    "GET /finance/entries/{entry_id}": OFFICE,
+    "PATCH /finance/entries/{entry_id}": OFFICE,
+    "POST /finance/entries/{entry_id}/pay": ADMIN,
+    "POST /finance/entries/{entry_id}/unpay": ADMIN,
+    "POST /finance/entries/{entry_id}/cancel": ADMIN,
+    "POST /finance/entries/{entry_id}/split": ADMIN,
+    "POST /budgets/{budget_id}/receivables": ADMIN,
+    "PATCH /organization/cash-opening": ADMIN,
+    "GET /finance/cash-flow": ADMIN,
+    "GET /exports/finance.csv": ADMIN,
 }
 
 BUDGET = {
@@ -135,6 +149,17 @@ BODIES: dict[str, Any] = {
         "requested_on": in_days(0),
     },
     "PATCH /change-requests/{request_id}": {"status": "declined"},
+    "GET /finance/entries/{entry_id}": None,
+    "PATCH /finance/entries/{entry_id}": {"description": "Invasão"},
+    "POST /finance/entries/{entry_id}/pay": {"paid_on": in_days(0), "payment_method": "pix"},
+    "POST /finance/entries/{entry_id}/unpay": None,
+    "POST /finance/entries/{entry_id}/cancel": {"reason": "Invasão"},
+    "POST /finance/entries/{entry_id}/split": {
+        "new_id": new_id(),
+        "amount": "1.00",
+        "due_on": in_days(1),
+    },
+    "POST /budgets/{budget_id}/receivables": {"count": 1, "first_due_on": in_days(1)},
 }
 
 NAMES = (
@@ -145,6 +170,7 @@ NAMES = (
     "project_id",
     "stage_id",
     "request_id",
+    "entry_id",
 )
 
 
@@ -220,13 +246,23 @@ def everything(app: FastAPI, outbox: Outbox, boss: Person) -> dict[str, str]:
         "project_id": project["id"],
         "stage_id": project["stages"][0]["id"],
         "request_id": ok(request, 201)["id"],
+        "entry_id": new_entry(boss, project_id=project["id"])["id"],
     }
 
 
-def snapshot(person: Person) -> list[Any]:
+QUERIES = {"/finance/cash-flow": {"from": in_days(-30), "to": in_days(30)}}
+
+
+def snapshot(person: Person) -> list[str]:
+    """Tudo o que a pessoa vê nas listas, como texto: nem toda resposta é JSON."""
     routes = [route for route, permission in MATRIX.items() if route.startswith("GET ")]
     lists = [route.split(" ")[1] for route in routes if "{" not in route and "health" not in route]
-    return [ok(person.client.get(f"/api/v1{path}")) for path in sorted(lists)]
+    seen = []
+    for path in sorted(lists):
+        answer = person.client.get(f"/api/v1{path}", params=QUERIES.get(path))
+        assert answer.status_code == 200, f"{path}: {answer.text}"
+        seen.append(answer.text)
+    return seen
 
 
 def test_one_company_never_reaches_another(identity_app: FastAPI, outbox: Outbox) -> None:
@@ -245,6 +281,15 @@ def test_one_company_never_reaches_another(identity_app: FastAPI, outbox: Outbox
     assert second.client.post("/api/v1/budgets", json=client).status_code == 404
     client = {"client_id": ids["client_id"], "name": "Reforma"}
     assert second.client.post("/api/v1/projects", json=client).status_code == 404
+    bill = {
+        "direction": "payable",
+        "category": "material",
+        "description": "Invasão",
+        "amount": "1.00",
+        "due_on": in_days(1),
+        "project_id": ids["project_id"],
+    }
+    assert second.client.post("/api/v1/finance/entries", json=bill).status_code == 404
     own = reference_budget(second)
     copy = f"/api/v1/budgets/{own['id']}/duplicate"
     assert second.client.post(copy, json={"client_id": ids["client_id"]}).status_code == 404

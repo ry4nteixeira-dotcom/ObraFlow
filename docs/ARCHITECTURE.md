@@ -99,7 +99,7 @@ Cada módulo do backend contém `router.py` (HTTP), `schemas.py` (contratos), `s
 ## 5. Fronteiras entre módulos
 
 - Um módulo chama o `service` de outro. Nunca importa seus `models` nem escreve em suas tabelas.
-- `reports` é a exceção: pode **ler** qualquer tabela, porque painel é cruzamento de dados. Não chama serviços. Outros módulos podem consultá-lo quando precisarem de uma leitura cruzada: `projects` pergunta a ele se há diárias em aberto antes de concluir a obra (RN-13).
+- `reports` é a exceção: pode **ler** qualquer tabela, porque painel é cruzamento de dados. Não chama serviços, salvo `audit`, para registrar quem exportou. Outros módulos podem consultá-lo quando precisarem de uma leitura cruzada: `projects` pergunta a ele se há diárias em aberto antes de concluir a obra (RN-13).
 - Dependências permitidas, sem ciclos:
 
 ```text

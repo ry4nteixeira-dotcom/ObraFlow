@@ -1,6 +1,7 @@
 """Tabelas de identidade (docs/DATABASE.md, seção 5). Só este módulo as usa."""
 
-from datetime import datetime
+from datetime import date, datetime
+from decimal import Decimal
 from uuid import UUID, uuid4
 
 from sqlalchemy import DateTime, FetchedValue, LargeBinary, String, func
@@ -21,6 +22,8 @@ class Organization(Base):
     phone: Mapped[str | None]
     email: Mapped[str | None]
     timezone: Mapped[str] = mapped_column(server_default=FetchedValue())
+    cash_opening_balance: Mapped[Decimal | None]  # RN-37
+    cash_opening_date: Mapped[date | None]
     updated_at: Mapped[datetime] = mapped_column(Instant, server_default=func.now())
 
 

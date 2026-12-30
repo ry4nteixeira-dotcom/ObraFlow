@@ -25,6 +25,8 @@ from app.modules.identity import mail, service, team
 from app.modules.identity.schemas import (
     AcceptInvitationIn,
     ActiveOrganizationIn,
+    CashOpening,
+    CashOpeningOut,
     InvitationIn,
     InvitationOut,
     InvitationPreview,
@@ -70,6 +72,11 @@ def read_organization(actor: Admin, db: Db) -> OrganizationOut:
 @router.patch("/organization")
 def change_organization(data: OrganizationIn, actor: Admin, db: Db) -> OrganizationOut:
     return team.update_organization(db, actor, data)
+
+
+@router.patch("/organization/cash-opening")
+def set_cash_opening(data: CashOpening, actor: Admin, db: Db) -> CashOpeningOut:
+    return team.set_cash_opening(db, actor, data)
 
 
 @router.post("/organization/transfer-ownership", status_code=204)

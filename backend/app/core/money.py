@@ -34,12 +34,12 @@ def margin_of(price: Decimal, cost: Decimal) -> Decimal | None:
     return cents((price - cost) * HUNDRED / price)
 
 
-def installments(amount: Decimal, count: int) -> list[Decimal]:
+def installments(amount: Decimal, count: int, field: str = "count") -> list[Decimal]:
     """Divide em partes que somam o total exato: o centavo restante vai para as primeiras."""
     total = int(amount / CENT)
     base, extra = divmod(total, count)
     if base == 0:
-        raise field_error("count", "installment_too_small")
+        raise field_error(field, "installment_too_small")
     return [(base + (index < extra)) * CENT for index in range(count)]
 
 

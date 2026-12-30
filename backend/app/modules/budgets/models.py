@@ -25,6 +25,7 @@ class Budget(Base):
     is_addendum: Mapped[bool] = mapped_column(default=False)
     is_deduction: Mapped[bool] = mapped_column(default=False)  # supressão (RN-45)
     change_request_id: Mapped[UUID | None]
+    installment_group: Mapped[UUID | None]  # as parcelas já geradas (RN-40)
     title: Mapped[str]
     status: Mapped[Status] = mapped_column(String, default="draft")
     markup_percent: Mapped[Decimal] = mapped_column(default=Decimal("0.00"))

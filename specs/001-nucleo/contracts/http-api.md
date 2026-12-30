@@ -96,12 +96,13 @@ Reenvia o aviso. Só para decisão externa ainda não avisada; caso contrário `
 
 ## PATCH /organization/cash-opening (RF-27)
 
-Papéis: proprietário e administrador. `{ "balance": "5000.00", "date": "2027-01-01" }`. Vai para a auditoria.
+Papéis: proprietário e administrador. `{ "balance": "5000.00", "date": "2027-01-01" }`. O saldo pode ser negativo; a data vai até hoje. Vai para a auditoria.
 
 ## GET /finance/cash-flow?from=&to=&group=week|month (RF-27)
 
 ```json
 { "opening": { "balance": "5000.00", "date": "2027-01-01" },
+  "today_balance": "6433.34",
   "periods": [ { "start": "2027-01-01",
     "realized_in": "2733.34", "realized_out": "1300.00",
     "expected_in": "0.00", "expected_out": "0.00",
@@ -115,7 +116,7 @@ Papéis: proprietário e administrador. `{ "balance": "5000.00", "date": "2027-0
   "unclosed_work_logs": "600.00" }
 ```
 
-Exemplo com hoje em janeiro de 2027. Sem saldo inicial, `opening`, `balance` e `projected_balance` são `null`. `overdue.out` já está dentro do saldo previsto; `overdue.in` não (RN-42).
+Exemplo com hoje em janeiro de 2027. Os períodos vêm inteiros: de segunda a domingo, ou do dia 1º ao último do mês, no máximo 60. `today_balance` é o saldo de hoje, mesmo que o intervalo não inclua hoje. Sem saldo inicial, `opening`, `today_balance`, `balance` e `projected_balance` são `null`. `balance` só existe até o período de hoje, e `projected_balance`, dele em diante. `overdue.out` já está dentro do saldo previsto; `overdue.in` não (RN-42).
 
 ## POST /work-logs/closing (RF-19)
 

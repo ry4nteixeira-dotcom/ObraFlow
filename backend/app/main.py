@@ -23,10 +23,12 @@ from app.modules.budgets.public_router import router as proposals_router
 from app.modules.budgets.router import addenda_router
 from app.modules.budgets.router import router as budgets_router
 from app.modules.clients.router import router as clients_router
+from app.modules.finance.router import router as finance_router
 from app.modules.identity.router import router as identity_router
 from app.modules.identity.team_router import router as team_router
 from app.modules.identity.throttle import Throttle
 from app.modules.projects.router import router as projects_router
+from app.modules.reports.router import router as reports_router
 
 # `npm run build` grava aqui
 INTERFACE_DIR = Path(__file__).resolve().parents[2] / "frontend" / "dist"
@@ -131,6 +133,8 @@ def create_app(settings: Settings | None = None, interface_dir: Path | None = No
         proposals_router,
         projects_router,
         addenda_router,
+        finance_router,
+        reports_router,
     ):
         app.include_router(router)
     if built:

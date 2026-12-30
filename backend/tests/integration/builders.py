@@ -163,3 +163,16 @@ def new_project(person: Person, client_name: str = "Marina Costa", **changes: An
     } | changes
     project: Json = ok(person.client.post("/api/v1/projects", json=body), 201)
     return project
+
+
+def new_entry(person: Person, **changes: Any) -> Json:
+    """Uma conta em aberto; sem mudanças, a pagar, da empresa e para daqui a pouco."""
+    body = {
+        "direction": "payable",
+        "category": "material",
+        "description": "Cimento",
+        "amount": "500.00",
+        "due_on": in_days(5),
+    } | changes
+    made: Json = ok(person.client.post("/api/v1/finance/entries", json=body), 201)["entries"][0]
+    return made
