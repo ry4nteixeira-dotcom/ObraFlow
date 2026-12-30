@@ -34,6 +34,16 @@
   margin-bottom: var(--space-5);
 }
 
+/* no Safari, um e-mail comprido alargava a coluna: ela nunca passa da tela */
+.banner {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.banner .notice {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 /* de onde a tela veio, na linha de cima do título */
 .back-link {
   display: inline-flex;
