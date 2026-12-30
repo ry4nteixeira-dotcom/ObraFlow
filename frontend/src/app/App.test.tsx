@@ -370,3 +370,45 @@ test('confirming the e-mail waits for the person to press the button', async () 
 
   expect(await screen.findByText('E-mail confirmado.')).toBeTruthy()
 })
+
+test('goes back to the sign-in screen when the session ends in the middle of the use', async () => {
+  let asked = 0
+  serve({
+    'GET /api/v1/me': () =>
+      asked++ === 0 ? answer(200, me('owner'))() : problem(401, 'unauthenticated')(),
+    'GET /api/v1/members': problem(401, 'unauthenticated'),
+    'GET /api/v1/invitations': problem(401, 'unauthenticated'),
+  })
+  open('/pessoas')
+
+  render(<App />)
+
+  expect(await screen.findByRole('heading', { name: 'Entrar' })).toBeTruthy()
+})
+
+// o navegador só devolve o foco a quem abriu se o diálogo fechar ainda na página
+test('closes the dialog before taking it off the page, so the focus goes back', async () => {
+  const connected: boolean[] = []
+  HTMLDialogElement.prototype.close = function () {
+    connected.push(this.isConnected)
+    this.open = false
+  }
+  serve({
+    ...signedIn(),
+    'GET /api/v1/members': answer(200, {
+      items: [member(), member({ id: 'm2', name: 'João Pereira', role: 'field', is_you: false })],
+      total: 2,
+      page: 1,
+      page_size: 50,
+    }),
+    'GET /api/v1/invitations': answer(200, { items: [] }),
+  })
+  open('/pessoas')
+  render(<App />)
+
+  fireEvent.click(await screen.findByRole('button', { name: 'Gerenciar João Pereira' }))
+  click('Fechar')
+
+  expect(screen.queryByRole('dialog')).toBeNull()
+  expect(connected).toEqual([true])
+})

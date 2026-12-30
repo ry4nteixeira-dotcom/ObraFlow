@@ -1,5 +1,5 @@
 /** `<dialog>` modal: o navegador prende o foco e o Esc fecha sem agir (padrao-dialogo.md). */
-import { useEffect, useId, useRef, type ReactNode } from 'react'
+import { useId, useLayoutEffect, useRef, type ReactNode } from 'react'
 
 export function Dialog({
   title,
@@ -12,7 +12,8 @@ export function Dialog({
 }) {
   const ref = useRef<HTMLDialogElement>(null)
   const heading = useId()
-  useEffect(() => {
+  // fecha antes de o React tirar o elemento: assim o foco volta a quem abriu
+  useLayoutEffect(() => {
     const dialog = ref.current
     if (dialog && !dialog.open) dialog.showModal()
     return () => dialog?.close()

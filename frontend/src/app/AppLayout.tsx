@@ -1,7 +1,7 @@
 /** A moldura de quem está dentro: barra de cima, menu da conta e, no celular, barra inferior. */
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, Navigate, NavLink, Outlet, useLocation, useNavigate } from 'react-router'
-import { call } from '../lib/api/call'
+import { call, SESSION_ENDED, sessionEvents } from '../lib/api/call'
 import { api } from '../lib/api/client'
 import { messageFor, ROLE_NAMES } from '../lib/messages'
 import { useMe, useReplaceSession, type Me } from '../lib/session'
@@ -51,6 +51,13 @@ function Shell({ me }: { me: Me }) {
   const navigate = useNavigate()
   const [failure, setFailure] = useState<string | null>(null)
   const links = destinations(me)
+
+  // a sessão acabou com a tela aberta: volta para a entrada, sem nada no cache
+  useEffect(() => {
+    const leave = () => replace(null)
+    sessionEvents.addEventListener(SESSION_ENDED, leave)
+    return () => sessionEvents.removeEventListener(SESSION_ENDED, leave)
+  }, [replace])
 
   async function run(action: () => Promise<Me | null>) {
     setFailure(null)

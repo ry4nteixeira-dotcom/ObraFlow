@@ -12,6 +12,10 @@ export class ApiError extends Error {
   }
 }
 
+/** Avisa quando o servidor diz que a sessão acabou, em qualquer pedido. */
+export const sessionEvents = new EventTarget()
+export const SESSION_ENDED = 'session-ended'
+
 type Answer<T> = { data?: T; error?: unknown; response: Response }
 type Problem = { code?: string; request_id?: string; errors?: FieldProblem[] }
 
@@ -25,6 +29,7 @@ export async function call<T>(pending: Promise<Answer<T>>): Promise<T> {
   const { data, error, response } = answer
   if (response.ok) return data as T
   const problem = (typeof error === 'object' && error !== null ? error : {}) as Problem
+  if (problem.code === 'unauthenticated') sessionEvents.dispatchEvent(new Event(SESSION_ENDED))
   throw new ApiError(
     response.status,
     problem.code ?? 'internal_error',

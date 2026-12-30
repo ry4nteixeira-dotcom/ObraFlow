@@ -1,5 +1,6 @@
 /** Quem está usando: uma consulta só, e tudo o mais é descartado quando ela muda (RF-04). */
 import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useCallback } from 'react'
 import { ApiError, call } from './api/call'
 import { api } from './api/client'
 import type { components } from './api/schema'
@@ -28,10 +29,13 @@ export function useMe() {
 /** Ao entrar, sair ou trocar de empresa, nada da anterior fica no cache. */
 export function useReplaceSession() {
   const client = useQueryClient()
-  return (me: Me | null) => {
-    client.removeQueries({ predicate: (query) => query.queryKey[0] !== ME })
-    client.setQueryData([ME], me)
-  }
+  return useCallback(
+    (me: Me | null) => {
+      client.removeQueries({ predicate: (query) => query.queryKey[0] !== ME })
+      client.setQueryData([ME], me)
+    },
+    [client],
+  )
 }
 
 /** Depois de entrar, só se volta para um endereço do próprio app (SEC-24). */
