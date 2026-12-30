@@ -46,6 +46,7 @@ class Actor:
     role: Role | None
     # o dia de hoje no fuso da empresa (RN-17, RN-38)
     company_day: date | None = None
+    membership_id: UUID | None = None
 
     @property
     def company(self) -> UUID:
@@ -164,7 +165,7 @@ def resolve_session(db: Session, token: str) -> Actor | None:
     active = None
     if found.organization_id:
         active = db.execute(
-            select(Membership.role, COMPANY_DAY.label("day"))
+            select(Membership.id, Membership.role, COMPANY_DAY.label("day"))
             .join(Organization, Organization.id == Membership.organization_id)
             .where(
                 Membership.organization_id == found.organization_id,
@@ -177,7 +178,7 @@ def resolve_session(db: Session, token: str) -> Actor | None:
     if active is None:
         return Actor(found.user_id, None, None)
     set_context(db, found.user_id, found.organization_id)
-    return Actor(found.user_id, found.organization_id, active.role, active.day)
+    return Actor(found.user_id, found.organization_id, active.role, active.day, active.id)
 
 
 def me(db: Session, user_id: UUID, organization_id: UUID | None) -> MeOut:
@@ -338,3 +339,18 @@ def contact_email(db: Session, company: UUID, user_id: UUID) -> str | None:
         .limit(1)
     )
     return email
+
+
+def field_members(db: Session, company: UUID) -> list[tuple[UUID, str]]:
+    """Quem tem o papel de campo agora: participação e nome (RF-39)."""
+    rows = db.execute(
+        select(Membership.id, User.name)
+        .join(User, User.id == Membership.user_id)
+        .where(
+            Membership.organization_id == company,
+            Membership.role == "field",
+            Membership.disabled_at.is_(None),
+        )
+        .order_by(func.lower(User.name), Membership.id)
+    )
+    return [(row.id, row.name) for row in rows]

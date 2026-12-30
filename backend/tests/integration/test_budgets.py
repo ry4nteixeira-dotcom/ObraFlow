@@ -510,6 +510,8 @@ def test_the_list_shows_the_latest_revision_and_filters(
         "revision": 1,
         "title": "Reforma do apartamento 302",
         "client_name": "Marina Costa",
+        "kind": "contract",
+        "project_id": None,
         "status": "sent",
         "expired": True,
         "price_total": "8200.00",

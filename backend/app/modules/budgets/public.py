@@ -22,6 +22,7 @@ from app.modules.budgets.schemas import (
 from app.modules.clients import service as clients
 from app.modules.identity import service as identity
 from app.modules.identity.service import CompanyCard
+from app.modules.projects import service as projects
 
 RESOLVE = text("select organization_id, budget_id from resolve_budget_token(:hash)")
 
@@ -39,7 +40,11 @@ def _open(db: Session, token: str, lock: bool) -> Budget:
     return budget
 
 
-def _situation(budget: Budget, today: date) -> Situation:
+def _situation(db: Session, budget: Budget, today: date) -> Situation:
+    if budget.status == "sent" and budget.is_addendum and budget.project_id:
+        project = projects.refs(db, budget.organization_id, [budget.project_id])
+        if project[budget.project_id].status in ("completed", "canceled"):
+            return "closed"
     if service.is_expired(budget, today):
         return "expired"
     if budget.status == "sent":
@@ -70,6 +75,7 @@ def _out(db: Session, budget: Budget, company: CompanyCard) -> ProposalOut:
     ]
     return ProposalOut(
         company=ProposalCompany(name=company.name, phone=company.phone, email=company.email),
+        kind=service.kind_of(budget),
         number=budget.number,
         revision=budget.revision,
         title=budget.title,
@@ -81,7 +87,7 @@ def _out(db: Session, budget: Budget, company: CompanyCard) -> ProposalOut:
         items_total=budget.price_total + budget.discount_amount,
         discount_amount=budget.discount_amount,
         price_total=budget.price_total,
-        situation=_situation(budget, company.today),
+        situation=_situation(db, budget, company.today),
         decided_by_name=budget.decided_by_name,
         decided_at=budget.decided_at,
     )

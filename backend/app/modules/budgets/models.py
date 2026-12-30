@@ -21,6 +21,10 @@ class Budget(Base):
     number: Mapped[int]
     revision: Mapped[int] = mapped_column(default=1)
     client_id: Mapped[UUID]
+    project_id: Mapped[UUID | None]
+    is_addendum: Mapped[bool] = mapped_column(default=False)
+    is_deduction: Mapped[bool] = mapped_column(default=False)  # supressão (RN-45)
+    change_request_id: Mapped[UUID | None]
     title: Mapped[str]
     status: Mapped[Status] = mapped_column(String, default="draft")
     markup_percent: Mapped[Decimal] = mapped_column(default=Decimal("0.00"))
@@ -53,6 +57,7 @@ class BudgetStage(Base):
     budget_id: Mapped[UUID]
     position: Mapped[int]
     name: Mapped[str]
+    target_stage_id: Mapped[UUID | None]  # a etapa da obra que a supressão encolhe
 
 
 class BudgetItem(Base):

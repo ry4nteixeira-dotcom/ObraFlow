@@ -62,7 +62,7 @@ Inclui as rotas da versão 2 (fotos, atividades, relatórios e portal).
 | `POST /budgets/{id}/start-project` | RF-11 |
 | `GET POST /projects` · `GET PATCH /projects/{id}` · `POST /projects/{id}/status` | RF-12, RF-13 |
 | `PUT /projects/{id}/stages` · `PATCH /projects/{id}/stages/{stage_id}/progress` | RF-13 |
-| `PUT /projects/{id}/members` | RF-39 |
+| `GET PUT /projects/{id}/members` | RF-39 |
 | `POST /projects/{id}/addenda` | RF-14, RF-38 |
 | `POST /budgets/{id}/notify-decision` | RF-37 |
 | `GET /projects/{id}/result` | RF-20 |
@@ -107,6 +107,14 @@ O aviso do RF-37 é enviado após o commit da decisão; a rota `notify-decision`
 **`PUT /budgets/{id}`** substitui o rascunho inteiro (etapas e itens) numa transação. É mais simples e seguro que dezenas de rotas por item. Envia `lock_version`; versão antiga recebe `409 stale_version`. Totais enviados são rejeitados, pois só o servidor os calcula. O rascunho pode ser salvo incompleto; o que falta para enviar volta de uma vez, em `422 budget_incomplete`.
 
 **`GET /budgets`** traz uma linha por número, a da última revisão. `status` aceita `draft`, `sent`, `expired`, `approved` e `rejected`; `expired` é o enviado com a validade vencida. As revisões anteriores vêm em `revisions`, ao abrir o orçamento.
+
+**`POST /budgets/{id}/start-project`** pode ser repetida: a segunda vez devolve a obra que já existe.
+
+**`GET /projects`** e **`GET /projects/{id}`** são as mesmas para todos os papéis. O campo recebe só as obras atribuídas, em um esquema sem nenhum campo de valor; obra não atribuída responde `404`.
+
+**`PUT /projects/{id}/stages`** troca a lista inteira, na ordem enviada, e preserva o progresso. O custo previsto que veio do orçamento não muda por aqui (`planned_from_budget`), nem a etapa sai (`stage_from_budget`): isso se faz por aditivo ou supressão. `stage_in_use` protege a etapa com lançamento, diária ou supressão (RN-14).
+
+**Aditivo e supressão** são orçamentos (`kind`: `contract`, `addition` ou `suppression`) ligados à obra. Seguem o mesmo caminho de rascunho, envio e aceite; o aceite muda contrato e etapas na mesma transação, e dá por feito o pedido do cliente que os originou.
 
 **`POST /work-logs/closing`** recebe os IDs exibidos na prévia. Se algum mudou ou já foi fechado, responde `409` e nada é gravado: a pessoa nunca fecha algo diferente do que viu.
 

@@ -13,7 +13,13 @@ from fastapi.routing import APIRoute, iter_route_contexts
 
 from app.core.auth import MARK
 from tests.integration.accounts import Outbox, Person, browser, invite, member, new_email, owner
-from tests.integration.builders import in_days, new_id, ok, reference_budget
+from tests.integration.builders import (
+    in_days,
+    new_id,
+    ok,
+    reference_budget,
+    started_project,
+)
 from tests.integration.conftest import MakeApp
 
 OPEN = "public"
@@ -21,6 +27,7 @@ SIGNED_IN = "signed_in"
 OWNER = "owner"
 ADMIN = "owner,admin"
 OFFICE = "owner,admin,manager"
+ANYONE = "owner,admin,manager,field"
 
 MATRIX = {
     "GET /health": OPEN,
@@ -67,6 +74,21 @@ MATRIX = {
     "POST /budgets/{budget_id}/notify-decision": OFFICE,
     "POST /public/budgets": OPEN,
     "POST /public/budgets/decision": OPEN,
+    # obras
+    "POST /budgets/{budget_id}/start-project": OFFICE,
+    "GET /projects": ANYONE,
+    "POST /projects": OFFICE,
+    "GET /projects/{project_id}": ANYONE,
+    "PATCH /projects/{project_id}": OFFICE,
+    "POST /projects/{project_id}/status": OFFICE,
+    "PUT /projects/{project_id}/stages": OFFICE,
+    "PATCH /projects/{project_id}/stages/{stage_id}/progress": ANYONE,
+    "GET /projects/{project_id}/members": OFFICE,
+    "PUT /projects/{project_id}/members": OFFICE,
+    "POST /projects/{project_id}/addenda": OFFICE,
+    "GET /projects/{project_id}/change-requests": OFFICE,
+    "POST /projects/{project_id}/change-requests": OFFICE,
+    "PATCH /change-requests/{request_id}": OFFICE,
 }
 
 BUDGET = {
@@ -98,7 +120,32 @@ BODIES: dict[str, Any] = {
     "POST /budgets/{budget_id}/decision": {"decision": "approved", "name": "Invasão"},
     "POST /budgets/{budget_id}/send-email": None,
     "POST /budgets/{budget_id}/notify-decision": None,
+    "POST /budgets/{budget_id}/start-project": {},
+    "GET /projects/{project_id}": None,
+    "PATCH /projects/{project_id}": {"name": "Invasão"},
+    "POST /projects/{project_id}/status": {"status": "canceled"},
+    "PUT /projects/{project_id}/stages": {"stages": []},
+    "PATCH /projects/{project_id}/stages/{stage_id}/progress": {"progress": 99},
+    "GET /projects/{project_id}/members": None,
+    "PUT /projects/{project_id}/members": {"membership_ids": []},
+    "POST /projects/{project_id}/addenda": {"kind": "addition", "title": "Invasão"},
+    "GET /projects/{project_id}/change-requests": None,
+    "POST /projects/{project_id}/change-requests": {
+        "description": "Invasão",
+        "requested_on": in_days(0),
+    },
+    "PATCH /change-requests/{request_id}": {"status": "declined"},
 }
+
+NAMES = (
+    "membership_id",
+    "invitation_id",
+    "client_id",
+    "budget_id",
+    "project_id",
+    "stage_id",
+    "request_id",
+)
 
 
 def _marks(dependant: Dependant) -> Iterator[str]:
@@ -140,9 +187,7 @@ def test_a_role_without_permission_is_refused(
         if permission in (OPEN, SIGNED_IN):
             continue
         method, path = route.split(" ", 1)
-        url = "/api/v1" + path.replace("{", "").replace("}", "")
-        for name in ("membership_id", "invitation_id", "client_id", "budget_id"):
-            url = url.replace(name, new_id())
+        url = "/api/v1" + path.format(**{name: new_id() for name in NAMES})
         status = person.client.request(method, url, json=BODIES.get(route)).status_code
         if role in permission.split(","):
             assert status != 403, route
@@ -163,12 +208,18 @@ def everything(app: FastAPI, outbox: Outbox, boss: Person) -> dict[str, str]:
     """Um registro de cada tipo, com o nome do parâmetro que as rotas usam."""
     worker = member(app, outbox, boss, "field")
     budget = reference_budget(boss)
+    project = started_project(boss)
+    wish = {"description": "Trocar o piso", "requested_on": in_days(0)}
+    request = boss.client.post(f"/api/v1/projects/{project['id']}/change-requests", json=wish)
     listed = ok(boss.client.get("/api/v1/members"))["items"]
     return {
         "membership_id": next(item["id"] for item in listed if item["email"] == worker.email),
         "invitation_id": ok(invite(boss, new_email()), 201)["id"],
         "client_id": budget["client"]["id"],
         "budget_id": budget["id"],
+        "project_id": project["id"],
+        "stage_id": project["stages"][0]["id"],
+        "request_id": ok(request, 201)["id"],
     }
 
 
@@ -192,6 +243,8 @@ def test_one_company_never_reaches_another(identity_app: FastAPI, outbox: Outbox
     assert (snapshot(first), snapshot(second)) == before
     client = {"client_id": ids["client_id"], "title": "Reforma"}
     assert second.client.post("/api/v1/budgets", json=client).status_code == 404
+    client = {"client_id": ids["client_id"], "name": "Reforma"}
+    assert second.client.post("/api/v1/projects", json=client).status_code == 404
     own = reference_budget(second)
     copy = f"/api/v1/budgets/{own['id']}/duplicate"
     assert second.client.post(copy, json={"client_id": ids["client_id"]}).status_code == 404

@@ -20,6 +20,7 @@ from app.core.schemas import (
 )
 from app.modules.clients.schemas import ClientRef
 from app.modules.identity.schemas import Token
+from app.modules.projects.schemas import ProjectRef
 
 MAX_STAGES = 50
 MAX_ITEMS = 500
@@ -28,6 +29,7 @@ Status = Literal["draft", "sent", "approved", "rejected", "superseded"]
 # enviado com a validade vencida é uma situação derivada (RN-06)
 StatusFilter = Literal["draft", "sent", "expired", "approved", "rejected"]
 DecidedVia = Literal["public_link", "internal"]
+Kind = Literal["contract", "addition", "suppression"]
 Category = Literal["material", "labor", "equipment", "subcontract", "other"]
 
 # o rascunho pode ser salvo pela metade: o que falta só é cobrado ao enviar (RN-05)
@@ -46,6 +48,14 @@ class DuplicateIn(IdIn):
     client_id: UUID | None = None
 
 
+class AddendumIn(IdIn):
+    """Rascunho de aditivo: acréscimo ou supressão (RF-14, RF-38)."""
+
+    kind: Literal["addition", "suppression"]
+    title: Name
+    change_request_id: UUID | None = None
+
+
 class ItemIn(InputModel):
     id: UUID
     category: Category
@@ -58,6 +68,7 @@ class ItemIn(InputModel):
 class StageIn(InputModel):
     id: UUID
     name: Label
+    target_stage_id: UUID | None = None  # só em supressão
     items: Annotated[list[ItemIn], Field(max_length=MAX_ITEMS)]
 
 
@@ -116,6 +127,7 @@ class ItemOut(BaseModel):
 class StageOut(BaseModel):
     id: UUID
     name: str
+    target_stage_id: UUID | None
     cost: MoneyOut
     price: MoneyOut
     items: list[ItemOut]
@@ -133,6 +145,9 @@ class BudgetOut(BaseModel):
     revision: int
     status: Status
     expired: bool
+    kind: Kind
+    project: ProjectRef | None
+    change_request_id: UUID | None
     title: str
     client: ClientRef
     markup_percent: MoneyOut
@@ -160,6 +175,8 @@ class BudgetRow(BaseModel):
     revision: int
     title: str
     client_name: str
+    kind: Kind
+    project_id: UUID | None
     status: Status
     expired: bool
     price_total: MoneyOut
@@ -186,7 +203,8 @@ class ProposalDecisionIn(InputModel):
     revision: int  # a que a pessoa leu
 
 
-Situation = Literal["open", "approved", "rejected", "expired", "superseded"]
+# `closed`: aditivo de uma obra que já foi encerrada (RN-11)
+Situation = Literal["open", "approved", "rejected", "expired", "superseded", "closed"]
 
 
 class ProposalCompany(BaseModel):
@@ -210,6 +228,7 @@ class ProposalStage(BaseModel):
 
 class ProposalOut(BaseModel):
     company: ProposalCompany
+    kind: Kind
     number: int
     revision: int
     title: str

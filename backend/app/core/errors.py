@@ -50,6 +50,12 @@ TITLES = {
     "budget_superseded": "Existe uma versão mais nova",
     "client_without_email": "Cliente sem e-mail",
     "nothing_to_notify": "Não há aviso para enviar",
+    "budget_not_ready": "Este orçamento não pode iniciar obra",
+    "project_closed": "Obra encerrada",
+    "invalid_transition": "A obra não pode mudar para esta situação",
+    "stage_from_budget": "Etapa do contrato",
+    "stage_in_use": "Etapa em uso",
+    "suppression_exceeds": "Supressão maior que a obra",
 }
 DETAILS = {
     "busy": "Outra ação está alterando este registro. Tente de novo.",
@@ -70,6 +76,11 @@ DETAILS = {
     "budget_expired": "Peça uma versão nova.",
     "budget_superseded": "Peça o link novo.",
     "client_without_email": "Cadastre o e-mail do cliente ou copie o link.",
+    "budget_not_ready": "Só orçamento aceito, que não seja aditivo, inicia uma obra.",
+    "project_closed": "Obra concluída ou cancelada não recebe mudanças.",
+    "stage_from_budget": "Para tirar uma etapa do contrato, faça uma supressão.",
+    "stage_in_use": "Esta etapa tem lançamento, diária ou supressão.",
+    "suppression_exceeds": "Ela passa do contratado ou do previsto da etapa.",
 }
 HTTP_CODES = {404: "not_found", 405: "method_not_allowed"}
 

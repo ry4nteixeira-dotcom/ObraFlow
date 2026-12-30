@@ -136,6 +136,7 @@ def require(*roles: Role) -> Callable[..., Actor]:
 Owner = Annotated[Actor, Depends(require("owner"))]
 Admin = Annotated[Actor, Depends(require("owner", "admin"))]
 Office = Annotated[Actor, Depends(require("owner", "admin", "manager"))]
+Anyone = Annotated[Actor, Depends(require("owner", "admin", "manager", "field"))]
 
 
 @dataclass(frozen=True)

@@ -136,3 +136,30 @@ def send(person: Person, budget: Json) -> Any:
 def sent_budget(person: Person, **changes: Any) -> Json:
     sent: Json = ok(send(person, reference_budget(person, **changes)))
     return sent
+
+
+def approved_budget(person: Person, **changes: Any) -> Json:
+    sent = sent_budget(person, **changes)
+    body = {"decision": "approved", "name": "Marina Costa"}
+    url = f"/api/v1/budgets/{sent['id']}/decision"
+    approved: Json = ok(person.client.post(url, json=body))
+    return approved
+
+
+def started_project(person: Person, **changes: Any) -> Json:
+    """A obra do cenário de referência: contratado 8.200,00 e previsto 3.200,00 + 3.000,00."""
+    budget = approved_budget(person)
+    url = f"/api/v1/budgets/{budget['id']}/start-project"
+    project: Json = ok(person.client.post(url, json=changes))
+    return project
+
+
+def new_project(person: Person, client_name: str = "Marina Costa", **changes: Any) -> Json:
+    """Obra que já estava em andamento, sem orçamento."""
+    body = {
+        "client_id": new_client(person, name=client_name)["id"],
+        "name": "Fachada do prédio",
+        "base_contract_amount": "1000.00",
+    } | changes
+    project: Json = ok(person.client.post("/api/v1/projects", json=body), 201)
+    return project

@@ -21,6 +21,9 @@ export function referenceBudget(changes: Partial<Budget> = {}): Budget {
     revision: 1,
     status: 'draft',
     expired: false,
+    kind: 'contract',
+    project: null,
+    change_request_id: null,
     title: 'Reforma do apartamento 302',
     client: { id: 'c1', name: 'Marina Costa', email: 'marina@exemplo.com' },
     markup_percent: '33.33',
@@ -36,6 +39,7 @@ export function referenceBudget(changes: Partial<Budget> = {}): Budget {
       {
         id: 's1',
         name: 'Alvenaria',
+        target_stage_id: null,
         cost: '3200.00',
         price: '4266.56',
         items: [
@@ -46,6 +50,7 @@ export function referenceBudget(changes: Partial<Budget> = {}): Budget {
       {
         id: 's2',
         name: 'Revestimento',
+        target_stage_id: null,
         cost: '3000.00',
         price: '3999.90',
         items: [
@@ -71,6 +76,7 @@ type Proposal = components['schemas']['ProposalOut']
 export function referenceProposal(changes: Partial<Proposal> = {}): Proposal {
   const budget = referenceBudget()
   return {
+    kind: 'contract',
     company: {
       name: 'Reformas Horizonte',
       phone: '(11) 0000-0000',

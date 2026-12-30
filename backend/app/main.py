@@ -20,11 +20,13 @@ from app.core.middleware import add_middlewares
 from app.core.security import hash_password
 from app.core.static import serve_interface
 from app.modules.budgets.public_router import router as proposals_router
+from app.modules.budgets.router import addenda_router
 from app.modules.budgets.router import router as budgets_router
 from app.modules.clients.router import router as clients_router
 from app.modules.identity.router import router as identity_router
 from app.modules.identity.team_router import router as team_router
 from app.modules.identity.throttle import Throttle
+from app.modules.projects.router import router as projects_router
 
 # `npm run build` grava aqui
 INTERFACE_DIR = Path(__file__).resolve().parents[2] / "frontend" / "dist"
@@ -127,6 +129,8 @@ def create_app(settings: Settings | None = None, interface_dir: Path | None = No
         clients_router,
         budgets_router,
         proposals_router,
+        projects_router,
+        addenda_router,
     ):
         app.include_router(router)
     if built:

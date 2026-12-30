@@ -267,11 +267,11 @@ Ramo `feat/fase-4-aceite`. RF-09, RF-10, RF-24 e RF-37; RN-06, RN-08 e RN-09; SE
 
 Ramo `feat/fase-5-obras`. RF-11 a RF-14, RF-26, RF-38 e RF-39; RN-10 a RN-12, RN-14, RN-31, RN-38, RN-43 e RN-45.
 
-- [ ] T118 Migração `0005`: `projects`, `project_stages`, `project_members`, `change_requests` e as colunas de aditivo
-- [ ] T119 Iniciar obra do orçamento, uma vez só, e cadastrar obra em andamento (RF-11, RF-12)
-- [ ] T120 Etapas, prazos, progresso e situações (RF-13; RN-12, RN-14, RN-43)
-- [ ] T121 Aditivo e supressão, aplicados na mesma transação do aceite (RF-14, RF-38; RN-10, RN-11, RN-45)
-- [ ] T122 Alterações pedidas e acesso de campo por obra, sem valores (RF-26, RF-39; SEC-09)
+- [X] T118 Migração `0005`: `projects`, `project_stages`, `project_members`, `change_requests` e as colunas de aditivo
+- [X] T119 Iniciar obra do orçamento, uma vez só, e cadastrar obra em andamento (RF-11, RF-12)
+- [X] T120 Etapas, prazos, progresso e situações (RF-13; RN-12, RN-14, RN-43)
+- [X] T121 Aditivo e supressão, aplicados na mesma transação do aceite (RF-14, RF-38; RN-10, RN-11, RN-45)
+- [X] T122 Alterações pedidas e acesso de campo por obra, sem valores (RF-26, RF-39; SEC-09)
 - [ ] T123 Régua em React, lista de obras e visão geral da obra
 - [ ] T124 Telas de etapas, aditivos, alterações pedidas, acesso de campo e obra nova
 - [ ] T125 Concorrência, isolamento, papéis e ponta a ponta do aceite até a obra

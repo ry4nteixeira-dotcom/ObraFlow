@@ -19,6 +19,7 @@ from app.modules.audit import service as audit
 from app.modules.budgets.models import Budget, BudgetItem, BudgetStage
 from app.modules.budgets.schemas import (
     MAX_ITEMS,
+    AddendumIn,
     BudgetIn,
     BudgetOut,
     BudgetRow,
@@ -29,6 +30,7 @@ from app.modules.budgets.schemas import (
     DecisionOut,
     DuplicateIn,
     ItemOut,
+    Kind,
     NewBudgetIn,
     RevisionOut,
     StageIn,
@@ -39,6 +41,9 @@ from app.modules.clients import service as clients
 from app.modules.clients.schemas import ClientRef
 from app.modules.identity import service as identity
 from app.modules.identity.service import Actor
+from app.modules.projects import service as projects
+from app.modules.projects.schemas import ProjectOut, StartProjectIn
+from app.modules.projects.service import PlannedStage
 
 Content = list[tuple[BudgetStage, list[BudgetItem]]]
 Row = dict[str, Any]
@@ -82,6 +87,7 @@ def _stage_out(stage: BudgetStage, items: list[BudgetItem]) -> StageOut:
     return StageOut(
         id=stage.id,
         name=stage.name,
+        target_stage_id=stage.target_stage_id,
         cost=total([line.line_cost for line in items]),
         price=total([line.line_price for line in items]),
         items=[
@@ -98,6 +104,12 @@ def _stage_out(stage: BudgetStage, items: list[BudgetItem]) -> StageOut:
             for line in items
         ],
     )
+
+
+def kind_of(budget: Budget) -> Kind:
+    if not budget.is_addendum:
+        return "contract"
+    return "suppression" if budget.is_deduction else "addition"
 
 
 def _decision_out(budget: Budget) -> DecisionOut | None:
@@ -130,6 +142,11 @@ def _out(
         revision=budget.revision,
         status=budget.status,
         expired=is_expired(budget, actor.today),
+        kind=kind_of(budget),
+        project=projects.refs(db, company, [budget.project_id])[budget.project_id]
+        if budget.project_id
+        else None,
+        change_request_id=budget.change_request_id,
         title=budget.title,
         client=client,
         markup_percent=budget.markup_percent,
@@ -192,6 +209,7 @@ def budgets(
     actor: Actor,
     status: StatusFilter | None,
     client_id: UUID | None,
+    project_id: UUID | None,
     search: str,
     pages: Paging,
 ) -> BudgetsOut:
@@ -201,6 +219,8 @@ def budgets(
         where.append(_status_filter(status, actor.today))
     if client_id:
         where.append(Budget.client_id == client_id)
+    if project_id:
+        where.append(Budget.project_id == project_id)
     if search:
         where.append(
             or_(
@@ -226,6 +246,8 @@ def budgets(
                 revision=row.revision,
                 title=row.title,
                 client_name=names[row.client_id].name,
+                kind=kind_of(row),
+                project_id=row.project_id,
                 status=row.status,
                 expired=is_expired(row, actor.today),
                 price_total=row.price_total,
@@ -292,6 +314,20 @@ def _refuse_repeated_ids(stages: list[StageIn]) -> None:
             seen.add(found)
 
 
+def _check_targets(db: Session, budget: Budget, stages: list[StageIn]) -> None:
+    """Só a supressão aponta etapas, e só da obra dela (RN-45). O rascunho pode esperar."""
+    pointed = [(index, stage.target_stage_id) for index, stage in enumerate(stages)]
+    pointed = [(index, target) for index, target in pointed if target]
+    if not pointed:
+        return
+    known: set[UUID] = set()
+    if budget.is_deduction and budget.project_id:
+        known = projects.stage_ids(db, budget.organization_id, budget.project_id)
+    for index, target in pointed:
+        if target not in known:
+            raise field_error(f"stages.{index}.target_stage_id", "wrong_stage")
+
+
 def _calculate(company: UUID, budget_id: UUID, data: BudgetIn) -> tuple[list[Row], list[Row]]:
     """As linhas do banco, já com custo e preço (RN-01)."""
     if sum(len(stage.items) for stage in data.stages) > MAX_ITEMS:
@@ -307,6 +343,7 @@ def _calculate(company: UUID, budget_id: UUID, data: BudgetIn) -> tuple[list[Row
                 "budget_id": budget_id,
                 "position": position,
                 "name": stage.name,
+                "target_stage_id": stage.target_stage_id,
             }
         )
         for index, line in enumerate(stage.items):
@@ -328,7 +365,10 @@ def _calculate(company: UUID, budget_id: UUID, data: BudgetIn) -> tuple[list[Row
 def save(db: Session, actor: Actor, budget_id: UUID, data: BudgetIn) -> BudgetOut:
     budget = _open_draft(db, actor, budget_id, data.lock_version)
     if data.client_id != budget.client_id:
+        if budget.is_addendum:  # o cliente do aditivo é o da obra
+            raise field_error("client_id", "client_locked")
         clients.for_new_work(db, actor.company, data.client_id)
+    _check_targets(db, budget, data.stages)
     stages, items = _calculate(actor.company, budget.id, data)
     cost = check_amount(total([line["line_cost"] for line in items]), "cost_total")
     prices = check_amount(total([line["line_price"] for line in items]), "price_total")
@@ -386,6 +426,10 @@ def _copy(db: Session, actor: Actor, source: Budget, **changes: Any) -> Budget:
             "price_total": source.price_total,
             "valid_until": valid if valid and valid >= actor.today else None,
             "terms": source.terms,
+            "project_id": source.project_id,
+            "is_addendum": source.is_addendum,
+            "is_deduction": source.is_deduction,
+            "change_request_id": source.change_request_id,
             "created_by": actor.user_id,
             "updated_by": actor.user_id,
         }
@@ -405,6 +449,7 @@ def _copy(db: Session, actor: Actor, source: Budget, **changes: Any) -> Budget:
                 "budget_id": copy.id,
                 "position": stage.position,
                 "name": stage.name,
+                "target_stage_id": stage.target_stage_id if copy.is_deduction else None,
             }
         )
         items += [
@@ -442,6 +487,11 @@ def duplicate(db: Session, actor: Actor, budget_id: UUID, data: DuplicateIn) -> 
         number=identity.next_number(db, actor.company, "budget"),
         client_id=client.id,
         valid_until=None,
+        # sem vínculo com obra: a cópia de um aditivo é um orçamento comum
+        project_id=None,
+        is_addendum=False,
+        is_deduction=False,
+        change_request_id=None,
     )
     return _out(db, actor, copy)
 
@@ -467,6 +517,8 @@ def _missing(budget: Budget, lines: Content, today: date) -> list[dict[str, str]
     for index, (stage, items) in enumerate(lines):
         if not stage.name:
             found.append({"field": f"stages.{index}.name", "code": "missing"})
+        if budget.is_deduction and stage.target_stage_id is None:
+            found.append({"field": f"stages.{index}.target_stage_id", "code": "missing"})
         found += [
             {"field": f"stages.{index}.items.{n}.description", "code": "missing"}
             for n, line in enumerate(items)
@@ -546,6 +598,8 @@ def settle(
     # recusar uma proposta vencida só registra o que já aconteceu; aceitar pede versão nova (RN-06)
     if is_expired(budget, today) and (decision == "approved" or via == "public_link"):
         raise AppError(409, "budget_expired")
+    if decision == "approved" and budget.is_addendum:
+        _apply(db, budget)
     budget.status = decision
     budget.decided_at = datetime.now(UTC)
     budget.decided_by_name = name
@@ -561,6 +615,67 @@ def settle(
         {"via": via},
     )
     db.flush()
+
+
+def _planned(db: Session, budget: Budget) -> list[PlannedStage]:
+    return [
+        PlannedStage(stage.id, stage.name, total([line.line_cost for line in items]))
+        for stage, items in content(db, budget)
+    ]
+
+
+def _apply(db: Session, budget: Budget) -> None:
+    """O aditivo aceito muda o contrato e as etapas juntos, ou nada muda (RN-10, RN-45)."""
+    assert budget.project_id
+    project = projects.lock_for_contract(db, budget.organization_id, budget.project_id)
+    if budget.is_deduction:
+        cuts = []
+        for stage, items in content(db, budget):
+            assert stage.target_stage_id  # conferido ao enviar
+            cuts.append((stage.target_stage_id, total([line.line_cost for line in items])))
+        projects.shrink(db, project, cuts, budget.price_total)
+    else:
+        projects.grow(db, project, _planned(db, budget))
+    if budget.change_request_id:
+        projects.finish_request(db, budget.change_request_id)
+
+
+def add_addendum(db: Session, actor: Actor, project_id: UUID, data: AddendumIn) -> BudgetOut:
+    """Rascunho ligado à obra. Só muda o contrato depois de aceito (RF-14, RF-38, RN-31)."""
+    project = projects.lock_for_contract(db, actor.company, project_id)
+    request_id = data.change_request_id
+    if request_id:
+        projects.request_of(db, project, request_id)
+    budget = Budget(
+        id=data.id or uuid4(),
+        organization_id=actor.company,
+        number=identity.next_number(db, actor.company, "budget"),
+        client_id=project.client_id,
+        project_id=project.id,
+        is_addendum=True,
+        is_deduction=data.kind == "suppression",
+        change_request_id=request_id,
+        title=data.title,
+        created_by=actor.user_id,
+        updated_by=actor.user_id,
+    )
+    db.add(budget)
+    db.flush()
+    return _out(db, actor, budget)
+
+
+def start_project(db: Session, actor: Actor, budget_id: UUID, data: StartProjectIn) -> ProjectOut:
+    """Uma obra por orçamento: repetir devolve a que já existe (RF-11, RN-11)."""
+    budget = _locked(db, actor, budget_id)
+    if budget.status != "approved" or budget.is_addendum:
+        raise AppError(409, "budget_not_ready")
+    if budget.project_id is None:
+        project = projects.start(
+            db, actor, budget.client_id, budget.title, _planned(db, budget), data
+        )
+        budget.project_id = project.id
+        db.flush()
+    return projects.out(db, actor, budget.project_id)
 
 
 def decide(db: Session, actor: Actor, budget_id: UUID, data: DecisionIn) -> BudgetOut:

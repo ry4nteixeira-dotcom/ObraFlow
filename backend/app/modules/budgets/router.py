@@ -9,6 +9,7 @@ from app.core.auth import Db, Office, Pages, links_of, settings_of, throttle_of
 from app.core.schemas import Search
 from app.modules.budgets import notices, service
 from app.modules.budgets.schemas import (
+    AddendumIn,
     BudgetIn,
     BudgetOut,
     BudgetsOut,
@@ -19,8 +20,11 @@ from app.modules.budgets.schemas import (
     ShareLinkOut,
     StatusFilter,
 )
+from app.modules.projects.schemas import ProjectOut, StartProjectIn
 
 router = APIRouter(prefix="/api/v1/budgets")
+# o aditivo nasce da obra, mas é um orçamento
+addenda_router = APIRouter(prefix="/api/v1/projects")
 
 DAY = timedelta(days=1)
 
@@ -32,9 +36,10 @@ def list_budgets(
     pages: Pages,
     status: StatusFilter | None = None,
     client_id: UUID | None = None,
+    project_id: UUID | None = None,
     search: Search = "",
 ) -> BudgetsOut:
-    return service.budgets(db, actor, status, client_id, search, pages)
+    return service.budgets(db, actor, status, client_id, project_id, search, pages)
 
 
 @router.post("", status_code=201)
@@ -108,3 +113,13 @@ def notify_decision(
     notices.require_pending(db, actor, budget_id)
     tasks.add_task(notices.tell_decision, request.app, actor.company, budget_id)
     return Response(status_code=202, background=tasks)
+
+
+@router.post("/{budget_id}/start-project")
+def start_project(budget_id: UUID, data: StartProjectIn, actor: Office, db: Db) -> ProjectOut:
+    return service.start_project(db, actor, budget_id, data)
+
+
+@addenda_router.post("/{project_id}/addenda", status_code=201)
+def add_addendum(project_id: UUID, data: AddendumIn, actor: Office, db: Db) -> BudgetOut:
+    return service.add_addendum(db, actor, project_id, data)

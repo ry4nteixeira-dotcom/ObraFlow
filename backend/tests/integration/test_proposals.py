@@ -72,6 +72,7 @@ def test_the_link_opens_without_an_account(identity_app: FastAPI, outbox: Outbox
             "phone": "(11) 0000-0000",
             "email": "contato@exemplo.com",
         },
+        "kind": "contract",
         "number": 1,
         "revision": 1,
         "title": "Reforma do apartamento 302",
