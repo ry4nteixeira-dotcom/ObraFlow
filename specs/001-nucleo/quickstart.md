@@ -8,7 +8,7 @@ Git, Node.js 24, [uv](https://docs.astral.sh/uv/) e PostgreSQL 17 nativo (ou um 
 
 ## Validar a base (Fase 0)
 
-Instalação e configuração no [README](../../README.md). Comandos executados em 29/12/2026:
+Instalação e configuração em [RODAR.md](../../docs/RODAR.md). Comandos executados em 29/12/2026:
 
 | O que confere | Pasta | Comando | Esperado |
 |---|---|---|---|

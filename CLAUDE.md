@@ -52,13 +52,13 @@ Leia só o necessário para a tarefa. Se código e documento divergirem, avise; 
 3. Escreva o teste, veja falhar, implemente o mínimo.
 4. Cubra isolamento, papéis e estados de tela.
 5. Rode as verificações e leia a saída.
-6. Atualize a documentação se a decisão mudou, e o andamento no `README.md` da raiz.
+6. Atualize a documentação se a decisão mudou, e o andamento em `docs/ROADMAP.md`. O `README.md` da raiz é a vitrine do portfólio: só a dor e como o produto resolve.
 
 Prefira a solução mais simples. Não crie abstração para um único uso.
 
 ## Comandos
 
-Testados em Linux em 29/12/2026. Antes, copie `.env.example` para `.env` e troque as senhas; passo a passo no `README.md`.
+Testados em Linux em 29/12/2026. Antes, copie `.env.example` para `.env` e troque as senhas; passo a passo em `docs/RODAR.md`.
 
 | Ação | Pasta | Comando |
 |---|---|---|

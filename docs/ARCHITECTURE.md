@@ -62,7 +62,7 @@ Versões estáveis consultadas em 29/12/2026 no npm e no PyPI. A Fase 0 fixa as 
 ```text
 obraflux/
 ├── CLAUDE.md
-├── README.md                  # como rodar
+├── README.md                  # apresentação do produto
 ├── .github/workflows/
 ├── docs/
 │   └── telas/                 # uma especificação visual por tela

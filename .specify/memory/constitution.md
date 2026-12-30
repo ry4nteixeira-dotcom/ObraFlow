@@ -38,7 +38,7 @@ React, TypeScript, Vite, Tailwind, TanStack Query e Base UI na interface. Python
 2. Analisar a coerência (`/speckit-analyze`) e resolver achados críticos.
 3. Implementar somente a fase aprovada.
 4. Revisar com `code-review` e `security-review`, e conferir as telas em 360 e 1280 px.
-5. Informar o que não foi verificado e atualizar o andamento no `README.md`.
+5. Informar o que não foi verificado e atualizar o andamento em `docs/ROADMAP.md`.
 
 Nenhuma empresa real usa o produto antes do portão do piloto: backup restaurado em ensaio, termos e política publicados e `docs/SECURITY.md` conferido item a item.
 
