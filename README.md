@@ -27,7 +27,7 @@ Sistema para empresas de obra e reforma: orçamento, obra, finanças, equipe e p
 | 4. Proposta e aceite | Pronta no ramo `feat/fase-4-aceite`, sem publicar |
 | 5. Obras e alterações | Pronta no ramo `feat/fase-5-obras`, sem publicar |
 | 6. Financeiro e fluxo de caixa | Pronta no ramo `feat/fase-6-financeiro`, sem publicar |
-| 7. Equipe e diárias | Não iniciada |
+| 7. Equipe e diárias | Pronta no ramo `feat/fase-7-equipe`, sem publicar |
 | 8. Resultado e painel | Não iniciada |
 | 9. Portão do piloto | Não iniciada |
 

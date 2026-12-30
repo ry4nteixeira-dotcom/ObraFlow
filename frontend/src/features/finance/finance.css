@@ -34,10 +34,6 @@
   margin-bottom: var(--space-3);
 }
 
-.list-foot {
-  margin-top: var(--space-5);
-}
-
 @media (max-width: 47.99rem) {
   .entry-list > li,
   .entry-list:not(:has(.entry-act)) > li {

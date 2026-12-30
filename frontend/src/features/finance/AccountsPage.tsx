@@ -1,13 +1,10 @@
 /** Contas a pagar e a receber (RF-15, RF-16; padrão de lista). */
-import { useState } from 'react'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router'
 import { api } from '../../lib/api/client'
-import { download } from '../../lib/download'
-import { messageFor } from '../../lib/messages'
 import { reais } from '../../lib/money'
 import { useAdmin } from '../../lib/session'
-import { Notice } from '../../ui/feedback'
+import { ExportButton } from '../../ui/ExportButton'
 import { Select } from '../../ui/Field'
 import { Page } from '../../ui/Page'
 import { Empty, Results, SearchBox, useFilters } from '../../ui/Results'
@@ -120,36 +117,12 @@ export function AccountsPage({ direction }: { direction: Direction }) {
       >
         {(items) => <EntryRows entries={items} />}
       </Results>
-      {admin && <Export />}
+      {admin && (
+        <ExportButton
+          name="lancamentos.csv"
+          file={() => api.GET('/api/v1/exports/finance.csv', { parseAs: 'blob' })}
+        />
+      )}
     </Page>
-  )
-}
-
-function Export() {
-  const [sending, setSending] = useState(false)
-  const [failure, setFailure] = useState<string | null>(null)
-  async function save() {
-    setSending(true)
-    setFailure(null)
-    try {
-      const file = api.GET('/api/v1/exports/finance.csv', { parseAs: 'blob' })
-      await download(file, 'lancamentos.csv')
-    } catch (error) {
-      setFailure(messageFor(error))
-    }
-    setSending(false)
-  }
-  return (
-    <div className="stack list-foot">
-      {failure && <Notice tone="danger">{failure}</Notice>}
-      <button
-        type="button"
-        className="button button-quiet"
-        disabled={sending}
-        onClick={() => void save()}
-      >
-        {sending ? 'Preparando…' : 'Baixar planilha'}
-      </button>
-    </div>
   )
 }

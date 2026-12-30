@@ -21,7 +21,7 @@ test('an accepted budget becomes a project, and its progress is measured', async
   await expect(page.getByText('Ativa', { exact: true })).toBeVisible()
   await expectAccessibleAndFitting(page)
 
-  await page.getByRole('link', { name: 'Informar progresso' }).click()
+  await page.getByRole('link', { name: 'Etapas', exact: true }).click()
   const tape = page.getByRole('slider', { name: 'Progresso de Alvenaria' })
   await tape.focus()
   await page.keyboard.press('PageUp') // de 10 em 10, como todo controle deste tipo

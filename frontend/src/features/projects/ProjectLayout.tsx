@@ -29,6 +29,8 @@ const SECTIONS: { to: string; label: string; icon: IconName }[] = [
   { to: '', label: 'Visão geral', icon: 'geral' },
   { to: 'etapas', label: 'Etapas', icon: 'etapas' },
   { to: 'lancamentos', label: 'Lançamentos', icon: 'lancamentos' },
+  { to: 'diarias', label: 'Diárias', icon: 'hoje' },
+  { to: 'equipe', label: 'Equipe', icon: 'pessoas' },
   { to: 'aditivos', label: 'Aditivos', icon: 'aditivos' },
   { to: 'alteracoes', label: 'Alterações pedidas', icon: 'pedidos' },
   { to: 'acesso', label: 'Acesso de campo', icon: 'ver' },
@@ -155,8 +157,9 @@ function Head({
           >
             Lançar custo
           </Link>
-          <Link className="button" to={`/obras/${id}/etapas`} viewTransition>
-            Informar progresso
+          {/* na mesma tela a pessoa registra a equipe e puxa a trena de cada etapa */}
+          <Link className="button" to={`/hoje?obra=${id}`} viewTransition>
+            Registrar o dia
           </Link>
         </div>
       )}

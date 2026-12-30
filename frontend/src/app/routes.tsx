@@ -1,6 +1,6 @@
 /** Endereços. As telas são carregadas quando pedidas (RNF-15). */
 import { Suspense, type ReactNode } from 'react'
-import { Link, useOutletContext, type RouteObject } from 'react-router'
+import { Link, Navigate, useOutletContext, type RouteObject } from 'react-router'
 import type { Me } from '../lib/session'
 import { AuthSheet } from '../ui/AuthSheet'
 import { Loading } from '../ui/feedback'
@@ -49,6 +49,14 @@ const EntryPage = screenOf(() => import('../features/finance/EntryPage'), 'Entry
 const NewEntryPage = screenOf(entryForm, 'NewEntryPage')
 const EditEntryPage = screenOf(entryForm, 'EditEntryPage')
 const CashPage = screenOf(() => import('../features/finance/CashPage'), 'CashPage')
+const workerForm = () => import('../features/workforce/WorkerFormPage')
+const TodayPage = screenOf(() => import('../features/workforce/TodayPage'), 'TodayPage')
+const WorkersPage = screenOf(() => import('../features/workforce/WorkersPage'), 'WorkersPage')
+const NewWorkerPage = screenOf(workerForm, 'NewWorkerPage')
+const WorkerPage = screenOf(workerForm, 'WorkerPage')
+const ClosingPage = screenOf(() => import('../features/workforce/ClosingPage'), 'ClosingPage')
+const CrewPage = screenOf(() => import('../features/projects/CrewPage'), 'CrewPage')
+const LogsPage = screenOf(() => import('../features/projects/LogsPage'), 'LogsPage')
 
 /** As telas de quem entrou, baixadas de antemão. */
 export const insideScreens = [
@@ -62,6 +70,12 @@ export const insideScreens = [
   AccessPage,
   NewProjectPage,
   EntriesPage,
+  LogsPage,
+  CrewPage,
+  TodayPage,
+  WorkersPage,
+  WorkerPage,
+  ClosingPage,
   AccountsPage,
   EntryPage,
   NewEntryPage,
@@ -108,7 +122,14 @@ function OfficeOnly({ children }: { children: ReactNode }) {
 }
 
 function Home() {
-  return <HomePage me={useOutletContext<Me>()} />
+  const me = useOutletContext<Me>()
+  // o campo começa pelo registro do dia (navegacao.md)
+  if (me.organization?.role === 'field') return <Navigate to="/hoje" replace />
+  return <HomePage me={me} />
+}
+
+function Today() {
+  return <TodayPage me={useOutletContext<Me>()} />
 }
 
 function Projects() {
@@ -169,6 +190,11 @@ export const routes: RouteObject[] = [
       office('/orcamentos', <BudgetsPage />),
       office('/orcamentos/novo', <NewBudgetPage />),
       office('/orcamentos/:id', <EditorPage />),
+      open('/hoje', <Today />, true),
+      office('/profissionais', <WorkersPage />),
+      office('/profissionais/novo', <NewWorkerPage />),
+      office('/profissionais/:id', <WorkerPage />),
+      office('/diarias', <ClosingPage />),
       office('/financeiro', <AccountsPage key="payable" direction="payable" />),
       open(
         '/financeiro/receber',
@@ -192,6 +218,8 @@ export const routes: RouteObject[] = [
           section('', <Overview />),
           section('etapas', <StagesPage />),
           section('lancamentos', <EntriesPage />),
+          section('diarias', <LogsPage />),
+          section('equipe', <CrewPage />),
           section('aditivos', <AddendaPage />),
           section('alteracoes', <RequestsPage />),
           section('acesso', <AccessPage />),

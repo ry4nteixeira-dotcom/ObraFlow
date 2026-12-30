@@ -4,7 +4,7 @@
  */
 import { useEffect, useReducer, useRef, useState, type ReactNode } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { Link, useBlocker, useNavigate, useParams } from 'react-router'
+import { Link, useNavigate, useParams } from 'react-router'
 import { ApiError, call } from '../../lib/api/call'
 import { api } from '../../lib/api/client'
 import { showDate, showDay, showTime, todayHere } from '../../lib/dates'
@@ -13,6 +13,7 @@ import { reais, show } from '../../lib/money'
 import { Dialog } from '../../ui/Dialog'
 import { Failure, Loading, Notice } from '../../ui/feedback'
 import { Icon } from '../../ui/icons'
+import { LeaveGuard } from '../../ui/LeaveGuard'
 import { useTitle } from '../../ui/Page'
 import { Toast } from '../../ui/Toast'
 import { GenerateReceivables } from '../finance/GenerateReceivables'
@@ -294,19 +295,6 @@ function Editor({ budget }: { budget: Budget }) {
       setOpenStage(stage.id)
     })
   }
-
-  // ---- sair com o que não foi salvo ----
-
-  const blocker = useBlocker(
-    ({ currentLocation, nextLocation }) =>
-      dirty && currentLocation.pathname !== nextLocation.pathname,
-  )
-  useEffect(() => {
-    if (!dirty) return
-    const warn = (event: BeforeUnloadEvent) => event.preventDefault()
-    window.addEventListener('beforeunload', warn)
-    return () => window.removeEventListener('beforeunload', warn)
-  }, [dirty])
 
   const status = statusOf(budget)
   const newest = budget.revisions[0]!
@@ -609,16 +597,7 @@ function Editor({ budget }: { budget: Budget }) {
           }}
         />
       )}
-      {blocker.state === 'blocked' && (
-        <LeaveDialog
-          onStay={() => blocker.reset()}
-          onDiscard={() => blocker.proceed()}
-          onSave={async () => {
-            if (await save()) blocker.proceed()
-            else blocker.reset()
-          }}
-        />
-      )}
+      <LeaveGuard dirty={dirty} what="Este orçamento tem alterações" onSave={save} />
     </>
   )
 }
@@ -900,46 +879,6 @@ function ConflictDialog({
             </button>
             <button type="button" className="button button-secondary" onClick={leave}>
               Voltar e copiar o que digitei
-            </button>
-          </div>
-        </>
-      )}
-    </Dialog>
-  )
-}
-
-function LeaveDialog({
-  onStay,
-  onDiscard,
-  onSave,
-}: {
-  onStay: () => void
-  onDiscard: () => void
-  onSave: () => Promise<void>
-}) {
-  const [saving, setSaving] = useState(false)
-  return (
-    <Dialog title="Salvar antes de sair?" onClose={onStay}>
-      {(leave) => (
-        <>
-          <p>Este orçamento tem alterações que ainda não foram salvas.</p>
-          <div className="form-actions">
-            <button
-              type="button"
-              className="button"
-              disabled={saving}
-              onClick={() => {
-                setSaving(true)
-                void onSave()
-              }}
-            >
-              {saving ? 'Salvando…' : 'Salvar e sair'}
-            </button>
-            <button type="button" className="button button-secondary" onClick={leave}>
-              Continuar aqui
-            </button>
-            <button type="button" className="button button-quiet" onClick={onDiscard}>
-              Sair sem salvar
             </button>
           </div>
         </>

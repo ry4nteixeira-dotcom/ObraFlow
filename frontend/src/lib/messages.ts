@@ -46,6 +46,11 @@ const MESSAGES: Record<string, string> = {
   entry_paid: 'Esta conta já foi paga. Estorne a baixa antes de mudar.',
   entry_not_paid: 'Esta conta ainda não foi paga.',
   entry_canceled: 'Esta conta foi cancelada e fica só no histórico.',
+  project_paused: 'Obra pausada não recebe diária.',
+  open_work_logs: 'Há diárias em aberto nesta obra. Feche ou tire antes de encerrar.',
+  log_closed: 'Esta diária já foi fechada. Para corrigir, cancele a conta a pagar dela.',
+  log_of_other: 'O campo corrige só as diárias que registrou. Fale com quem cuida da obra.',
+  closing_changed: 'Alguma diária mudou depois que você abriu. Confira de novo.',
   entry_from_closing: 'Esta conta representa diárias. Para mudar, cancele e feche de novo.',
   project_closed: 'Esta obra está concluída ou cancelada e não recebe mudanças.',
   invalid_transition: 'A situação desta obra já mudou. Atualize a página e escolha de novo.',
@@ -75,6 +80,10 @@ export function fieldMessage(field: string, code: string): string {
   if (code === 'decimal_text') return 'Escreva um valor como 1.250,90.'
   if (code === 'must_be_positive') return 'Precisa ser maior que zero.'
   if (code === 'amount_too_large') return 'O máximo é R$ 999.999.999,99.'
+  if (code === 'too_old') return 'O campo registra até 7 dias para trás.'
+  if (code === 'day_limit') return 'Uma diária e meia é o máximo por dia nesta obra.'
+  if (code === 'worker_archived') return 'Este profissional está arquivado.'
+  if (code === 'end_before_start') return 'O fim precisa vir depois do começo.'
   if (code === 'future_day') return 'Escolha hoje ou um dia que já passou.'
   if (code === 'split_too_large') return 'Precisa ser menor que o valor da conta.'
   if (code === 'installment_too_small') return 'Cada parcela precisa ter ao menos um centavo.'

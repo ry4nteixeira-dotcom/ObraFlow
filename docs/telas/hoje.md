@@ -1,6 +1,6 @@
 # Hoje, do papel de campo
 
-**Situação: composição B escolhida em 30/12/2026 (T081).** O que vale está em [Composição B, a escolhida](#composição-b-a-escolhida); a descrição da A fica como registro, e os critérios, estados, textos e limites valem para as duas.
+**Situação: composição B escolhida (T081) e construída em 30/12/2026 (T082, T137).** O que vale está em [Composição B, a escolhida](#composição-b-a-escolhida); a descrição da A fica como registro, e os critérios, estados, textos e limites valem para as duas.
 
 [Composição A](prototipos/hoje-a.html) · [Composição B](prototipos/hoje-b.html) · Requisitos: RF-13, RF-18, RF-29 e RF-39; RN-12, RN-20, RN-35, RN-41 e RN-43; RNF-12.
 
@@ -74,6 +74,15 @@ Diárias já salvas no dia aparecem preenchidas e podem ser corrigidas por quem 
 ## Composição B, a escolhida
 
 Uma etapa aberta por vez, com a trena em cima e a equipe embaixo, cada pessoa com − e +. O − e o + andam de meia em meia diária; quem já tem diária em outra etapa mostra quanto. Não precisa de "Dividir".
+
+## Como ficou no produto
+
+- O escritório usa a mesma tela, a partir da obra ("Registrar o dia" e "Registrar diária"), com a obra e o dia no endereço.
+- O envio das diárias diz quanto **deve ficar** em cada etapa. Por isso repetir não duplica, e não foi preciso um `id` por diária.
+- Em dia passado a trena não aparece: o progresso é sempre o de hoje.
+- Diária já fechada, ou registrada por outra pessoa, mostra o valor e o porquê, sem os botões.
+- Obra sem etapas mostra um bloco só, "Obra inteira".
+- Trocar de dia, de obra ou de tela com marcas não salvas pergunta antes.
 
 ## Diferenças entre o protótipo e o produto
 

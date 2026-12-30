@@ -115,7 +115,7 @@
 }
 
 /* uma etapa por linha, com a trena que se puxa */
-.tapes {
+.stage-tapes {
   display: grid;
   gap: var(--space-6);
   width: 100%;
@@ -126,12 +126,12 @@
   width: 100%;
 }
 
-.tapes > li {
+.stage-tapes > li {
   display: grid;
   gap: var(--space-1);
 }
 
-.tapes .pull .ruler {
+.stage-tapes .pull .ruler {
   margin-inline: calc(-1 * var(--space-2));
 }
 
@@ -165,9 +165,37 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .stage-form.is-crew > li > :nth-child(2) {
+    grid-column: 1 / -1;
+  }
+
   .stage-form > li > :first-child {
     grid-column: 1 / -1;
   }
+}
+
+/* a equipe usa a mesma linha, com o nome no lugar do campo */
+.crew-form {
+  width: 100%;
+}
+
+.crew-form > .control {
+  width: 100%;
+  max-width: 30rem;
+}
+
+.stage-form.is-crew {
+  width: 100%;
+}
+
+@media (min-width: 62rem) {
+  .stage-form.is-crew > li {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 10.5rem 10.5rem var(--target-min);
+  }
+}
+
+.stage-form.is-crew .list-main {
+  align-self: center;
 }
 
 .next-steps {

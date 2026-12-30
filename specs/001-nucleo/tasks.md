@@ -180,7 +180,7 @@ Contas de usuário e empresas (Fase 2), qualquer tabela de negócio, design das 
 - [X] T079 [US2] Escrever a especificação em `docs/telas/editor-orcamento.md`, para a composição B
 - [X] T080 [US5] Escrever critérios, estados e permissões e criar as duas composições de "Hoje" em `docs/telas/prototipos/hoje-a.html` e `hoje-b.html`, revisadas e conferidas (RF-18, RF-39, RN-20, RN-41, RN-43)
 - [X] T081 [US5] (você) Escolher e ajustar a composição de "Hoje". **Escolhida a B, em 30/12/2026**
-- [ ] T082 [US5] Escrever a especificação em `docs/telas/hoje.md`. Escrita para a versão A, que é provisória; fecha com a T081
+- [X] T082 [US5] Escrever a especificação em `docs/telas/hoje.md`. Fechada com a versão B, em 30/12/2026
 
 ## Marco 4: Fechamento
 
@@ -296,9 +296,9 @@ Ramo `feat/fase-7-equipe`. RF-17 a RF-19, RF-22 (diárias) e RF-29; RN-13, RN-20
 - [X] T134 Profissionais e atribuição às obras (RF-17, RF-29)
 - [X] T135 Diárias em lote, com limite por obra e dia, e correção (RF-18; RN-20, RN-41, RN-43)
 - [X] T136 Fechamento com prévia, tudo ou nada, e bloqueio de obra com diária aberta (RF-19; RN-13, RN-21)
-- [ ] T137 Hoje, composição B, com a trena que se puxa (T082)
-- [ ] T138 Telas: profissionais, diárias da obra e fechamento; CSV de diárias
-- [ ] T139 Campo não recebe valor em nenhuma resposta, concorrência, rede caindo e ponta a ponta
+- [X] T137 Hoje, composição B, com a trena que se puxa (T082)
+- [X] T138 Telas: profissionais, diárias da obra e fechamento; CSV de diárias
+- [X] T139 Campo não recebe valor em nenhuma resposta, concorrência, rede caindo e ponta a ponta
 
 ## Fase 8: Resultado e painel
 

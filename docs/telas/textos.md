@@ -22,7 +22,7 @@
 | Salvar dados da empresa | Salvar dados | Salvando… | Dados salvos. |
 | Trocar de empresa | {nome da empresa} | Trocando… | — |
 
-Os textos das telas-chave estão na especificação de cada uma: [painel](painel.md), [proposta](proposta-publica.md), [editor](editor-orcamento.md), [obras](obras.md), [financeiro](financeiro.md) e [Hoje](hoje.md).
+Os textos das telas-chave estão na especificação de cada uma: [painel](painel.md), [proposta](proposta-publica.md), [editor](editor-orcamento.md), [obras](obras.md), [financeiro](financeiro.md), [equipe](equipe.md) e [Hoje](hoje.md).
 
 ## Papéis
 
@@ -63,6 +63,11 @@ A tela escolhe o texto pelo `code` da API. Erro de campo aparece junto ao campo.
 | `stage_from_budget` | Etapa do contrato só sai com uma supressão aceita pelo cliente. |
 | `stage_in_use` | Esta etapa tem lançamento, diária ou supressão, e por isso fica. |
 | `suppression_exceeds` | A supressão passa do que está contratado ou do previsto da etapa. |
+| `project_paused` | Obra pausada não recebe diária. |
+| `open_work_logs` | Há diárias em aberto nesta obra. Feche ou tire antes de encerrar. |
+| `log_closed` | Esta diária já foi fechada. Para corrigir, cancele a conta a pagar dela. |
+| `log_of_other` | O campo corrige só as diárias que registrou. Fale com quem cuida da obra. |
+| `closing_changed` | Alguma diária mudou depois que você abriu. Confira de novo. |
 | `already_member` | Esta pessoa já faz parte da empresa. |
 | `invitation_pending` | Já há um convite esperando este e-mail. Cancele o anterior para enviar outro. |
 | `owner_protected` | O proprietário só muda pela passagem de propriedade. |
@@ -75,7 +80,7 @@ A tela escolhe o texto pelo `code` da API. Erro de campo aparece junto ao campo.
 | `validation_error` | Confira os campos marcados. |
 | Outro, ou sem resposta | Não foi possível concluir. Confira a conexão e tente de novo. Código {request_id}. |
 
-Erros de campo: `missing` e `string_too_short` → "Preencha este campo." (senha: "Use pelo menos 12 caracteres."); `string_too_long` → "Texto longo demais."; e-mail inválido → "Escreva o e-mail completo, como nome@empresa.com.br."; `due_before_start` → "A entrega precisa vir depois do começo."; `wrong_stage` → "Escolha uma etapa desta obra."; `planned_from_budget` → "Este custo só muda por aditivo ou supressão."; `future_day` → "Escolha hoje ou um dia que já passou."; `split_too_large` → "Precisa ser menor que o valor da conta."; `installment_too_small` → "Cada parcela precisa ter ao menos um centavo."; `wrong_category` → "Contrato é só para conta a receber."
+Erros de campo: `missing` e `string_too_short` → "Preencha este campo." (senha: "Use pelo menos 12 caracteres."); `string_too_long` → "Texto longo demais."; e-mail inválido → "Escreva o e-mail completo, como nome@empresa.com.br."; `due_before_start` → "A entrega precisa vir depois do começo."; `wrong_stage` → "Escolha uma etapa desta obra."; `planned_from_budget` → "Este custo só muda por aditivo ou supressão."; `future_day` → "Escolha hoje ou um dia que já passou."; `split_too_large` → "Precisa ser menor que o valor da conta."; `installment_too_small` → "Cada parcela precisa ter ao menos um centavo."; `wrong_category` → "Contrato é só para conta a receber."; `too_old` → "O campo registra até 7 dias para trás."; `day_limit` → "Uma diária e meia é o máximo por dia nesta obra."; `worker_archived` → "Este profissional está arquivado."; `end_before_start` → "O fim precisa vir depois do começo."
 
 ## Vazios
 

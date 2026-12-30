@@ -260,7 +260,8 @@ test('switching company drops what was on the screen', async () => {
   await screen.findByRole('heading', { name: 'Olá, Ana' })
   fireEvent.click(screen.getByText('Outra Empresa'))
 
-  expect(await screen.findByText('Seu papel: Campo')).toBeTruthy()
+  // o campo começa pelo registro do dia
+  expect(await screen.findByRole('heading', { name: 'Hoje' })).toBeTruthy()
   expect(screen.queryByRole('link', { name: 'Pessoas e convites', hidden: true })).toBeNull()
   expect(await requests('POST /api/v1/me/active-organization')).toEqual([
     { organization_id: 'other-id' },
@@ -343,7 +344,7 @@ test('an invitation opens without an account and joins the company', async () =>
   type(/^Senha/, 'telhado azul de agosto')
   click('Entrar na empresa')
 
-  expect(await screen.findByRole('heading', { name: 'Olá, Ana' })).toBeTruthy()
+  expect(await screen.findByRole('heading', { name: 'Hoje' })).toBeTruthy()
   expect(await requests('POST /api/v1/invitations/accept')).toEqual([
     {
       token: 'tokendoconvite-tokendoconvite',

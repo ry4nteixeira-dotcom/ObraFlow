@@ -15,12 +15,15 @@ export function Page({
   description,
   back,
   head,
+  foot,
   children,
 }: {
   title: string
   description?: ReactNode
   /** O que mais vai na moldura: as telas irmãs, um número que responde à tela. */
   head?: ReactNode
+  /** Preso ao pé da folha, como a barra de salvar. */
+  foot?: ReactNode
   /** De onde esta tela veio, na linha de cima do título. */
   back?: { to: string; label: string }
   children: ReactNode
@@ -45,6 +48,7 @@ export function Page({
           <EmailBanner />
           {children}
         </div>
+        {foot}
       </main>
     </>
   )

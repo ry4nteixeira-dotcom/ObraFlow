@@ -1,11 +1,13 @@
 /** Mudar a situação da obra (RN-43): só o que a obra permite agora, com a consequência de cada. */
 import { useState } from 'react'
-import { useQueryClient } from '@tanstack/react-query'
-import { call } from '../../lib/api/call'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { Link } from 'react-router'
+import { ApiError, call } from '../../lib/api/call'
 import { api } from '../../lib/api/client'
 import { messageFor } from '../../lib/messages'
 import { Dialog } from '../../ui/Dialog'
 import { Notice } from '../../ui/feedback'
+import { entriesQuery } from '../finance/api'
 import { keepProject, type Project, type Status } from './api'
 
 type Step = { label: string; doing: string; why: string; danger?: boolean }
@@ -54,8 +56,15 @@ export function StatusDialog({ project, onClose }: { project: Project; onClose: 
   const queries = useQueryClient()
   const [chosen, setChosen] = useState<Status>(project.next_statuses[0]!)
   const [sending, setSending] = useState(false)
-  const [failure, setFailure] = useState<string | null>(null)
+  const [failure, setFailure] = useState<unknown>(null)
   const step = stepOf(project.status, chosen)
+  const ending = chosen === 'completed' || chosen === 'canceled'
+  // conta em aberto só avisa; diária em aberto bloqueia (RN-13)
+  const bills = useQuery({
+    ...entriesQuery({ project_id: project.id, status: 'open', page_size: 1 }),
+    enabled: ending,
+  })
+  const open = ending ? (bills.data?.total ?? 0) : 0
 
   async function change(leave: () => void) {
     setSending(true)
@@ -70,7 +79,7 @@ export function StatusDialog({ project, onClose }: { project: Project; onClose: 
       await keepProject(queries, next)
       leave()
     } catch (error) {
-      setFailure(messageFor(error))
+      setFailure(error)
       setSending(false)
     }
   }
@@ -79,7 +88,14 @@ export function StatusDialog({ project, onClose }: { project: Project; onClose: 
     <Dialog title="Mudar a situação da obra" onClose={onClose}>
       {(leave) => (
         <>
-          {failure && <Notice tone="danger">{failure}</Notice>}
+          {failure !== null && (
+            <Notice tone="danger">
+              {messageFor(failure)}{' '}
+              {failure instanceof ApiError && failure.code === 'open_work_logs' && (
+                <Link to={`/diarias?obra=${project.id}`}>Fechar as diárias</Link>
+              )}
+            </Notice>
+          )}
           <fieldset className="next-steps">
             <legend className="sr-only">Nova situação</legend>
             {project.next_statuses.map((status) => {
@@ -98,6 +114,13 @@ export function StatusDialog({ project, onClose }: { project: Project; onClose: 
               )
             })}
           </fieldset>
+          {open > 0 && (
+            <Notice>
+              {`Esta obra tem ${open} ${open === 1 ? 'conta' : 'contas'} em aberto. ${
+                open === 1 ? 'Ela continua valendo' : 'Elas continuam valendo'
+              } depois disso.`}
+            </Notice>
+          )}
           <div className="form-actions">
             <button
               type="button"

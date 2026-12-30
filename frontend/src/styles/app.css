@@ -180,3 +180,32 @@
     flex-basis: 100%;
   }
 }
+
+.list-foot {
+  margin-top: var(--space-5);
+}
+
+/* fechamento: a obra embaixo do nome, e o total depois do traço */
+.closing {
+  max-width: 44rem;
+}
+
+.closing tbody .hint {
+  display: block;
+}
+
+.closing tfoot tr {
+  border-top: 2px solid var(--color-text);
+}
+
+.closing :is(td, tfoot th) {
+  white-space: nowrap;
+}
+
+.closing .right {
+  padding-left: var(--space-4);
+}
+
+.closing-filters {
+  width: 100%;
+}

@@ -108,6 +108,7 @@ A divisão em duas versões foi aprovada. A ordem da versão 2 deve ser revista 
 
 ## Fase 7 — Equipe e diárias
 
+- **Situação (30/12/2026):** pronta no ramo `feat/fase-7-equipe`, sem publicar. T133 a T139 feitas. O tempo de 30 segundos ainda não foi medido com uma pessoa de verdade.
 - **Objetivo:** registrar o dia em menos de 30 segundos.
 - **Funcionalidades:** RF-17 a RF-19, RF-29 e diárias no RF-22.
 - **Dependências:** Fases 5 e 6.

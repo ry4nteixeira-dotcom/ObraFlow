@@ -14,7 +14,7 @@ type AnyStage = FieldProject['stages'][number]
 
 export function StageTapes({ project }: { project: Project | FieldProject }) {
   return (
-    <ul className="tapes">
+    <ul className="stage-tapes">
       {project.stages.map((stage) => (
         <Tape key={stage.id} project={project.id} stage={stage} locked={!isOpen(project.status)} />
       ))}

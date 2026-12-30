@@ -26,6 +26,15 @@ function destinations(me: Me): { main: Destination[]; more: { to: string; label:
   const role = me.organization?.role
   const office = role === 'owner' || role === 'admin' || role === 'manager'
   const admin = role === 'owner' || role === 'admin'
+  if (role === 'field') {
+    return {
+      main: [
+        { to: '/hoje', label: 'Hoje', icon: 'hoje' },
+        { to: '/obras', label: 'Obras', icon: 'obras' },
+      ],
+      more: [],
+    }
+  }
   return {
     main: [
       { to: '/', label: 'Início', icon: 'inicio' },
@@ -38,7 +47,13 @@ function destinations(me: Me): { main: Destination[]; more: { to: string; label:
         : []),
     ],
     more: [
-      ...(office ? [{ to: '/clientes', label: 'Clientes' }] : []),
+      ...(office
+        ? [
+            { to: '/clientes', label: 'Clientes' },
+            { to: '/profissionais', label: 'Profissionais' },
+            { to: '/diarias', label: 'Fechar diárias' },
+          ]
+        : []),
       ...(admin
         ? [
             { to: '/pessoas', label: 'Pessoas e convites' },

@@ -23,7 +23,7 @@ export function Picker({
   error?: string
   /** "Clientes", "Obras": o nome do grupo para quem usa leitor de tela. */
   plural: string
-  useFound: (search: string, enabled: boolean) => UseQueryResult<Found>
+  useFound: (search: string, enabled: boolean) => Pick<UseQueryResult<Found>, 'data'>
   /** O botão que aparece quando nenhum tem exatamente o nome escrito. */
   create?: (search: string, picked: () => void) => ReactNode
 }) {
