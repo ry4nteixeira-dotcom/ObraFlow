@@ -1,8 +1,8 @@
 /** Entrar e criar conta (RF-01, RF-02). */
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Link, useLocation, useNavigate } from 'react-router'
-import { call } from '../../lib/api/call'
+import { ApiError, call } from '../../lib/api/call'
 import { api } from '../../lib/api/client'
 import { useSubmit } from '../../lib/forms'
 import { insidePath, useMe, useReplaceSession } from '../../lib/session'
@@ -21,12 +21,25 @@ function useLeaveWhenIn() {
 }
 
 export function LoginPage() {
-  const form = useForm({ defaultValues: { email: '', password: '' } })
+  const form = useForm({ defaultValues: { email: '', password: '', code: '' } })
+  // o campo do código só aparece para quem ligou a segunda etapa (SEC-28)
+  const [askCode, setAskCode] = useState(false)
   const replace = useReplaceSession()
   const location = useLocation()
   useLeaveWhenIn()
-  const { submit, failure, sending } = useSubmit(form, async (body) => {
-    replace(await call(api.POST('/api/v1/auth/login', { body })))
+  const { submit, failure, sending } = useSubmit(form, async ({ code, ...rest }) => {
+    const typed = code.trim()
+    if (askCode && !typed) {
+      form.setError('code', { message: 'Escreva o código.' }, { shouldFocus: true })
+      return
+    }
+    try {
+      const body = askCode ? { ...rest, code: typed } : rest
+      replace(await call(api.POST('/api/v1/auth/login', { body })))
+    } catch (error) {
+      if (error instanceof ApiError && error.code === 'second_factor_required') setAskCode(true)
+      else throw error
+    }
   })
   const errors = form.formState.errors
 
@@ -48,6 +61,16 @@ export function LoginPage() {
           error={errors.password?.message}
           {...form.register('password')}
         />
+        {askCode && (
+          <Field
+            label="Código de 6 dígitos"
+            autoComplete="one-time-code"
+            autoFocus
+            hint="Do aplicativo autenticador. Sem o telefone, use um código de recuperação."
+            error={errors.code?.message}
+            {...form.register('code')}
+          />
+        )}
         <div className="form-actions">
           <button className="button" disabled={sending}>
             {sending ? 'Entrando…' : 'Entrar'}

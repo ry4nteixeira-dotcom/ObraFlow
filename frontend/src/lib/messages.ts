@@ -58,6 +58,9 @@ const MESSAGES: Record<string, string> = {
   stage_in_use: 'Esta etapa tem lançamento, diária ou supressão, e por isso fica.',
   suppression_exceeds: 'A supressão passa do que está contratado ou do previsto da etapa.',
   validation_error: 'Confira os campos marcados.',
+  second_factor_required: 'Escreva o código do aplicativo autenticador.',
+  invalid_second_factor: 'Código não confere. Use o atual do aplicativo ou um de recuperação.',
+  two_factor_already_on: 'A segunda etapa já está ligada. Atualize a página.',
 }
 
 export function messageFor(error: unknown): string {
@@ -72,6 +75,8 @@ export function messageFor(error: unknown): string {
 
 export function fieldMessage(field: string, code: string): string {
   if (code === 'common_password') return 'Esta senha é muito usada. Escolha outra.'
+  if (code === 'wrong_password') return 'A senha não confere.'
+  if (code === 'invalid_code') return 'Código não confere. Veja o código atual no aplicativo.'
   if (code === 'string_too_long') return 'Texto longo demais.'
   if (field === 'password' && (code === 'string_too_short' || code === 'missing')) {
     return 'Use pelo menos 12 caracteres.'

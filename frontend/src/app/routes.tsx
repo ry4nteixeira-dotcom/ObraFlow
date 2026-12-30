@@ -24,6 +24,7 @@ const HomePage = screenOf(() => import('../features/identity/HomePage'), 'HomePa
 const DashboardPage = screenOf(() => import('../features/dashboard/DashboardPage'), 'DashboardPage')
 const PeoplePage = screenOf(() => import('../features/identity/PeoplePage'), 'PeoplePage')
 const CompanyPage = screenOf(() => import('../features/identity/CompanyPage'), 'CompanyPage')
+const SecurityPage = screenOf(() => import('../features/identity/SecurityPage'), 'SecurityPage')
 const clientForm = () => import('../features/clients/ClientFormPage')
 const ClientsPage = screenOf(() => import('../features/clients/ClientsPage'), 'ClientsPage')
 const ClientPage = screenOf(() => import('../features/clients/ClientPage'), 'ClientPage')
@@ -89,6 +90,7 @@ export const insideScreens = [
   NewClientPage,
   PeoplePage,
   CompanyPage,
+  SecurityPage,
 ]
 
 /** Enquanto a tela é baixada, o aviso fica numa folha branca, como o resto. */
@@ -184,6 +186,7 @@ export const routes: RouteObject[] = [
       open('/', <Home />, true),
       open('/pessoas', <AdminOnly>{(me) => <PeoplePage me={me} />}</AdminOnly>, true),
       open('/empresa', <AdminOnly>{() => <CompanyPage />}</AdminOnly>, true),
+      open('/conta', <SecurityPage />, true),
       office('/clientes', <ClientsPage />),
       office('/clientes/novo', <NewClientPage />),
       office('/clientes/:id', <ClientPage />),

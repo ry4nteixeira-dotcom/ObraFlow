@@ -4,7 +4,7 @@ from datetime import date, datetime
 from decimal import Decimal
 from uuid import UUID, uuid4
 
-from sqlalchemy import DateTime, FetchedValue, LargeBinary, String, func
+from sqlalchemy import BigInteger, DateTime, FetchedValue, LargeBinary, String, func
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.db import Base
@@ -35,6 +35,9 @@ class User(Base):
     name: Mapped[str]
     password_hash: Mapped[str]
     email_verified_at: Mapped[datetime | None] = mapped_column(Instant)
+    totp_nonce: Mapped[bytes | None] = mapped_column(LargeBinary)  # SEC-28
+    totp_enabled_at: Mapped[datetime | None] = mapped_column(Instant)
+    totp_last_step: Mapped[int | None] = mapped_column(BigInteger)
     updated_at: Mapped[datetime] = mapped_column(Instant, server_default=func.now())
 
 
@@ -67,6 +70,14 @@ class UserToken(Base):
     user_id: Mapped[UUID]
     purpose: Mapped[str]
     expires_at: Mapped[datetime] = mapped_column(Instant)
+    used_at: Mapped[datetime | None] = mapped_column(Instant)
+
+
+class RecoveryCode(Base):
+    __tablename__ = "user_recovery_codes"
+
+    code_hash: Mapped[bytes] = mapped_column(LargeBinary, primary_key=True)
+    user_id: Mapped[UUID]
     used_at: Mapped[datetime | None] = mapped_column(Instant)
 
 

@@ -131,6 +131,7 @@ def _forget_account(db: Connection, target: UUID, counts: Counts) -> None:
     step = _step(db, counts, values)
     step("sessions", "delete from sessions where user_id = :id")
     step("user_tokens", "delete from user_tokens where user_id = :id")
+    step("user_recovery_codes", "delete from user_recovery_codes where user_id = :id")
     step(
         "invitations",
         "update invitations set email = :gone, "
@@ -144,7 +145,8 @@ def _forget_account(db: Connection, target: UUID, counts: Counts) -> None:
     step(
         "users",
         "update users set email = :gone, name = 'Pessoa removida', password_hash = :hash, "
-        "email_verified_at = null where id = :id",
+        "email_verified_at = null, totp_nonce = null, totp_enabled_at = null, "
+        "totp_last_step = null where id = :id",
     )
 
 

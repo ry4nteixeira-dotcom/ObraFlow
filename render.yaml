@@ -43,3 +43,6 @@ services:
         sync: false
       - key: EMAIL_FROM
         sync: false
+      # opcional: e-mail que recebe o aviso de erro inesperado
+      - key: ALERT_EMAIL
+        sync: false

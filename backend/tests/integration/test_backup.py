@@ -5,11 +5,16 @@ from pathlib import Path
 
 import psycopg
 import pytest
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
 from psycopg import sql
 from sqlalchemy.engine import URL
 
 from scripts import backup
 from scripts.setup_local_db import libpq
+from tests.integration.accounts import Outbox, login, owner
+from tests.integration.builders import new_client
+from tests.integration.conftest import ORIGIN, MakeApp
 
 PASSPHRASE = "senha-so-de-teste-" + "z" * 20
 TEXT = "Reforma da Conceição"
@@ -90,3 +95,28 @@ def test_check_needs_only_the_server(saved: Path, owner_url: URL) -> None:
     # no GitHub o PostgreSQL acabou de ser instalado: o banco do endereço ainda não existe
     server = owner_url.set(database="banco_que_nao_existe")
     assert backup.check(saved, server, PASSPHRASE) > 0
+
+
+def test_the_application_works_on_the_recovered_database(
+    identity_app: FastAPI,
+    make_app: MakeApp,
+    outbox: Outbox,
+    owner_url: URL,
+    app_url: URL,
+    tmp_path: Path,
+) -> None:
+    """O ensaio da troca (T150): a cópia volta e o sistema entra nela com o papel de sempre."""
+    boss = owner(identity_app, outbox)
+    client = new_client(boss)
+    target = tmp_path / "copia.dump.gpg"
+    backup.make(owner_url, target, PASSPHRASE)
+
+    with backup.scratch_database(owner_url) as recovered:
+        backup.restore(target, recovered, PASSPHRASE)
+        address = app_url.set(database=recovered.database, drivername="postgresql")
+        app = make_app(DATABASE_URL=address.render_as_string(hide_password=False))
+        with TestClient(app, headers={"Origin": ORIGIN}) as again:  # sobe: confere o papel
+            assert login(again, boss.email).status_code == 200
+            found = again.get(f"/api/v1/clients/{client['id']}")
+            assert found.status_code == 200 and found.json()["name"] == client["name"]
+        app.state.engine.dispose()

@@ -219,3 +219,14 @@
 .closing-filters {
   width: 100%;
 }
+
+/* a chave e os códigos da segunda etapa: para copiar sem errar */
+.secret-key {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  user-select: all;
+}

@@ -30,9 +30,41 @@ class SignupIn(InputModel):
     organization_name: CompanyName
 
 
+# o código do aplicativo ou um de recuperação, como a pessoa digitar
+SecondFactor = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=40)]
+
+
 class LoginIn(InputModel):
     email: Email
     password: OldPassword
+    code: SecondFactor | None = None
+
+
+class PasswordIn(InputModel):
+    password: OldPassword
+
+
+class CodeIn(InputModel):
+    code: SecondFactor
+
+
+class TwoFactorOffIn(InputModel):
+    password: OldPassword
+    code: SecondFactor
+
+
+class TwoFactorOut(BaseModel):
+    enabled: bool
+    recovery_codes_left: int
+
+
+class TwoFactorSetupOut(BaseModel):
+    secret: str
+    uri: str
+
+
+class RecoveryCodesOut(BaseModel):
+    recovery_codes: list[str]
 
 
 class TokenIn(InputModel):

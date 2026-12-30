@@ -9,6 +9,7 @@ from fastapi import APIRouter, Depends, FastAPI, Request
 from pydantic import BaseModel
 from sqlalchemy import Engine, text
 
+from app.core.alerts import ErrorAlert
 from app.core.auth import public
 from app.core.config import ConfigError, Settings, load_settings
 from app.core.db import check_role, create_app_engine, create_session_factory
@@ -19,6 +20,7 @@ from app.core.logging import configure_logging, log
 from app.core.middleware import add_middlewares
 from app.core.security import hash_password
 from app.core.static import serve_interface
+from app.core.totp import TwoFactor
 from app.modules.budgets.public_router import router as proposals_router
 from app.modules.budgets.router import addenda_router
 from app.modules.budgets.router import router as budgets_router
@@ -122,7 +124,9 @@ def create_app(settings: Settings | None = None, interface_dir: Path | None = No
     app.state.sessions = create_session_factory(engine)
     app.state.throttle = Throttle(engine, settings.throttle_key.get_secret_value())
     app.state.links = PublicLinks(settings.public_link_key.get_secret_value())
+    app.state.two_factor = TwoFactor(settings.public_link_key.get_secret_value())
     app.state.mailer = _mailer(settings)
+    app.state.alert = ErrorAlert(settings.alert_email)
     register_error_handlers(app)
     add_middlewares(app, production, settings.app_origin)
     app.include_router(_operation_routes(settings, engine))

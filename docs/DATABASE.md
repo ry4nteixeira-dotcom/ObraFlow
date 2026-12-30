@@ -102,8 +102,17 @@ create table users (
   name               text not null,
   password_hash      text not null,              -- Argon2id
   email_verified_at  timestamptz,
+  totp_nonce         bytea,                      -- SEC-28 (migração 0008)
+  totp_enabled_at    timestamptz,
+  totp_last_step     bigint,                     -- um código vale uma vez
   created_at         timestamptz not null default now(),
   updated_at         timestamptz not null default now()
+);
+-- sem RLS, como users: não pertence a uma empresa
+create table user_recovery_codes (
+  code_hash  bytea primary key,
+  user_id    uuid not null references users(id) on delete cascade,
+  used_at    timestamptz
 );
 create unique index users_email_uq on users (lower(email));
 

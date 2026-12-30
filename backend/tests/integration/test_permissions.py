@@ -43,6 +43,10 @@ MATRIX = {
     "POST /auth/reset-password": OPEN,
     "GET /me": SIGNED_IN,
     "POST /me/active-organization": SIGNED_IN,
+    "GET /me/two-factor": SIGNED_IN,
+    "POST /me/two-factor/setup": SIGNED_IN,
+    "POST /me/two-factor/enable": SIGNED_IN,
+    "POST /me/two-factor/disable": SIGNED_IN,
     # empresa e pessoas
     "GET /organization": ADMIN,
     "PATCH /organization": ADMIN,

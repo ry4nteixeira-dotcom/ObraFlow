@@ -14,15 +14,23 @@ from app.core.auth import (
     set_session_cookie,
     settings_of,
     throttle_of,
+    two_factor_of,
 )
-from app.modules.identity import mail, service
+from app.core.errors import AppError
+from app.modules.identity import mail, service, two_factor
 from app.modules.identity.schemas import (
+    CodeIn,
     EmailIn,
     LoginIn,
     MeOut,
+    PasswordIn,
+    RecoveryCodesOut,
     ResetPasswordIn,
     SignupIn,
     TokenIn,
+    TwoFactorOffIn,
+    TwoFactorOut,
+    TwoFactorSetupOut,
 )
 
 router = APIRouter(prefix="/api/v1")
@@ -52,6 +60,12 @@ def login(data: LoginIn, request: Request, response: Response, db: Db) -> MeOut:
     throttle.check("login:account", data.email, 10, QUARTER)
     throttle.check("login:ip", client_ip(request), 30, QUARTER)
     user = service.authenticate(db, data)
+    if user.totp_enabled_at is not None:  # só quem acertou a senha chega a saber disso
+        if data.code is None:
+            raise AppError(401, "second_factor_required")
+        throttle.check("second-factor:account", str(user.id), 5, QUARTER)
+        if not two_factor.accepts(db, two_factor_of(request), user, data.code):
+            raise AppError(401, "invalid_second_factor")
     organization_id = service.first_organization(db, user.id)
     token = service.start_session(db, user.id, organization_id, session_token(request))
     set_session_cookie(response, request, token)
@@ -104,3 +118,34 @@ def reset_password(data: ResetPasswordIn, request: Request, db: Db) -> None:
 @router.get("/me")
 def me(actor: SignedIn, db: Db) -> MeOut:
     return service.me(db, actor.user_id, actor.organization_id)
+
+
+def _limit_two_factor(request: Request, actor: SignedIn) -> None:
+    throttle_of(request).check("two-factor:account", str(actor.user_id), 10, QUARTER)
+
+
+@router.get("/me/two-factor")
+def two_factor_status(actor: SignedIn, db: Db) -> TwoFactorOut:
+    return two_factor.status(db, actor.user_id)
+
+
+@router.post("/me/two-factor/setup")
+def two_factor_setup(
+    data: PasswordIn, request: Request, actor: SignedIn, db: Db
+) -> TwoFactorSetupOut:
+    _limit_two_factor(request, actor)
+    return two_factor.setup(db, two_factor_of(request), actor.user_id, data.password)
+
+
+@router.post("/me/two-factor/enable")
+def two_factor_enable(data: CodeIn, request: Request, actor: SignedIn, db: Db) -> RecoveryCodesOut:
+    _limit_two_factor(request, actor)
+    current = session_token(request) or ""
+    codes = two_factor.enable(db, two_factor_of(request), actor, data.code, current)
+    return RecoveryCodesOut(recovery_codes=codes)
+
+
+@router.post("/me/two-factor/disable", status_code=204)
+def two_factor_disable(data: TwoFactorOffIn, request: Request, actor: SignedIn, db: Db) -> None:
+    _limit_two_factor(request, actor)
+    two_factor.disable(db, two_factor_of(request), actor, data.password, data.code)
