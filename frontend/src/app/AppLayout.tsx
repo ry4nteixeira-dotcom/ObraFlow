@@ -19,18 +19,30 @@ import { Icon, type IconName } from '../ui/icons'
 
 const hideMenu = () => document.getElementById('conta')?.hidePopover?.()
 
-function destinations(me: Me): { to: string; label: string; icon: IconName }[] {
+type Destination = { to: string; label: string; icon: IconName }
+
+/** Os destinos de cada papel (navegacao.md): até quatro à vista, o resto no menu. */
+function destinations(me: Me): { main: Destination[]; more: { to: string; label: string }[] } {
   const role = me.organization?.role
+  const office = role === 'owner' || role === 'admin' || role === 'manager'
   const admin = role === 'owner' || role === 'admin'
-  return [
-    { to: '/', label: 'Início', icon: 'inicio' },
-    ...(admin
-      ? ([
-          { to: '/pessoas', label: 'Pessoas', icon: 'pessoas' },
-          { to: '/empresa', label: 'Empresa', icon: 'empresa' },
-        ] as const)
-      : []),
-  ]
+  return {
+    main: [
+      { to: '/', label: 'Início', icon: 'inicio' },
+      ...(office
+        ? ([{ to: '/orcamentos', label: 'Orçamentos', icon: 'orcamentos' }] as const)
+        : []),
+    ],
+    more: [
+      ...(office ? [{ to: '/clientes', label: 'Clientes' }] : []),
+      ...(admin
+        ? [
+            { to: '/pessoas', label: 'Pessoas e convites' },
+            { to: '/empresa', label: 'Dados da empresa' },
+          ]
+        : []),
+    ],
+  }
 }
 
 export function AppLayout() {
@@ -60,7 +72,7 @@ function Shell({ me }: { me: Me }) {
   const [failure, setFailure] = useState<string | null>(null)
   // o menu é um só e nasce de onde foi chamado: do alto ou da barra de baixo, perto do polegar
   const [fromBottom, setFromBottom] = useState(false)
-  const links = destinations(me)
+  const { main, more } = destinations(me)
 
   // a sessão acabou com a tela aberta: volta para a entrada, sem nada no cache
   useEffect(() => {
@@ -99,8 +111,8 @@ function Shell({ me }: { me: Me }) {
           ObraFlux
         </Link>
         <nav className="app-nav" aria-label="Principal">
-          {links.map((link) => (
-            <NavLink key={link.to} to={link.to} end viewTransition>
+          {main.map((link) => (
+            <NavLink key={link.to} to={link.to} end={link.to === '/'} viewTransition>
               {link.label}
             </NavLink>
           ))}
@@ -118,8 +130,13 @@ function Shell({ me }: { me: Me }) {
           id="conta"
           popover="auto"
           className={fromBottom ? 'menu is-bottom on-surface' : 'menu on-surface'}
-          aria-label="Conta"
+          aria-label="Mais"
         >
+          {more.map((link) => (
+            <NavLink key={link.to} to={link.to} viewTransition onClick={hideMenu}>
+              {link.label}
+            </NavLink>
+          ))}
           {me.organizations.length > 1 && (
             <>
               <p className="menu-title">Trocar de empresa</p>
@@ -147,15 +164,15 @@ function Shell({ me }: { me: Me }) {
       {/* a chave descarta o estado das telas ao trocar de empresa (RF-04) */}
       <Outlet key={me.organization?.id ?? 'none'} context={me} />
       <nav className="app-bottom" aria-label="Atalhos">
-        {links.map((link) => (
-          <NavLink key={link.to} to={link.to} end viewTransition>
+        {main.map((link) => (
+          <NavLink key={link.to} to={link.to} end={link.to === '/'} viewTransition>
             <Icon name={link.icon} />
             <span>{link.label}</span>
           </NavLink>
         ))}
         <button type="button" popoverTarget="conta" onClick={() => setFromBottom(true)}>
-          <Icon name="conta" />
-          <span>Conta</span>
+          <Icon name="mais" />
+          <span>Mais</span>
         </button>
       </nav>
     </div>

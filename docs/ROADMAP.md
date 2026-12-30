@@ -60,6 +60,7 @@ A divisão em duas versões foi aprovada. A ordem da versão 2 deve ser revista 
 
 ## Fase 3 — Clientes e orçamentos
 
+- **Situação (30/12/2026):** pronta no ramo `feat/fase-3-orcamentos`, sem publicar. T100 a T110 feitas.
 - **Objetivo:** montar um orçamento real mais rápido que na planilha.
 - **Funcionalidades:** RF-05 a RF-08 e RF-23.
 - **Dependências:** Fase 2; especificação do editor.

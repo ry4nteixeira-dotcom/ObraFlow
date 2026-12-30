@@ -45,7 +45,13 @@ A tela escolhe o texto pelo `code` da API. Erro de campo aparece junto ao campo.
 | `invalid_token` | Este link não vale mais. Peça um novo. |
 | `login_required` | Este e-mail já tem conta. Entre para aceitar o convite. |
 | `email_mismatch` | O convite é de outro e-mail. Saia e entre com o e-mail convidado. |
-| `email_not_verified` | Confirme seu e-mail antes de convidar pessoas. |
+| `email_not_verified` | Confirme seu e-mail antes de convidar pessoas ou enviar orçamentos. |
+| `amount_too_large` | Nenhum valor pode passar de R$ 999.999.999,99. |
+| `client_archived` | Este cliente está arquivado. Escolha outro ou desarquive este. |
+| `stale_version` | Alguém salvou antes de você. Carregue a versão nova. |
+| `budget_not_editable` | Este orçamento já foi enviado. Para mudar, crie uma revisão. |
+| `budget_not_deletable` | Só se exclui rascunho da primeira revisão. Os demais são histórico. |
+| `budget_not_revisable` | Este orçamento não aceita revisão. Abra a versão mais nova. |
 | `already_member` | Esta pessoa já faz parte da empresa. |
 | `invitation_pending` | Já há um convite esperando este e-mail. Cancele o anterior para enviar outro. |
 | `owner_protected` | O proprietário só muda pela passagem de propriedade. |

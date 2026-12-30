@@ -33,3 +33,105 @@
 .banner {
   margin-bottom: var(--space-5);
 }
+
+/* de onde a tela veio, na linha de cima do título */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--target-min);
+  margin: calc(-1 * var(--space-3)) 0 0 -4px;
+  color: inherit;
+  font-size: var(--text-ui-size);
+  font-weight: 600;
+}
+
+.toolbar-search {
+  flex: 1 1 16rem;
+  max-width: 24rem;
+}
+
+/* a ação da tela fica no fim da barra da lista */
+.toolbar > .button {
+  margin-left: auto;
+}
+
+@media (max-width: 47.99rem) {
+  .toolbar > * {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+}
+
+/* na lista, o valor e a situação à direita, em colunas que não dançam */
+.list-aside {
+  display: grid;
+  justify-items: end;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+@media (max-width: 47.99rem) {
+  .list-aside {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 var(--space-4);
+    text-align: left;
+  }
+}
+
+.list-aside b {
+  font-weight: 600;
+}
+
+/* a escolha feita, no lugar do campo */
+.picked {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: var(--target-min);
+  padding-inline: var(--space-3);
+  border: var(--border-width) solid var(--color-divider);
+  border-radius: var(--radius-control);
+  background: var(--color-band);
+  overflow-wrap: anywhere;
+}
+
+.options {
+  display: grid;
+  border: var(--border-width) solid var(--color-divider);
+  border-radius: var(--radius-control);
+  overflow: clip;
+}
+
+.options button {
+  min-height: var(--target-min);
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.options button + button {
+  border-top: var(--border-width) solid var(--color-divider);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .options button:hover {
+    background: var(--color-row-hover);
+  }
+}
+
+/* texto que a pessoa escreveu em várias linhas */
+.notes {
+  max-width: var(--measure);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}

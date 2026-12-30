@@ -76,6 +76,10 @@ export function me(role: Role, user: Partial<Me['user']> = {}): Me {
   }
 }
 
+/** Uma página de lista, como a API a devolve. */
+export const listOf = (items: object[], total = items.length, page = 1) =>
+  answer(200, { items, total, page, page_size: 50 })
+
 export function member(changes: Partial<Member> = {}): Member {
   return {
     id: 'm1',

@@ -895,6 +895,53 @@ a.button {
   }
 }
 
+.item-form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.item-head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.item-head > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.item-head .icon-button {
+  flex: none;
+  margin: calc(-1 * var(--space-2)) calc(-1 * var(--space-2)) 0 0;
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: var(--target-min);
+  height: var(--target-min);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.icon-button:active {
+  background: var(--color-selected);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .icon-button:hover {
+    background: var(--color-row-hover);
+    color: var(--color-danger);
+  }
+}
+
 /* aviso que passa: diz o que acabou de acontecer e, quando dá, desfaz */
 .toast {
   position: fixed;

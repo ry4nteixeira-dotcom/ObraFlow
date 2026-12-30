@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { onlineManager } from '@tanstack/react-query'
-import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { Suspense } from 'react'
-import { afterEach, beforeEach, expect, test, vi } from 'vitest'
+import { afterEach, expect, test, vi } from 'vitest'
 import { App } from './App'
 import { ErrorBoundary } from './ErrorBoundary'
 import { watchOpening } from './opening'
@@ -18,36 +18,12 @@ import {
   server,
   silent,
 } from '../test/fake-server'
+import { click, open, prepareScreen, type } from '../test/screen'
 
-const open = (path: string) => window.history.pushState(null, '', path)
-
-beforeEach(() => {
-  vi.stubGlobal('fetch', server)
-  // o jsdom não implementa a rolagem nem o diálogo modal
-  vi.stubGlobal('scrollTo', vi.fn())
-  HTMLDialogElement.prototype.showModal = function () {
-    this.open = true
-  }
-  HTMLDialogElement.prototype.close = function () {
-    this.open = false
-  }
-  open('/')
-})
-
-afterEach(() => {
-  cleanup()
-  server.mockReset()
-  onlineManager.setOnline(true)
-  vi.useRealTimers()
-  vi.unstubAllGlobals()
-  vi.restoreAllMocks()
-})
+prepareScreen()
 
 const pass = (milliseconds: number) => act(() => vi.advanceTimersByTimeAsync(milliseconds))
 const retryButton = () => screen.queryByRole('button', { name: 'Tentar de novo' })
-const type = (label: string | RegExp, value: string) =>
-  fireEvent.change(screen.getByLabelText(label), { target: { value } })
-const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }))
 
 const signedOut = { 'GET /api/v1/me': problem(401, 'unauthenticated') }
 const signedIn = (role: 'owner' | 'field' = 'owner') => ({
@@ -216,7 +192,8 @@ test('the home shows who is in, and in which company', async () => {
 
   expect(await screen.findByRole('heading', { name: 'Olá, Ana' })).toBeTruthy()
   expect(screen.getAllByText('Reformas Souza').length).toBeGreaterThan(0)
-  expect(screen.getAllByRole('link', { name: 'Pessoas' }).length).toBeGreaterThan(0)
+  expect(screen.getByRole('link', { name: 'Pessoas e convites', hidden: true })).toBeTruthy()
+  expect(screen.getAllByRole('link', { name: 'Orçamentos' })).toHaveLength(2) // no alto e embaixo
 })
 
 test('the field role sees no administration, and the address answers the same', async () => {
@@ -228,7 +205,7 @@ test('the field role sees no administration, and the address answers the same', 
   expect(
     await screen.findByRole('heading', { name: 'Você não tem acesso a esta página' }),
   ).toBeTruthy()
-  expect(screen.queryByRole('link', { name: 'Pessoas' })).toBeNull()
+  expect(screen.queryByRole('link', { name: 'Pessoas e convites', hidden: true })).toBeNull()
   expect(await requests('GET /api/v1/members')).toEqual([])
 })
 
@@ -251,7 +228,7 @@ test('the account menu opens next to the button that called it', async () => {
   await screen.findByRole('heading', { name: 'Olá, Ana' })
   const menu = document.getElementById('conta')!
 
-  click('Conta')
+  click('Mais')
   expect(menu.classList.contains('is-bottom')).toBe(true)
 
   click(/^Ana Souza/)
@@ -284,7 +261,7 @@ test('switching company drops what was on the screen', async () => {
   fireEvent.click(screen.getByText('Outra Empresa'))
 
   expect(await screen.findByText('Seu papel: Campo')).toBeTruthy()
-  expect(screen.queryByRole('link', { name: 'Pessoas' })).toBeNull()
+  expect(screen.queryByRole('link', { name: 'Pessoas e convites', hidden: true })).toBeNull()
   expect(await requests('POST /api/v1/me/active-organization')).toEqual([
     { organization_id: 'other-id' },
   ])
@@ -484,7 +461,7 @@ test('choosing a destination slides the sheet to the new screen', async () => {
   await screen.findByRole('heading', { name: 'Olá, Ana' })
   expect(started).not.toHaveBeenCalled()
 
-  fireEvent.click(screen.getAllByRole('link', { name: 'Pessoas' })[0]!)
+  fireEvent.click(screen.getByRole('link', { name: 'Pessoas e convites', hidden: true }))
 
   expect(await screen.findByRole('heading', { name: 'Pessoas' })).toBeTruthy()
   expect(started).toHaveBeenCalledOnce()
@@ -496,7 +473,7 @@ test('a new screen starts at its top', async () => {
   await screen.findByRole('heading', { name: 'Olá, Ana' })
   vi.mocked(window.scrollTo).mockClear()
 
-  fireEvent.click(screen.getAllByRole('link', { name: 'Empresa' })[0]!)
+  fireEvent.click(screen.getByRole('link', { name: 'Dados da empresa', hidden: true }))
 
   expect(await screen.findByRole('heading', { name: 'Empresa' })).toBeTruthy()
   expect(window.scrollTo).toHaveBeenCalledWith(0, 0)

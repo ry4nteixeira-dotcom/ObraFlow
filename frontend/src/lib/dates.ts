@@ -1,0 +1,38 @@
+/** Datas em português. Dia ("2026-12-08") nunca passa por fuso; instante usa o relógio daqui. */
+
+const DAY_MS = 86_400_000
+const time = new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit' })
+const long = new Intl.DateTimeFormat('pt-BR', {
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+})
+
+const pad = (value: number) => String(value).padStart(2, '0')
+const isoOf = (date: Date) =>
+  `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
+
+export const showDay = (day: string) => day.split('-').reverse().join('/')
+
+/** "terça-feira, 29 de dezembro de 2026" */
+export const showLongDay = (day: string) => long.format(Date.parse(day))
+
+export const showTime = (instant: string) => time.format(new Date(instant))
+
+/** O dia de um instante, no relógio daqui. */
+export const showDate = (instant: string) => showDay(isoOf(new Date(instant)))
+
+export const showInstant = (instant: string) => `${showDate(instant)}, às ${showTime(instant)}`
+
+export const todayHere = () => isoOf(new Date())
+
+export const addDays = (day: string, count: number) =>
+  new Date(Date.parse(day) + count * DAY_MS).toISOString().slice(0, 10)
+
+/** Dias de `from` até `day`; negativo quando já passou. */
+export const daysUntil = (day: string, from = todayHere()) =>
+  Math.round((Date.parse(day) - Date.parse(from)) / DAY_MS)
+
+export const days = (count: number) => `${count} ${count === 1 ? 'dia' : 'dias'}`

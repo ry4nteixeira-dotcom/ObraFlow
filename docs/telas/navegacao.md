@@ -25,7 +25,7 @@ Em 30/12/2026 a [visão geral da obra](prototipos/obra.html) passou a seguir est
 | Pessoas e dados da empresa (em Mais) | ✓ | — | — |
 | Trocar de empresa e sair | ✓ | ✓ | ✓ |
 
-A interface só mostra destinos que existem. Na Fase 2 são **Início**, **Pessoas** e **Empresa**, mais o menu da conta; os demais entram com as fases deles.
+A interface só mostra destinos que existem. Os quatro principais ficam à vista; clientes, profissionais, pessoas, empresa, troca de empresa e sair ficam em "Mais", que no computador é o menu da conta.
 
 ## Regras
 

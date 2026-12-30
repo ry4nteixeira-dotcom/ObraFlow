@@ -177,7 +177,7 @@ Contas de usuário e empresas (Fase 2), qualquer tabela de negócio, design das 
 - [ ] T076 [US2] Escrever a especificação em `docs/telas/proposta-publica.md`. Escrita para a versão A, que é provisória; fecha com a T075
 - [X] T077 [US2] Escrever critérios, estados e permissões e criar as duas composições do editor de orçamento em `docs/telas/prototipos/editor-a.html` e `editor-b.html`, revisadas e conferidas (RF-06, RF-23, RN-01 a RN-07, RN-28)
 - [X] T078 [US2] (você) Escolher e ajustar a composição do editor. **Escolhida a B, em 30/12/2026**
-- [ ] T079 [US2] Escrever a especificação em `docs/telas/editor-orcamento.md`. Escrita para a versão A, que é provisória; fecha com a T078
+- [X] T079 [US2] Escrever a especificação em `docs/telas/editor-orcamento.md`, para a composição B
 - [X] T080 [US5] Escrever critérios, estados e permissões e criar as duas composições de "Hoje" em `docs/telas/prototipos/hoje-a.html` e `hoje-b.html`, revisadas e conferidas (RF-18, RF-39, RN-20, RN-41, RN-43)
 - [X] T081 [US5] (você) Escolher e ajustar a composição de "Hoje". **Escolhida a B, em 30/12/2026**
 - [ ] T082 [US5] Escrever a especificação em `docs/telas/hoje.md`. Escrita para a versão A, que é provisória; fecha com a T081
@@ -243,11 +243,11 @@ Ramo `feat/fase-3-orcamentos`. RF-05 a RF-08 e RF-23; RN-01 a RN-07 e RN-28.
 - [X] T103 Orçamentos: criar, abrir, salvar inteiro com `lock_version`, excluir e listar (RF-06; RN-01, RN-02, RN-05, RN-07)
 - [X] T104 Duplicar, revisar e enviar (RF-07, RF-08; RN-04 a RN-06)
 - [X] T105 Isolamento, papéis, limites de entrada, consultas por requisição e edição simultânea (RNF-01, RNF-11, RNF-14)
-- [ ] T106 [P] Navegação por papel, com "Mais" no celular (navegacao.md)
-- [ ] T107 [P] Telas de clientes: lista, formulário e detalhe
-- [ ] T108 Lista de orçamentos e orçamento novo
-- [ ] T109 Editor, composição B: a divisa do preço, etapas que abrem e o painel do item (T079)
-- [ ] T110 Ponta a ponta do orçamento de referência, 40 itens só com o teclado, 320 a 1280 px e axe
+- [X] T106 [P] Navegação por papel, com "Mais" no celular (navegacao.md)
+- [X] T107 [P] Telas de clientes: lista, formulário e detalhe
+- [X] T108 Lista de orçamentos e orçamento novo
+- [X] T109 Editor, composição B: a divisa do preço, etapas que abrem e o painel do item (T079)
+- [X] T110 Ponta a ponta do orçamento de referência, 40 itens só com o teclado, 320 a 1280 px e axe
 
 ## Fase 4: Proposta e aceite
 

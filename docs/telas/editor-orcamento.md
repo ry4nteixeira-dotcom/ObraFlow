@@ -1,6 +1,6 @@
 # Editor de orçamento
 
-**Situação: composição B escolhida em 30/12/2026 (T078).** O que vale está em [Composição B, a escolhida](#composição-b-a-escolhida); a descrição da A fica como registro, e os critérios, estados, textos e limites valem para as duas.
+**Situação: composição B escolhida em 30/12/2026 (T078) e implementada (T109).** Os critérios, estados, textos e limites já valiam para as duas composições.
 
 [Composição A](prototipos/editor-a.html) · [Composição B](prototipos/editor-b.html) · Requisitos: RF-06, RF-08 e RF-23; RN-01 a RN-07 e RN-28; RNF-11 e RNF-12.
 
@@ -28,28 +28,11 @@
 
 ## Estrutura
 
-Na moldura: nome, cliente, número, validade, "Salvo às 14:32" ou "Alterações não salvas", "Dados da proposta", "Salvar" e "Enviar proposta".
+Na moldura, nesta ordem: nome da obra e as ações; cliente, número, validade, "Salvo às 14:32" ou "Alterações não salvas" e "Dados da proposta"; total, custo, lucro previsto e margem efetiva; a barra que se puxa; margem desejada, markup e desconto. No celular, as ações descem para depois dos campos.
 
-Na folha, uma tabela só, com um grupo por etapa:
+Na folha, uma etapa aberta por vez: nome, número de itens, custo e preço na linha; dentro dela, o campo com o nome da etapa, os itens em linhas ("100 un × R$ 12,00" e o preço), "Adicionar item" e, longe dele, "Excluir etapa". No fim da folha, as outras revisões, "Duplicar orçamento" e, só no primeiro rascunho, "Excluir rascunho".
 
-| Coluna | Largura | Edita |
-|---|---|:-:|
-| Descrição | o que sobrar | ✓ |
-| Tipo | 8,75 rem | ✓ |
-| Quantidade | 6,75 rem | ✓ |
-| Unidade | 5,75 rem | ✓ |
-| Custo unitário | 7,5 rem | ✓ |
-| Custo · Preço | 7,75 rem cada | calculado |
-
-O que se digita tem uma linha embaixo, como no talão de orçamento de papel; o que a tela calcula não tem. O cabeçalho das colunas acompanha a rolagem.
-
-Presos embaixo: margem desejada, markup e desconto; à direita, total − custo = lucro previsto, e a margem efetiva.
-
-| Largura | O que muda |
-|---|---|
-| 1280 | Tabela, como acima |
-| 768 | Uma linha por item, que abre o painel; preço no fim da folha |
-| 360 | Igual, com uma barra embaixo que leva o total e o atalho "Preço e margem" |
+O item se edita num painel: ao lado da lista, no computador, sem travá-la; de baixo para cima, no celular.
 
 ## Estados
 
@@ -65,11 +48,14 @@ Presos embaixo: margem desejada, markup e desconto; à direita, total − custo 
 
 ## Interação, foco e teclado
 
-- **Enter** desce para a mesma coluna da linha de baixo; na última, cria um item e vai para a descrição. **Tab** segue pela linha.
+- Puxar a divisa muda a margem e o preço, com o desconto já descontado. No teclado, ela é um campo de faixa: as setas andam de 0,1 em 0,1.
 - Entrar em margem, markup ou desconto seleciona o número inteiro. Um valor recusado explica o motivo logo acima e não muda a conta.
-- Excluir um item não pergunta: avisa e deixa desfazer por 8 segundos. Nada vai para o servidor antes de salvar.
-- No painel do item, "Anterior" e "Próximo" andam por todos os itens. Esc fecha, e o foco volta para a linha.
-- O que mudou por causa da edição acende e se apaga em 900 ms.
+- **Digitar sem o mouse:** Enter no nome da etapa nova abre o primeiro item; na descrição, passa para o tipo; em qualquer outro campo do item, acrescenta o próximo e volta para a descrição. Shift + Enter quebra a linha da descrição.
+- No painel, "Anterior" e "Próximo" andam por todos os itens. Esc fecha, e o foco volta para a linha.
+- Excluir um item ou uma etapa não pergunta: avisa e deixa desfazer por 8 segundos. Nada vai para o servidor antes de salvar.
+- Um número que não se entende não é enviado: a tela diz qual é e abre o item.
+- Sair com alterações não salvas pergunta antes: salvar e sair, continuar ou sair sem salvar.
+- O que mudou por causa da edição acende e se apaga em 900 ms. Enquanto o dedo puxa a divisa, os números só acompanham.
 
 ## Conteúdo
 
@@ -77,13 +63,12 @@ Etapa com até 160 caracteres, descrição até 300, unidade até 10; 50 etapas 
 
 ## Composição B, a escolhida
 
-A moldura mostra total, custo, lucro e margem efetiva, a barra que se puxa e os três campos. Na folha, uma etapa aberta por vez, com os itens em linhas que abrem o painel. A divisa anda de 0,1 em 0,1 com as setas do teclado.
+É a descrita acima. A composição A, uma planilha editada na própria linha, fica só no [protótipo](prototipos/editor-a.html).
 
 ## Diferenças entre o protótipo e o produto
 
-- O protótipo calcula tudo na tela. No produto a tela mostra a prévia com os mesmos casos de teste do servidor, que é quem decide.
-- Trocar cliente, validade e condições abre o diálogo, mas não muda os dados.
-- Não há como mudar a ordem dos itens.
+- O protótipo calcula tudo na tela. No produto a tela mostra a prévia, com os mesmos casos de teste do servidor ([calculos.json](../../specs/001-nucleo/calculos.json)), que é quem decide.
+- O protótipo não tem o campo do nome da etapa, "Excluir etapa", as revisões nem o aviso ao sair: nasceram na implementação (T109).
 
 ## Não informado
 

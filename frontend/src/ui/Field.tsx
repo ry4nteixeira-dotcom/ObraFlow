@@ -63,3 +63,48 @@ export function Select({ label, hint, error, ...select }: Common & ComponentProp
     </Control>
   )
 }
+
+export function TextArea({
+  label,
+  optional,
+  hint,
+  error,
+  ...area
+}: Common & ComponentProps<'textarea'>) {
+  const id = useId()
+  return (
+    <Control id={id} label={label} optional={optional} hint={hint} error={error}>
+      <textarea id={id} className="field" rows={4} {...described(id, hint, error)} {...area} />
+    </Control>
+  )
+}
+
+/** Um número com a unidade grudada: "R$" antes, "%" depois. O valor é texto, como digitado. */
+export function NumberField({
+  label,
+  optional,
+  hint,
+  error,
+  unit = 'R$',
+  after = false,
+  ...input
+}: Common & { unit?: string; after?: boolean } & ComponentProps<'input'>) {
+  const id = useId()
+  const mark = <span aria-hidden="true">{unit}</span>
+  return (
+    <Control id={id} label={label} optional={optional} hint={hint} error={error}>
+      <span className={after ? 'affix is-after' : 'affix'}>
+        {!after && mark}
+        <input
+          id={id}
+          className="field"
+          inputMode="decimal"
+          autoComplete="off"
+          {...described(id, hint, error)}
+          {...input}
+        />
+        {after && mark}
+      </span>
+    </Control>
+  )
+}

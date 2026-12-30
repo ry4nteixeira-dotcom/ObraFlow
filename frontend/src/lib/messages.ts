@@ -17,7 +17,7 @@ const MESSAGES: Record<string, string> = {
   invalid_token: 'Este link não vale mais. Peça um novo.',
   login_required: 'Este e-mail já tem conta. Entre para aceitar o convite.',
   email_mismatch: 'O convite é de outro e-mail. Saia e entre com o e-mail convidado.',
-  email_not_verified: 'Confirme seu e-mail antes de convidar pessoas.',
+  email_not_verified: 'Confirme seu e-mail antes de convidar pessoas ou enviar orçamentos.',
   already_member: 'Esta pessoa já faz parte da empresa.',
   invitation_pending:
     'Já há um convite esperando este e-mail. Cancele o anterior para enviar outro.',
@@ -28,6 +28,12 @@ const MESSAGES: Record<string, string> = {
   too_many_attempts: 'Muitas tentativas. Espere um pouco e tente de novo.',
   email_quota: 'A empresa já enviou o máximo de e-mails de hoje. Tente amanhã.',
   busy: 'Outra ação está alterando este registro. Tente de novo.',
+  amount_too_large: 'Nenhum valor pode passar de R$ 999.999.999,99.',
+  client_archived: 'Este cliente está arquivado. Escolha outro ou desarquive este.',
+  stale_version: 'Alguém salvou antes de você. Carregue a versão nova.',
+  budget_not_editable: 'Este orçamento já foi enviado. Para mudar, crie uma revisão.',
+  budget_not_deletable: 'Só se exclui rascunho da primeira revisão. Os demais são histórico.',
+  budget_not_revisable: 'Este orçamento não aceita revisão. Abra a versão mais nova.',
   validation_error: 'Confira os campos marcados.',
 }
 
@@ -48,6 +54,10 @@ export function fieldMessage(field: string, code: string): string {
     return 'Use pelo menos 12 caracteres.'
   }
   if (field === 'email') return 'Escreva o e-mail completo, como nome@empresa.com.br.'
+  if (code === 'decimal_text') return 'Escreva um valor como 1.250,90.'
+  if (code === 'must_be_positive') return 'Precisa ser maior que zero.'
+  if (code === 'amount_too_large') return 'O máximo é R$ 999.999.999,99.'
+  if (code.startsWith('date')) return 'Escolha uma data válida.'
   if (code === 'string_too_short' || code === 'missing') return 'Preencha este campo.'
   return 'Confira este campo.'
 }

@@ -1,6 +1,8 @@
 /** Título na moldura azul e conteúdo na folha branca. */
 import { useEffect, type ReactNode } from 'react'
+import { Link } from 'react-router'
 import { EmailBanner } from '../features/identity/EmailBanner'
+import { Icon } from './icons'
 
 export function useTitle(title: string) {
   useEffect(() => {
@@ -11,17 +13,25 @@ export function useTitle(title: string) {
 export function Page({
   title,
   description,
+  back,
   children,
 }: {
   title: string
-  description?: string
+  description?: ReactNode
+  /** De onde esta tela veio, na linha de cima do título. */
+  back?: { to: string; label: string }
   children: ReactNode
 }) {
   useTitle(title)
   return (
     <>
-      <div className="page-head">
+      <div className="page-head on-frame">
         <div>
+          {back && (
+            <Link className="back-link" to={back.to} viewTransition>
+              <Icon name="voltar" /> {back.label}
+            </Link>
+          )}
           <h1 className="text-title-1">{title}</h1>
           {description && <p>{description}</p>}
         </div>

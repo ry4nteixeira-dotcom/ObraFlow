@@ -1,4 +1,5 @@
-import { existsSync } from 'node:fs'
+import { existsSync, mkdirSync } from 'node:fs'
+import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig, devices } from '@playwright/test'
 
@@ -9,10 +10,15 @@ const envFile = existsSync(fileURLToPath(new URL('../.env', import.meta.url)))
   ? '--env-file ../.env '
   : ''
 const chromium = process.env.CHROMIUM_PATH
+/** O que a API escreve, com os e-mails que ela mandaria: é daqui que os testes tiram os links. */
+export const API_LOG = fileURLToPath(new URL('./node_modules/.cache/e2e-api.log', import.meta.url))
+mkdirSync(dirname(API_LOG), { recursive: true })
 
 export default defineConfig({
   testDir: './e2e',
   forbidOnly: !!process.env.CI,
+  // cada teste cria a própria empresa: podem correr juntos
+  fullyParallel: true,
   reporter: 'list',
   use: { baseURL: origin, trace: 'off' },
   projects: [
@@ -28,7 +34,7 @@ export default defineConfig({
   ],
   // a API serve a interface compilada, como publicada: rode `npm run build` antes
   webServer: {
-    command: `uv run ${envFile}uvicorn app.main:create_app --factory --port ${PORT} --no-server-header`,
+    command: `uv run ${envFile}uvicorn app.main:create_app --factory --port ${PORT} --no-server-header > "${API_LOG}" 2>&1`,
     cwd: '../backend',
     url: `${origin}/api/v1/health`,
     reuseExistingServer: false,

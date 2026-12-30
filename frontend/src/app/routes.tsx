@@ -22,9 +22,27 @@ const InvitationPage = screenOf(
 const HomePage = screenOf(() => import('../features/identity/HomePage'), 'HomePage')
 const PeoplePage = screenOf(() => import('../features/identity/PeoplePage'), 'PeoplePage')
 const CompanyPage = screenOf(() => import('../features/identity/CompanyPage'), 'CompanyPage')
+const clientForm = () => import('../features/clients/ClientFormPage')
+const ClientsPage = screenOf(() => import('../features/clients/ClientsPage'), 'ClientsPage')
+const ClientPage = screenOf(() => import('../features/clients/ClientPage'), 'ClientPage')
+const NewClientPage = screenOf(clientForm, 'NewClientPage')
+const EditClientPage = screenOf(clientForm, 'EditClientPage')
+const BudgetsPage = screenOf(() => import('../features/budgets/BudgetsPage'), 'BudgetsPage')
+const NewBudgetPage = screenOf(() => import('../features/budgets/NewBudgetPage'), 'NewBudgetPage')
+const EditorPage = screenOf(() => import('../features/budgets/EditorPage'), 'EditorPage')
 
 /** As telas de quem entrou, baixadas de antemão. */
-export const insideScreens = [HomePage, PeoplePage, CompanyPage]
+export const insideScreens = [
+  HomePage,
+  BudgetsPage,
+  EditorPage,
+  NewBudgetPage,
+  ClientsPage,
+  ClientPage,
+  NewClientPage,
+  PeoplePage,
+  CompanyPage,
+]
 
 /** Enquanto a tela é baixada, o aviso fica numa folha branca, como o resto. */
 function Waiting({ inside, children }: { inside?: boolean; children: ReactNode }) {
@@ -51,6 +69,12 @@ function AdminOnly({ children }: { children: (me: Me) => ReactNode }) {
   return role === 'owner' || role === 'admin' ? children(me) : <NoAccess />
 }
 
+/** Clientes e orçamentos: todos, menos o campo. */
+function OfficeOnly({ children }: { children: ReactNode }) {
+  const role = useOutletContext<Me>().organization?.role
+  return role && role !== 'field' ? children : <NoAccess />
+}
+
 function Home() {
   return <HomePage me={useOutletContext<Me>()} />
 }
@@ -72,6 +96,9 @@ const open = (path: string, element: ReactNode, inside?: boolean): RouteObject =
   element: <Waiting inside={inside}>{element}</Waiting>,
 })
 
+const office = (path: string, element: ReactNode) =>
+  open(path, <OfficeOnly>{element}</OfficeOnly>, true)
+
 export const routes: RouteObject[] = [
   open('/entrar', <LoginPage />),
   open('/cadastrar', <SignupPage />),
@@ -85,6 +112,13 @@ export const routes: RouteObject[] = [
       open('/', <Home />, true),
       open('/pessoas', <AdminOnly>{(me) => <PeoplePage me={me} />}</AdminOnly>, true),
       open('/empresa', <AdminOnly>{() => <CompanyPage />}</AdminOnly>, true),
+      office('/clientes', <ClientsPage />),
+      office('/clientes/novo', <NewClientPage />),
+      office('/clientes/:id', <ClientPage />),
+      office('/clientes/:id/editar', <EditClientPage />),
+      office('/orcamentos', <BudgetsPage />),
+      office('/orcamentos/novo', <NewBudgetPage />),
+      office('/orcamentos/:id', <EditorPage />),
     ],
   },
   { path: '*', element: <NotFound /> },
