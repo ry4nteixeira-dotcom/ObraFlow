@@ -1,5 +1,5 @@
 /** Informar o progresso: cada etapa com a trena que se puxa (RF-13). Serve ao escritório e ao campo. */
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { call } from '../../lib/api/call'
 import { api } from '../../lib/api/client'
@@ -41,25 +41,38 @@ function Tape({ project, stage, locked }: { project: string; stage: AnyStage; lo
     setValue(stage.progress)
   }
 
-  async function save() {
-    if (value === stage.progress || state === 'saving') return
+  // puxou de novo enquanto gravava: vale a última
+  const saving = useRef(false)
+  const wanted = useRef<number>(null)
+
+  async function save(last: number) {
+    wanted.current = last
+    if (saving.current || last === stage.progress) return
+    saving.current = true
     setState('saving')
     setFailure(null)
     try {
       const params = { path: { project_id: project, stage_id: stage.id } }
-      const next = await call(
-        api.PATCH('/api/v1/projects/{project_id}/stages/{stage_id}/progress', {
-          params,
-          body: { progress: value },
-        }),
-      )
+      let next: Project | FieldProject | undefined
+      let progress: number | null = last
+      while (progress !== null) {
+        wanted.current = null
+        next = await call(
+          api.PATCH('/api/v1/projects/{project_id}/stages/{stage_id}/progress', {
+            params,
+            body: { progress },
+          }),
+        )
+        progress = wanted.current
+      }
       setState('saved')
-      await keepProject(queries, next)
+      await keepProject(queries, next!)
     } catch (error) {
       setState('idle')
       setValue(stage.progress)
       setFailure(messageFor(error))
     }
+    saving.current = false
   }
 
   return (
@@ -82,7 +95,7 @@ function Tape({ project, stage, locked }: { project: string; stage: AnyStage; lo
           setState((old) => (old === 'saving' ? old : 'idle'))
           setFailure(null)
         }}
-        onRelease={() => void save()}
+        onRelease={(last) => void save(last)}
       />
       <p className="tape-state num">
         <span>{before(stage, value)}</span>
