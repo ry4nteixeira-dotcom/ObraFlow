@@ -129,7 +129,7 @@ test('workers and the crew of a project are kept by the office', async ({ page }
   await expect(page.getByText('Nenhum profissional ainda')).toBeVisible()
   await expectAccessibleAndFitting(page)
   await page.getByRole('link', { name: 'Cadastrar profissional' }).first().click()
-  await page.getByLabel('Nome').fill('João Pereira')
+  await page.getByLabel('Nome', { exact: true }).fill('João Pereira')
   await page.getByLabel('Ofício').fill('Pedreiro')
   await page.getByLabel('Valor do dia').fill('200')
   await expectAccessibleAndFitting(page)

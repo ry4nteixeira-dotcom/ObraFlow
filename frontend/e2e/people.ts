@@ -4,6 +4,9 @@ import { readFileSync } from 'node:fs'
 import { expect, type Browser, type Page } from '@playwright/test'
 import { API_LOG } from '../playwright.config'
 
+/** Sem hífen nem espaço: não há onde quebrar a linha, e a tela pequena precisa aguentar. */
+export const longEmail = (who: string) => `${who}${randomUUID().replaceAll('-', '')}@exemplo.com`
+
 export const PASSWORD = 'telhado azul de agosto'
 const octet = () => Math.floor(Math.random() * 250)
 
@@ -46,7 +49,7 @@ export const sender =
 export async function signUpConfirmed(page: Page, company = 'Reformas Horizonte'): Promise<Send> {
   await ownAddress(page)
   await page.goto('/entrar')
-  const email = `pessoa-${randomUUID()}@exemplo.com`
+  const email = longEmail('pessoa')
   const send = sender(page)
   await send('/auth/signup', {
     name: 'Paulo Lima',
@@ -70,7 +73,7 @@ const line = (
 export async function referenceBudget(send: Send, title = 'Reforma do apartamento 302') {
   const client = await send<{ id: string }>('/clients', {
     name: 'Marina Costa',
-    email: `marina-${randomUUID()}@exemplo.com`,
+    email: longEmail('marina'),
   })
   const valid_until = new Date(Date.now() + 20 * 86_400_000).toISOString().slice(0, 10)
   const budget = await send<{ id: string }>('/budgets', {
@@ -126,7 +129,7 @@ export async function referenceProject(send: Send, title?: string): Promise<Proj
 
 /** Alguém convidado para a empresa, já dentro, em outra janela. */
 export async function invited(browser: Browser, send: Send, role: string): Promise<Page> {
-  const email = `convite-${randomUUID()}@exemplo.com`
+  const email = longEmail('convite')
   await send('/invitations', { email, role })
   const page = await (await browser.newContext()).newPage()
   await ownAddress(page)

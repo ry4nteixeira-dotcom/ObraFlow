@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 // Hoje, composição B: a trena e a equipe de cada etapa, e um só "Salvar o dia" (docs/telas/hoje.md).
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { beforeEach, expect, test, vi } from 'vitest'
 import { App } from '../../app/App'
-import { answer, listOf, me, problem, requests, serve } from '../../test/fake-server'
+import { answer, held, listOf, me, problem, requests, serve } from '../../test/fake-server'
 import { fieldProject, projectRow } from '../../test/projects'
 import { click, open, prepareScreen } from '../../test/screen'
 import { dayLog, daySheet, dayWorker } from '../../test/workforce'
@@ -41,7 +41,19 @@ const add = (who: string, stage = 'Alvenaria') =>
       hidden: true,
     }),
   )
+const take = (who: string, stage = 'Alvenaria') =>
+  fireEvent.click(
+    within(stageOf(stage)).getByRole('button', {
+      name: `Tirar meia diária de ${who}`,
+      hidden: true,
+    }),
+  )
 const bar = () => document.querySelector('.save-bar')!.textContent
+/** O celular volta do bolso: as listas velhas são pedidas de novo. */
+function comeBack(at: string) {
+  vi.setSystemTime(new Date(at))
+  act(() => void window.dispatchEvent(new Event('visibilitychange')))
+}
 
 test('the field starts here, with the only project it has and no amount', async () => {
   start({}, '/')
@@ -210,6 +222,98 @@ test('a past day has the crew and not the tape, and goes back a week at most', a
   expect([day.min, day.max, day.value]).toEqual(['2026-12-23', '2026-12-30', '2026-12-28'])
   expect(screen.queryByRole('slider')).toBeNull()
   expect(screen.getByText('O progresso é sempre o de hoje.')).toBeTruthy()
+})
+
+test('what is marked while the day is being saved stays marked', async () => {
+  const slow = held()
+  start({ [BATCH]: slow.reply })
+  await screen.findByText('Nada marcado ainda')
+  add('João Pereira')
+  add('João Pereira')
+  click('Salvar o dia')
+  await screen.findByRole('button', { name: 'Salvando…' })
+
+  // enquanto o servidor pensa: João não veio, e Carlos veio
+  take('João Pereira')
+  take('João Pereira')
+  add('Carlos Souza')
+  slow.respond(answer(200, daySheet({ logs: [dayLog('w1', 'e1', '1')] })))
+
+  await screen.findByRole('button', { name: 'Salvar o dia' })
+  expect(bar()).toContain('0,5 diária')
+  expect(bar()).not.toContain('Salvo')
+  serve({ [BATCH]: answer(200, daySheet({ logs: [dayLog('w2', 'e1', '0.5')] })) })
+  click('Salvar o dia')
+  await screen.findByText('Salvo às 16:42')
+  expect(await requests(BATCH)).toEqual([
+    {
+      project_id: 'o1',
+      work_date: '2026-12-30',
+      logs: [
+        { worker_id: 'w1', stage_id: 'e1', day_fraction: '0' },
+        { worker_id: 'w2', stage_id: 'e1', day_fraction: '0.5' },
+      ],
+    },
+  ])
+})
+
+test('a tape pulled again while saving is not taken as saved', async () => {
+  const slow = held()
+  start({ [PROGRESS]: slow.reply })
+  await screen.findByText('Nada marcado ainda')
+  const tape = within(stageOf('Alvenaria')).getByRole('slider')
+  fireEvent.change(tape, { target: { value: '45' } })
+  click('Salvar o dia')
+  await screen.findByRole('button', { name: 'Salvando…' })
+
+  fireEvent.change(tape, { target: { value: '50' } })
+  const [first, ...others] = fieldProject().stages
+  slow.respond(answer(200, fieldProject({ stages: [{ ...first!, progress: 45 }, ...others] })))
+
+  await screen.findByRole('button', { name: 'Salvar o dia' })
+  expect(bar()).toContain('Alvenaria em 50%')
+})
+
+test('the open sheet does not trade places when the list is loaded again', async () => {
+  start()
+  await screen.findByText('Nada marcado ainda')
+  add('João Pereira')
+  // liberaram outra obra, e ela vem antes na lista
+  const newer = projectRow({ id: 'o2', name: 'Fachada do prédio' })
+  serve({
+    'GET /api/v1/projects': listOf([newer, projectRow()]),
+    'GET /api/v1/projects/o1': answer(200, fieldProject()),
+    'GET /api/v1/projects/o2': answer(200, fieldProject({ id: 'o2', name: 'Fachada do prédio' })),
+    'GET /api/v1/work-logs/day': answer(200, daySheet()),
+  })
+  comeBack('2026-12-30T18:00')
+
+  expect(await screen.findByRole('option', { name: 'Fachada do prédio' })).toBeTruthy()
+  expect(screen.getByLabelText<HTMLSelectElement>('Obra').value).toBe('o1')
+  expect(bar()).toContain('0,5 diária')
+})
+
+test('after midnight the marks stay in the day they were made', async () => {
+  start()
+  await screen.findByText('Nada marcado ainda')
+  add('João Pereira')
+
+  comeBack('2026-12-31T00:05')
+
+  await screen.findByRole('heading', { name: 'Dia 30/12/2026', level: 1 })
+  expect(bar()).toContain('0,5 diária')
+})
+
+test('with nothing marked, the screen follows the day', async () => {
+  start()
+  await screen.findByText('Nada marcado ainda')
+
+  comeBack('2026-12-31T07:00')
+
+  await waitFor(() =>
+    expect(screen.getByLabelText<HTMLInputElement>('Dia').value).toBe('2026-12-31'),
+  )
+  expect(screen.getByRole('heading', { name: 'Hoje', level: 1 })).toBeTruthy()
 })
 
 test('changing the day with marks not saved asks first', async () => {

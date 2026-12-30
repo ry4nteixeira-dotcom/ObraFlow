@@ -170,6 +170,23 @@ def test_the_stage_belongs_to_the_project(identity_app: FastAPI, outbox: Outbox)
     )
 
 
+def test_moving_a_bill_rechecks_the_stage_it_already_had(
+    identity_app: FastAPI, outbox: Outbox
+) -> None:
+    """A etapa repetida no pedido continua sendo da obra antiga (RNF-11: 422, nunca 500)."""
+    boss = owner(identity_app, outbox)
+    project, other = started_project(boss), started_project(boss)
+    stage = project["stages"][0]["id"]
+    bill = new_entry(boss, project_id=project["id"], stage_id=stage)
+
+    for target in (other["id"], None):
+        answer = boss.client.patch(
+            f"{URL}/{bill['id']}", json={"project_id": target, "stage_id": stage}
+        )
+        assert fields(answer) == ["stage_id"]
+    assert read(boss, bill)["project"]["id"] == project["id"]
+
+
 def test_a_closed_project_takes_no_new_entry(identity_app: FastAPI, outbox: Outbox) -> None:
     boss = owner(identity_app, outbox)
     project = new_project(boss)

@@ -73,7 +73,7 @@ test('the team mails the link, registers an answer and revises', async ({ page, 
   await page.goto(`/orcamentos/${id}`)
 
   await page.getByRole('button', { name: 'Mandar por e-mail' }).click()
-  await expect(page.getByText(/^Proposta enviada para marina-/)).toBeVisible()
+  await expect(page.getByText(/^Proposta enviada para marina/)).toBeVisible()
   await expectAccessibleAndFitting(page)
 
   await page.getByRole('button', { name: 'Registrar resposta' }).click()

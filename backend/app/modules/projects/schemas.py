@@ -11,7 +11,8 @@ from pydantic_core import PydanticCustomError
 from app.core.schemas import Day, IdIn, InputModel, Money, MoneyOut, Name, Page
 from app.modules.clients.schemas import Address, ClientRef
 
-MAX_STAGES = 50
+MAX_STAGES = 50  # para quem acrescenta à mão; aditivos aceitos podem passar disso
+LONGEST_LIST = 500
 
 ProjectStatus = Literal["planned", "active", "paused", "completed", "canceled"]
 StatusFilter = Literal["open", "planned", "active", "paused", "completed", "canceled"]
@@ -44,7 +45,7 @@ class ProjectStageIn(Dates):
 
 
 class StagesIn(InputModel):
-    stages: Annotated[list[ProjectStageIn], Field(max_length=MAX_STAGES)]
+    stages: Annotated[list[ProjectStageIn], Field(max_length=LONGEST_LIST)]
 
 
 class NewProjectIn(Dates, IdIn):

@@ -326,13 +326,17 @@ def company_card(db: Session, company: UUID) -> CompanyCard:
 
 
 def contact_email(db: Session, company: UUID, user_id: UUID) -> str | None:
-    """O e-mail desta pessoa ou, se ela saiu da empresa, o do proprietário (RF-37)."""
+    """O e-mail desta pessoa ou, se ela saiu do escritório, o do proprietário (RF-37).
+
+    O aviso traz o valor da proposta, e o papel de campo nunca vê dinheiro (SEC-09).
+    """
     email: str | None = db.scalar(
         select(User.email)
         .join(Membership, Membership.user_id == User.id)
         .where(
             Membership.organization_id == company,
             Membership.disabled_at.is_(None),
+            Membership.role != "field",
             (Membership.user_id == user_id) | (Membership.role == "owner"),
         )
         .order_by((Membership.user_id == user_id).desc())

@@ -147,6 +147,46 @@ def test_the_contract_never_gets_negative(identity_app: FastAPI, outbox: Outbox)
     refused(accept(boss, sent), 409, "suppression_exceeds")
 
 
+def test_the_base_stays_above_what_was_suppressed(identity_app: FastAPI, outbox: Outbox) -> None:
+    """RN-45: o contrato não fica negativo nem quando alguém corrige o valor de base."""
+    boss = owner(identity_app, outbox)
+    target = new_id()
+    planned = [{"id": target, "name": "Pintura", "planned_cost": "1000.00"}]
+    project = new_project(boss, stages=planned)
+    made = ok(addendum(boss, project, "suppression"), 201)
+    lines = [stage("Pintura", item("Tinta", "1", "un", "800.00"), target=target)]
+    ok(accept(boss, ok(send(boss, ok(filled(boss, made, lines, markup_percent="0.00"))))))
+    url = f"{URL}/{project['id']}"
+
+    answer = boss.client.patch(url, json={"base_contract_amount": "799.99"})
+    assert fields(answer) == ["base_contract_amount"]
+    assert answer.json()["errors"][0]["code"] == "below_suppressed"
+    assert read(boss, project)["contracted"] == "200.00"
+    changed = ok(boss.client.patch(url, json={"base_contract_amount": "800.00"}))
+    assert changed["contracted"] == "0.00"
+
+
+def test_stages_that_came_from_addenda_never_lock_the_list(
+    identity_app: FastAPI, outbox: Outbox
+) -> None:
+    """O limite de 50 é para quem acrescenta à mão: o aditivo aceito não pode travar a obra."""
+    boss = owner(identity_app, outbox)
+    project = new_project(boss, stages=[{"id": new_id(), "name": f"E{n}"} for n in range(50)])
+    made = ok(addendum(boss, project, "addition"), 201)
+    line = item("Piso", "1", "m²", "10.00")
+    ok(accept(boss, ok(send(boss, ok(filled(boss, made, [stage("Piso novo", line)]))))))
+    names = [{"id": s["id"], "name": s["name"]} for s in read(boss, project)["stages"]]
+    assert len(names) == 51
+    url = f"{URL}/{project['id']}/stages"
+
+    names[0]["name"] = "Demolição"
+    assert ok(boss.client.put(url, json={"stages": names}))["stages"][0]["name"] == "Demolição"
+    more = [*names, {"id": new_id(), "name": "Limpeza"}]
+    assert fields(boss.client.put(url, json={"stages": more})) == ["stages"]
+    traded = [*names[1:], {"id": new_id(), "name": "Limpeza"}]
+    assert len(ok(boss.client.put(url, json={"stages": traded}))["stages"]) == 51
+
+
 def test_every_suppressed_stage_points_at_the_project(
     identity_app: FastAPI, outbox: Outbox
 ) -> None:

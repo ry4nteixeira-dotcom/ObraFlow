@@ -91,6 +91,7 @@ export function fieldMessage(field: string, code: string): string {
   if (code === 'due_before_start') return 'A entrega precisa vir depois do começo.'
   if (code === 'wrong_stage') return 'Escolha uma etapa desta obra.'
   if (code === 'planned_from_budget') return 'Este custo só muda por aditivo ou supressão.'
+  if (code === 'below_suppressed') return 'Fica abaixo do que já foi suprimido.'
   if (code.startsWith('date')) return 'Escolha uma data válida.'
   if (code === 'string_too_short' || code === 'missing') return 'Preencha este campo.'
   return 'Confira este campo.'

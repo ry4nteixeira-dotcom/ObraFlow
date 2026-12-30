@@ -5,7 +5,7 @@ import type { components } from '../lib/api/schema'
 type Me = components['schemas']['MeOut']
 type Role = components['schemas']['OrganizationRef']['role']
 type Member = components['schemas']['MemberOut']
-type Reply = (() => Response) | typeof fetch
+type Reply = (() => Response | Promise<Response>) | typeof fetch
 
 export const server = vi.fn<typeof fetch>()
 
@@ -24,6 +24,15 @@ export function problem(
   errors?: { field: string; code: string }[],
 ): () => Response {
   return answer(status, { status, code, request_id: requestId, errors })
+}
+
+/** Só responde quando o teste mandar, para ver o que acontece enquanto o servidor pensa. */
+export function held() {
+  let give: (response: Response) => void = () => {}
+  return {
+    reply: () => new Promise<Response>((resolve) => (give = resolve)),
+    respond: (reply: () => Response) => give(reply()),
+  }
 }
 
 /** Não responde; como o fetch real, desiste quando o sinal é abortado. */
@@ -46,7 +55,7 @@ export function serve(routes: Record<string, Reply>): void {
     list.push(request.method === 'GET' ? Promise.resolve(null) : request.clone().text())
     bodies.set(key, list)
     return reply.length === 0
-      ? Promise.resolve((reply as () => Response)())
+      ? Promise.resolve((reply as () => Response | Promise<Response>)())
       : (reply as typeof fetch)(input, init)
   })
 }

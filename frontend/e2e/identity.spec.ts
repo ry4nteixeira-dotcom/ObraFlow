@@ -1,13 +1,12 @@
 // Fase 2, contra a API e o banco de verdade: criar conta, sair, entrar e mexer na empresa.
 import { expect, test, type Page } from '@playwright/test'
-import { randomUUID } from 'node:crypto'
 import { expectAccessibleAndFitting } from './fitting'
-import { ownAddress, PASSWORD } from './people'
+import { longEmail, ownAddress, PASSWORD } from './people'
 
 test.beforeEach(({ page }) => ownAddress(page))
 
 async function signUp(page: Page, company: string) {
-  const email = `pessoa-${randomUUID()}@exemplo.com`
+  const email = longEmail('pessoa')
   await page.goto('/cadastrar')
   await page.getByLabel('Seu nome').fill('Ana Souza')
   await page.getByLabel('Nome da empresa').fill(company)
@@ -68,7 +67,7 @@ test('server errors land next to the field', async ({ page }) => {
   await page.goto('/cadastrar')
   await page.getByLabel('Seu nome').fill('Ana Souza')
   await page.getByLabel('Nome da empresa').fill('Reformas Souza')
-  await page.getByLabel('E-mail').fill(`pessoa-${randomUUID()}@exemplo.com`)
+  await page.getByLabel('E-mail').fill(longEmail('pessoa'))
   await page.getByLabel('Senha').fill('123456789012')
 
   await page.getByRole('button', { name: 'Criar conta' }).click()

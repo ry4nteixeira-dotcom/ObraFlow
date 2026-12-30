@@ -375,6 +375,20 @@ def test_the_owner_is_told_when_who_sent_it_left(identity_app: FastAPI, outbox: 
     assert "aceitou" in outbox.last(boss.email).text
 
 
+def test_the_field_is_never_told_the_price(identity_app: FastAPI, outbox: Outbox) -> None:
+    """Quem enviou virou Campo: o aviso tem o valor da proposta e vai para o proprietário."""
+    boss = owner(identity_app, outbox)
+    manager = member(identity_app, outbox, boss, "manager")
+    sent = sent_budget(manager)
+    target = membership_id(boss, manager.email)
+    ok(boss.client.patch(f"/api/v1/members/{target}", json={"role": "field"}))
+
+    ok(decide(browser(identity_app), token_of(boss, sent["id"])))
+
+    assert "aceitou" in outbox.last(boss.email).text
+    assert not [m for m in outbox.messages if m.to == manager.email and "aceitou" in m.text]
+
+
 def test_the_notice_goes_out_only_after_the_decision_is_kept(
     identity_app: FastAPI, outbox: Outbox, owner_engine: Engine
 ) -> None:

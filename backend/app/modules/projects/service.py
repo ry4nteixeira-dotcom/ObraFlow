@@ -19,6 +19,7 @@ from app.modules.identity import service as identity
 from app.modules.identity.service import Actor
 from app.modules.projects.models import ChangeRequest, Project, ProjectMember, ProjectStage
 from app.modules.projects.schemas import (
+    MAX_STAGES,
     ChangeRequestIn,
     ChangeRequestOut,
     ChangeRequestsOut,
@@ -323,6 +324,9 @@ def update(
         raise field_error("due_on", "due_before_start")
     project.updated_at = datetime.now(UTC)
     db.flush()
+    if "base_contract_amount" in data.model_fields_set:  # RN-45
+        if reports.contracted(db, actor.company, [project.id])[project.id] < 0:
+            raise field_error("base_contract_amount", "below_suppressed")
     return _out(db, actor, project)
 
 
@@ -370,6 +374,8 @@ def save_stages(
     _refuse_repeated(stages)
     project = _open(db, actor, project_id)
     current = {stage.id: stage for stage in _stages(db, actor.company, [project.id])}
+    if len(stages) > max(MAX_STAGES, len(current)):
+        raise field_error("stages", "too_long")
     leaving = set(current) - {stage.id for stage in stages}
     if any(current[stage_id].budget_stage_id for stage_id in leaving):
         raise AppError(409, "stage_from_budget")

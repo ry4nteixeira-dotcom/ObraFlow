@@ -2,11 +2,11 @@
  * Hoje, composição B (docs/telas/hoje.md): cada etapa com a trena dela e quem trabalhou nela, e um
  * só "Salvar o dia". É a tela do campo; o escritório chega a ela pela obra. Nenhum valor passa aqui.
  */
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { ApiError, call } from '../../lib/api/call'
 import { api } from '../../lib/api/client'
-import { addDays, showDay, showTime, todayHere } from '../../lib/dates'
+import { addDays, showDay, showTime, useToday } from '../../lib/dates'
 import { messageFor } from '../../lib/messages'
 import type { Me } from '../../lib/session'
 import { Dialog } from '../../ui/Dialog'
@@ -38,12 +38,19 @@ type Stage = FieldProject['stages'][number]
 export function TodayPage({ me }: { me: Me }) {
   const field = me.organization?.role === 'field'
   const filters = useFilters()
-  const today = todayHere()
-  const day = filters.get('dia') || today
   const projects = useQuery(projectsQuery({ status: 'open', page_size: 100 }))
   const items = projects.data?.items ?? []
+  // a folha aberta não troca de obra porque a lista recarregou, nem de dia com algo por salvar
+  const [start, setStart] = useState<string>()
+  const first = items.find((item) => item.status === 'active') ?? items[0]
+  if (!start && first) setStart(first.id)
+  const today = useToday()
+  const [dirty, setDirty] = useState(false)
+  const [opened, setOpened] = useState(today)
+  if (!dirty && opened !== today) setOpened(today)
+  const day = filters.get('dia') || opened
   const wanted = filters.get('obra')
-  const id = wanted || (items.find((item) => item.status === 'active') ?? items[0])?.id
+  const id = wanted || start
   const project = useQuery({ ...projectQuery(id ?? ''), enabled: Boolean(id) })
   const sheet = useQuery({ ...dayQuery(id ?? '', day), enabled: Boolean(id) })
   const loaded = project.data && sheet.data
@@ -97,6 +104,8 @@ export function TodayPage({ me }: { me: Me }) {
         project={project.data}
         sheet={sheet.data}
         day={day}
+        isToday={day === today}
+        onDirty={setDirty}
       />
     )
   }
@@ -145,6 +154,8 @@ function DaySheetForm({
   project,
   sheet,
   day,
+  isToday,
+  onDirty,
 }: {
   title: string
   back: { to: string; label: string } | undefined
@@ -152,6 +163,8 @@ function DaySheetForm({
   project: AnyProject
   sheet: DaySheet
   day: string
+  isToday: boolean
+  onDirty: (dirty: boolean) => void
 }) {
   const queries = useQueryClient()
   const [marks, setMarks] = useState<Marks>({})
@@ -167,26 +180,35 @@ function DaySheetForm({
   )
 
   const read = readDay(sheet, marks)
-  const isToday = day === todayHere()
+  // só o que difere do que está salvo: é isso que falta mandar
+  const marked = pick(marks, (key, value) => !read.same(key, value))
+  const pulled = pick(moved, (id, value) => progressOf(stages, id) !== value)
   const crew = sheet.workers.filter(
     (worker) => worker.assigned || read.total(worker.id) > 0 || called.includes(worker.id),
   )
   const others = sheet.workers.filter((worker) => !crew.includes(worker))
   const loose = stages.length === 0 || sheet.logs.some((log) => log.stage_id === null)
   const places = [...stages, ...(loose ? [WHOLE] : [])]
-  const dirty = Object.keys(marks).length > 0 || Object.keys(moved).length > 0
+  const dirty = size(marked) + size(pulled) > 0
+  useEffect(() => {
+    onDirty(dirty)
+    return () => onDirty(false)
+  }, [dirty, onDirty])
+
+  /** Voltar ao que já estava salvo desfaz a marca, a não ser que ela já esteja a caminho. */
+  const keeps = (same: boolean) => state === 'saving' || !same
 
   function mark(worker: string, stage: string | null, value: number) {
     const key = keyOf(worker, stage)
+    const kept = keeps(read.same(key, value))
     setSavedAt(null)
-    setMarks((old) => (read.same(key, value) ? without(old, key) : { ...old, [key]: value }))
+    setMarks((old) => (kept ? { ...old, [key]: value } : without(old, key)))
   }
 
   function move(stage: Stage, value: number) {
+    const kept = keeps(value === stage.progress)
     setSavedAt(null)
-    setMoved((old) =>
-      value === stage.progress ? without(old, stage.id) : { ...old, [stage.id]: value },
-    )
+    setMoved((old) => (kept ? { ...old, [stage.id]: value } : without(old, stage.id)))
   }
 
   /** Dois envios, um botão: o que falhar continua marcado, e o botão manda só ele. */
@@ -194,21 +216,21 @@ function DaySheetForm({
     setState('saving')
     setFailure(null)
     const lost: { what: string; error: unknown }[] = []
-    if (Object.keys(marks).length > 0) {
+    if (size(marked) > 0) {
       try {
         const next = await call(
           api.POST('/api/v1/work-logs/batch', {
-            body: { project_id: project.id, work_date: day, logs: logsOf(marks) },
+            body: { project_id: project.id, work_date: day, logs: logsOf(marked) },
           }),
         )
         queries.setQueryData(dayQuery(project.id, day).queryKey, next)
-        setMarks({})
+        setMarks((now) => pick(now, (key, value) => marked[key] !== value))
         await logsChanged(queries)
       } catch (error) {
         lost.push({ what: 'as diárias não foram salvas', error })
       }
     }
-    for (const [stage_id, progress] of Object.entries(moved)) {
+    for (const [stage_id, progress] of Object.entries(pulled)) {
       const params = { path: { project_id: project.id, stage_id } }
       try {
         const next = await call(
@@ -217,8 +239,8 @@ function DaySheetForm({
             body: { progress },
           }),
         )
-        setMoved((old) => without(old, stage_id))
         await keepProject(queries, next)
+        setMoved((now) => (now[stage_id] === progress ? without(now, stage_id) : now))
       } catch (error) {
         const name = stages.find((stage) => stage.id === stage_id)?.name
         lost.push({ what: `o progresso de ${name} não foi salvo`, error })
@@ -237,7 +259,7 @@ function DaySheetForm({
       head={head}
       foot={
         <SaveBar
-          text={summary(read.whole, moved, stages)}
+          text={summary(read.whole, pulled, stages)}
           empty={read.whole === 0}
           dirty={dirty}
           saving={state === 'saving'}
@@ -337,8 +359,13 @@ function DaySheetForm({
   )
 }
 
-const without = (record: Record<string, number>, key: string) =>
-  Object.fromEntries(Object.entries(record).filter(([name]) => name !== key))
+type Numbers = Record<string, number>
+const size = (record: Numbers) => Object.keys(record).length
+const pick = (record: Numbers, keep: (key: string, value: number) => boolean): Numbers =>
+  Object.fromEntries(Object.entries(record).filter(([key, value]) => keep(key, value)))
+const without = (record: Numbers, key: string) => pick(record, (name) => name !== key)
+const progressOf = (stages: Stage[], id: string) =>
+  stages.find((stage) => stage.id === id)?.progress
 
 const count = (halves: number) => days(halves / 2)
 

@@ -71,7 +71,7 @@ export function ProposalPage() {
         proposal={proposal.data}
         token={token}
         onAnswered={(next) => queries.setQueryData(key, next)}
-        onStale={async () => void (await proposal.refetch())}
+        onStale={async () => (await proposal.refetch()).data?.situation === 'open'}
       />
     )
   }
@@ -130,7 +130,8 @@ function Sheet({
   proposal: Proposal
   token: string
   onAnswered: (proposal: Proposal) => void
-  onStale: () => Promise<void>
+  /** Busca de novo e diz se ela ainda espera resposta. */
+  onStale: () => Promise<boolean>
 }) {
   useOpenOnPaper()
   const { company, situation, kind } = proposal
@@ -157,8 +158,10 @@ function Sheet({
     } catch (error) {
       if (error instanceof ApiError && error.status === 409 && error.code !== 'busy') {
         // já respondida (talvez por este mesmo toque, com a resposta perdida), vencida ou trocada
-        await onStale()
-        return null
+        if (!(await onStale())) return null
+        if (error.code === 'suppression_exceeds') {
+          return `Ela tira mais do que ainda está contratado. Peça uma versão nova para a ${company.name}.`
+        }
       }
       return error instanceof ApiError && error.code === 'too_many_attempts'
         ? messageFor(error)

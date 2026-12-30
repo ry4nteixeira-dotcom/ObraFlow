@@ -1,4 +1,5 @@
 /** Datas em português. Dia ("2026-12-08") nunca passa por fuso; instante usa o relógio daqui. */
+import { useEffect, useState } from 'react'
 
 const DAY_MS = 86_400_000
 const time = new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit' })
@@ -27,6 +28,17 @@ export const showDate = (instant: string) => showDay(isoOf(new Date(instant)))
 export const showInstant = (instant: string) => `${showDate(instant)}, às ${showTime(instant)}`
 
 export const todayHere = () => isoOf(new Date())
+
+/** O dia de hoje, conferido de novo quando a pessoa volta à tela: o celular passa a noite aberto. */
+export function useToday(): string {
+  const [today, setToday] = useState(todayHere)
+  useEffect(() => {
+    const check = () => setToday(todayHere())
+    window.addEventListener('visibilitychange', check)
+    return () => window.removeEventListener('visibilitychange', check)
+  }, [])
+  return today
+}
 
 export const addDays = (day: string, count: number) =>
   new Date(Date.parse(day) + count * DAY_MS).toISOString().slice(0, 10)

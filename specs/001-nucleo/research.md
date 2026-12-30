@@ -329,3 +329,19 @@ Decisões tomadas sem você, para confirmar:
 
 **Não verificado:** leitor de tela, celular de verdade (dedo com luva, sol, internet ruim), fluidez em aparelho intermediário, digitação com 500 itens num computador comum e alto contraste do Windows.
 
+
+## Revisão de código das Fases 3 a 8 (T147, parcial em 30/12/2026)
+
+Corrigidos com teste: contrato negativo ao baixar o valor-base; obra com mais de 50 etapas travada; 500 ao mover conta de obra; aviso com valor indo para quem virou Campo; supressão recusada sem explicação; marcas perdidas na tela Hoje (ao salvar, ao recarregar a lista e à meia-noite); e-mail longo empurrando a tela.
+
+**Ainda por corrigir:**
+
+1. `EditorPage.tsx`: o diálogo de envio mostra o e-mail do cliente anterior quando o cliente foi trocado e não salvo.
+2. `Results.tsx` (`SearchBox`): o texto da busca volta ao anterior e perde letras em celular lento.
+3. Formulários que abrem com dado velho do cache (`EntryFormPage`, `CrewPage`, `WorkerFormPage`, `ClientFormPage`); dividir conta não invalida a original.
+4. `AppLayout.tsx`: trocar de empresa ou sair com algo por salvar perde o trabalho sem perguntar.
+5. `WorkerFormPage.tsx`: "Valor do dia" vazio vira R$ 0,00 sem aviso.
+6. `EditorPage.tsx`: excluir rascunho alterado pergunta "Salvar antes de sair?" sobre o que já foi excluído.
+7. `BalanceChart.tsx`: a tela do caixa quebra ao trocar o período com o ponteiro sobre o gráfico.
+
+A revisão de segurança (`security-review`) das Fases 3 a 8 ainda não foi feita.

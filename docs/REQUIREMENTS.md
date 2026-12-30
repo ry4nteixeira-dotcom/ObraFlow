@@ -52,7 +52,7 @@ A versão 2 continua especificada aqui e no banco. Só muda a ordem de construç
 | RF-34 | Consultar orçamentos e aprovar propostas no portal | Contrato e aditivos na visão do cliente; decidir segue RF-10. Antes de existir obra, o cliente usa o link da proposta (RF-09) | P |
 | RF-35 | Acompanhar obra no portal | Progresso por etapa, fotos liberadas e pagamentos (RN-36) | P |
 | RF-36 | Gerar as parcelas a receber do orçamento aprovado | Informando número de parcelas e primeiro vencimento; uma única vez por orçamento (RN-40) | A |
-| RF-37 | Avisar a empresa da decisão do cliente | E-mail a quem enviou a proposta (ou ao proprietário, se essa pessoa saiu) quando ela é aceita ou recusada pelo link ou pelo portal; se o envio falhar, a tela mostra e permite reenviar | A |
+| RF-37 | Avisar a empresa da decisão do cliente | E-mail a quem enviou a proposta (ou ao proprietário, se essa pessoa saiu ou passou para o campo) quando ela é aceita ou recusada pelo link ou pelo portal; se o envio falhar, a tela mostra e permite reenviar | A |
 | RF-38 | Reduzir o escopo por aditivo de supressão | Indica itens e etapa da obra; aprovado pelo cliente, reduz contrato e custo previsto na mesma transação (RN-45) | A |
 | RF-39 | Dar ao usuário de campo acesso por obra | Só as obras atribuídas aparecem; retirar o acesso vale na requisição seguinte | A |
 

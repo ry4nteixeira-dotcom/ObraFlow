@@ -301,8 +301,8 @@ def update(db: Session, actor: Actor, entry_id: UUID, data: EntryChange) -> Entr
             entry.client_id = project.client_id if entry.direction == "receivable" else None
         else:
             entry.client_id = None
-    if "stage_id" in changes:
-        _check_stage(db, actor, project_id, changes["stage_id"])
+    if "project_id" in changes or "stage_id" in changes:
+        _check_stage(db, actor, project_id, changes.get("stage_id", entry.stage_id))
     if changes.get("category") == "contract" and entry.direction == "payable":
         raise field_error("category", "wrong_category")
     for field, value in changes.items():

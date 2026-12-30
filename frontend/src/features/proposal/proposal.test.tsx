@@ -126,6 +126,18 @@ test('when the first answer got lost, the second shows what was registered', asy
   expect(await screen.findByText(/^Aceita em/)).toBeTruthy()
 })
 
+test('a suppression that no longer fits the contract says so, and whom to ask', async () => {
+  await openLink({ kind: 'suppression' }, { [DECIDE]: problem(409, 'suppression_exceeds') })
+  type('Nome completo', 'Marina Costa')
+
+  click('Aceitar supressão')
+
+  const alert = await screen.findByRole('alert')
+  expect(alert.textContent).toContain('Ela tira mais do que ainda está contratado.')
+  expect(alert.textContent).toContain('Peça uma versão nova para a')
+  expect(screen.getByLabelText<HTMLInputElement>('Nome completo').value).toBe('Marina Costa')
+})
+
 test.each([
   ['expired', 'Esta proposta venceu em 08/12/2026', 'Peça uma versão nova:'],
   ['superseded', 'Existe uma versão mais nova desta proposta', 'Peça o link novo'],
