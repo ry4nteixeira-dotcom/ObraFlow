@@ -69,7 +69,7 @@ O outro material é o papel: a **folha** desliza sobre a moldura, que fica parad
 
 **Não anima:** filtros, abas, busca, digitação, totais e carregamento de tabela. Nenhum número faz contagem.
 
-CSS resolve toda a lista; a troca de tela usa a transição de página do navegador (`viewTransition` do React Router) e, sem suporte, acontece na hora. Os dois gestos de arrastar (a trena e a divisa do preço) são poucas linhas com eventos de ponteiro. A biblioteca `motion` continua fora.
+CSS resolve toda a lista; a troca de tela usa a transição de página do navegador (`viewTransition` do React Router) e, sem suporte, acontece na hora. A tela nova só aparece depois de montada: no app, as telas são carregadas antes; nos protótipos, `prototipo.js` vem no `<head>` com `defer blocking="render"`. Os dois gestos de arrastar (a trena e a divisa do preço) são poucas linhas com eventos de ponteiro. A biblioteca `motion` continua fora.
 
 A tela seguinte é baixada antes, com o navegador parado, para a folha deslizar até ela pronta, e não até um "Carregando". O próprio "Carregando" só aparece se a espera passar de 280 ms.
 

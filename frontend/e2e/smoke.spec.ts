@@ -1,5 +1,5 @@
-import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
+import { accessibilityProblems } from './accessibility'
 
 const WIDTHS = [320, 360, 768, 1280] // RNF-05
 const ME = '**/api/v1/me'
@@ -20,10 +20,7 @@ function watch(page: Page) {
 }
 
 async function expectAccessibleAndFitting(page: Page) {
-  const report = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-    .analyze()
-  expect(report.violations).toEqual([])
+  expect(await accessibilityProblems(page)).toEqual([])
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - window.innerWidth,
   )

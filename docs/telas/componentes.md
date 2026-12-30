@@ -19,7 +19,7 @@ Todo componente interativo tem alvo mínimo de 44 px, foco visível de 2 px (azu
 | Escolha | 2 a 4 opções à vista | escolhida, foco, neutra | Botões de rádio de verdade: setas trocam |
 | Contador | de meia em meia diária | no zero, no limite | Dois botões com nome próprio; o valor é lido no grupo |
 | Aviso que passa | com "Desfazer" | — | `role="status"`; some em 8 s, e a ação que ele desfaz ainda não foi salva |
-| Menu | conta, "Mais" | aberto, fechado, item atual | `popover` nativo: Esc e toque fora fecham |
+| Menu | conta, "Mais" | aberto, fechado, item atual | `popover` nativo: Esc e toque fora fecham. Nasce junto do botão que o abriu, em cima ou embaixo |
 | Aviso | neutro, sucesso, erro | — | `role="status"` ou `role="alert"`, sempre com ícone e texto |
 | Abas | links | atual, foco | São endereços: voltar do navegador funciona |
 | Lista | linhas; no celular, empilhada | carregando, vazia, vazia por filtro, erro, sem permissão | Lista ou tabela de verdade |

@@ -1,7 +1,7 @@
 // Fase 2, contra a API e o banco de verdade: criar conta, sair, entrar e mexer na empresa.
-import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { randomUUID } from 'node:crypto'
+import { accessibilityProblems } from './accessibility'
 
 const PASSWORD = 'telhado azul de agosto'
 const octet = () => Math.floor(Math.random() * 250)
@@ -14,10 +14,7 @@ async function expectAccessibleAndFitting(page: Page) {
   for (const width of [320, 360, 768, 1280]) {
     // alta o bastante para a barra presa ao pé não cobrir um campo no instante da medida
     await page.setViewportSize({ width, height: 1600 })
-    const report = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-      .analyze()
-    expect(report.violations, `em ${width} px`).toEqual([])
+    expect(await accessibilityProblems(page), `em ${width} px`).toEqual([])
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - window.innerWidth,
     )

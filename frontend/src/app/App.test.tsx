@@ -245,6 +245,19 @@ test('an e-mail not confirmed yet is warned about, and can be sent again', async
   expect(await screen.findByText('E-mail enviado. Confira a caixa de entrada.')).toBeTruthy()
 })
 
+test('the account menu opens next to the button that called it', async () => {
+  serve(signedIn())
+  render(<App />)
+  await screen.findByRole('heading', { name: 'Olá, Ana' })
+  const menu = document.getElementById('conta')!
+
+  click('Conta')
+  expect(menu.classList.contains('is-bottom')).toBe(true)
+
+  click(/^Ana Souza/)
+  expect(menu.classList.contains('is-bottom')).toBe(false)
+})
+
 test('signing out goes back to the start', async () => {
   serve({ ...signedIn(), 'POST /api/v1/auth/logout': answer(204) })
 

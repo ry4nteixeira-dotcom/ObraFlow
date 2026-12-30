@@ -1,7 +1,18 @@
 // Controles só dos protótipos. Cada <select data-state="situacao"> da barra escolhe um estado, e os
 // elementos com data-when="situacao:vazia|erro papel:gestor" aparecem só quando todas as condições
 // valem. A escolha fica no endereço (#situacao=vazia), para dar para mandar o link de um estado.
+//
+// As páginas o chamam no <head> com `defer blocking="render"`: a página nova só aparece depois de
+// montada. Sem isso, a troca de tela começa com ela pela metade.
 ;(() => {
+  // o menu da conta é um só e nasce de onde foi chamado: do alto ou da barra de baixo
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('[popovertarget="conta"]')
+    if (!button) return
+    const fromBottom = Boolean(button.closest('.app-bottom'))
+    document.getElementById('conta').classList.toggle('is-bottom', fromBottom)
+  })
+
   const controls = [...document.querySelectorAll('[data-state]')]
   if (controls.length === 0) return
 

@@ -6,7 +6,7 @@
 
 | Largura | Como navegar |
 |---|---|
-| Até 767 px | Barra inferior azul com até 5 itens: 4 destinos e "Mais", que abre um menu |
+| Até 767 px | Barra inferior azul com até 5 itens: 4 destinos e "Mais", que abre um menu logo acima dela, perto do polegar |
 | 768 px ou mais | Destinos na barra do topo; conta à direita |
 | Dentro de uma obra | Lateral com as seções (recolhida até 1199 px); no celular, o menu "Seções da obra" |
 

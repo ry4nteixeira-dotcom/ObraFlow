@@ -58,6 +58,8 @@ function Shell({ me }: { me: Me }) {
   const replace = useReplaceSession()
   const navigate = useNavigate()
   const [failure, setFailure] = useState<string | null>(null)
+  // o menu é um só e nasce de onde foi chamado: do alto ou da barra de baixo, perto do polegar
+  const [fromBottom, setFromBottom] = useState(false)
   const links = destinations(me)
 
   // a sessão acabou com a tela aberta: volta para a entrada, sem nada no cache
@@ -103,11 +105,21 @@ function Shell({ me }: { me: Me }) {
             </NavLink>
           ))}
         </nav>
-        <button type="button" className="account-button" popoverTarget="conta">
+        <button
+          type="button"
+          className="account-button"
+          popoverTarget="conta"
+          onClick={() => setFromBottom(false)}
+        >
           {me.user.name}
           <small>{me.organization?.name ?? 'Sem empresa'}</small>
         </button>
-        <nav id="conta" popover="auto" className="menu on-surface" aria-label="Conta">
+        <nav
+          id="conta"
+          popover="auto"
+          className={fromBottom ? 'menu is-bottom on-surface' : 'menu on-surface'}
+          aria-label="Conta"
+        >
           {me.organizations.length > 1 && (
             <>
               <p className="menu-title">Trocar de empresa</p>
@@ -141,7 +153,7 @@ function Shell({ me }: { me: Me }) {
             <span>{link.label}</span>
           </NavLink>
         ))}
-        <button type="button" popoverTarget="conta">
+        <button type="button" popoverTarget="conta" onClick={() => setFromBottom(true)}>
           <Icon name="conta" />
           <span>Conta</span>
         </button>

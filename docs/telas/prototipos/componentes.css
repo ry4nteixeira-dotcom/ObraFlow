@@ -296,6 +296,7 @@ textarea.field {
 @media (max-width: 47.99rem) {
   .form-actions {
     display: grid;
+    width: 100%;
   }
 
   /* formulário longo: a ação fica ao alcance do polegar */

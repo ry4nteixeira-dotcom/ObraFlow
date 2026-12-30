@@ -1,7 +1,7 @@
 // As telas-chave da Fase 1 (protótipos): cada situação cabe na tela, é acessível e faz o que promete.
 // Os protótipos não são código do produto, mas ficam no site e a Fase 1 depende deles.
-import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
+import { accessibilityProblems } from './accessibility'
 
 const SCREENS: Record<string, string[]> = {
   painel: [
@@ -49,10 +49,7 @@ const overflow = (page: Page) =>
   page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
 
 async function expectAccessible(page: Page, where: string) {
-  const report = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-    .analyze()
-  expect(report.violations, where).toEqual([])
+  expect(await accessibilityProblems(page), where).toEqual([])
 }
 
 const open = (page: Page, screen: string, situation: string) =>
@@ -241,6 +238,32 @@ test('losing the connection keeps what was marked (RNF-12)', async ({ page }) =>
   await expect(page.getByText('Sem conexão: o dia não foi salvo.')).toBeVisible()
   await expect(page.locator('#resumo')).toHaveText('3 diárias')
   await expect(page.getByRole('button', { name: 'Salvar o dia' })).toBeEnabled()
+})
+
+test('a page change waits for the whole new page', async ({ page, browserName }) => {
+  await page.addInitScript(() => {
+    addEventListener('pagereveal', (event) => {
+      const waits = document.createElement('script').blocking?.supports('render') ?? false
+      document.documentElement.dataset.reveal = [
+        'viewTransition' in event && event.viewTransition ? 'moved' : 'cut',
+        waits && document.readyState === 'loading' ? 'halfway' : 'complete',
+      ].join(' ')
+    })
+  })
+  const pages = ['index', 'painel-a', 'painel-b', 'obra', 'editor-a', 'editor-b', 'proposta-a']
+  await page.goto(`/prototipos/${pages[0]}.html`)
+
+  for (const name of [...pages.slice(1), 'proposta-b', 'hoje-a', 'hoje-b', 'amostra', 'index']) {
+    await page.evaluate((url) => location.assign(url), `/prototipos/${name}.html`)
+    await page.waitForURL(`**/${name}.html`)
+    const root = page.locator('html')
+    if (browserName === 'chromium') {
+      await expect(root, name).toHaveAttribute('data-reveal', 'moved complete')
+    } else {
+      // os outros podem não ter a troca animada, mas nenhum começa com a página pela metade
+      await expect(root, name).not.toHaveAttribute('data-reveal', /halfway/)
+    }
+  }
 })
 
 test('with reduced motion nothing moves by itself', async ({ page }) => {

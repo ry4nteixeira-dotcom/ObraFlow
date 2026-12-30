@@ -299,6 +299,7 @@ Conferência das oito composições (T083 e T084), em cada situação do seletor
 | Papel | A4, com 4 e com 72 itens | Sem etapa cortada nem título sozinho |
 | Dado proibido | Busca no documento inteiro | A proposta não tem custo, markup, margem nem lucro; "Hoje" não tem dinheiro |
 | Valores | Busca de cor, duração e curva fora de `tokens.css`; requisitos citados; links | Nenhum valor solto, 44 requisitos citados existem, nenhum link quebrado |
+| Troca de tela | 18 idas entre páginas, 4 vezes cada, em Chromium | Todas se movem, com a página nova inteira. Antes, uma em cada dez era cancelada e quase todas começavam pela metade |
 | Navegadores | Testes de ponta a ponta no CI, em Chromium, Firefox e WebKit | Ver o CI do ramo `feat/fase-1-telas-chave` |
 
 Decisões tomadas sem você, para confirmar:
