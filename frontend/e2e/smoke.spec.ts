@@ -98,8 +98,13 @@ for (const width of WIDTHS) {
       await page.route(ME, () => {}) // nunca responde
       await page.goto('/')
       await expect(page.getByRole('status')).toContainText('Carregando')
-      await page.clock.runFor(5_000)
-      await expect(page.getByRole('status')).toContainText('pode estar acordando')
+      // a tela liga o temporizador logo depois de aparecer: adianta o relógio até ele existir
+      await expect(async () => {
+        await page.clock.runFor(5_000)
+        await expect(page.getByRole('status')).toContainText('pode estar acordando', {
+          timeout: 500,
+        })
+      }).toPass()
       // o axe usa temporizadores próprios, que precisam voltar a andar
       await page.clock.resume()
       await expectAccessibleAndFitting(page)
