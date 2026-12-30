@@ -19,6 +19,8 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   // cada teste cria a própria empresa: podem correr juntos
   fullyParallel: true,
+  // as jornadas inteiras medem acessibilidade em quatro larguras, e o WebKit do CI é lento
+  timeout: 60_000,
   reporter: 'list',
   use: { baseURL: origin, trace: 'off' },
   projects: [
