@@ -29,7 +29,7 @@ Sistema para empresas de obra e reforma: orçamento, obra, finanças, equipe e p
 | 6. Financeiro e fluxo de caixa | Publicada em 30/12/2026; falta a sua aprovação |
 | 7. Equipe e diárias | Publicada em 30/12/2026; falta a sua aprovação |
 | 8. Resultado e painel | Publicada em 30/12/2026; falta a sua aprovação |
-| 9. Portão do piloto | Em andamento: cópia diária do banco escrita ([BACKUP.md](docs/BACKUP.md)), ainda não ligada |
+| 9. Portão do piloto | Em andamento: cópia diária do banco ligada e conferida em 30/12/2026 ([BACKUP.md](docs/BACKUP.md)) |
 
 ### Versão 2
 

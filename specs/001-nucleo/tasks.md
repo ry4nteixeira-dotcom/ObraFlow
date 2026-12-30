@@ -315,6 +315,6 @@ Ramo `feat/fase-8-resultado`. RF-20 a RF-22; RN-23 a RN-27, RN-33, RN-38 e RN-44
 
 ## Fase 9 — Portão do piloto (começada em 30/12/2026, a seu pedido)
 
-- [ ] T148 Cópia diária, cifrada e conferida do banco, guardada no GitHub (SEC-14, RNF-06): código e tarefa prontos; falta ligar e ver a primeira execução
-- [ ] T149 (você) Cadastrar `BACKUP_PASSPHRASE` e guardar a senha fora do GitHub
+- [x] T148 Cópia diária, cifrada e conferida do banco, guardada no GitHub (SEC-14, RNF-06): primeira execução verde em 30/12/2026, com 22 tabelas recuperadas
+- [x] T149 (você) Cadastrar `BACKUP_PASSPHRASE` e guardar a senha fora do GitHub
 - [ ] T150 Ensaiar a troca para um banco recuperado, antes do piloto (RNF-06)
