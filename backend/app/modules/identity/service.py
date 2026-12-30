@@ -44,10 +44,6 @@ class Actor:
     role: Role | None
 
 
-def _user_by_email(db: Session, email: str) -> User | None:
-    return db.scalar(select(User).where(func.lower(User.email) == email.lower()))
-
-
 def _check_new_password(password: str) -> None:
     if is_common(password):
         raise field_error("password", "common_password")
@@ -72,7 +68,7 @@ def create_user(db: Session, email: str, name: str, password: str, verified: boo
 
 def signup(db: Session, data: SignupIn) -> tuple[User, UUID]:
     """Usuário, empresa e proprietário, juntos (RF-01)."""
-    if _user_by_email(db, data.email):
+    if user_by_email(db, data.email):
         raise AppError(409, "email_in_use")
     user = create_user(db, data.email, data.name, data.password)
     organization_id = uuid4()
@@ -85,11 +81,15 @@ def signup(db: Session, data: SignupIn) -> tuple[User, UUID]:
 
 
 def authenticate(db: Session, data: LoginIn) -> User:
-    user = _user_by_email(db, data.email)
+    user = user_by_email(db, data.email)
     password_hash = user.password_hash if user else UNKNOWN_USER_HASH
     if not verify_password(password_hash, data.password) or user is None:
         raise AppError(401, "invalid_credentials")
     return user
+
+
+def user_by_email(db: Session, email: str) -> User | None:
+    return db.scalar(select(User).where(func.lower(User.email) == email.lower()))
 
 
 def organizations_of(db: Session, user_id: UUID) -> list[OrganizationRef]:
@@ -154,7 +154,7 @@ def resolve_session(db: Session, token: str) -> Actor | None:
     set_context(db, found.user_id, organization_id)
     if found.last_seen_at < datetime.now(UTC) - TOUCH_AFTER:
         found.last_seen_at = datetime.now(UTC)
-    return Actor(found.user_id, organization_id, cast(Role | None, role))
+    return Actor(found.user_id, organization_id, role)
 
 
 def me(db: Session, user_id: UUID, organization_id: UUID | None) -> MeOut:
@@ -216,7 +216,7 @@ def verify_email(db: Session, token: str) -> None:
 
 def password_reset_token(db: Session, email: str) -> tuple[str, str] | None:
     """E-mail e token, se houver conta. Quem chama responde igual nos dois casos."""
-    user = _user_by_email(db, email)
+    user = user_by_email(db, email)
     if user is None:
         return None
     return user.email, create_user_token(db, user.id, "reset_password")

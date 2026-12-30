@@ -3,10 +3,11 @@
 from datetime import datetime
 from uuid import UUID, uuid4
 
-from sqlalchemy import DateTime, FetchedValue, LargeBinary, func
+from sqlalchemy import DateTime, FetchedValue, LargeBinary, String, func
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.db import Base
+from app.modules.identity.schemas import AssignableRole, Role
 
 Instant = DateTime(timezone=True)
 
@@ -40,7 +41,7 @@ class Membership(Base):
     id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
     organization_id: Mapped[UUID]
     user_id: Mapped[UUID]
-    role: Mapped[str]
+    role: Mapped[Role] = mapped_column(String)
     disabled_at: Mapped[datetime | None] = mapped_column(Instant)
     created_at: Mapped[datetime] = mapped_column(Instant, server_default=func.now())
 
@@ -72,7 +73,7 @@ class Invitation(Base):
     id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
     organization_id: Mapped[UUID]
     email: Mapped[str]
-    role: Mapped[str]
+    role: Mapped[AssignableRole] = mapped_column(String)
     token_hash: Mapped[bytes] = mapped_column(LargeBinary)
     invited_by: Mapped[UUID]
     expires_at: Mapped[datetime] = mapped_column(Instant)

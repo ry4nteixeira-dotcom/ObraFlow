@@ -15,7 +15,7 @@ class UnsafeDatabaseRole(RuntimeError):
 
 @dataclass(frozen=True)
 class RequestContext:
-    user_id: UUID
+    user_id: UUID | None  # nulo quando o pedido chega por um link, sem conta aberta
     organization_id: UUID | None
 
 
@@ -95,10 +95,13 @@ SET_CONTEXT = text(
 
 
 def _context_values(context: RequestContext) -> dict[str, str]:
-    return {"user_id": str(context.user_id), "org_id": str(context.organization_id or "")}
+    return {
+        "user_id": str(context.user_id or ""),
+        "org_id": str(context.organization_id or ""),
+    }
 
 
-def set_context(session: Session, user_id: UUID, organization_id: UUID | None) -> None:
+def set_context(session: Session, user_id: UUID | None, organization_id: UUID | None) -> None:
     """Define quem pede e em que empresa, no meio de uma transação já aberta."""
     context = RequestContext(user_id, organization_id)
     session.info["context"] = context  # uma segunda transação também recebe

@@ -1,9 +1,10 @@
 """Entradas e saídas de identidade (specs/001-nucleo/data-model.md, "Limites de entrada")."""
 
+from datetime import datetime
 from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import BaseModel, StringConstraints
+from pydantic import BaseModel, StringConstraints, field_validator
 
 from app.core.schemas import InputModel
 
@@ -68,3 +69,89 @@ class MeOut(BaseModel):
     user: UserOut
     organization: OrganizationRef | None
     organizations: list[OrganizationRef]
+
+
+# quem se convida ou se promove: proprietário só pela passagem de propriedade
+AssignableRole = Literal["admin", "manager", "field"]
+Document = Annotated[str, StringConstraints(strip_whitespace=True, max_length=20)]
+Phone = Annotated[str, StringConstraints(strip_whitespace=True, max_length=30)]
+
+
+class OrganizationOut(BaseModel):
+    id: UUID
+    name: str
+    document: str | None
+    phone: str | None
+    email: str | None
+
+
+class OrganizationIn(InputModel):
+    """Só o que vier é alterado. O nome não pode ficar vazio; o resto pode ser apagado."""
+
+    name: CompanyName | None = None
+    document: Document | None = None
+    phone: Phone | None = None
+    email: Email | None = None
+
+    @field_validator("name")
+    @classmethod
+    def _name_is_required(cls, value: str | None) -> str:
+        if value is None:
+            raise ValueError("o nome é obrigatório")
+        return value
+
+
+class TransferIn(InputModel):
+    membership_id: UUID
+
+
+class MemberOut(BaseModel):
+    id: UUID
+    name: str
+    email: str
+    role: Role
+    disabled: bool
+    is_you: bool
+
+
+class MembersOut(BaseModel):
+    items: list[MemberOut]
+    total: int
+    page: int
+    page_size: int
+
+
+class MemberIn(InputModel):
+    role: AssignableRole | None = None
+    disabled: bool | None = None
+
+
+class InvitationIn(InputModel):
+    id: UUID | None = None  # gerado pela tela: repetir o envio não duplica
+    email: Email
+    role: AssignableRole
+
+
+class InvitationOut(BaseModel):
+    id: UUID
+    email: str
+    role: AssignableRole
+    expires_at: datetime
+    expired: bool
+
+
+class InvitationsOut(BaseModel):
+    items: list[InvitationOut]
+
+
+class InvitationPreview(BaseModel):
+    organization_name: str
+    email: str
+    role: AssignableRole
+    has_account: bool
+
+
+class AcceptInvitationIn(InputModel):
+    token: Token
+    name: PersonName | None = None
+    password: NewPassword | None = None

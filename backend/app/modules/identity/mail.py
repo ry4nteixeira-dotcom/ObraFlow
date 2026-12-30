@@ -26,3 +26,14 @@ def send_password_reset(mailer: Mailer, origin: str, to: str, token: str) -> Non
         f"{origin}/redefinir-senha#{token}\n\n"
         "O link vale 1 hora. Se você não pediu, ignore: a senha continua a mesma.",
     )
+
+
+def send_invitation(mailer: Mailer, origin: str, to: str, token: str, company: str) -> None:
+    name = " ".join(company.split())  # o nome vem digitado: sem quebras de linha
+    mailer.send(
+        to,
+        "Convite para o ObraFlux",
+        f"Você foi convidado para a empresa {name} no ObraFlux. Para aceitar, abra:\n"
+        f"{origin}/convite#{token}\n\n"
+        "O convite vale 7 dias e só funciona com este e-mail.",
+    )

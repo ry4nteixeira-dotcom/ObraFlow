@@ -81,3 +81,47 @@ def login(client: TestClient, email: str, password: str = PASSWORD) -> Any:
 def verify(client: TestClient, outbox: Outbox, email: str) -> None:
     token = outbox.last(email).token
     assert client.post("/api/v1/auth/verify-email", json={"token": token}).status_code == 204
+
+
+@dataclass
+class Person:
+    client: TestClient
+    email: str
+    me: dict[str, Any]
+
+    def refresh(self) -> dict[str, Any]:
+        self.me = self.client.get("/api/v1/me").json()
+        return self.me
+
+
+def owner(app: FastAPI, outbox: Outbox, company: str = "Reformas Souza") -> Person:
+    """Proprietário com o e-mail confirmado, pronto para convidar."""
+    client = browser(app)
+    me = signup(client, organization_name=company)
+    email = me["user"]["email"]
+    verify(client, outbox, email)
+    person = Person(client, email, me)
+    person.refresh()
+    return person
+
+
+def invite(inviter: Person, email: str, role: str = "manager") -> Any:
+    return inviter.client.post("/api/v1/invitations", json={"email": email, "role": role})
+
+
+def member(app: FastAPI, outbox: Outbox, inviter: Person, role: str) -> Person:
+    """Convida e aceita, sem conta anterior."""
+    email = new_email()
+    assert invite(inviter, email, role).status_code == 201
+    client = browser(app)
+    response = client.post(
+        "/api/v1/invitations/accept",
+        json={"token": outbox.last(email).token, "name": f"Pessoa {role}", "password": PASSWORD},
+    )
+    assert response.status_code == 200, response.text
+    return Person(client, email, response.json())
+
+
+def membership_id(admin: Person, email: str) -> str:
+    items = admin.client.get("/api/v1/members").json()["items"]
+    return next(item["id"] for item in items if item["email"] == email)

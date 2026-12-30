@@ -99,6 +99,15 @@ def signed_in(request: Request, db: Db) -> Actor:
 SignedIn = Annotated[Actor, Depends(signed_in)]
 
 
+def maybe_signed_in(request: Request, db: Db) -> Actor | None:
+    """Para o que funciona com ou sem conta aberta. A rota ainda declara `public`."""
+    token = session_token(request)
+    return service.resolve_session(db, token) if token else None
+
+
+MaybeSignedIn = Annotated[Actor | None, Depends(maybe_signed_in)]
+
+
 def require(*roles: Role) -> Callable[..., Actor]:
     """Só quem tem um destes papéis na empresa ativa."""
 

@@ -28,6 +28,14 @@ TITLES = {
     "invalid_token": "Link inválido ou vencido",
     "too_many_attempts": "Muitas tentativas",
     "already_exists": "Este registro já existe",
+    "email_not_verified": "Confirme seu e-mail",
+    "already_member": "Esta pessoa já faz parte da empresa",
+    "invitation_pending": "Já há um convite esperando",
+    "login_required": "Entre para aceitar o convite",
+    "email_mismatch": "O convite é de outro e-mail",
+    "owner_protected": "O proprietário não pode ser alterado",
+    "self_change": "Você não pode mudar o próprio acesso",
+    "email_quota": "Limite diário de e-mails",
 }
 DETAILS = {
     "busy": "Outra ação está alterando este registro. Tente de novo.",
@@ -35,6 +43,9 @@ DETAILS = {
     "forbidden": "Você não tem acesso a esta ação. Peça a um administrador.",
     "invalid_token": "Este link não vale mais. Peça um novo.",
     "too_many_attempts": "Espere um pouco e tente de novo.",
+    "email_not_verified": "Confirme seu e-mail antes de convidar pessoas.",
+    "owner_protected": "O proprietário só muda pela passagem de propriedade.",
+    "email_quota": "A empresa já enviou o máximo de e-mails de hoje. Tente amanhã.",
 }
 HTTP_CODES = {404: "not_found", 405: "method_not_allowed"}
 
