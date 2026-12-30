@@ -1,0 +1,36 @@
+# Publicar as Fases 2 a 8 e a landing
+
+Situação em 30/12/2026. O ramo `feat/fase-14-landing` contém todas as fases e está à frente da `main` sem conflito. A `main` publica sozinha: o GitHub testa, migra o banco no Neon e pede a publicação ao Render (`.github/workflows/deploy.yml`). As migrações 0002 a 0007 criam o que é novo; nenhum dado existente é apagado.
+
+**Pendente e recomendado antes:** a revisão de segurança das Fases 3 a 8 (T147).
+
+## 1. Render (você, antes de publicar)
+
+Em <https://dashboard.render.com>, abra o serviço `obraflux`, aba **Environment**, **Edit**:
+
+1. **Add Environment Variable**, nome `THROTTLE_KEY`, botão **Generate** no valor.
+2. **Add Environment Variable**, nome `PUBLIC_LINK_KEY`, botão **Generate** no valor.
+3. Confira que `APP_ORIGIN` é `https://obraflux.onrender.com` e `CLIENT_IP_HOPS` é `3`.
+4. **Save Changes**.
+
+Sem as duas chaves a aplicação nova não sobe.
+
+## 2. E-mail (opcional, mas sem isso ninguém confirma a conta)
+
+Sem a confirmação não dá para convidar pessoas nem enviar orçamento.
+
+1. Crie uma conta gratuita em <https://resend.com> com o seu e-mail.
+2. Em **API Keys**, crie uma chave.
+3. No Render, cadastre `RESEND_API_KEY` (a chave) e `EMAIL_FROM` = `ObraFlux <onboarding@resend.dev>`.
+
+Sem domínio próprio, a Resend só entrega para o e-mail da própria conta: serve para você demonstrar, não para visitantes.
+
+## 3. Publicar (eu, só com o seu "sim")
+
+Levo o ramo para a `main`. O andamento aparece em **Actions**, no GitHub, fluxo "Publicar". Se faltar algum segredo do GitHub, o passo para e diz qual, antes de mexer no banco.
+
+## 4. Landing no Cloudflare Pages (você, depois do site no ar)
+
+1. Crie uma conta gratuita em <https://dash.cloudflare.com>.
+2. **Workers & Pages** > **Create** > **Pages** > **Connect to Git** e escolha o repositório `ObraFlow`.
+3. Ramo de produção: `main`. **Build command**: vazio. **Build output directory**: `landing`.
