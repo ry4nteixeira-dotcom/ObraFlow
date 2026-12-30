@@ -87,7 +87,7 @@ A implementação pode começar na sessão na nuvem, sem esperar o seu computado
 - [X] T041 Criar o script que confere papel, tempos máximos e isolamento com uma tabela temporária, e apaga a tabela ao final, em `backend/scripts/check_environment.py` (SEC-02, SEC-03)
 - [X] T042 Criar a publicação (mesmos testes, migração com o papel dono, `check_environment.py` pelo pooler do Neon, chamada do deploy no Render e espera até `/api/v1/health` mostrar o novo commit) em `.github/workflows/deploy.yml`, com os comandos de build e início em `render.yaml`, com a publicação automática do Render desligada
 - [X] T043 Criar o script de 10 requisições simultâneas a `/api/v1/health` e `/api/v1/diag` em `backend/scripts/measure_latency.py` (RNF-02)
-- [ ] T044 (você) Criar as contas no Neon e no Render, ambas no leste dos EUA, conferir se o R2 pede cartão e anotar o resultado, sem segredos, em `specs/001-nucleo/research.md`
+- [X] T044 (você) Criar as contas no Neon e no Render, ambas no leste dos EUA, conferir se o R2 pede cartão e anotar o resultado, sem segredos, em `specs/001-nucleo/research.md`
 - [X] T045 (você) Criar no Neon o banco em PostgreSQL 17 e, no editor SQL, o papel de `backend/scripts/create_app_role.sql`, colocando a senha à mão; cadastrar `DATABASE_URL` e `MIGRATION_DATABASE_URL` nos segredos do GitHub e registrar, sem segredos, em `specs/001-nucleo/research.md`
 - [X] T046 (você) Criar no Render o serviço apontando para `main`, com os comandos de `render.yaml`, e **desligar a publicação automática** (um primeiro build com erro é esperado, pois a `main` ainda não tem código); cadastrar as variáveis de `docs/ARCHITECTURE.md`, seção 10, e guardar o endereço de deploy (deploy hook) nos segredos do GitHub; registrar em `specs/001-nucleo/research.md`
 - [X] T047 (você) Autorizar o pull request para `main`, fazer o primeiro deploy e conferir o resultado de `check_environment.py` e que no Render só o CI publica; se o Render não compilar a interface, aplicar o plano B de `docs/ARCHITECTURE.md`, seção 9, e registrar em `specs/001-nucleo/research.md`
@@ -95,11 +95,11 @@ A implementação pode começar na sessão na nuvem, sem esperar o seu computado
 ## Phase 6: Seu computador, medição e fechamento
 
 - [X] T048 Escrever em `README.md` como instalar e rodar, e preencher os comandos em `CLAUDE.md` e `specs/001-nucleo/quickstart.md`, só com comandos executados (RNF-09)
-- [ ] T049 (você) Informar o sistema operacional e a memória do computador e instalar Git, Node.js 24, uv e PostgreSQL 17 conforme `docs/ARCHITECTURE.md`, seção 8 (ou usar um branch no Neon); registrar em `specs/001-nucleo/research.md`
-- [ ] T050 (você) Subir o projeto seguindo apenas o `README.md`, sem Docker e sem custo, e anotar o que faltou em `specs/001-nucleo/research.md` (RNF-09, RNF-10)
-- [ ] T051 (você) Ligar `DIAG_ENABLED` no Render, rodar `measure_latency.py` do seu computador, chamar `/api/v1/diag` com um `X-Forwarded-For` forjado e **desligar em seguida**; registrar em `specs/001-nucleo/research.md` o tempo no servidor, o tempo visto do Brasil, os tempos da subida e qual valor é o IP real (RNF-02, RNF-13, SEC-23). O volume de teste só existe nas Fases 8 e 9; se o tempo já não couber, a decisão sobre o plano pago é sua
+- [X] T049 (você) Informar o sistema operacional e a memória do computador e instalar Git, Node.js 24, uv e PostgreSQL 17 conforme `docs/ARCHITECTURE.md`, seção 8 (ou usar um branch no Neon); registrar em `specs/001-nucleo/research.md`
+- [X] T050 (você) Subir o projeto seguindo apenas o `README.md`, sem Docker e sem custo, e anotar o que faltou em `specs/001-nucleo/research.md` (RNF-09, RNF-10)
+- [X] T051 (você) Ligar `DIAG_ENABLED` no Render, rodar `measure_latency.py` do seu computador, chamar `/api/v1/diag` com um `X-Forwarded-For` forjado e **desligar em seguida**; registrar em `specs/001-nucleo/research.md` o tempo no servidor, o tempo visto do Brasil, os tempos da subida e qual valor é o IP real (RNF-02, RNF-13, SEC-23). O volume de teste só existe nas Fases 8 e 9; se o tempo já não couber, a decisão sobre o plano pago é sua
 - [X] T052 Rodar `code-review` e `security-review`, corrigir achados graves e conferir a página em 360 e 1280 px, registrando o que não foi verificado em `specs/001-nucleo/research.md`
-- [ ] T053 Atualizar o andamento em `README.md` e `docs/ROADMAP.md` e pedir a sua aprovação da demonstração
+- [X] T053 Atualizar o andamento em `README.md` e `docs/ROADMAP.md` e pedir a sua aprovação da demonstração
 
 ## Dependências
 

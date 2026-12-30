@@ -14,13 +14,13 @@ Sistema para empresas de obra e reforma: orçamento, obra, finanças, equipe e p
 | Spec Kit 1.5.1 | Instalado |
 | Constituição do projeto | Aprovada |
 | Plano da versão 1 (`specs/001-nucleo`) | Aprovado |
-| Tarefas (`tasks.md`) | Fase 0: 48 de 53 feitas · Fase 1: 13 de 32 feitas · Fase 2: 13 de 14 feitas |
+| Tarefas (`tasks.md`) | Fase 0: 53 de 53 feitas · Fase 1: 13 de 32 feitas · Fase 2: 13 de 14 feitas |
 
 ### Versão 1 — núcleo
 
 | Fase | Situação |
 |---|---|
-| 0. Fundação | Em andamento: API, página mínima, CI e instruções prontos; publicados; faltam o teste no seu computador, a medição e a sua aprovação |
+| 0. Fundação | Tarefas feitas, aguardando a sua aprovação. Publicada, testada no seu computador e medida (o p95 passou da meta de 400 ms) |
 | 1. Direção visual | Em andamento: [plano](specs/001-nucleo/fase-1-design.md) aprovado; [tela de exemplo](docs/telas/prototipos/obra.html) e [amostra](docs/telas/prototipos/amostra.html) aguardando a sua aprovação. No site: `/prototipos/obra.html` |
 | 2. Identidade e empresas | Pronta no ramo `feat/fase-2-identidade`; falta publicar e a sua aprovação |
 | 3. Clientes e orçamentos | Não iniciada |
@@ -63,7 +63,7 @@ O [plano](specs/001-nucleo/plan.md#critérios-de-qualidade) define critérios pa
 
 ## Como rodar
 
-Os passos abaixo foram repetidos em 29/12/2026 num clone limpo em Linux, com um PostgreSQL 16 recém-criado. No CI rodam com PostgreSQL 17. **Windows e macOS não foram testados.**
+Os passos abaixo foram repetidos em 29/12/2026 num clone limpo em Linux, com um PostgreSQL 16 recém-criado. No CI rodam com PostgreSQL 17. Em 29/12/2026 a API e a interface também subiram no Windows 10, com o banco no Neon. **Os testes não foram rodados no Windows, e o macOS não foi testado.**
 
 ### 1. Programas necessários
 
@@ -87,6 +87,8 @@ Abra o `.env` e troque as duas senhas:
 
 - a de `postgres` é a que você definiu ao instalar o PostgreSQL. Se ela tiver símbolos, escreva-os em código de URL: `@` vira `%40`, `#` vira `%23`, `:` vira `%3A` e `/` vira `%2F`;
 - a de `obraflux_app` você escolhe agora. Use só letras e números.
+
+**Sem PostgreSQL na máquina:** crie um ramo `dev` no Neon e use em `DATABASE_URL` o usuário `obraflux_app` com o endereço desse ramo (com `-pooler`). A linha termina em `sslmode=require`, sem sobras do exemplo. Pule o preparo do banco local, pois `scripts.setup_local_db` só aceita banco local. No Prompt de Comando do Windows, se a janela mostrar "Selecionar", aperte Enter.
 
 ### 3. API
 

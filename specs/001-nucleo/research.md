@@ -235,6 +235,32 @@ Passou-se a preferir um branch `dev` no Neon (opção B) em vez do PostgreSQL na
 
 Não usar `scripts.setup_local_db`, que só aceita banco local. Nada disto foi testado no Windows.
 
+## Computador, medição e fechamento (T044, T049 a T051, 29/12/2026)
+
+**No seu computador** (Windows 10, 6 GB): API e interface subiram com o banco num ramo `dev` do Neon, sem PostgreSQL instalado. A página mostrou "Servidor no ar". Os testes automáticos não foram rodados no Windows.
+
+O que faltou ou atrapalhou (T050):
+
+- O `README.md` não ensinava a opção do Neon (acrescentada).
+- Clicar dentro do Prompt de Comando pausa o programa ("Selecionar" no título) até apertar Enter.
+- Ao colar o endereço, sobrou o fim da linha antiga no `.env`, e a API recusou o `sslmode`.
+- O `uv` avisou `failed to parse environment file`; a API subiu mesmo assim. Causa não identificada.
+
+**Medição no Render** (do seu computador, 30 requisições por rota, 10 por vez, todas `200`):
+
+| Rota | Aquecimento | p50 | p95 | Máximo |
+|---|---|---|---|---|
+| `/api/v1/health` | 986 ms | 251 ms | **720 ms** | 731 ms |
+| `/api/v1/diag` (com banco) | 187 ms | 263 ms | **592 ms** | 648 ms |
+
+- As duas passam da meta de p95 de 400 ms (RNF-02). Decidir sobre plano pago fica em aberto, com nova medição quando houver rotas reais.
+- No log, o `health` sem carga leva cerca de 1 ms dentro da aplicação. Isso sugere que o tempo está na rede e na hospedagem; sob 10 requisições juntas não foi medido.
+- Na subida: cálculo de senha 130,9 ms; consulta ao banco 5,4 ms.
+- **IP real (SEC-23):** com um `X-Forwarded-For` forjado, chegaram 4 endereços, e o seu foi o 2º, depois do falso. Logo `CLIENT_IP_HOPS=3`.
+- A `/diag` foi desligada em seguida e conferida (`404`). O `CLIENT_IP_HOPS` foi cadastrado por você e ainda não foi exercitado.
+
+**R2:** a ativação pede cartão. Nada foi ativado. Antes do backup (Fase 9), decidir entre cadastrar o cartão ou outro armazenamento.
+
 ## Pendências que só a Fase 0 resolve
 
 | Pendência | Como resolver | Plano B |
