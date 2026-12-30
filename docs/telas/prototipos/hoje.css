@@ -30,9 +30,14 @@
   max-width: 48rem;
 }
 
+/* a área de toque do botão não empurra o título para fora da linha do título ao lado */
+.day-section-head .link-button {
+  margin-block: calc(-1 * var(--space-2));
+}
+
 .day-stage {
   max-width: 20rem;
-  margin-top: var(--space-2);
+  margin-top: var(--space-4);
 }
 
 .day-stage .field {
