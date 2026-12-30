@@ -10,6 +10,7 @@ import { todayHere } from '../../lib/dates'
 import { useSubmit } from '../../lib/forms'
 import { fromText, LIMIT, parseTyped, show, toText } from '../../lib/money'
 import { useAdmin } from '../../lib/session'
+import { useFresh } from '../../lib/fresh'
 import { Failure, Loading, Notice } from '../../ui/feedback'
 import { Field, NumberField, Select } from '../../ui/Field'
 import { Page } from '../../ui/Page'
@@ -163,7 +164,7 @@ export function NewEntryPage() {
 
 export function EditEntryPage() {
   const id = useParams().id!
-  const entry = useQuery(entryQuery(id))
+  const entry = useFresh(entryQuery(id))
   return (
     <Page title="Editar conta" back={{ to: `/financeiro/${id}`, label: 'Voltar à conta' }}>
       {entry.isPending && <Loading />}

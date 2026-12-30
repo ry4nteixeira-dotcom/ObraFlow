@@ -343,3 +343,20 @@ test('the project keeps both sides in order, with today between them', async () 
     '/financeiro/nova?obra=o1',
   )
 })
+
+test('the edit form waits for what the server has now, never the old copy', async () => {
+  start('/financeiro/l1')
+  await screen.findByRole('heading', { name: 'Material de alvenaria', level: 1 })
+  // a conta foi dividida: agora vale menos do que a cópia guardada
+  serve({
+    'GET /api/v1/me': answer(200, me('owner')),
+    'GET /api/v1/projects': listOf([projectRow()]),
+    'GET /api/v1/projects/o1': answer(200, referenceProject()),
+    'GET /api/v1/finance/entries/l1': answer(200, entry({ amount: '600.00' })),
+  })
+
+  fireEvent.click(screen.getByRole('link', { name: 'Editar' }))
+
+  const amount = await screen.findByLabelText<HTMLInputElement>(/^Valor/)
+  expect(amount.value).toBe('600,00')
+})

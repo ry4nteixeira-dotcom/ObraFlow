@@ -1,11 +1,12 @@
 /** Cadastrar e editar cliente (RF-05; padrão de formulário). */
-import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQueryClient } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
 import { useNavigate, useParams } from 'react-router'
 import { call } from '../../lib/api/call'
 import { api } from '../../lib/api/client'
 import { created, useAttemptId } from '../../lib/attempt'
 import { useSubmit } from '../../lib/forms'
+import { useFresh } from '../../lib/fresh'
 import { Failure, Loading, Notice } from '../../ui/feedback'
 import { Field, TextArea } from '../../ui/Field'
 import { Page } from '../../ui/Page'
@@ -23,7 +24,7 @@ export function NewClientPage() {
 
 export function EditClientPage() {
   const id = useParams().id!
-  const client = useQuery(clientQuery(id))
+  const client = useFresh(clientQuery(id))
   return (
     <Page
       title={client.data ? `Editar ${client.data.name}` : 'Editar cliente'}

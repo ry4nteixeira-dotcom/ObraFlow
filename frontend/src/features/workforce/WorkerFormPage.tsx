@@ -1,6 +1,6 @@
 /** Cadastrar, corrigir e arquivar um profissional (RF-17). */
 import { useState } from 'react'
-import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQueryClient } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
 import { useNavigate, useParams } from 'react-router'
 import { call } from '../../lib/api/call'
@@ -9,6 +9,7 @@ import { created, useAttemptId } from '../../lib/attempt'
 import { useSubmit } from '../../lib/forms'
 import { messageFor } from '../../lib/messages'
 import { fromText, LIMIT, parseTyped, show, toText } from '../../lib/money'
+import { useFresh } from '../../lib/fresh'
 import { Failure, Loading, Notice } from '../../ui/feedback'
 import { Field, NumberField } from '../../ui/Field'
 import { Page } from '../../ui/Page'
@@ -26,7 +27,7 @@ export function NewWorkerPage() {
 
 export function WorkerPage() {
   const id = useParams().id!
-  const worker = useQuery(workerQuery(id))
+  const worker = useFresh(workerQuery(id))
   return (
     <Page
       title={worker.data?.name ?? 'Profissional'}

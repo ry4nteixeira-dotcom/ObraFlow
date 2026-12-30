@@ -6,6 +6,7 @@ import { ApiError, call } from '../../lib/api/call'
 import { api } from '../../lib/api/client'
 import type { components } from '../../lib/api/schema'
 import { fieldMessage, messageFor } from '../../lib/messages'
+import { useFresh } from '../../lib/fresh'
 import { Failure, Loading, Notice } from '../../ui/feedback'
 import { Field } from '../../ui/Field'
 import { Icon } from '../../ui/icons'
@@ -18,7 +19,7 @@ type Member = components['schemas']['CrewMemberOut']
 
 export function CrewPage() {
   const project = useProject()
-  const crew = useQuery(crewQuery(project.id))
+  const crew = useFresh(crewQuery(project.id))
   return (
     <section className="stack" aria-labelledby="h-equipe">
       <h2 id="h-equipe" className="text-title-2">
