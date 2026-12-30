@@ -39,7 +39,7 @@ Sistema para empresas de obra e reforma: orçamento, obra, finanças, equipe e p
 | 11. Atividades e produtividade | Não iniciada |
 | 12. Relatórios | Não iniciada |
 | 13. Portal do cliente | Não iniciada |
-| 14. Landing | Primeira versão em `landing/`, no ramo `feat/fase-14-landing`, sem publicar; espera sua aprovação |
+| 14. Landing | Primeira versão em `landing/`, no ramo `feat/fase-14-landing`, aprovada em 30/12/2026, sem publicar |
 
 ## Funcionalidades planejadas
 
