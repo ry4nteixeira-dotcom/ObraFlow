@@ -84,3 +84,9 @@ def test_check_proves_the_copy(saved: Path, owner_url: URL) -> None:
 def test_short_passphrase_is_refused(owner_url: URL, tmp_path: Path) -> None:
     with pytest.raises(backup.BackupError):
         backup.make(owner_url, tmp_path / "x", "curta")
+
+
+def test_check_needs_only_the_server(saved: Path, owner_url: URL) -> None:
+    # no GitHub o PostgreSQL acabou de ser instalado: o banco do endereço ainda não existe
+    server = owner_url.set(database="banco_que_nao_existe")
+    assert backup.check(saved, server, PASSPHRASE) > 0

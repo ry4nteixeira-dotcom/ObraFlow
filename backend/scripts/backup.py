@@ -144,6 +144,8 @@ def scratch_database(server: URL) -> Iterator[URL]:
 
 def check(source: Path, server: URL, passphrase: str) -> int:
     """Recupera a cópia inteira em um banco descartável. Devolve quantas tabelas voltaram."""
+    # do endereço só vale o servidor: o banco que ele cita pode ainda não existir
+    server = server.set(database="postgres")
     with psycopg.connect(libpq(server), autocommit=True) as conn:
         if not conn.execute("select 1 from pg_roles where rolname = %s", [APP_ROLE]).fetchone():
             conn.execute(sql.SQL("create role {} nologin").format(sql.Identifier(APP_ROLE)))
