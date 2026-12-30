@@ -1,0 +1,186 @@
+"""Matriz de papéis (REQUIREMENTS §3) e isolamento (RNF-01), rota por rota.
+
+As duas tabelas são conferidas contra as rotas que existem: rota nova sem linha aqui falha.
+"""
+
+from collections.abc import Iterator
+from typing import Any
+
+import pytest
+from fastapi import FastAPI
+from fastapi.dependencies.models import Dependant
+from fastapi.routing import APIRoute, iter_route_contexts
+
+from app.core.auth import MARK
+from tests.integration.accounts import Outbox, Person, browser, invite, member, new_email, owner
+from tests.integration.builders import in_days, new_id, ok, reference_budget
+from tests.integration.conftest import MakeApp
+
+OPEN = "public"
+SIGNED_IN = "signed_in"
+OWNER = "owner"
+ADMIN = "owner,admin"
+OFFICE = "owner,admin,manager"
+
+MATRIX = {
+    "GET /health": OPEN,
+    # conta e sessão
+    "POST /auth/signup": OPEN,
+    "POST /auth/login": OPEN,
+    "POST /auth/logout": OPEN,
+    "POST /auth/verify-email": OPEN,
+    "POST /auth/resend-verification": SIGNED_IN,
+    "POST /auth/forgot-password": OPEN,
+    "POST /auth/reset-password": OPEN,
+    "GET /me": SIGNED_IN,
+    "POST /me/active-organization": SIGNED_IN,
+    # empresa e pessoas
+    "GET /organization": ADMIN,
+    "PATCH /organization": ADMIN,
+    "POST /organization/transfer-ownership": OWNER,
+    "GET /members": ADMIN,
+    "PATCH /members/{membership_id}": ADMIN,
+    "GET /invitations": ADMIN,
+    "POST /invitations": ADMIN,
+    "POST /invitations/{invitation_id}/revoke": ADMIN,
+    "POST /public/invitations": OPEN,
+    "POST /invitations/accept": OPEN,
+    # clientes e orçamentos
+    "GET /clients": OFFICE,
+    "POST /clients": OFFICE,
+    "GET /clients/{client_id}": OFFICE,
+    "PATCH /clients/{client_id}": OFFICE,
+    "POST /clients/{client_id}/archive": OFFICE,
+    "POST /clients/{client_id}/unarchive": OFFICE,
+    "GET /budgets": OFFICE,
+    "POST /budgets": OFFICE,
+    "GET /budgets/{budget_id}": OFFICE,
+    "PUT /budgets/{budget_id}": OFFICE,
+    "DELETE /budgets/{budget_id}": OFFICE,
+    "POST /budgets/{budget_id}/duplicate": OFFICE,
+    "POST /budgets/{budget_id}/revise": OFFICE,
+    "POST /budgets/{budget_id}/send": OFFICE,
+}
+
+BUDGET = {
+    "lock_version": 1,
+    "client_id": new_id(),
+    "title": "Invasão",
+    "markup_percent": "0.00",
+    "discount_amount": "0.00",
+    "valid_until": in_days(9),
+    "terms": None,
+    "stages": [],
+}
+
+# corpo válido de cada rota que aponta para um registro: o que barra é a empresa, não o formato
+BODIES: dict[str, Any] = {
+    "PATCH /members/{membership_id}": {"disabled": True},
+    "POST /invitations/{invitation_id}/revoke": None,
+    "GET /clients/{client_id}": None,
+    "PATCH /clients/{client_id}": {"name": "Invasão"},
+    "POST /clients/{client_id}/archive": None,
+    "POST /clients/{client_id}/unarchive": None,
+    "GET /budgets/{budget_id}": None,
+    "PUT /budgets/{budget_id}": BUDGET,
+    "DELETE /budgets/{budget_id}": None,
+    "POST /budgets/{budget_id}/duplicate": {},
+    "POST /budgets/{budget_id}/revise": None,
+    "POST /budgets/{budget_id}/send": {"lock_version": 1},
+}
+
+
+def _marks(dependant: Dependant) -> Iterator[str]:
+    for child in dependant.dependencies:
+        mark = getattr(child.call, MARK, None)
+        if mark is not None:
+            yield mark
+        yield from _marks(child)
+
+
+def declared(app: FastAPI) -> dict[str, str]:
+    """A permissão de cada rota. `signed_in` vem por baixo dos papéis e só conta sozinha."""
+    found = {}
+    for route in iter_route_contexts(app.routes):
+        path = route.path or ""
+        if isinstance(route.original_route, APIRoute) and path.startswith("/api/v1"):
+            marks = set(_marks(route.dependant))
+            strongest = marks - {SIGNED_IN} or marks
+            for method in route.methods or ():
+                found[f"{method} {path.removeprefix('/api/v1')}"] = "+".join(sorted(strongest))
+    return found
+
+
+def test_every_route_has_the_permission_of_the_matrix(make_app: MakeApp) -> None:
+    assert declared(make_app()) == MATRIX
+
+
+def test_every_route_that_points_at_something_is_in_the_isolation_test() -> None:
+    assert set(BODIES) == {route for route in MATRIX if "{" in route}
+
+
+@pytest.mark.parametrize("role", ["manager", "field"])
+def test_a_role_without_permission_is_refused(
+    identity_app: FastAPI, outbox: Outbox, role: str
+) -> None:
+    person = member(identity_app, outbox, owner(identity_app, outbox), role)
+
+    for route, permission in MATRIX.items():
+        if permission in (OPEN, SIGNED_IN):
+            continue
+        method, path = route.split(" ", 1)
+        url = "/api/v1" + path.replace("{", "").replace("}", "")
+        for name in ("membership_id", "invitation_id", "client_id", "budget_id"):
+            url = url.replace(name, new_id())
+        status = person.client.request(method, url, json=BODIES.get(route)).status_code
+        if role in permission.split(","):
+            assert status != 403, route
+        else:
+            assert status == 403, f"{route}: {status}"
+
+
+def test_visitors_are_refused_everywhere(identity_app: FastAPI) -> None:
+    visitor = browser(identity_app)
+
+    for route, permission in MATRIX.items():
+        if permission != OPEN:
+            method, path = route.split(" ", 1)
+            assert visitor.request(method, f"/api/v1{path}").status_code == 401, route
+
+
+def everything(app: FastAPI, outbox: Outbox, boss: Person) -> dict[str, str]:
+    """Um registro de cada tipo, com o nome do parâmetro que as rotas usam."""
+    worker = member(app, outbox, boss, "field")
+    budget = reference_budget(boss)
+    listed = ok(boss.client.get("/api/v1/members"))["items"]
+    return {
+        "membership_id": next(item["id"] for item in listed if item["email"] == worker.email),
+        "invitation_id": ok(invite(boss, new_email()), 201)["id"],
+        "client_id": budget["client"]["id"],
+        "budget_id": budget["id"],
+    }
+
+
+def snapshot(person: Person) -> list[Any]:
+    routes = [route for route, permission in MATRIX.items() if route.startswith("GET ")]
+    lists = [route.split(" ")[1] for route in routes if "{" not in route and "health" not in route]
+    return [ok(person.client.get(f"/api/v1{path}")) for path in sorted(lists)]
+
+
+def test_one_company_never_reaches_another(identity_app: FastAPI, outbox: Outbox) -> None:
+    first = owner(identity_app, outbox, "Primeira")
+    second = owner(identity_app, outbox, "Segunda")
+    ids = everything(identity_app, outbox, first)
+    before = (snapshot(first), snapshot(second))
+
+    for route, body in BODIES.items():
+        method, path = route.split(" ", 1)
+        response = second.client.request(method, "/api/v1" + path.format(**ids), json=body)
+        assert response.status_code == 404, f"{route}: {response.status_code} {response.text}"
+
+    assert (snapshot(first), snapshot(second)) == before
+    client = {"client_id": ids["client_id"], "title": "Reforma"}
+    assert second.client.post("/api/v1/budgets", json=client).status_code == 404
+    own = reference_budget(second)
+    copy = f"/api/v1/budgets/{own['id']}/duplicate"
+    assert second.client.post(copy, json={"client_id": ids["client_id"]}).status_code == 404

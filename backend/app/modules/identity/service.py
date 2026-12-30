@@ -1,11 +1,13 @@
 """Contas e sessões (RF-01, RF-02)."""
 
+from collections.abc import Collection
 from dataclasses import dataclass
-from datetime import UTC, datetime, timedelta
-from typing import cast
+from datetime import UTC, date, datetime, timedelta
+from typing import Literal, cast
 from uuid import UUID, uuid4
 
-from sqlalchemy import delete, func, select, update
+from sqlalchemy import Date, delete, func, select, text, update
+from sqlalchemy import cast as sql_cast
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -42,6 +44,24 @@ class Actor:
     user_id: UUID
     organization_id: UUID | None
     role: Role | None
+    # o dia de hoje no fuso da empresa (RN-17, RN-38)
+    company_day: date | None = None
+
+    @property
+    def company(self) -> UUID:
+        if self.organization_id is None:  # as rotas já exigem papel; isto protege quem esquecer
+            raise AppError(403, "forbidden")
+        return self.organization_id
+
+    @property
+    def today(self) -> date:
+        if self.company_day is None:
+            raise AppError(403, "forbidden")
+        return self.company_day
+
+
+# o dia vira à meia-noite de cada empresa, não do servidor
+COMPANY_DAY = sql_cast(func.timezone(Organization.timezone, func.now()), Date)
 
 
 def _check_new_password(password: str) -> None:
@@ -141,20 +161,23 @@ def resolve_session(db: Session, token: str) -> Actor | None:
     if found is None:
         return None
     set_context(db, found.user_id, None)
-    role = None
+    active = None
     if found.organization_id:
-        role = db.scalar(
-            select(Membership.role).where(
+        active = db.execute(
+            select(Membership.role, COMPANY_DAY.label("day"))
+            .join(Organization, Organization.id == Membership.organization_id)
+            .where(
                 Membership.organization_id == found.organization_id,
                 Membership.user_id == found.user_id,
                 Membership.disabled_at.is_(None),
             )
-        )
-    organization_id = found.organization_id if role else None
-    set_context(db, found.user_id, organization_id)
+        ).one_or_none()
     if found.last_seen_at < datetime.now(UTC) - TOUCH_AFTER:
         found.last_seen_at = datetime.now(UTC)
-    return Actor(found.user_id, organization_id, role)
+    if active is None:
+        return Actor(found.user_id, None, None)
+    set_context(db, found.user_id, found.organization_id)
+    return Actor(found.user_id, found.organization_id, active.role, active.day)
 
 
 def me(db: Session, user_id: UUID, organization_id: UUID | None) -> MeOut:
@@ -248,3 +271,35 @@ def reset_password(db: Session, token: str, password: str) -> None:
         .values(password_hash=hash_password(password), updated_at=func.now())
     )
     db.execute(delete(LoginSession).where(LoginSession.user_id == user_id))
+
+
+# o que os outros módulos pedem
+
+
+def require_verified_email(db: Session, actor: Actor) -> None:
+    """Para convidar e para compartilhar orçamento (RF-01)."""
+    if db.get_one(User, actor.user_id).email_verified_at is None:
+        raise AppError(403, "email_not_verified")
+
+
+def person_names(db: Session, company: UUID, users: Collection[UUID]) -> dict[UUID, str]:
+    """Nomes de quem participa ou já participou da empresa."""
+    rows = db.execute(
+        select(User.id, User.name)
+        .join(Membership, Membership.user_id == User.id)
+        .where(Membership.organization_id == company, User.id.in_(users))
+    )
+    return {row.id: row.name for row in rows}
+
+
+NEXT_NUMBER = text(
+    "insert into org_counters (organization_id, kind, last_value) values (:company, :kind, 1) "
+    "on conflict (organization_id, kind) do update set last_value = org_counters.last_value + 1 "
+    "returning last_value"
+)
+
+
+def next_number(db: Session, company: UUID, kind: Literal["budget", "project"]) -> int:
+    """Um comando só: dois pedidos ao mesmo tempo nunca recebem o mesmo número."""
+    number: int = db.execute(NEXT_NUMBER, {"company": company, "kind": kind}).scalar_one()
+    return number

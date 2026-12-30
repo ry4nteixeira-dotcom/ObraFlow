@@ -54,7 +54,7 @@ Inclui as rotas da versão 2 (fotos, atividades, relatórios e portal).
 | `GET /members` · `PATCH /members/{id}` | RF-03 |
 | `GET POST /invitations` · `POST /invitations/{id}/revoke` | RF-03 |
 | `POST /public/invitations` (o token vai no corpo) · `POST /invitations/accept` | RF-03 |
-| `GET POST /clients` · `GET PATCH /clients/{id}` · `POST /clients/{id}/archive` | RF-05 |
+| `GET POST /clients` · `GET PATCH /clients/{id}` · `POST /clients/{id}/archive` · `/unarchive` | RF-05 |
 | `GET POST /budgets` · `GET PUT DELETE /budgets/{id}` | RF-06 |
 | `POST /budgets/{id}/duplicate` · `/revise` · `/send` | RF-07, RF-08, RF-09 |
 | `GET /budgets/{id}/share-link` | RF-09 |
@@ -104,7 +104,9 @@ O aviso do RF-37 é enviado após o commit da decisão; a rota `notify-decision`
 
 **`GET /portal/{token}`** exige a sessão do portal e tem esquema próprio, sem nenhum campo de custo.
 
-**`PUT /budgets/{id}`** substitui o rascunho inteiro (etapas e itens) numa transação. É mais simples e seguro que dezenas de rotas por item. Envia `lock_version`; versão antiga recebe `409 stale_version`. Totais enviados são rejeitados, pois só o servidor os calcula.
+**`PUT /budgets/{id}`** substitui o rascunho inteiro (etapas e itens) numa transação. É mais simples e seguro que dezenas de rotas por item. Envia `lock_version`; versão antiga recebe `409 stale_version`. Totais enviados são rejeitados, pois só o servidor os calcula. O rascunho pode ser salvo incompleto; o que falta para enviar volta de uma vez, em `422 budget_incomplete`.
+
+**`GET /budgets`** traz uma linha por número, a da última revisão. `status` aceita `draft`, `sent`, `expired`, `approved` e `rejected`; `expired` é o enviado com a validade vencida. As revisões anteriores vêm em `revisions`, ao abrir o orçamento.
 
 **`POST /work-logs/closing`** recebe os IDs exibidos na prévia. Se algum mudou ou já foi fechado, responde `409` e nada é gravado: a pessoa nunca fecha algo diferente do que viu.
 

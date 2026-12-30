@@ -36,6 +36,13 @@ TITLES = {
     "owner_protected": "O proprietário não pode ser alterado",
     "self_change": "Você não pode mudar o próprio acesso",
     "email_quota": "Limite diário de e-mails",
+    "amount_too_large": "Valor acima do máximo",
+    "client_archived": "Cliente arquivado",
+    "stale_version": "Alguém salvou antes de você",
+    "budget_not_editable": "Orçamento já enviado",
+    "budget_not_deletable": "Este orçamento não pode ser excluído",
+    "budget_not_revisable": "Este orçamento não aceita revisão",
+    "budget_incomplete": "Falta pouco para enviar",
 }
 DETAILS = {
     "busy": "Outra ação está alterando este registro. Tente de novo.",
@@ -43,9 +50,15 @@ DETAILS = {
     "forbidden": "Você não tem acesso a esta ação. Peça a um administrador.",
     "invalid_token": "Este link não vale mais. Peça um novo.",
     "too_many_attempts": "Espere um pouco e tente de novo.",
-    "email_not_verified": "Confirme seu e-mail antes de convidar pessoas.",
+    "email_not_verified": "Confirme seu e-mail antes de convidar pessoas ou enviar orçamentos.",
     "owner_protected": "O proprietário só muda pela passagem de propriedade.",
     "email_quota": "A empresa já enviou o máximo de e-mails de hoje. Tente amanhã.",
+    "amount_too_large": "Nenhum valor pode passar de R$ 999.999.999,99.",
+    "client_archived": "Escolha outro cliente ou desarquive este.",
+    "stale_version": "Carregue a versão nova antes de salvar.",
+    "budget_not_editable": "Crie uma revisão para alterar este orçamento.",
+    "budget_not_deletable": "Só se exclui rascunho da primeira revisão. Os demais são histórico.",
+    "budget_not_revisable": "Só orçamento enviado ou recusado vira revisão.",
 }
 HTTP_CODES = {404: "not_found", 405: "method_not_allowed"}
 

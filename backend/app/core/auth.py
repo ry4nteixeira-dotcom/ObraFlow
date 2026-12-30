@@ -1,9 +1,10 @@
 """Sessão da requisição e permissão declarada em toda rota (SEC-04, SEC-09)."""
 
 from collections.abc import Callable, Iterator
+from dataclasses import dataclass
 from typing import Annotated, Any
 
-from fastapi import Depends, FastAPI, Request, Response
+from fastapi import Depends, FastAPI, Query, Request, Response
 from fastapi.dependencies.models import Dependant
 from fastapi.routing import APIRoute, iter_route_contexts
 
@@ -13,6 +14,7 @@ from app.core.errors import AppError
 from app.modules.identity import service
 from app.modules.identity.schemas import Role
 from app.modules.identity.service import SESSION_LIFETIME, Actor
+from app.modules.identity.throttle import Throttle
 
 MARK = "obraflux_permission"
 
@@ -42,6 +44,11 @@ Db = Annotated[AppSession, Depends(database, scope="function")]
 def settings_of(request: Request) -> Settings:
     settings: Settings = request.app.state.settings
     return settings
+
+
+def throttle_of(request: Request) -> Throttle:
+    throttle: Throttle = request.app.state.throttle
+    return throttle
 
 
 def client_ip(request: Request) -> str:
@@ -118,6 +125,31 @@ def require(*roles: Role) -> Callable[..., Actor]:
         return actor
 
     return permission
+
+
+Owner = Annotated[Actor, Depends(require("owner"))]
+Admin = Annotated[Actor, Depends(require("owner", "admin"))]
+Office = Annotated[Actor, Depends(require("owner", "admin", "manager"))]
+
+
+@dataclass(frozen=True)
+class Paging:
+    page: int
+    page_size: int
+
+    @property
+    def offset(self) -> int:
+        return (self.page - 1) * self.page_size
+
+
+def paging(
+    page: Annotated[int, Query(ge=1, le=10_000)] = 1,
+    page_size: Annotated[int, Query(ge=1, le=100)] = 50,
+) -> Paging:
+    return Paging(page, page_size)
+
+
+Pages = Annotated[Paging, Depends(paging)]
 
 
 def _declared(dependant: Dependant) -> bool:

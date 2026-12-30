@@ -237,12 +237,12 @@ Direção → Componentes e padrões → Telas-chave e teste da Régua → Fecha
 
 Ramo `feat/fase-3-orcamentos`. RF-05 a RF-08 e RF-23; RN-01 a RN-07 e RN-28.
 
-- [ ] T100 Contas em `core/money.py`: arredondamento, markup, margem e limite, com os casos do cenário de referência em um arquivo que a tela também usa (RN-01 a RN-03, RN-28)
-- [ ] T101 Migração `0003`: `clients`, `budgets`, `budget_stages` e `budget_items`, com políticas, permissões e limites (DATABASE §6, §7 e §9)
-- [ ] T102 Clientes: cadastrar, buscar, editar, arquivar e desarquivar (RF-05)
-- [ ] T103 Orçamentos: criar, abrir, salvar inteiro com `lock_version`, excluir e listar (RF-06; RN-01, RN-02, RN-05, RN-07)
-- [ ] T104 Duplicar, revisar e enviar (RF-07, RF-08; RN-04 a RN-06)
-- [ ] T105 Isolamento, papéis, limites de entrada, consultas por requisição e edição simultânea (RNF-01, RNF-11, RNF-14)
+- [X] T100 Contas em `core/money.py`: arredondamento, markup, margem e limite, com os casos do cenário de referência em um arquivo que a tela também usa (RN-01 a RN-03, RN-28)
+- [X] T101 Migração `0003`: `clients`, `budgets`, `budget_stages` e `budget_items`, com políticas, permissões e limites (DATABASE §6, §7 e §9)
+- [X] T102 Clientes: cadastrar, buscar, editar, arquivar e desarquivar (RF-05)
+- [X] T103 Orçamentos: criar, abrir, salvar inteiro com `lock_version`, excluir e listar (RF-06; RN-01, RN-02, RN-05, RN-07)
+- [X] T104 Duplicar, revisar e enviar (RF-07, RF-08; RN-04 a RN-06)
+- [X] T105 Isolamento, papéis, limites de entrada, consultas por requisição e edição simultânea (RNF-01, RNF-11, RNF-14)
 - [ ] T106 [P] Navegação por papel, com "Mais" no celular (navegacao.md)
 - [ ] T107 [P] Telas de clientes: lista, formulário e detalhe
 - [ ] T108 Lista de orçamentos e orçamento novo

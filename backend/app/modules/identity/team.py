@@ -34,12 +34,6 @@ INVITATION_LIFETIME = timedelta(days=7)
 RESOLVE = text("select organization_id, invitation_id from resolve_invitation_token(:hash)")
 
 
-def _company(actor: Actor) -> UUID:
-    if actor.organization_id is None:  # as rotas já exigem papel; isto protege quem esquecer
-        raise AppError(403, "forbidden")
-    return actor.organization_id
-
-
 # empresa
 
 
@@ -54,11 +48,11 @@ def _organization_out(organization: Organization) -> OrganizationOut:
 
 
 def organization(db: Session, actor: Actor) -> OrganizationOut:
-    return _organization_out(db.get_one(Organization, _company(actor)))
+    return _organization_out(db.get_one(Organization, actor.company))
 
 
 def update_organization(db: Session, actor: Actor, data: OrganizationIn) -> OrganizationOut:
-    found = db.get_one(Organization, _company(actor))
+    found = db.get_one(Organization, actor.company)
     for field, value in data.model_dump(exclude_unset=True).items():
         setattr(found, field, value or None)
     found.updated_at = datetime.now(UTC)
@@ -81,7 +75,7 @@ def _member_out(membership: Membership, user: User, actor: Actor) -> MemberOut:
 
 
 def members(db: Session, actor: Actor, page: int, page_size: int) -> MembersOut:
-    mine = Membership.organization_id == _company(actor)
+    mine = Membership.organization_id == actor.company
     total = db.scalar(select(func.count()).select_from(Membership).where(mine))
     rows = db.execute(
         select(Membership, User)
@@ -98,7 +92,7 @@ def members(db: Session, actor: Actor, page: int, page_size: int) -> MembersOut:
 def _locked_member(db: Session, actor: Actor, membership_id: UUID) -> Membership:
     found = db.scalar(
         select(Membership)
-        .where(Membership.id == membership_id, Membership.organization_id == _company(actor))
+        .where(Membership.id == membership_id, Membership.organization_id == actor.company)
         .with_for_update()
     )
     if found is None:
@@ -107,7 +101,7 @@ def _locked_member(db: Session, actor: Actor, membership_id: UUID) -> Membership
 
 
 def update_member(db: Session, actor: Actor, membership_id: UUID, data: MemberIn) -> MemberOut:
-    company = _company(actor)
+    company = actor.company
     target = _locked_member(db, actor, membership_id)
     if target.role == "owner":
         raise AppError(409, "owner_protected")
@@ -128,7 +122,7 @@ def update_member(db: Session, actor: Actor, membership_id: UUID, data: MemberIn
 
 
 def transfer_ownership(db: Session, actor: Actor, membership_id: UUID) -> None:
-    company = _company(actor)
+    company = actor.company
     current = db.scalar(
         select(Membership)
         .where(Membership.organization_id == company, Membership.user_id == actor.user_id)
@@ -180,14 +174,13 @@ def _pending(db: Session, company: UUID) -> list[Invitation]:
 
 
 def invitations(db: Session, actor: Actor) -> list[InvitationOut]:
-    return [_invitation_out(item) for item in _pending(db, _company(actor))]
+    return [_invitation_out(item) for item in _pending(db, actor.company)]
 
 
 def invite(db: Session, actor: Actor, data: InvitationIn) -> tuple[InvitationOut, str, str]:
     """Devolve o convite, o token do link e o nome da empresa, para o e-mail depois do commit."""
-    company = _company(actor)
-    if db.get_one(User, actor.user_id).email_verified_at is None:  # RF-01
-        raise AppError(403, "email_not_verified")
+    company = actor.company
+    service.require_verified_email(db, actor)
     if data.id and db.get(Invitation, data.id):
         raise AppError(409, "already_exists")
     member = db.scalar(
@@ -238,7 +231,7 @@ def invite(db: Session, actor: Actor, data: InvitationIn) -> tuple[InvitationOut
 
 
 def revoke(db: Session, actor: Actor, invitation_id: UUID) -> None:
-    company = _company(actor)
+    company = actor.company
     found = db.scalar(
         select(Invitation).where(
             Invitation.id == invitation_id,

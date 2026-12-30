@@ -1,26 +1,27 @@
 """Rotas de empresa, pessoas e convites (docs/API.md)."""
 
 from datetime import timedelta
-from typing import Annotated
 from uuid import UUID
 
-from fastapi import APIRouter, BackgroundTasks, Depends, Query, Request, Response
+from fastapi import APIRouter, BackgroundTasks, Depends, Request, Response
 
 from app.core.auth import (
+    Admin,
     Db,
     MaybeSignedIn,
+    Owner,
+    Pages,
     SignedIn,
     client_ip,
     public,
-    require,
     session_token,
     set_session_cookie,
     settings_of,
+    throttle_of,
 )
 from app.core.db import set_context
 from app.core.errors import AppError
 from app.modules.identity import mail, service, team
-from app.modules.identity.router import throttle_of
 from app.modules.identity.schemas import (
     AcceptInvitationIn,
     ActiveOrganizationIn,
@@ -37,14 +38,11 @@ from app.modules.identity.schemas import (
     TokenIn,
     TransferIn,
 )
-from app.modules.identity.service import Actor
 
 router = APIRouter(prefix="/api/v1")
 
 QUARTER = timedelta(minutes=15)
 DAY = timedelta(days=1)
-Admin = Annotated[Actor, Depends(require("owner", "admin"))]
-Owner = Annotated[Actor, Depends(require("owner"))]
 
 
 @router.post("/me/active-organization")
@@ -80,13 +78,8 @@ def transfer_ownership(data: TransferIn, actor: Owner, db: Db) -> None:
 
 
 @router.get("/members")
-def list_members(
-    actor: Admin,
-    db: Db,
-    page: Annotated[int, Query(ge=1, le=10_000)] = 1,
-    page_size: Annotated[int, Query(ge=1, le=100)] = 50,
-) -> MembersOut:
-    return team.members(db, actor, page, page_size)
+def list_members(actor: Admin, db: Db, pages: Pages) -> MembersOut:
+    return team.members(db, actor, pages.page, pages.page_size)
 
 
 @router.patch("/members/{membership_id}")

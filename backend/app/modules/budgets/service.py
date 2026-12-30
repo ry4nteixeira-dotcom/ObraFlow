@@ -1,0 +1,473 @@
+"""Orçamentos: montar, revisar e enviar (RF-06 a RF-08, RF-23; RN-01 a RN-07)."""
+
+from collections.abc import Sequence
+from datetime import UTC, date, datetime
+from decimal import Decimal
+from typing import Any
+from uuid import UUID, uuid4
+
+from sqlalchemy import ColumnElement, String, cast, delete, func, insert, or_, select
+from sqlalchemy.orm import Session
+
+from app.core.auth import Paging
+from app.core.errors import AppError, field_error
+from app.core.money import ZERO, check_amount, line_cost, line_price, margin_of
+from app.core.search import contains
+from app.modules.audit import service as audit
+from app.modules.budgets.models import Budget, BudgetItem, BudgetStage
+from app.modules.budgets.schemas import (
+    MAX_ITEMS,
+    BudgetIn,
+    BudgetOut,
+    BudgetRow,
+    BudgetsOut,
+    DuplicateIn,
+    ItemOut,
+    NewBudgetIn,
+    RevisionOut,
+    StageIn,
+    StageOut,
+    StatusFilter,
+)
+from app.modules.clients import service as clients
+from app.modules.clients.schemas import ClientRef
+from app.modules.identity import service as identity
+from app.modules.identity.service import Actor
+
+Content = list[tuple[BudgetStage, list[BudgetItem]]]
+Row = dict[str, Any]
+
+
+# leitura
+
+
+def _content(db: Session, budget: Budget) -> Content:
+    """Etapas e itens na ordem, em duas consultas, sejam quantos forem (RNF-14)."""
+    stages = db.scalars(
+        select(BudgetStage)
+        .where(
+            BudgetStage.organization_id == budget.organization_id,
+            BudgetStage.budget_id == budget.id,
+        )
+        .order_by(BudgetStage.position)
+    ).all()
+    lines: dict[UUID, list[BudgetItem]] = {stage.id: [] for stage in stages}
+    for line in db.scalars(
+        select(BudgetItem)
+        .where(
+            BudgetItem.organization_id == budget.organization_id,
+            BudgetItem.stage_id.in_(list(lines)),
+        )
+        .order_by(BudgetItem.position)
+    ):
+        lines[line.stage_id].append(line)
+    return [(stage, lines[stage.id]) for stage in stages]
+
+
+def _expired(budget: Budget, today: date) -> bool:
+    return budget.status == "sent" and budget.valid_until is not None and budget.valid_until < today
+
+
+def _sum(values: Sequence[Decimal]) -> Decimal:
+    return sum(values, ZERO)
+
+
+def _stage_out(stage: BudgetStage, items: list[BudgetItem]) -> StageOut:
+    return StageOut(
+        id=stage.id,
+        name=stage.name,
+        cost=_sum([line.line_cost for line in items]),
+        price=_sum([line.line_price for line in items]),
+        items=[
+            ItemOut(
+                id=line.id,
+                category=line.category,
+                description=line.description,
+                unit=line.unit,
+                quantity=line.quantity,
+                unit_cost=line.unit_cost,
+                line_cost=line.line_cost,
+                line_price=line.line_price,
+            )
+            for line in items
+        ],
+    )
+
+
+def _out(
+    db: Session, actor: Actor, budget: Budget, revisions: Sequence[Budget] | None = None
+) -> BudgetOut:
+    company = budget.organization_id
+    stages = [_stage_out(stage, items) for stage, items in _content(db, budget)]
+    if revisions is None:
+        revisions = _revisions(db, company, Budget.number == budget.number)
+    client = clients.refs(db, company, [budget.client_id])[budget.client_id]
+    hundred = Decimal(100)
+    margin = margin_of(hundred + budget.markup_percent, hundred)
+    return BudgetOut(
+        id=budget.id,
+        number=budget.number,
+        revision=budget.revision,
+        status=budget.status,
+        expired=_expired(budget, actor.today),
+        title=budget.title,
+        client=client,
+        markup_percent=budget.markup_percent,
+        margin_percent=margin or ZERO,
+        discount_amount=budget.discount_amount,
+        cost_total=budget.cost_total,
+        items_total=budget.price_total + budget.discount_amount,
+        price_total=budget.price_total,
+        effective_margin=margin_of(budget.price_total, budget.cost_total),
+        valid_until=budget.valid_until,
+        terms=budget.terms,
+        stages=stages,
+        sent_at=budget.sent_at,
+        lock_version=budget.lock_version,
+        updated_at=budget.updated_at,
+        updated_by_name=identity.person_names(db, company, [budget.updated_by]).get(
+            budget.updated_by
+        ),
+        revisions=[
+            RevisionOut(id=item.id, revision=item.revision, status=item.status)
+            for item in revisions
+        ],
+    )
+
+
+def _revisions(db: Session, company: UUID, same_number: ColumnElement[bool]) -> Sequence[Budget]:
+    return db.scalars(
+        select(Budget)
+        .where(Budget.organization_id == company, same_number)
+        .order_by(Budget.revision.desc())
+    ).all()
+
+
+def read(db: Session, actor: Actor, budget_id: UUID) -> BudgetOut:
+    number = (
+        select(Budget.number)
+        .where(Budget.id == budget_id, Budget.organization_id == actor.company)
+        .scalar_subquery()
+    )
+    revisions = _revisions(db, actor.company, Budget.number == number)
+    found = next((item for item in revisions if item.id == budget_id), None)
+    if found is None:
+        raise AppError(404, "not_found")
+    return _out(db, actor, found, revisions)
+
+
+def _status_filter(status: StatusFilter, today: date) -> ColumnElement[bool]:
+    late = Budget.valid_until < today
+    if status == "expired":
+        return (Budget.status == "sent") & late
+    if status == "sent":
+        return (Budget.status == "sent") & ~late
+    return Budget.status == status
+
+
+def budgets(
+    db: Session,
+    actor: Actor,
+    status: StatusFilter | None,
+    client_id: UUID | None,
+    search: str,
+    pages: Paging,
+) -> BudgetsOut:
+    """Uma linha por número, a da última revisão: as outras são histórico."""
+    where = [Budget.organization_id == actor.company, Budget.status != "superseded"]
+    if status:
+        where.append(_status_filter(status, actor.today))
+    if client_id:
+        where.append(Budget.client_id == client_id)
+    if search:
+        where.append(
+            or_(
+                contains(search, Budget.title),
+                cast(Budget.number, String) == search,
+                Budget.client_id.in_(clients.ids_named(actor.company, search)),
+            )
+        )
+    total = db.scalar(select(func.count()).select_from(Budget).where(*where))
+    rows = db.scalars(
+        select(Budget)
+        .where(*where)
+        .order_by(Budget.number.desc(), Budget.revision.desc())
+        .limit(pages.page_size)
+        .offset(pages.offset)
+    ).all()
+    names = clients.refs(db, actor.company, {row.client_id for row in rows})
+    return BudgetsOut(
+        items=[
+            BudgetRow(
+                id=row.id,
+                number=row.number,
+                revision=row.revision,
+                title=row.title,
+                client_name=names[row.client_id].name,
+                status=row.status,
+                expired=_expired(row, actor.today),
+                price_total=row.price_total,
+                valid_until=row.valid_until,
+                updated_at=row.updated_at,
+            )
+            for row in rows
+        ],
+        total=total or 0,
+        page=pages.page,
+        page_size=pages.page_size,
+    )
+
+
+# rascunho
+
+
+def _locked(db: Session, actor: Actor, budget_id: UUID) -> Budget:
+    found = db.scalar(
+        select(Budget)
+        .where(Budget.id == budget_id, Budget.organization_id == actor.company)
+        .with_for_update()
+    )
+    if found is None:
+        raise AppError(404, "not_found")
+    return found
+
+
+def _open_draft(db: Session, actor: Actor, budget_id: UUID, lock_version: int) -> Budget:
+    """O rascunho que a pessoa está vendo, travado até o fim do pedido."""
+    budget = _locked(db, actor, budget_id)
+    if budget.status != "draft":
+        raise AppError(409, "budget_not_editable")
+    if budget.lock_version != lock_version:
+        raise AppError(409, "stale_version")
+    return budget
+
+
+def create(db: Session, actor: Actor, data: NewBudgetIn) -> BudgetOut:
+    client = clients.for_new_work(db, actor.company, data.client_id)
+    budget = Budget(
+        id=data.id or uuid4(),
+        organization_id=actor.company,
+        number=identity.next_number(db, actor.company, "budget"),
+        client_id=client.id,
+        title=data.title,
+        valid_until=data.valid_until,
+        created_by=actor.user_id,
+        updated_by=actor.user_id,
+    )
+    db.add(budget)
+    db.flush()
+    return _out(db, actor, budget)
+
+
+def _refuse_repeated_ids(stages: list[StageIn]) -> None:
+    seen: set[UUID] = set()
+    for index, stage in enumerate(stages):
+        places = [(stage.id, f"stages.{index}.id")]
+        places += [(line.id, f"stages.{index}.items.{n}.id") for n, line in enumerate(stage.items)]
+        for found, field in places:
+            if found in seen:
+                raise field_error(field, "repeated_id")
+            seen.add(found)
+
+
+def _calculate(company: UUID, budget_id: UUID, data: BudgetIn) -> tuple[list[Row], list[Row]]:
+    """As linhas do banco, já com custo e preço (RN-01)."""
+    if sum(len(stage.items) for stage in data.stages) > MAX_ITEMS:
+        raise field_error("stages", "too_many_items")
+    _refuse_repeated_ids(data.stages)
+    stages: list[Row] = []
+    items: list[Row] = []
+    for position, stage in enumerate(data.stages):
+        stages.append(
+            {
+                "id": stage.id,
+                "organization_id": company,
+                "budget_id": budget_id,
+                "position": position,
+                "name": stage.name,
+            }
+        )
+        for index, line in enumerate(stage.items):
+            field = f"stages.{position}.items.{index}.unit_cost"
+            cost = check_amount(line_cost(line.quantity, line.unit_cost), field)
+            items.append(
+                line.model_dump()
+                | {
+                    "organization_id": company,
+                    "stage_id": stage.id,
+                    "position": index,
+                    "line_cost": cost,
+                    "line_price": check_amount(line_price(cost, data.markup_percent), field),
+                }
+            )
+    return stages, items
+
+
+def save(db: Session, actor: Actor, budget_id: UUID, data: BudgetIn) -> BudgetOut:
+    budget = _open_draft(db, actor, budget_id, data.lock_version)
+    if data.client_id != budget.client_id:
+        clients.for_new_work(db, actor.company, data.client_id)
+    stages, items = _calculate(actor.company, budget.id, data)
+    cost = check_amount(_sum([line["line_cost"] for line in items]), "cost_total")
+    prices = check_amount(_sum([line["line_price"] for line in items]), "price_total")
+    if data.discount_amount > prices:  # RN-02
+        raise field_error("discount_amount", "discount_exceeds_sum")
+
+    budget.client_id = data.client_id
+    budget.title = data.title
+    budget.markup_percent = data.markup_percent
+    budget.discount_amount = data.discount_amount
+    budget.valid_until = data.valid_until
+    budget.terms = data.terms or None
+    budget.cost_total = cost
+    budget.price_total = prices - data.discount_amount
+    _touch(budget, actor)
+    db.execute(delete(BudgetStage).where(BudgetStage.budget_id == budget.id))
+    if stages:
+        db.execute(insert(BudgetStage), stages)
+    if items:
+        db.execute(insert(BudgetItem), items)
+    db.flush()
+    db.expire_all()
+    return read(db, actor, budget_id)
+
+
+def _touch(budget: Budget, actor: Actor) -> None:
+    budget.lock_version += 1
+    budget.updated_by = actor.user_id
+    budget.updated_at = datetime.now(UTC)
+
+
+def remove(db: Session, actor: Actor, budget_id: UUID) -> None:
+    budget = _locked(db, actor, budget_id)
+    if budget.status != "draft" or budget.revision != 1:  # RN-07
+        raise AppError(409, "budget_not_deletable")
+    db.delete(budget)
+    db.flush()
+
+
+# duplicar, revisar e enviar
+
+
+def _copy(db: Session, actor: Actor, source: Budget, **changes: Any) -> Budget:
+    """Rascunho com o mesmo conteúdo, que passa a ter identidade própria."""
+    valid = source.valid_until
+    copy = Budget(
+        **{
+            "id": uuid4(),
+            "organization_id": source.organization_id,
+            "client_id": source.client_id,
+            "title": source.title,
+            "markup_percent": source.markup_percent,
+            "discount_amount": source.discount_amount,
+            "cost_total": source.cost_total,
+            "price_total": source.price_total,
+            "valid_until": valid if valid and valid >= actor.today else None,
+            "terms": source.terms,
+            "created_by": actor.user_id,
+            "updated_by": actor.user_id,
+        }
+        | changes
+    )
+    content = _content(db, source)
+    db.add(copy)
+    db.flush()
+    stages: list[Row] = []
+    items: list[Row] = []
+    for stage, lines in content:
+        stage_id = uuid4()
+        stages.append(
+            {
+                "id": stage_id,
+                "organization_id": copy.organization_id,
+                "budget_id": copy.id,
+                "position": stage.position,
+                "name": stage.name,
+            }
+        )
+        items += [
+            {
+                "id": uuid4(),
+                "organization_id": copy.organization_id,
+                "stage_id": stage_id,
+                "position": line.position,
+                "category": line.category,
+                "description": line.description,
+                "unit": line.unit,
+                "quantity": line.quantity,
+                "unit_cost": line.unit_cost,
+                "line_cost": line.line_cost,
+                "line_price": line.line_price,
+            }
+            for line in lines
+        ]
+    if stages:
+        db.execute(insert(BudgetStage), stages)
+    if items:
+        db.execute(insert(BudgetItem), items)
+    return copy
+
+
+def duplicate(db: Session, actor: Actor, budget_id: UUID, data: DuplicateIn) -> BudgetOut:
+    """Outro orçamento, com número novo (RF-07)."""
+    source = _locked(db, actor, budget_id)
+    client: ClientRef = clients.for_new_work(db, actor.company, data.client_id or source.client_id)
+    copy = _copy(
+        db,
+        actor,
+        source,
+        id=data.id or uuid4(),
+        number=identity.next_number(db, actor.company, "budget"),
+        client_id=client.id,
+        valid_until=None,
+    )
+    return _out(db, actor, copy)
+
+
+def revise(db: Session, actor: Actor, budget_id: UUID) -> BudgetOut:
+    """O enviado ou recusado vira histórico, e nasce o rascunho da revisão seguinte (RF-08)."""
+    source = _locked(db, actor, budget_id)
+    if source.status not in ("sent", "rejected"):
+        raise AppError(409, "budget_not_revisable")
+    source.status = "superseded"
+    db.flush()  # o banco só aceita uma revisão aberta por número
+    copy = _copy(db, actor, source, number=source.number, revision=source.revision + 1)
+    audit.record(db, actor.company, actor.user_id, "budget.revised", "budget", copy.id)
+    return _out(db, actor, copy)
+
+
+def _missing(budget: Budget, content: Content, today: date) -> list[dict[str, str]]:
+    """Tudo que falta para enviar, de uma vez (RN-05)."""
+    found = []
+    empty = not any(items for _, items in content)
+    if empty:
+        found.append({"field": "stages", "code": "missing"})
+    for index, (stage, items) in enumerate(content):
+        if not stage.name:
+            found.append({"field": f"stages.{index}.name", "code": "missing"})
+        found += [
+            {"field": f"stages.{index}.items.{n}.description", "code": "missing"}
+            for n, line in enumerate(items)
+            if not line.description
+        ]
+    if not empty and budget.price_total <= 0:
+        found.append({"field": "price_total", "code": "must_be_positive"})
+    if budget.valid_until is None or budget.valid_until < today:
+        found.append({"field": "valid_until", "code": "must_be_today_or_later"})
+    return found
+
+
+def send(db: Session, actor: Actor, budget_id: UUID, lock_version: int) -> BudgetOut:
+    """Congela a revisão. O que se envia é o que a pessoa estava vendo."""
+    identity.require_verified_email(db, actor)
+    budget = _open_draft(db, actor, budget_id, lock_version)
+    missing = _missing(budget, _content(db, budget), actor.today)
+    if missing:
+        raise AppError(422, "budget_incomplete", missing)
+    budget.status = "sent"
+    budget.sent_at = datetime.now(UTC)
+    budget.sent_by = actor.user_id
+    _touch(budget, actor)
+    audit.record(db, actor.company, actor.user_id, "budget.sent", "budget", budget.id)
+    db.flush()
+    return _out(db, actor, budget)

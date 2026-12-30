@@ -13,6 +13,7 @@ from app.core.auth import (
     session_token,
     set_session_cookie,
     settings_of,
+    throttle_of,
 )
 from app.modules.identity import mail, service
 from app.modules.identity.schemas import (
@@ -23,18 +24,12 @@ from app.modules.identity.schemas import (
     SignupIn,
     TokenIn,
 )
-from app.modules.identity.throttle import Throttle
 
 router = APIRouter(prefix="/api/v1")
 
 QUARTER = timedelta(minutes=15)
 HOUR = timedelta(hours=1)
 OPEN = [Depends(public)]
-
-
-def throttle_of(request: Request) -> Throttle:
-    throttle: Throttle = request.app.state.throttle
-    return throttle
 
 
 @router.post("/auth/signup", status_code=201, dependencies=OPEN)

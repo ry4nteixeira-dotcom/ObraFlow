@@ -18,6 +18,8 @@ from app.core.logging import configure_logging, log
 from app.core.middleware import add_middlewares
 from app.core.security import hash_password
 from app.core.static import serve_interface
+from app.modules.budgets.router import router as budgets_router
+from app.modules.clients.router import router as clients_router
 from app.modules.identity.router import router as identity_router
 from app.modules.identity.team_router import router as team_router
 from app.modules.identity.throttle import Throttle
@@ -116,8 +118,8 @@ def create_app(settings: Settings | None = None, interface_dir: Path | None = No
     register_error_handlers(app)
     add_middlewares(app, production, settings.app_origin)
     app.include_router(_operation_routes(settings, engine))
-    app.include_router(identity_router)
-    app.include_router(team_router)
+    for router in (identity_router, team_router, clients_router, budgets_router):
+        app.include_router(router)
     if built:
         serve_interface(app, interface_dir)
     return app

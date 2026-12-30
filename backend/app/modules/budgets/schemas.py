@@ -1,0 +1,144 @@
+"""Entradas e saídas de orçamento. Totais só saem: nenhuma entrada tem lugar para eles."""
+
+from datetime import date, datetime
+from typing import Annotated, Literal
+from uuid import UUID
+
+from pydantic import BaseModel, Field, StringConstraints
+
+from app.core.schemas import (
+    Day,
+    IdIn,
+    InputModel,
+    Markup,
+    Money,
+    MoneyOut,
+    Name,
+    Page,
+    Quantity,
+    QuantityOut,
+)
+from app.modules.clients.schemas import ClientRef
+
+MAX_STAGES = 50
+MAX_ITEMS = 500
+
+Status = Literal["draft", "sent", "approved", "rejected", "superseded"]
+# enviado com a validade vencida é uma situação derivada (RN-06)
+StatusFilter = Literal["draft", "sent", "expired", "approved", "rejected"]
+DecidedVia = Literal["public_link", "internal"]
+Category = Literal["material", "labor", "equipment", "subcontract", "other"]
+
+# o rascunho pode ser salvo pela metade: o que falta só é cobrado ao enviar (RN-05)
+Label = Annotated[str, StringConstraints(strip_whitespace=True, max_length=160)]
+Description = Annotated[str, StringConstraints(strip_whitespace=True, max_length=300)]
+Unit = Annotated[str, StringConstraints(strip_whitespace=True, max_length=10)]
+
+
+class NewBudgetIn(IdIn):
+    client_id: UUID
+    title: Name
+    valid_until: Day | None = None
+
+
+class DuplicateIn(IdIn):
+    client_id: UUID | None = None
+
+
+class ItemIn(InputModel):
+    id: UUID
+    category: Category
+    description: Description
+    unit: Unit
+    quantity: Quantity
+    unit_cost: Money
+
+
+class StageIn(InputModel):
+    id: UUID
+    name: Label
+    items: Annotated[list[ItemIn], Field(max_length=MAX_ITEMS)]
+
+
+class BudgetIn(InputModel):
+    """O rascunho inteiro: o que não vier deixa de existir."""
+
+    lock_version: int
+    client_id: UUID
+    title: Name
+    markup_percent: Markup
+    discount_amount: Money
+    valid_until: Day | None
+    terms: Annotated[str, StringConstraints(strip_whitespace=True, max_length=5000)] | None
+    stages: Annotated[list[StageIn], Field(max_length=MAX_STAGES)]
+
+
+class SendIn(InputModel):
+    lock_version: int
+
+
+class ItemOut(BaseModel):
+    id: UUID
+    category: Category
+    description: str
+    unit: str
+    quantity: QuantityOut
+    unit_cost: MoneyOut
+    line_cost: MoneyOut
+    line_price: MoneyOut
+
+
+class StageOut(BaseModel):
+    id: UUID
+    name: str
+    cost: MoneyOut
+    price: MoneyOut
+    items: list[ItemOut]
+
+
+class RevisionOut(BaseModel):
+    id: UUID
+    revision: int
+    status: Status
+
+
+class BudgetOut(BaseModel):
+    id: UUID
+    number: int
+    revision: int
+    status: Status
+    expired: bool
+    title: str
+    client: ClientRef
+    markup_percent: MoneyOut
+    margin_percent: MoneyOut  # a margem que o markup dá, antes do desconto (RN-03)
+    discount_amount: MoneyOut
+    cost_total: MoneyOut
+    items_total: MoneyOut
+    price_total: MoneyOut
+    effective_margin: MoneyOut | None  # depois do desconto e do arredondamento (RN-28)
+    valid_until: date | None
+    terms: str | None
+    stages: list[StageOut]
+    sent_at: datetime | None
+    lock_version: int
+    updated_at: datetime
+    updated_by_name: str | None
+    revisions: list[RevisionOut]
+
+
+class BudgetRow(BaseModel):
+    id: UUID
+    number: int
+    revision: int
+    title: str
+    client_name: str
+    status: Status
+    expired: bool
+    price_total: MoneyOut
+    valid_until: date | None
+    updated_at: datetime
+
+
+class BudgetsOut(Page[BudgetRow]):
+    pass

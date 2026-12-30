@@ -264,6 +264,7 @@ create table budgets (
   installment_group  uuid,                       -- parcelas já geradas (RN-40)
   lock_version       integer not null default 1,
   created_by         uuid not null references users(id),
+  updated_by         uuid not null references users(id),   -- "Fulano salvou antes de você"
   created_at         timestamptz not null default now(),
   updated_at         timestamptz not null default now(),
   unique (organization_id, id),
