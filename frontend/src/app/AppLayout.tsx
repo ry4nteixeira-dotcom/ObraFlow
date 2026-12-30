@@ -1,0 +1,134 @@
+/** A moldura de quem está dentro: barra de cima, menu da conta e, no celular, barra inferior. */
+import { useState } from 'react'
+import { Link, Navigate, NavLink, Outlet, useLocation, useNavigate } from 'react-router'
+import { call } from '../lib/api/call'
+import { api } from '../lib/api/client'
+import { messageFor, ROLE_NAMES } from '../lib/messages'
+import { useMe, useReplaceSession, type Me } from '../lib/session'
+import { AuthSheet } from '../ui/AuthSheet'
+import { Failure, Loading, Notice } from '../ui/feedback'
+import { Icon, type IconName } from '../ui/icons'
+
+const hideMenu = () => document.getElementById('conta')?.hidePopover?.()
+
+function destinations(me: Me): { to: string; label: string; icon: IconName }[] {
+  const role = me.organization?.role
+  const admin = role === 'owner' || role === 'admin'
+  return [
+    { to: '/', label: 'Início', icon: 'inicio' },
+    ...(admin
+      ? ([
+          { to: '/pessoas', label: 'Pessoas', icon: 'pessoas' },
+          { to: '/empresa', label: 'Empresa', icon: 'empresa' },
+        ] as const)
+      : []),
+  ]
+}
+
+export function AppLayout() {
+  const me = useMe()
+  const location = useLocation()
+
+  if (me.data === null) {
+    return <Navigate to="/entrar" state={{ from: location.pathname + location.hash }} replace />
+  }
+  if (!me.data) {
+    return (
+      <AuthSheet title="ObraFlux">
+        {me.isError && !me.isFetching ? (
+          <Failure error={me.error} retry={() => void me.refetch()} />
+        ) : (
+          <Loading />
+        )}
+      </AuthSheet>
+    )
+  }
+  return <Shell me={me.data} />
+}
+
+function Shell({ me }: { me: Me }) {
+  const replace = useReplaceSession()
+  const navigate = useNavigate()
+  const [failure, setFailure] = useState<string | null>(null)
+  const links = destinations(me)
+
+  async function run(action: () => Promise<Me | null>) {
+    setFailure(null)
+    hideMenu()
+    try {
+      replace(await action())
+      await navigate('/')
+    } catch (error) {
+      setFailure(messageFor(error))
+    }
+  }
+
+  const signOut = () =>
+    run(async () => {
+      await call(api.POST('/api/v1/auth/logout'))
+      return null
+    })
+
+  const switchTo = (organization_id: string) =>
+    run(() => call(api.POST('/api/v1/me/active-organization', { body: { organization_id } })))
+
+  return (
+    <div className="app">
+      <a className="skip" href="#conteudo">
+        Pular para o conteúdo
+      </a>
+      <header className="app-top on-frame">
+        <Link className="brand" to="/">
+          ObraFlux
+        </Link>
+        <nav className="app-nav" aria-label="Principal">
+          {links.map((link) => (
+            <NavLink key={link.to} to={link.to} end>
+              {link.label}
+            </NavLink>
+          ))}
+        </nav>
+        <button type="button" className="account-button" popoverTarget="conta">
+          {me.user.name}
+          <small>{me.organization?.name ?? 'Sem empresa'}</small>
+        </button>
+        <nav id="conta" popover="auto" className="menu on-surface" aria-label="Conta">
+          {me.organizations.length > 1 && (
+            <>
+              <p className="menu-title">Trocar de empresa</p>
+              {me.organizations.map((company) => (
+                <button
+                  key={company.id}
+                  type="button"
+                  aria-current={company.id === me.organization?.id ? 'true' : undefined}
+                  onClick={() => void switchTo(company.id)}
+                >
+                  <span>{company.name}</span>
+                  <span className="hint">{ROLE_NAMES[company.role]}</span>
+                </button>
+              ))}
+            </>
+          )}
+          <button type="button" onClick={() => void signOut()}>
+            Sair
+          </button>
+        </nav>
+      </header>
+      {failure && <Notice tone="danger">{failure}</Notice>}
+      {/* a chave descarta o estado das telas ao trocar de empresa (RF-04) */}
+      <Outlet key={me.organization?.id ?? 'none'} context={me} />
+      <nav className="app-bottom" aria-label="Atalhos">
+        {links.map((link) => (
+          <NavLink key={link.to} to={link.to} end>
+            <Icon name={link.icon} />
+            <span>{link.label}</span>
+          </NavLink>
+        ))}
+        <button type="button" popoverTarget="conta">
+          <Icon name="conta" />
+          <span>Conta</span>
+        </button>
+      </nav>
+    </div>
+  )
+}

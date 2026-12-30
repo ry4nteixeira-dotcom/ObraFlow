@@ -32,6 +32,13 @@ export default defineConfig({
     cwd: '../backend',
     url: `${origin}/api/v1/health`,
     reuseExistingServer: false,
-    env: { APP_ENV: 'production', APP_ORIGIN: 'https://obraflux.example' },
+    // a origem é a do próprio teste, para a API aceitar o que as telas enviam (SEC-07)
+    env: {
+      APP_ENV: 'test',
+      APP_ORIGIN: origin,
+      // cada teste finge um IP, para o limite de cadastro não misturar os navegadores
+      CLIENT_IP_HOPS: '1',
+      THROTTLE_KEY: 'chave-usada-so-nos-testes-de-ponta-a-ponta',
+    },
   },
 })

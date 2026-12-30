@@ -2,13 +2,21 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 
 const WIDTHS = [320, 360, 768, 1280] // RNF-05
-const HEALTH = '**/api/v1/health'
-// o formato publicado: um commit inteiro, que não pode alargar a página
-const PUBLISHED = { status: 'ok', version: '0123456789abcdef0123456789abcdef01234567' }
+const ME = '**/api/v1/me'
 const FAILURE = {
   status: 500,
   contentType: 'application/problem+json',
-  body: JSON.stringify({ code: 'internal_error', request_id: '0123456789abcdef0123456789abcdef' }),
+  body: JSON.stringify({ code: 'internal_error', request_id: '0123456789' }),
+}
+/** Erros da página. O 401 de quem ainda não entrou é resposta esperada. */
+function watch(page: Page) {
+  const problems: string[] = []
+  page.on('pageerror', (error) => problems.push(error.message))
+  page.on('console', (message) => {
+    const expected = message.location().url.endsWith('/api/v1/me')
+    if (message.type() === 'error' && !expected) problems.push(message.text())
+  })
+  return problems
 }
 
 async function expectAccessibleAndFitting(page: Page) {
@@ -23,19 +31,13 @@ async function expectAccessibleAndFitting(page: Page) {
 }
 
 test('the built page talks to the real API under the content security policy', async ({ page }) => {
-  const problems: string[] = []
-  page.on('pageerror', (error) => problems.push(error.message))
-  page.on('console', (message) => {
-    // o ícone do site ainda não existe: depende do design da Fase 1
-    if (message.type() === 'error' && !message.location().url.endsWith('/favicon.ico')) {
-      problems.push(message.text())
-    }
-  })
+  const problems = watch(page)
 
   await page.goto('/')
 
-  await expect(page.getByRole('status')).toContainText('Servidor no ar')
+  await expect(page.getByRole('heading', { name: 'Entrar' })).toBeVisible()
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR')
+  expect(await page.evaluate(() => document.fonts.check('16px Archivo'))).toBe(true)
   expect(problems).toEqual([])
 })
 
@@ -44,7 +46,7 @@ test('works with reduced motion, without animations', async ({ page }) => {
 
   await page.goto('/')
 
-  await expect(page.getByRole('status')).toContainText('Servidor no ar')
+  await expect(page.getByRole('heading', { name: 'Entrar' })).toBeVisible()
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0)
 })
 
@@ -85,16 +87,15 @@ for (const width of WIDTHS) {
   test.describe(`${width} px`, () => {
     test.use({ viewport: { width, height: 800 } })
 
-    test('success', async ({ page }) => {
-      await page.route(HEALTH, (route) => route.fulfill({ json: PUBLISHED }))
+    test('the sign-in screen', async ({ page }) => {
       await page.goto('/')
-      await expect(page.getByRole('status')).toContainText('Versão: 0123456')
+      await expect(page.getByRole('heading', { name: 'Entrar' })).toBeVisible()
       await expectAccessibleAndFitting(page)
     })
 
     test('loading, with the waking-up notice', async ({ page }) => {
       await page.clock.install()
-      await page.route(HEALTH, () => {}) // nunca responde
+      await page.route(ME, () => {}) // nunca responde
       await page.goto('/')
       await expect(page.getByRole('status')).toContainText('Carregando')
       await page.clock.runFor(5_000)
@@ -105,16 +106,18 @@ for (const width of WIDTHS) {
     })
 
     test('error, and trying again with the keyboard', async ({ page }) => {
-      await page.route(HEALTH, (route) => route.fulfill(FAILURE), { times: 1 })
+      await page.route(ME, (route) => route.fulfill(FAILURE), { times: 1 })
       await page.goto('/')
-      await expect(page.getByRole('alert')).toContainText('Código: 0123456789')
+      await expect(page.getByRole('alert')).toContainText('Código 0123456789')
       await expectAccessibleAndFitting(page)
 
+      const retry = page.getByRole('button', { name: 'Tentar de novo' })
+      await page.keyboard.press('Tab') // a marca
       await page.keyboard.press('Tab')
-      await expect(page.getByRole('button', { name: 'Tentar de novo' })).toBeFocused()
+      await expect(retry).toBeFocused()
       await page.keyboard.press('Enter')
 
-      await expect(page.getByRole('status')).toContainText('Servidor no ar')
+      await expect(page.getByRole('heading', { name: 'Entrar' })).toBeVisible()
     })
   })
 }

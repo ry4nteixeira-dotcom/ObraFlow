@@ -1,6 +1,6 @@
 /*
  * Componentes e padrões (T061 a T066). Só tokens.
- * A interface de verdade usa uma cópia idêntica em frontend/src/styles/ (um teste compara as duas).
+ * A interface de verdade importa este arquivo (frontend/src/styles/app.css): é a fonte única.
  */
 
 /* esqueleto do app: moldura azul, título na moldura e folha branca */
@@ -110,6 +110,13 @@
 
 .page-head p {
   color: var(--color-on-frame-muted);
+}
+
+/* o que recebe o foco não para atrás da barra inferior (WCAG 2.4.11) */
+@media (max-width: 47.99rem) {
+  html:has(.app-bottom) {
+    scroll-padding-bottom: calc(var(--bottombar-height) + var(--space-5));
+  }
 }
 
 @media (max-width: 47.99rem) {

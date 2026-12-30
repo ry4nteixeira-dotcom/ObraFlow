@@ -29,3 +29,14 @@ services:
         sync: false
       - key: DATABASE_URL
         sync: false
+      # chave dos contadores de tentativas: 32 caracteres ou mais, aleatórios (SEC-04)
+      - key: THROTTLE_KEY
+        sync: false
+      # quantos proxies confiáveis há antes da API; conferido na publicação (T051)
+      - key: CLIENT_IP_HOPS
+        sync: false
+      # envio de e-mail; sem a chave, nenhum e-mail sai
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        sync: false

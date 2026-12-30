@@ -8,6 +8,8 @@ export default defineConfig({
   server: {
     // Mesma origem em desenvolvimento, como em produção (D-02)
     proxy: { '/api': 'http://localhost:8000' },
+    // as folhas de estilo e a fonte vêm dos protótipos; só essa pasta é liberada fora da interface
+    fs: { allow: ['.', '../docs/telas/prototipos'] },
   },
   test: {
     // os testes de ponta a ponta (e2e/) são do Playwright
