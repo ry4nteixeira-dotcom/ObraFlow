@@ -29,7 +29,7 @@ OF_PROJECT = and_(
 )
 
 
-def _sum(
+def total_of(
     value: ColumnElement[Decimal] | InstrumentedAttribute[Decimal], *where: ColumnElement[bool]
 ) -> ColumnElement[Decimal]:
     total = func.sum(value)
@@ -68,7 +68,7 @@ def cash_flow(
 
     # antes do intervalo e até hoje, o que conta para o saldo (RN-37)
     before, ever = db.execute(
-        select(_sum(SIGNED, FinanceEntry.paid_on < starts[0]), _sum(SIGNED)).where(
+        select(total_of(SIGNED, FinanceEntry.paid_on < starts[0]), total_of(SIGNED)).where(
             mine, FinanceEntry.paid_on.is_not(None), counts
         )
     ).one()
@@ -78,9 +78,9 @@ def cash_flow(
         for row in db.execute(
             select(
                 start.label("start"),
-                _sum(FinanceEntry.amount, INCOME).label("income"),
-                _sum(FinanceEntry.amount, ~INCOME).label("out"),
-                _sum(SIGNED, counts).label("counted"),
+                total_of(FinanceEntry.amount, INCOME).label("income"),
+                total_of(FinanceEntry.amount, ~INCOME).label("out"),
+                total_of(SIGNED, counts).label("counted"),
             )
             .where(mine, FinanceEntry.paid_on >= starts[0], FinanceEntry.paid_on < end)
             .group_by(start)
@@ -91,8 +91,8 @@ def cash_flow(
     expected = db.execute(
         select(
             start.label("start"),
-            _sum(FinanceEntry.amount, INCOME).label("income"),
-            _sum(FinanceEntry.amount, ~INCOME).label("out"),
+            total_of(FinanceEntry.amount, INCOME).label("income"),
+            total_of(FinanceEntry.amount, ~INCOME).label("out"),
         )
         .outerjoin(Project, OF_PROJECT)
         .where(mine, OPEN, ~LOST, FinanceEntry.due_on >= today, FinanceEntry.due_on < end)
@@ -101,9 +101,11 @@ def cash_flow(
     due = {row.start: row for row in expected}
     late = db.execute(
         select(
-            _sum(FinanceEntry.amount, INCOME, ~LOST, FinanceEntry.due_on < today).label("income"),
-            _sum(FinanceEntry.amount, ~INCOME, FinanceEntry.due_on < today).label("out"),
-            _sum(FinanceEntry.amount, LOST).label("lost"),
+            total_of(FinanceEntry.amount, INCOME, ~LOST, FinanceEntry.due_on < today).label(
+                "income"
+            ),
+            total_of(FinanceEntry.amount, ~INCOME, FinanceEntry.due_on < today).label("out"),
+            total_of(FinanceEntry.amount, LOST).label("lost"),
         )
         .outerjoin(Project, OF_PROJECT)
         .where(mine, OPEN)

@@ -4,12 +4,15 @@ from datetime import date
 from decimal import Decimal
 from uuid import UUID
 
-from sqlalchemy import and_, select
+from sqlalchemy import and_, func, select
 from sqlalchemy.orm import Session
 from starlette.responses import Response
 
+from app.core.money import margin_of
 from app.core.spreadsheet import spreadsheet
 from app.modules.audit import service as audit
+from app.modules.budgets.models import Budget
+from app.modules.clients.models import Client
 from app.modules.finance.models import FinanceEntry
 from app.modules.projects.models import Project, ProjectStage
 from app.modules.reports.service import is_closed_log
@@ -191,3 +194,99 @@ def work_logs(
         "Situação",
     )
     return spreadsheet("diarias.csv", header, rows)
+
+
+def clients(db: Session, company: UUID, user_id: UUID) -> Response:
+    rows = [
+        (
+            row.name,
+            row.email,
+            row.phone,
+            row.document,
+            row.address,
+            row.notes,
+            "Arquivado" if row.archived_at else "Ativo",
+        )
+        for row in db.execute(
+            select(
+                Client.name,
+                Client.email,
+                Client.phone,
+                Client.document,
+                Client.address,
+                Client.notes,
+                Client.archived_at,
+            )
+            .where(Client.organization_id == company)
+            .order_by(func.lower(Client.name), Client.id)
+        )
+    ]
+    _record(db, company, user_id, "clients")
+    header = ("Nome", "E-mail", "Telefone", "CPF ou CNPJ", "Endereço", "Observações", "Situação")
+    return spreadsheet("clientes.csv", header, rows)
+
+
+BUDGET_STATUS = {
+    "draft": "Rascunho",
+    "sent": "Enviado",
+    "approved": "Aceito",
+    "rejected": "Recusado",
+    "superseded": "Substituído",
+}
+
+
+def budgets(db: Session, company: UUID, user_id: UUID) -> Response:
+    def kind(addendum: bool, deduction: bool) -> str:
+        return "Supressão" if deduction else "Aditivo" if addendum else "Orçamento"
+
+    rows = [
+        (
+            row.number,
+            row.revision,
+            kind(row.is_addendum, row.is_deduction),
+            row.title,
+            row.client_name,
+            BUDGET_STATUS[row.status],
+            row.cost_total,
+            row.discount_amount,
+            row.price_total,
+            margin_of(row.price_total, row.cost_total),
+            row.valid_until,
+            row.decided_by_name,
+        )
+        for row in db.execute(
+            select(
+                Budget.number,
+                Budget.revision,
+                Budget.is_addendum,
+                Budget.is_deduction,
+                Budget.title,
+                Client.name.label("client_name"),
+                Budget.status,
+                Budget.cost_total,
+                Budget.discount_amount,
+                Budget.price_total,
+                Budget.valid_until,
+                Budget.decided_by_name,
+            )
+            .join(Client, and_(Client.organization_id == company, Client.id == Budget.client_id))
+            .where(Budget.organization_id == company)
+            .order_by(Budget.number, Budget.revision)
+        )
+    ]
+    _record(db, company, user_id, "budgets")
+    header = (
+        "Número",
+        "Revisão",
+        "Tipo",
+        "Obra",
+        "Cliente",
+        "Situação",
+        "Custo",
+        "Desconto",
+        "Total",
+        "Margem efetiva (%)",
+        "Vale até",
+        "Quem respondeu",
+    )
+    return spreadsheet("orcamentos.csv", header, rows)

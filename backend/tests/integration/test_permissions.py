@@ -119,6 +119,11 @@ MATRIX = {
     "POST /work-logs/closing/preview": OFFICE,
     "POST /work-logs/closing": OFFICE,
     "GET /exports/work-logs.csv": ADMIN,
+    # resultado e painel
+    "GET /projects/{project_id}/result": OFFICE,
+    "GET /dashboard": OFFICE,
+    "GET /exports/clients.csv": ADMIN,
+    "GET /exports/budgets.csv": ADMIN,
 }
 
 BUDGET = {
@@ -182,6 +187,7 @@ BODIES: dict[str, Any] = {
     "POST /workers/{worker_id}/unarchive": None,
     "GET /projects/{project_id}/workers": None,
     "PUT /projects/{project_id}/workers": {"workers": []},
+    "GET /projects/{project_id}/result": None,
 }
 
 NAMES = (

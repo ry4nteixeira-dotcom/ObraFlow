@@ -4,7 +4,7 @@ from collections.abc import Collection
 from decimal import Decimal
 from uuid import UUID
 
-from sqlalchemy import ColumnElement, and_, case, func, or_, select
+from sqlalchemy import ColumnElement, Select, and_, case, func, or_, select
 from sqlalchemy.orm import Session
 
 from app.core.money import ZERO
@@ -14,19 +14,27 @@ from app.modules.projects.models import Project
 from app.modules.workforce.models import WorkLog
 
 
-def contracted(db: Session, company: UUID, projects: Collection[UUID]) -> dict[UUID, Decimal]:
-    """Valor-base + orçamentos aprovados − supressões aprovadas (RN-10)."""
+def approved_totals(company: UUID) -> Select[UUID | None, Decimal]:
+    """Por obra: orçamentos aprovados − supressões aprovadas (RN-10)."""
     signed = case((Budget.is_deduction, -Budget.price_total), else_=Budget.price_total)
-    rows = db.execute(
-        select(Project.id, Project.base_contract_amount + func.coalesce(func.sum(signed), ZERO))
-        .outerjoin(
-            Budget,
-            (Budget.organization_id == Project.organization_id)
-            & (Budget.project_id == Project.id)
-            & (Budget.status == "approved"),
+    return (
+        select(Budget.project_id, func.sum(signed).label("total"))
+        .where(
+            Budget.organization_id == company,
+            Budget.status == "approved",
+            Budget.project_id.is_not(None),
         )
+        .group_by(Budget.project_id)
+    )
+
+
+def contracted(db: Session, company: UUID, projects: Collection[UUID]) -> dict[UUID, Decimal]:
+    """Valor-base mais o que foi aprovado (RN-10)."""
+    approved = approved_totals(company).where(Budget.project_id.in_(projects)).subquery()
+    rows = db.execute(
+        select(Project.id, Project.base_contract_amount + func.coalesce(approved.c.total, ZERO))
+        .outerjoin(approved, approved.c.project_id == Project.id)
         .where(Project.organization_id == company, Project.id.in_(projects))
-        .group_by(Project.id)
     )
     return {project: amount for project, amount in rows}
 

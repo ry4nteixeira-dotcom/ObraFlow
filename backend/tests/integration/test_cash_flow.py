@@ -205,8 +205,9 @@ def test_the_opening_is_checked_and_audited(
         details = connection.scalar(
             text(
                 "select details from audit_log where action = 'cash.opening_changed' "
-                "order by id desc limit 1"
-            )
+                "and organization_id = :company order by id desc limit 1"
+            ),
+            {"company": ok(boss.client.get("/api/v1/me"))["organization"]["id"]},
         )
     assert details == {"balance": "-250.75", "date": month()}
 

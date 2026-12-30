@@ -152,4 +152,24 @@ Diária de quem tem valor do dia igual a zero não vira conta: não entra na pr�
   "contract_receivables_gap": "0.00" }
 ```
 
+`attention` de cada etapa é `over_planned` (passou do previsto) ou `cost_ahead` (custo mais de 10 pontos na frente do progresso), nunca os dois.
+
 `contract_receivables_gap` é contas a receber de contrato não canceladas menos contratado: positivo significa parcelado a mais. Gestor recebe tudo, menos `received`, `realized_profit` e `contract_receivables_gap`, que dependem de contas a receber.
+
+## GET /dashboard (RF-21)
+
+```json
+{ "works": [ { "id": "uuid", "name": "Reforma do apartamento 302", "client_name": "…",
+    "status": "active", "due_on": "2027-02-26", "progress": "20.65",
+    "progress_updated_at": "2026-12-27T12:00:00Z", "contracted": "8200.00",
+    "planned_cost": "6200.00", "committed": "1900.00",
+    "planned_margin": "24.39", "projected_margin": "24.39",
+    "reasons": [ { "kind": "cost_ahead", "stage": "Alvenaria", "amount": null,
+      "points": 19, "days": null } ] } ],
+  "overdue": { "payable": { "count": 3, "total": "5380.00", "items": [ … ] }, "receivable": null },
+  "cash": { "until": "2027-01-28", "today_balance": "6433.34", "incoming": "2733.33",
+    "outgoing": "1980.40", "projected_balance": "7186.27", "overdue_in": "0.00",
+    "canceled_projects_in": "0.00", "open_work_logs": "600.00" } }
+```
+
+`works` vem na ordem da RN-44, só com obras planejadas, ativas ou pausadas. `reasons` tem `over_planned` (com `amount`), `cost_ahead` (com `points`) e `late` (com `days`). `overdue.items` traz as 5 mais antigas de cada lado; `count` e `total` são de todas. Para o gestor, `cash` e `overdue.receivable` são `null`, e `payable` só tem contas de obra.

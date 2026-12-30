@@ -304,9 +304,9 @@ Ramo `feat/fase-7-equipe`. RF-17 a RF-19, RF-22 (diárias) e RF-29; RN-13, RN-20
 
 Ramo `feat/fase-8-resultado`. RF-20 a RF-22; RN-23 a RN-27, RN-33, RN-38 e RN-44; RNF-02 e RNF-14.
 
-- [ ] T140 Resultado da obra, com cada parcela da conta (RF-20; RN-23 a RN-27, RN-33)
-- [ ] T141 Painel na ordem da RN-44 e caixa dos próximos 30 dias (RF-21)
-- [ ] T142 CSV de clientes e de orçamentos (RF-22)
+- [X] T140 Resultado da obra, com cada parcela da conta (RF-20; RN-23 a RN-27, RN-33)
+- [X] T141 Painel na ordem da RN-44 e caixa dos próximos 30 dias (RF-21)
+- [X] T142 CSV de clientes e de orçamentos (RF-22)
 - [ ] T143 Painel, composição B, com a ordem pela margem (T070)
 - [ ] T144 Resultado na tela da obra, com cada número levando aos lançamentos
 - [ ] T145 Cenário de referência inteiro, da proposta à supressão, na API e no navegador

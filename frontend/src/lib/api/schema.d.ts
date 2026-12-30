@@ -884,6 +884,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/dashboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Dashboard */
+        get: operations["dashboard_api_v1_dashboard_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{project_id}/result": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Project Result */
+        get: operations["project_result_api_v1_projects__project_id__result_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/finance/cash-flow": {
         parameters: {
             query?: never;
@@ -927,6 +961,40 @@ export interface paths {
         };
         /** Export Work Logs */
         get: operations["export_work_logs_api_v1_exports_work_logs_csv_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/exports/clients.csv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Export Clients */
+        get: operations["export_clients_api_v1_exports_clients_csv_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/exports/budgets.csv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Export Budgets */
+        get: operations["export_budgets_api_v1_exports_budgets_csv_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1558,6 +1626,13 @@ export interface components {
             /** Items */
             items: components["schemas"]["CrewMemberOut"][];
         };
+        /** DashboardOut */
+        DashboardOut: {
+            /** Works */
+            works: components["schemas"]["WorkOut"][];
+            overdue: components["schemas"]["OverdueBillsOut"];
+            cash: components["schemas"]["NextDaysOut"] | null;
+        };
         /** DayLog */
         DayLog: {
             /**
@@ -2085,6 +2160,32 @@ export interface components {
             /** Amount Total */
             amount_total: string;
         };
+        /**
+         * ManagerResultOut
+         * @description O gestor não vê o que vem de contas a receber (REQUIREMENTS §3).
+         */
+        ManagerResultOut: {
+            /** Contracted */
+            contracted: string;
+            /** Planned Cost */
+            planned_cost: string;
+            /** Committed */
+            committed: string;
+            /** Paid */
+            paid: string;
+            /** Open Work Logs */
+            open_work_logs: string;
+            /** Planned Margin */
+            planned_margin: string | null;
+            /** Projected Margin */
+            projected_margin: string | null;
+            /** Stages */
+            stages: components["schemas"]["StageResultOut"][];
+            /** Unstaged Cost */
+            unstaged_cost: string;
+            /** Progress Updated At */
+            progress_updated_at: string | null;
+        };
         /** MeOut */
         MeOut: {
             user: components["schemas"]["UserOut"];
@@ -2193,6 +2294,28 @@ export interface components {
              */
             stages: components["schemas"]["ProjectStageIn"][];
         };
+        /** NextDaysOut */
+        NextDaysOut: {
+            /**
+             * Until
+             * Format: date
+             */
+            until: string;
+            /** Today Balance */
+            today_balance: string | null;
+            /** Incoming */
+            incoming: string;
+            /** Outgoing */
+            outgoing: string;
+            /** Projected Balance */
+            projected_balance: string | null;
+            /** Overdue In */
+            overdue_in: string;
+            /** Canceled Projects In */
+            canceled_projects_in: string;
+            /** Open Work Logs */
+            open_work_logs: string;
+        };
         /** OpenProposalIn */
         OpenProposalIn: {
             /** Token */
@@ -2252,6 +2375,44 @@ export interface components {
              * @enum {string}
              */
             role: "owner" | "admin" | "manager" | "field";
+        };
+        /** OverdueBillsOut */
+        OverdueBillsOut: {
+            payable: components["schemas"]["OverdueListOut"];
+            receivable: components["schemas"]["OverdueListOut"] | null;
+        };
+        /** OverdueItemOut */
+        OverdueItemOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Description */
+            description: string;
+            /** Counterparty */
+            counterparty: string | null;
+            /** Project Name */
+            project_name: string | null;
+            /**
+             * Due On
+             * Format: date
+             */
+            due_on: string;
+            /** Amount */
+            amount: string;
+        };
+        /**
+         * OverdueListOut
+         * @description Quantas são e quanto somam; em `items`, só as mais antigas.
+         */
+        OverdueListOut: {
+            /** Count */
+            count: number;
+            /** Total */
+            total: string;
+            /** Items */
+            items: components["schemas"]["OverdueItemOut"][];
         };
         /** OverdueOut */
         OverdueOut: {
@@ -2566,6 +2727,22 @@ export interface components {
             /** Items */
             items: components["schemas"]["ProposalItem"][];
         };
+        /** ReasonOut */
+        ReasonOut: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "over_planned" | "cost_ahead" | "late";
+            /** Stage */
+            stage?: string | null;
+            /** Amount */
+            amount?: string | null;
+            /** Points */
+            points?: number | null;
+            /** Days */
+            days?: number | null;
+        };
         /** ReceivablesIn */
         ReceivablesIn: {
             /** Count */
@@ -2602,6 +2779,35 @@ export interface components {
             token: string;
             /** Password */
             password: string;
+        };
+        /** ResultOut */
+        ResultOut: {
+            /** Contracted */
+            contracted: string;
+            /** Planned Cost */
+            planned_cost: string;
+            /** Committed */
+            committed: string;
+            /** Paid */
+            paid: string;
+            /** Open Work Logs */
+            open_work_logs: string;
+            /** Planned Margin */
+            planned_margin: string | null;
+            /** Projected Margin */
+            projected_margin: string | null;
+            /** Stages */
+            stages: components["schemas"]["StageResultOut"][];
+            /** Unstaged Cost */
+            unstaged_cost: string;
+            /** Progress Updated At */
+            progress_updated_at: string | null;
+            /** Received */
+            received: string;
+            /** Realized Profit */
+            realized_profit: string;
+            /** Contract Receivables Gap */
+            contract_receivables_gap: string;
         };
         /** RevisionOut */
         RevisionOut: {
@@ -2702,6 +2908,26 @@ export interface components {
             /** Name */
             name: string;
         };
+        /** StageResultOut */
+        StageResultOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Planned Cost */
+            planned_cost: string;
+            /** Committed */
+            committed: string;
+            /** Progress */
+            progress: number;
+            /** Progress Updated At */
+            progress_updated_at: string | null;
+            /** Attention */
+            attention: ("over_planned" | "cost_ahead")[];
+            /** Overdue */
+            overdue: boolean;
+        };
         /** StagesIn */
         StagesIn: {
             /** Stages */
@@ -2770,6 +2996,41 @@ export interface components {
             input?: unknown;
             /** Context */
             ctx?: Record<string, never>;
+        };
+        /** WorkOut */
+        WorkOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Client Name */
+            client_name: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "planned" | "active" | "paused";
+            /** Due On */
+            due_on: string | null;
+            /** Progress */
+            progress: string | null;
+            /** Progress Updated At */
+            progress_updated_at: string | null;
+            /** Contracted */
+            contracted: string;
+            /** Planned Cost */
+            planned_cost: string;
+            /** Committed */
+            committed: string;
+            /** Planned Margin */
+            planned_margin: string | null;
+            /** Projected Margin */
+            projected_margin: string | null;
+            /** Reasons */
+            reasons: components["schemas"]["ReasonOut"][];
         };
         /**
          * WorkerChange
@@ -4875,6 +5136,57 @@ export interface operations {
             };
         };
     };
+    dashboard_api_v1_dashboard_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DashboardOut"];
+                };
+            };
+        };
+    };
+    project_result_api_v1_projects__project_id__result_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResultOut"] | components["schemas"]["ManagerResultOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     cash_flow_api_v1_finance_cash_flow_get: {
         parameters: {
             query: {
@@ -4965,6 +5277,42 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
                 };
+            };
+        };
+    };
+    export_clients_api_v1_exports_clients_csv_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    export_budgets_api_v1_exports_budgets_csv_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
