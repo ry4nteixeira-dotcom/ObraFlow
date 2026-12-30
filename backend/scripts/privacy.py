@@ -64,11 +64,11 @@ def _client(db: Connection, target: UUID, counts: Counts) -> None:
     )
     step(
         "finance_entries",
-        "update finance_entries set counterparty = 'Cliente removido', "
+        "update finance_entries set counterparty = 'Cliente removido', "  # noqa: S608
         "description = 'Conta removida', "
         "cancel_reason = case when cancel_reason is null then null else 'Removido' end "
         # só trechos fixos são juntados; o que vem de fora entra por parâmetro
-        f"where organization_id = :company and (client_id = :id or {same_name} "  # noqa: S608
+        f"where organization_id = :company and (client_id = :id or {same_name} "
         "or (direction = 'receivable' and project_id in "
         "(select id from projects where organization_id = :company and client_id = :id)))",
     )
