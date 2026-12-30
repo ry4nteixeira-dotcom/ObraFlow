@@ -1,6 +1,14 @@
 /** A moldura de quem está dentro: barra de cima, menu da conta e, no celular, barra inferior. */
 import { useEffect, useState } from 'react'
-import { Link, Navigate, NavLink, Outlet, useLocation, useNavigate } from 'react-router'
+import {
+  Link,
+  Navigate,
+  NavLink,
+  Outlet,
+  ScrollRestoration,
+  useLocation,
+  useNavigate,
+} from 'react-router'
 import { call, SESSION_ENDED, sessionEvents } from '../lib/api/call'
 import { api } from '../lib/api/client'
 import { messageFor, ROLE_NAMES } from '../lib/messages'
@@ -122,6 +130,8 @@ function Shell({ me }: { me: Me }) {
         </nav>
       </header>
       {failure && <Notice tone="danger">{failure}</Notice>}
+      {/* tela nova começa do topo; voltar devolve o lugar em que a pessoa estava */}
+      <ScrollRestoration />
       {/* a chave descarta o estado das telas ao trocar de empresa (RF-04) */}
       <Outlet key={me.organization?.id ?? 'none'} context={me} />
       <nav className="app-bottom" aria-label="Atalhos">

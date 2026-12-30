@@ -23,7 +23,8 @@ const open = (path: string) => window.history.pushState(null, '', path)
 
 beforeEach(() => {
   vi.stubGlobal('fetch', server)
-  // o jsdom não implementa o diálogo modal
+  // o jsdom não implementa a rolagem nem o diálogo modal
+  vi.stubGlobal('scrollTo', vi.fn())
   HTMLDialogElement.prototype.showModal = function () {
     this.open = true
   }
@@ -474,6 +475,18 @@ test('choosing a destination slides the sheet to the new screen', async () => {
 
   expect(await screen.findByRole('heading', { name: 'Pessoas' })).toBeTruthy()
   expect(started).toHaveBeenCalledOnce()
+})
+
+test('a new screen starts at its top', async () => {
+  serve({ ...signedIn(), 'GET /api/v1/organization': problem(500, 'internal_error') })
+  render(<App />)
+  await screen.findByRole('heading', { name: 'Olá, Ana' })
+  vi.mocked(window.scrollTo).mockClear()
+
+  fireEvent.click(screen.getAllByRole('link', { name: 'Empresa' })[0]!)
+
+  expect(await screen.findByRole('heading', { name: 'Empresa' })).toBeTruthy()
+  expect(window.scrollTo).toHaveBeenCalledWith(0, 0)
 })
 
 test('signing in grows the sheet of the form into the app', async () => {
