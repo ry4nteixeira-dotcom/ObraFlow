@@ -34,6 +34,12 @@ const MESSAGES: Record<string, string> = {
   budget_not_editable: 'Este orçamento já foi enviado. Para mudar, crie uma revisão.',
   budget_not_deletable: 'Só se exclui rascunho da primeira revisão. Os demais são histórico.',
   budget_not_revisable: 'Este orçamento não aceita revisão. Abra a versão mais nova.',
+  budget_not_open: 'Este orçamento não espera mais resposta.',
+  budget_decided: 'Esta proposta já foi respondida.',
+  budget_expired: 'Esta proposta venceu. Crie uma revisão com validade nova.',
+  budget_superseded: 'Existe uma versão mais nova desta proposta.',
+  client_without_email: 'Este cliente não tem e-mail cadastrado. Copie o link.',
+  nothing_to_notify: 'Não há aviso para enviar.',
   validation_error: 'Confira os campos marcados.',
 }
 

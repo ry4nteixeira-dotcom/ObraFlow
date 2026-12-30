@@ -172,15 +172,17 @@ test('sending asks first, saves what is pending and freezes the budget', async (
   await openEditor(undefined, {
     [PUT]: answer(200, referenceBudget({ lock_version: 3 })),
     'POST /api/v1/budgets/b1/send': answer(200, sent),
+    'GET /api/v1/budgets/b1/share-link': answer(200, { url: 'http://localhost/proposta#t' }),
   })
   type('Desconto', '66,46')
   type('Margem desejada', '26')
 
   click('Enviar proposta')
   const dialog = await screen.findByRole('dialog', { name: 'Enviar a proposta para Marina Costa?' })
+  fireEvent.click(within(dialog).getByLabelText(/Mandar agora por e-mail/))
   fireEvent.click(within(dialog).getByRole('button', { name: 'Enviar proposta' }))
 
-  expect(await screen.findByText(/esperando a decisão de Marina Costa/)).toBeTruthy()
+  expect(await screen.findByText(/esperando a resposta de Marina Costa/)).toBeTruthy()
   expect(await requests(PUT)).toHaveLength(1)
   expect(await requests('POST /api/v1/budgets/b1/send')).toEqual([{ lock_version: 3 }])
   expect(screen.queryByRole('button', { name: 'Salvar' })).toBeNull()

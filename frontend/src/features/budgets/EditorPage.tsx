@@ -33,6 +33,7 @@ import {
 import { Fresh } from './Fresh'
 import { ItemDrawer } from './ItemDrawer'
 import { Money } from './Money'
+import { SentPanel, useProposalEmail } from './SentPanel'
 import './editor.css'
 
 const LIST = '/orcamentos'
@@ -104,6 +105,8 @@ function Editor({ budget }: { budget: Budget }) {
   const [openItem, setOpenItem] = useState<string | null>(null)
   const [toast, setToast] = useState<{ key: number; text: string; undo: () => void } | null>(null)
   const opener = useRef<string>(null)
+  const email = useProposalEmail(budget.id)
+  const [emailNow, setEmailNow] = useState(true)
 
   const locked = budget.status !== 'draft'
   const dirty = !locked && draft !== saved
@@ -192,6 +195,7 @@ function Editor({ budget }: { budget: Budget }) {
       setOpenItem(null)
       setAsking(null)
       await forgetLists()
+      if (emailNow && budget.client.email) void email.sendProposal(null)
     })
 
   const goTo = async (next: Budget) => {
@@ -354,7 +358,7 @@ function Editor({ budget }: { budget: Budget }) {
               {(budget.status === 'sent' || budget.status === 'rejected') && (
                 <button
                   type="button"
-                  className="button"
+                  className="button button-secondary"
                   disabled={busy !== null}
                   onClick={() => void revise()}
                 >
@@ -391,6 +395,16 @@ function Editor({ budget }: { budget: Budget }) {
           )}
           <Situation budget={budget} />
         </div>
+        {locked && (
+          <SentPanel
+            budget={budget}
+            email={email}
+            onDecided={(next) => {
+              store(next)
+              void forgetLists()
+            }}
+          />
+        )}
         {draft.stages.length === 0 && !locked && (
           <div className="empty">
             <h2 className="text-title-3">Comece pela primeira etapa</h2>
@@ -494,6 +508,18 @@ function Editor({ budget }: { budget: Budget }) {
                 O cliente vê só descrição, quantidade e preço. Depois de enviado, o orçamento não
                 muda mais: para alterar, crie uma revisão.
               </p>
+              {budget.client.email ? (
+                <label className="check">
+                  <input
+                    type="checkbox"
+                    checked={emailNow}
+                    onChange={(event) => setEmailNow(event.target.checked)}
+                  />
+                  <span>Mandar agora por e-mail para {budget.client.email}</span>
+                </label>
+              ) : (
+                <p>Depois de enviar, copie o link e mande por onde preferir.</p>
+              )}
               <div className="form-actions">
                 <button
                   type="button"
@@ -572,12 +598,13 @@ function Situation({ budget }: { budget: Budget }) {
   const text = budget.expired
     ? `A proposta venceu em ${showDay(budget.valid_until!)} sem resposta. Para mandar de novo, crie uma revisão.`
     : {
-        sent: `Proposta enviada${sent}, esperando a decisão de ${budget.client.name}. Para mudar algum valor, crie uma revisão: o link antigo avisa que há versão nova.`,
+        sent: `Proposta enviada${sent}, esperando a resposta de ${budget.client.name}. Para mudar algum valor, crie uma revisão: o link antigo avisa que há versão nova.`,
         approved: `${budget.client.name} aceitou esta proposta. Ela não muda mais.`,
         rejected: `${budget.client.name} recusou esta proposta. Uma revisão recomeça a conversa.`,
         superseded: 'Esta revisão foi substituída por outra mais nova. Fica aqui como histórico.',
       }[budget.status]
-  return <Notice tone={budget.expired ? 'danger' : undefined}>{text}</Notice>
+  const tone = budget.expired ? 'danger' : budget.status === 'approved' ? 'success' : undefined
+  return <Notice tone={tone}>{text}</Notice>
 }
 
 function Fold({

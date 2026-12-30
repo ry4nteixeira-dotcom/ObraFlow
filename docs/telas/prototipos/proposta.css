@@ -784,8 +784,13 @@ html:has(> .proposal-a)::view-transition {
   .lines tr,
   .proposal-totals,
   .agreement,
+  .terms-block,
   .closed {
     break-inside: avoid;
+  }
+
+  h2 {
+    break-after: avoid;
   }
 
   .lines tr > :nth-child(n + 2) {

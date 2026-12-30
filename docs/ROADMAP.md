@@ -72,6 +72,7 @@ A divisão em duas versões foi aprovada. A ordem da versão 2 deve ser revista 
 
 ## Fase 4 — Proposta e aceite
 
+- **Situação (30/12/2026):** pronta no ramo `feat/fase-4-aceite`, sem publicar. T111 a T117 feitas. O envio de e-mail real depende do domínio.
 - **Objetivo:** o cliente final aceita pelo celular.
 - **Funcionalidades:** RF-09, RF-10, RF-24 e RF-37 (com reenvio do aviso que falhar).
 - **Dependências:** Fase 3.

@@ -19,6 +19,7 @@ const InvitationPage = screenOf(
   () => import('../features/identity/InvitationPage'),
   'InvitationPage',
 )
+const ProposalPage = screenOf(() => import('../features/proposal/ProposalPage'), 'ProposalPage')
 const HomePage = screenOf(() => import('../features/identity/HomePage'), 'HomePage')
 const PeoplePage = screenOf(() => import('../features/identity/PeoplePage'), 'PeoplePage')
 const CompanyPage = screenOf(() => import('../features/identity/CompanyPage'), 'CompanyPage')
@@ -106,6 +107,14 @@ export const routes: RouteObject[] = [
   open('/redefinir-senha', <ResetPasswordPage />),
   open('/confirmar-email', <VerifyEmailPage />),
   open('/convite', <InvitationPage />),
+  {
+    path: '/proposta',
+    element: (
+      <Suspense fallback={null}>
+        <ProposalPage />
+      </Suspense>
+    ),
+  },
   {
     element: <AppLayout />,
     children: [

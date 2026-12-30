@@ -68,7 +68,7 @@ test('the reference budget is typed from nothing, saved and sent', async ({ page
   const dialog = page.getByRole('dialog', { name: 'Enviar a proposta para Marina Costa?' })
   await dialog.getByRole('button', { name: 'Enviar proposta' }).click()
 
-  await expect(page.getByText(/esperando a decisão de Marina Costa/)).toBeVisible()
+  await expect(page.getByText(/esperando a resposta de Marina Costa/)).toBeVisible()
   await expect(page.getByLabel('Desconto')).toBeDisabled()
   await expectAccessibleAndFitting(page)
 

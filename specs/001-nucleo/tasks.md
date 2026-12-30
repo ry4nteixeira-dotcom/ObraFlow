@@ -174,7 +174,7 @@ Contas de usuário e empresas (Fase 2), qualquer tabela de negócio, design das 
 - [ ] T073 [US6] Ajustar a Régua conforme o resultado; com menos de 3 de 5, propor outra ideia em `docs/DESIGN_SYSTEM.md`, seção 1
 - [X] T074 [US2] Escrever critérios, estados e permissões e criar as duas composições da proposta pública, com impressão A4 e o momento do aceite, em `docs/telas/prototipos/proposta-a.html` e `proposta-b.html`, revisadas e conferidas (RF-09, RF-10, RN-06, RN-08, RN-09, RN-45)
 - [X] T075 [US2] (você) Escolher e ajustar a composição da proposta. **Escolhida a B, em 30/12/2026**
-- [ ] T076 [US2] Escrever a especificação em `docs/telas/proposta-publica.md`. Escrita para a versão A, que é provisória; fecha com a T075
+- [X] T076 [US2] Escrever a especificação em `docs/telas/proposta-publica.md`, para a composição B
 - [X] T077 [US2] Escrever critérios, estados e permissões e criar as duas composições do editor de orçamento em `docs/telas/prototipos/editor-a.html` e `editor-b.html`, revisadas e conferidas (RF-06, RF-23, RN-01 a RN-07, RN-28)
 - [X] T078 [US2] (você) Escolher e ajustar a composição do editor. **Escolhida a B, em 30/12/2026**
 - [X] T079 [US2] Escrever a especificação em `docs/telas/editor-orcamento.md`, para a composição B
@@ -259,9 +259,9 @@ Ramo `feat/fase-4-aceite`. RF-09, RF-10, RF-24 e RF-37; RN-06, RN-08 e RN-09; SE
 - [X] T112 Visão do cliente sem custo, markup nem margem, e decisão pelo link com limite de tentativas (RF-09, RF-10; RN-08)
 - [X] T113 Decisão registrada pela equipe, com origem e auditoria (RF-10; SEC-17)
 - [X] T114 E-mail da proposta e aviso da decisão, depois do commit, com reenvio do que falhar (RF-24, RF-37)
-- [ ] T115 Página pública, composição B, com impressão em A4 (T076)
-- [ ] T116 Na tela do orçamento enviado: copiar link, mandar por e-mail, registrar decisão e reenviar aviso
-- [ ] T117 Ponta a ponta do aceite pelo celular, vencida, substituída, decisão dupla e textos gigantes
+- [X] T115 Página pública, composição B, com impressão em A4 (T076)
+- [X] T116 Na tela do orçamento enviado: copiar link, mandar por e-mail, registrar decisão e reenviar aviso
+- [X] T117 Ponta a ponta do aceite pelo celular, vencida, substituída, decisão dupla e textos gigantes
 
 ## Fase 5: Obras e alterações
 

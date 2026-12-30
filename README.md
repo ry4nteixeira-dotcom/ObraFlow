@@ -24,7 +24,7 @@ Sistema para empresas de obra e reforma: orçamento, obra, finanças, equipe e p
 | 1. Direção visual | Direção aprovada e composição B escolhida nas quatro telas-chave ([índice](docs/telas/prototipos/index.html)). Falta o [teste da Régua](docs/telas/teste-regua.md), que é seu |
 | 2. Identidade e empresas | Pronta no ramo `feat/fase-2-identidade`; falta publicar e a sua aprovação |
 | 3. Clientes e orçamentos | Pronta no ramo `feat/fase-3-orcamentos`, sem publicar |
-| 4. Proposta e aceite | Não iniciada |
+| 4. Proposta e aceite | Pronta no ramo `feat/fase-4-aceite`, sem publicar |
 | 5. Obras e alterações | Não iniciada |
 | 6. Financeiro e fluxo de caixa | Não iniciada |
 | 7. Equipe e diárias | Não iniciada |

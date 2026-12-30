@@ -1,6 +1,6 @@
 # Proposta pública
 
-**Situação: composição B escolhida em 30/12/2026 (T075).** O que vale está em [Composição B, a escolhida](#composição-b-a-escolhida); a descrição da A fica como registro, e os critérios, estados, textos e limites valem para as duas.
+**Situação: composição B escolhida em 30/12/2026 (T075) e implementada (T115).** Os critérios, estados, textos e limites já valiam para as duas composições.
 
 [Composição A](prototipos/proposta-a.html) · [Composição B](prototipos/proposta-b.html) · Requisitos: RF-08, RF-09, RF-10 e RF-37; RN-02, RN-06, RN-08, RN-09, RN-11 e RN-45; SEC-10.
 
@@ -29,24 +29,28 @@
 
 ## Estrutura
 
-Título à esquerda e conteúdo à direita, na mesma vertical do começo ao fim (coluna de 14 rem, intervalo `space-7`, largura total de 62 rem):
+**Capa azul**, à esquerda e presa à tela (em cima, no celular):
 
-1. Empresa, telefone e e-mail.
-2. Nome da obra em `display`, "Para {cliente}" e um traço.
-3. Número e revisão, envio e validade.
-4. Uma seção por etapa: nome e subtotal à esquerda; descrição, quantidade e preço à direita. Os nomes das colunas aparecem uma vez.
-5. Soma, desconto e total. Sem desconto, só o total, em `display`.
-6. Condições.
-7. "De acordo": nome, "Aceitar proposta" e "Recusar proposta".
-8. "Imprimir ou salvar em PDF" e "Feita com ObraFlux".
+1. Empresa.
+2. Nome da obra e "Para {cliente}".
+3. Soma, desconto e total. Sem desconto, só o total.
+4. Validade, número e revisão.
+5. O aceite, ou quem decidiu e quando, ou por que não dá mais para decidir.
+
+**Folha branca:**
+
+1. "O que está incluído": uma linha por etapa, com o subtotal; a primeira já vem aberta. Dentro, descrição, quantidade e preço.
+2. Condições.
+3. "Dúvidas", com o telefone e o e-mail da empresa. Sem nenhum dos dois: "Fale com a {empresa} por onde vocês já conversam."
+4. "Imprimir ou salvar em PDF" e "Feita com ObraFlux".
 
 | Largura | O que muda |
 |---|---|
-| 1280 | `display` de 64 / 64 (proposta: no computador, o título e o total ganham tamanho de capa) |
-| 768 | Uma coluna; o subtotal fica na linha do nome da etapa. `display` de 44 / 48 |
-| 360 | `display` de 40 / 42; a quantidade desce para baixo da descrição; barra com o total |
+| 992 ou mais | Capa de 24 a 27 rem, com a altura da tela; se a tela for baixa, ela rola por dentro e o aceite continua ao alcance |
+| Até 991 | A capa vem em cima e a folha embaixo |
+| 360 | A quantidade desce para baixo da descrição |
 
-Nome com mais de 60 caracteres usa `title-2`. O total encolhe conforme o número de sinais: R$ 999.999.999,99 cabe em 320 px.
+Nome com mais de 60 caracteres usa `title-2`. O total encolhe conforme o número de sinais: R$ 999.999.999,99 cabe em 320 px. No papel, tudo abre e vira texto preto; sem decisão, sai com lugar para nome, assinatura e data.
 
 ## Estados
 
@@ -79,12 +83,17 @@ Se a empresa enviar outra versão enquanto o cliente lê, a API recusa a decisã
 
 ## Composição B, a escolhida
 
-Capa azul fixa à esquerda (em cima, no celular), de 24 a 27 rem, com empresa, obra, conta, validade e o aceite em branco. Na folha, "O que está incluído" com uma etapa aberta por vez, condições e contato. Na impressão, tudo abre e vira texto preto.
+É a descrita acima. A composição A, um documento lido de cima a baixo, fica só no [protótipo](prototipos/proposta-a.html).
+
+## Do lado da equipe
+
+No orçamento enviado: "Copiar link da proposta", "Mandar por e-mail" (com a data do último), "Registrar resposta", para o que chegou por telefone ou pessoalmente, e "Ver como o cliente vê". O e-mail só é dado como enviado quando saiu; se não sair, a tela diz e deixa o link. Depois da resposta: quem, quando, como e o motivo. Se o aviso por e-mail falhou, "Enviar o aviso de novo" (RF-37).
 
 ## Diferenças entre o protótipo e o produto
 
 - O número, as datas e o contato são fictícios.
 - O envio é simulado.
+- Supressão e obra encerrada chegam com a Fase 5.
 
 ## Decidido em 30/12/2026
 

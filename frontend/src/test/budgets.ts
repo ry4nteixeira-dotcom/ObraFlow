@@ -55,10 +55,50 @@ export function referenceBudget(changes: Partial<Budget> = {}): Budget {
       },
     ],
     sent_at: null,
+    email_sent_at: null,
+    decision: null,
     lock_version: 2,
     updated_at: '2026-12-29T17:32:00Z',
     updated_by_name: 'Ana Souza',
     revisions: [{ id: 'b1', revision: 1, status: 'draft' }],
+    ...changes,
+  }
+}
+
+type Proposal = components['schemas']['ProposalOut']
+
+/** A mesma proposta, como o cliente a recebe: sem custo, markup nem margem. */
+export function referenceProposal(changes: Partial<Proposal> = {}): Proposal {
+  const budget = referenceBudget()
+  return {
+    company: {
+      name: 'Reformas Horizonte',
+      phone: '(11) 0000-0000',
+      email: 'contato@exemplo.com.br',
+    },
+    number: 14,
+    revision: 1,
+    title: budget.title,
+    client_name: 'Marina Costa',
+    sent_at: '2026-11-23T12:00:00Z',
+    valid_until: '2026-12-08',
+    terms: 'Pagamento em três parcelas mensais.',
+    stages: budget.stages.map((stage) => ({
+      name: stage.name,
+      price: stage.price,
+      items: stage.items.map((line) => ({
+        description: line.description,
+        quantity: line.quantity,
+        unit: line.unit,
+        price: line.line_price,
+      })),
+    })),
+    items_total: '8266.46',
+    discount_amount: '66.46',
+    price_total: '8200.00',
+    situation: 'open',
+    decided_by_name: null,
+    decided_at: null,
     ...changes,
   }
 }
