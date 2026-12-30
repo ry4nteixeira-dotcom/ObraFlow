@@ -497,3 +497,85 @@
     font-size: 16px;
   }
 }
+
+/*
+ * A trena que se puxa (ruler-input.js). O corpo preto é o pegador; enquanto o dedo está nela não há
+ * transição, porque a trena é o dedo. O campo de verdade fica por baixo, para o teclado e o leitor
+ * de tela.
+ */
+.pull {
+  position: relative;
+}
+
+.pull .ruler {
+  min-height: 122px;
+  touch-action: pan-y;
+  cursor: ew-resize;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pull input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pull:has(:focus-visible) {
+  outline: var(--focus-width) solid var(--focus-color, var(--color-focus));
+  outline-offset: var(--focus-offset);
+  border-radius: var(--radius-control);
+}
+
+.pull:has(:disabled) .ruler {
+  cursor: default;
+}
+
+.ruler-dragging :is(.ruler-tape, .ruler-excess, .ruler-slide) {
+  transition: none;
+}
+
+[data-layout='pull'] .ruler-numeral {
+  font-size: 18px;
+}
+
+[data-layout='pull'] .ruler-hundred {
+  font-size: 15px;
+}
+
+[data-layout='pull'] .ruler-ghost {
+  font-size: 14px;
+}
+
+[data-layout='pull'] .ruler-read-done b {
+  min-width: 72px;
+}
+
+/* dois traços embaixo do número dizem que dá para pegar */
+[data-layout='pull'] .ruler-read-done b {
+  align-content: center;
+  gap: 5px;
+  height: 56px;
+}
+
+[data-layout='pull'] .ruler-read-done b::after {
+  content: '';
+  width: 16px;
+  height: 6px;
+  border-block: 2px solid var(--color-on-frame-muted);
+}
+
+@container (min-width: 40rem) {
+  [data-layout='pull'] .ruler-numeral {
+    font-size: 25px;
+  }
+
+  [data-layout='pull'] .ruler-ghost {
+    font-size: 16px;
+  }
+}

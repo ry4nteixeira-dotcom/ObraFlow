@@ -262,6 +262,17 @@ textarea.field {
   border-radius: 0 var(--radius-control) var(--radius-control) 0;
 }
 
+/* a unidade depois do número, como em "25,00 %" */
+.affix.is-after > span {
+  border: var(--border-width) solid var(--color-border);
+  border-left: 0;
+  border-radius: 0 var(--radius-control) var(--radius-control) 0;
+}
+
+.affix.is-after > .field {
+  border-radius: var(--radius-control) 0 0 var(--radius-control);
+}
+
 .check {
   display: flex;
   align-items: center;
@@ -516,8 +527,8 @@ a.button {
 
 @keyframes fresh {
   from {
-    background-color: var(--fresh-color, var(--color-selected));
-    box-shadow: 0 0 0 4px var(--fresh-color, var(--color-selected));
+    background-color: var(--fresh-color);
+    box-shadow: 0 0 0 4px var(--fresh-color);
   }
 }
 
@@ -804,6 +815,140 @@ a.button {
     .dialog[open] {
       transform: none;
     }
+  }
+}
+
+/*
+ * Painel lateral: edita uma coisa sem tirar da vista a lista de onde ela veio. No computador entra
+ * pela direita e a lista continua clicável; no celular sobe de baixo e ocupa a tela.
+ */
+.drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 3;
+  width: min(26rem, 100vw);
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: var(--space-5);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-left: var(--border-width) solid transparent;
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-float);
+  transform: translateX(100%);
+  transition:
+    transform var(--dur-exit) var(--ease-drawer),
+    overlay var(--dur-exit) allow-discrete,
+    display var(--dur-exit) allow-discrete;
+}
+
+.drawer[open] {
+  transform: none;
+  transition-duration: var(--dur-panel);
+}
+
+@starting-style {
+  .drawer[open] {
+    transform: translateX(100%);
+  }
+}
+
+.drawer::backdrop {
+  background: var(--color-scrim);
+}
+
+@media (max-width: 61.99rem) {
+  .drawer {
+    inset: auto 0 0;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: calc(100dvh - var(--space-5));
+    padding: var(--space-5) var(--space-4) max(var(--space-4), env(safe-area-inset-bottom));
+    border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+    transform: translateY(100%);
+  }
+
+  @starting-style {
+    .drawer[open] {
+      transform: translateY(100%);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer,
+  .drawer[open] {
+    transform: none;
+    transition: none;
+  }
+
+  @starting-style {
+    .drawer[open] {
+      transform: none;
+    }
+  }
+}
+
+/* aviso que passa: diz o que acabou de acontecer e, quando dá, desfaz */
+.toast {
+  position: fixed;
+  /* a tela que tem uma barra fixa embaixo diz de que altura o aviso parte */
+  inset: auto auto var(--toast-bottom, var(--space-5)) 50%;
+  display: none;
+  align-items: center;
+  gap: var(--space-3);
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--space-4));
+  margin: 0;
+  padding: var(--space-1) var(--space-4);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-float);
+  background: var(--color-text);
+  color: var(--color-on-frame);
+  box-shadow: var(--shadow-float);
+  font-size: var(--text-ui-size);
+  line-height: var(--text-ui-line);
+  transform: translate(-50%, calc(100% + var(--space-5)));
+  transition:
+    transform var(--dur-exit) var(--ease-out),
+    overlay var(--dur-exit) allow-discrete,
+    display var(--dur-exit) allow-discrete;
+}
+
+.toast:popover-open {
+  display: flex;
+  transform: translate(-50%, 0);
+  transition-duration: var(--dur-toast);
+}
+
+@starting-style {
+  .toast:popover-open {
+    transform: translate(-50%, calc(100% + var(--space-5)));
+  }
+}
+
+.toast .link-button {
+  --focus-color: var(--color-on-frame);
+
+  flex: none;
+  color: inherit;
+}
+
+@media (max-width: 47.99rem) {
+  .toast {
+    bottom: calc(var(--bottombar-height) + var(--toast-bottom, var(--space-3)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast,
+  .toast:popover-open {
+    transform: translate(-50%, 0);
+    transition: none;
   }
 }
 

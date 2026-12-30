@@ -182,7 +182,7 @@
     const update = ({ progress, cost: spent }) => {
       done.replaceChildren(
         element('b', '', `${Math.round(progress)}%`),
-        element('span', '', 'do serviço feito'),
+        element('span', '', host.dataset.layout === 'pull' ? 'feito' : 'do serviço feito'),
       )
       anchor(done, progress, end)
       cost.hidden = spent === undefined

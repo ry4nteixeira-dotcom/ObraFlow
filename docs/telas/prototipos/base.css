@@ -139,10 +139,12 @@ a {
 
 .on-frame {
   --focus-color: var(--color-on-frame);
+  --fresh-color: var(--color-frame-selected);
 }
 
 .on-surface {
   --focus-color: var(--color-focus);
+  --fresh-color: var(--color-selected);
 }
 
 .skip {
