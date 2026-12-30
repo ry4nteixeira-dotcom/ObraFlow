@@ -5,10 +5,11 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import APIRouter, FastAPI, Request
+from fastapi import APIRouter, Depends, FastAPI, Request
 from pydantic import BaseModel
 from sqlalchemy import Engine, text
 
+from app.core.auth import public
 from app.core.config import ConfigError, Settings, load_settings
 from app.core.db import check_role, create_app_engine
 from app.core.errors import register_error_handlers
@@ -49,14 +50,14 @@ def _measure_startup(engine: Engine) -> None:
 def _operation_routes(settings: Settings, engine: Engine) -> APIRouter:
     router = APIRouter(prefix="/api/v1")
 
-    @router.get("/health")
+    @router.get("/health", dependencies=[Depends(public)])
     def health() -> Health:
         # sem consultar o banco, para não impedir o Neon de suspender
         return Health(status="ok", version=settings.version)
 
     if settings.diag_enabled:
 
-        @router.get("/diag")
+        @router.get("/diag", dependencies=[Depends(public)])
         def diag(request: Request) -> Diagnosis:
             with engine.connect() as connection:
                 connection.execute(text("select 1"))
@@ -99,7 +100,7 @@ def create_app(settings: Settings | None = None, interface_dir: Path | None = No
     )
     app.state.engine = engine
     register_error_handlers(app)
-    add_middlewares(app, production)
+    add_middlewares(app, production, settings.app_origin)
     app.include_router(_operation_routes(settings, engine))
     if built:
         serve_interface(app, interface_dir)

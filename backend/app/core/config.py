@@ -24,6 +24,10 @@ VARIABLES = {
     "app_origin": "APP_ORIGIN",
     "diag_enabled": "DIAG_ENABLED",
     "version": "RENDER_GIT_COMMIT",
+    "throttle_key": "THROTTLE_KEY",
+    "client_ip_hops": "CLIENT_IP_HOPS",
+    "resend_api_key": "RESEND_API_KEY",
+    "email_from": "EMAIL_FROM",
 }
 
 
@@ -39,6 +43,13 @@ class Settings(BaseModel):
     app_origin: str
     diag_enabled: bool = False
     version: str = Field(default="dev")
+    # HMAC das chaves do limite de tentativas (SEC-06)
+    throttle_key: SecretStr = Field(min_length=32)
+    # quantos proxies confiáveis põem o IP em X-Forwarded-For (SEC-23); 0 ignora o cabeçalho
+    client_ip_hops: int = Field(default=0, ge=0, le=5)
+    # sem chave, o e-mail não sai: fora de produção ele é impresso no terminal
+    resend_api_key: SecretStr | None = None
+    email_from: str | None = Field(default=None, validate_default=True)
 
     @field_validator("database_url")
     @classmethod
@@ -61,6 +72,13 @@ class Settings(BaseModel):
             raise ValueError("é só a origem, sem caminho nem barra no final")
         if info.data.get("app_env") == "production" and parts.scheme != "https":
             raise ValueError("em produção precisa ser https")
+        return value
+
+    @field_validator("email_from")
+    @classmethod
+    def _sender(cls, value: str | None, info: ValidationInfo) -> str | None:
+        if info.data.get("resend_api_key") is not None and not value:
+            raise ValueError("obrigatório quando há RESEND_API_KEY")
         return value
 
 

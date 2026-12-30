@@ -8,6 +8,9 @@ from sqlalchemy.engine import URL
 from app.core.config import Settings, load_settings
 from app.main import create_app
 
+ORIGIN = "http://localhost:5173"
+THROTTLE_KEY = "chave-de-teste-" + "x" * 32
+
 MakeSettings = Callable[..., Settings]
 MakeApp = Callable[..., FastAPI]
 
@@ -20,7 +23,8 @@ def make_settings(app_url: URL) -> MakeSettings:
                 hide_password=False
             ),
             "APP_ENV": "test",
-            "APP_ORIGIN": "http://localhost:5173",
+            "APP_ORIGIN": ORIGIN,
+            "THROTTLE_KEY": THROTTLE_KEY,
         }
         return load_settings(base | environ)
 

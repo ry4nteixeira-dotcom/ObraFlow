@@ -30,6 +30,7 @@ def openapi_document() -> dict[str, Any]:
             "APP_ENV": "test",
             "DATABASE_URL": "postgresql://unused@localhost/unused",
             "APP_ORIGIN": "http://localhost:5173",
+            "THROTTLE_KEY": "ficticia-so-para-gerar-o-cliente-da-api",
         }
     )
     return create_app(settings).openapi()

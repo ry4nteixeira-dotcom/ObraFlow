@@ -6,7 +6,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.core.config import ConfigError
-from tests.integration.conftest import MakeApp
+from tests.integration.conftest import ORIGIN, MakeApp
 
 FOREVER = "public, max-age=31536000, immutable"
 ASSET = "/assets/app-a1b2c3.js"
@@ -76,7 +76,9 @@ def test_an_unknown_api_address_is_404_even_from_a_browser(client: TestClient, p
 
 def test_the_interface_only_answers_reads(client: TestClient) -> None:
     assert client.post("/obras").status_code == 404
-    assert client.post("/api/v1/health").status_code == 405  # a rota da API continua mandando
+    ours = {"Origin": ORIGIN}  # sem ela, a origem é recusada antes (SEC-07)
+    # a rota da API continua mandando
+    assert client.post("/api/v1/health", headers=ours).status_code == 405
 
 
 @pytest.mark.parametrize(

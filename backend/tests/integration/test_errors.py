@@ -12,7 +12,7 @@ from sqlalchemy import Engine, create_engine, text
 
 from app.core.logging import JsonFormatter
 from app.core.schemas import InputModel
-from tests.integration.conftest import MakeApp
+from tests.integration.conftest import ORIGIN, MakeApp
 
 LOCK_KEY = 910_001
 SECRET = "segredo-interno cliente@exemplo.com"
@@ -79,7 +79,7 @@ def app(make_app: MakeApp, app_engine: Engine) -> FastAPI:
 
 @pytest.fixture
 def client(app: FastAPI) -> Iterator[TestClient]:
-    client = TestClient(app, raise_server_exceptions=False)
+    client = TestClient(app, raise_server_exceptions=False, headers={"Origin": ORIGIN})
     yield client
     client.close()
 

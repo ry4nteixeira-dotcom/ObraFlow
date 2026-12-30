@@ -156,9 +156,41 @@ class InputLimitsMiddleware:
         await self.app(scope, replay, send)
 
 
-def add_middlewares(app: FastAPI, production: bool) -> None:
+CHANGING = {"POST", "PUT", "PATCH", "DELETE"}
+
+
+class OriginMiddleware:
+    """SEC-07: alterar dados exige a própria origem e, havendo corpo, JSON."""
+
+    def __init__(self, app: ASGIApp, origin: str) -> None:
+        self.app = app
+        self.origin = origin
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if (
+            scope["type"] != "http"
+            or scope["method"] not in CHANGING
+            or not scope["path"].startswith("/api/")
+        ):
+            await self.app(scope, receive, send)
+            return
+        headers = Headers(scope=scope)
+        if headers.get("origin") != self.origin:
+            await problem(scope, 403, "bad_origin")(scope, receive, send)
+            return
+        has_body = headers.get("content-length", "0") != "0" or "transfer-encoding" in headers
+        content_type = headers.get("content-type", "").split(";")[0].strip().lower()
+        if has_body and content_type != "application/json":
+            errors = [{"field": "body", "code": "json_required"}]
+            await problem(scope, 422, "validation_error", errors)(scope, receive, send)
+            return
+        await self.app(scope, receive, send)
+
+
+def add_middlewares(app: FastAPI, production: bool, origin: str) -> None:
     # o último acrescentado é o mais externo
     app.add_middleware(InputLimitsMiddleware)
+    app.add_middleware(OriginMiddleware, origin=origin)
     app.add_middleware(CatchErrorsMiddleware)
     app.add_middleware(GZipMiddleware, minimum_size=500)
     app.add_middleware(SecurityHeadersMiddleware, production=production)

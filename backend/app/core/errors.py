@@ -20,6 +20,7 @@ TITLES = {
     "payload_too_large": "Pedido grande demais",
     "unavailable": "Serviço indisponível",
     "internal_error": "Erro inesperado",
+    "bad_origin": "Origem não permitida",
 }
 DETAILS = {
     "busy": "Outra ação está alterando este registro. Tente de novo.",
