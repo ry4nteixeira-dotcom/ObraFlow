@@ -306,8 +306,8 @@ function Invitations({ verified }: { verified: boolean }) {
   const form = useForm<{ email: string; role: AssignableRole }>({
     defaultValues: { email: '', role: 'manager' },
   })
-  // o mesmo id enquanto o envio não der certo: repetir não duplica (RNF-12)
-  const sendingId = useRef<string>(null)
+  // o mesmo id para repetir o mesmo convite, que assim não duplica (RNF-12)
+  const attempt = useRef<{ id: string; content: string }>(null)
   const [done, setDone] = useState<string | null>(null)
   const [canceling, setCanceling] = useState<Invitation | null>(null)
 
@@ -315,14 +315,15 @@ function Invitations({ verified }: { verified: boolean }) {
 
   const { submit, failure, sending } = useSubmit(form, async (values) => {
     setDone(null)
-    sendingId.current ??= crypto.randomUUID()
+    const content = JSON.stringify(values)
+    if (attempt.current?.content !== content) attempt.current = { id: crypto.randomUUID(), content }
     try {
-      await call(api.POST('/api/v1/invitations', { body: { id: sendingId.current, ...values } }))
+      await call(api.POST('/api/v1/invitations', { body: { id: attempt.current.id, ...values } }))
     } catch (error) {
       // a resposta de antes se perdeu, mas o convite foi gravado
       if (!(error instanceof ApiError && error.code === 'already_exists')) throw error
     }
-    sendingId.current = null
+    attempt.current = null
     setDone(`Convite enviado para ${values.email}.`)
     form.reset({ email: '', role: values.role })
     await refresh()

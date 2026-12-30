@@ -2,11 +2,14 @@
 
 import hashlib
 import logging
+from concurrent.futures import ThreadPoolExecutor
+from datetime import timedelta
 
 import pytest
 from fastapi import FastAPI
 from sqlalchemy import Engine, text
 
+from app.core.errors import AppError
 from tests.integration.accounts import (
     PASSWORD,
     Message,
@@ -407,3 +410,38 @@ def test_nothing_personal_reaches_the_log(
     log = "\n".join(str(record.__dict__) for record in caplog.records)
     for secret in (email, PASSWORD, outbox.last(email).token, client.cookies["session"]):
         assert secret not in log
+
+
+def test_parallel_attempts_cannot_slip_past_the_limit(identity_app: FastAPI) -> None:
+    throttle = identity_app.state.throttle
+    value = new_email()
+
+    def attempt(_: int) -> bool:
+        try:
+            throttle.check("teste:paralelo", value, 3, timedelta(minutes=15))
+        except AppError:
+            return False
+        return True
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        passed = sum(pool.map(attempt, range(24)))
+
+    assert passed == 3
+
+
+def test_a_new_password_cancels_the_other_reset_links(
+    identity_app: FastAPI, outbox: Outbox
+) -> None:
+    client = browser(identity_app)
+    email = signup(client)["user"]["email"]
+    client.post("/api/v1/auth/forgot-password", json={"email": email})
+    older = outbox.last(email).token
+    client.post("/api/v1/auth/forgot-password", json={"email": email})
+    newer = outbox.last(email).token
+
+    def reset(token: str) -> int:
+        body = {"token": token, "password": "parede amarela de maio"}
+        return client.post("/api/v1/auth/reset-password", json=body).status_code
+
+    assert reset(newer) == 204
+    assert reset(older) == 404

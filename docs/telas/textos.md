@@ -47,6 +47,7 @@ A tela escolhe o texto pelo `code` da API. Erro de campo aparece junto ao campo.
 | `already_member` | Esta pessoa já faz parte da empresa. |
 | `invitation_pending` | Já há um convite esperando este e-mail. Cancele o anterior para enviar outro. |
 | `owner_protected` | O proprietário só muda pela passagem de propriedade. |
+| `self_change` | Você não pode mudar o próprio acesso. |
 | `forbidden` | Você não tem acesso a esta ação. Peça a um administrador. |
 | `not_found` | Não encontramos o que você pediu. |
 | `too_many_attempts` | Muitas tentativas. Espere 15 minutos e tente de novo. |

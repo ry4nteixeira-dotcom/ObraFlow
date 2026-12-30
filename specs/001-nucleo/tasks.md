@@ -205,21 +205,21 @@ Direção → Componentes e padrões → Telas-chave e teste da Régua → Fecha
 
 **Situação**: autorizada em 30/12/2026 ("siga o plano e implemente o máximo que der"), no ramo `feat/fase-2-identidade`. Requisitos: RF-01 a RF-04. Critérios em [ROADMAP](../../docs/ROADMAP.md), Fase 2.
 
-**Antes de publicar** (você): cadastrar `THROTTLE_KEY` no Render; para e-mails de verdade, o domínio e as variáveis `RESEND_API_KEY` e `EMAIL_FROM`. Sem isso, o site publicado não envia confirmação nem convite.
+**Antes de publicar** (você): cadastrar `THROTTLE_KEY` no Render e definir `CLIENT_IP_HOPS` depois da medição da T051 (sem isso, todos os visitantes dividem o mesmo limite por IP, inclusive 5 cadastros por hora); para e-mails de verdade, o domínio e as variáveis `RESEND_API_KEY` e `EMAIL_FROM`. Sem isso, o site publicado não envia confirmação nem convite.
 
 **Limites propostos** (SEC-06, SEC-22), a calibrar: entrar, 10 por conta e 30 por IP em 15 min; redefinir, 5 por conta e 10 por IP em 15 min; aceitar convite, 10 por IP em 15 min; cadastro, 5 por IP por hora; e-mails, 20 por empresa por dia.
 
-- [ ] T086 Migração `0002` com as tabelas de identidade, `audit_log`, políticas e permissões (DATABASE §5, §8 e §9; SEC-01, SEC-02)
-- [ ] T087 Configuração nova, origem obrigatória nos métodos que alteram dados e declaração de permissão em toda rota (SEC-07, SEC-09)
-- [ ] T088 Cadastro, entrada, saída e sessão (RF-01, RF-02; SEC-04, SEC-05, SEC-08, SEC-26)
-- [ ] T089 Limite de tentativas e IP do proxy (SEC-06, SEC-22, SEC-23)
-- [ ] T090 Confirmação de e-mail e senha nova, com envio após o commit (RF-01, RF-02; SEC-24, SEC-26)
-- [ ] T091 Empresa ativa e dados da empresa (RF-04)
-- [ ] T092 Pessoas, papéis e passagem de propriedade, com auditoria (REQUIREMENTS §3; SEC-17)
-- [ ] T093 Convites (RF-03; SEC-22)
-- [ ] T094 Isolamento e matriz de papéis em todas as rotas (RNF-01)
-- [ ] T095 Telas de conta: cadastrar, entrar, confirmar e-mail e senha nova
-- [ ] T096 Início, navegação, troca de empresa, pessoas, convites e dados da empresa
-- [ ] T097 Aceitar convite
-- [ ] T098 Rodar `code-review` e `security-review`, conferir em 360 e 1280 px, teclado e movimento reduzido
+- [X] T086 Migração `0002` com as tabelas de identidade, `audit_log`, políticas e permissões (DATABASE §5, §8 e §9; SEC-01, SEC-02)
+- [X] T087 Configuração nova, origem obrigatória nos métodos que alteram dados e declaração de permissão em toda rota (SEC-07, SEC-09)
+- [X] T088 Cadastro, entrada, saída e sessão (RF-01, RF-02; SEC-04, SEC-05, SEC-08, SEC-26)
+- [X] T089 Limite de tentativas e IP do proxy (SEC-06, SEC-22, SEC-23)
+- [X] T090 Confirmação de e-mail e senha nova, com envio após o commit (RF-01, RF-02; SEC-24, SEC-26)
+- [X] T091 Empresa ativa e dados da empresa (RF-04)
+- [X] T092 Pessoas, papéis e passagem de propriedade, com auditoria (REQUIREMENTS §3; SEC-17)
+- [X] T093 Convites (RF-03; SEC-22)
+- [X] T094 Isolamento e matriz de papéis em todas as rotas (RNF-01)
+- [X] T095 Telas de conta: cadastrar, entrar, confirmar e-mail e senha nova
+- [X] T096 Início, navegação, troca de empresa, pessoas, convites e dados da empresa
+- [X] T097 Aceitar convite
+- [X] T098 Rodar `code-review` e `security-review`, conferir em 360 e 1280 px, teclado e movimento reduzido
 - [ ] T099 Atualizar documentação e `README.md` e pedir a sua aprovação da fase

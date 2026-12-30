@@ -11,6 +11,8 @@ from sqlalchemy import Engine, text
 
 from app.core.errors import AppError
 
+# um pedido de cada vez por chave: senão, pedidos simultâneos contariam o mesmo total
+LOCK = text("select pg_advisory_xact_lock(:lock)")
 FORGET = text("delete from auth_throttle where key_hash = :key and window_start <= now() - :window")
 COUNT = text("select coalesce(sum(attempts), 0) from auth_throttle where key_hash = :key")
 ADD = text(
@@ -35,6 +37,7 @@ class Throttle:
         """Conta uma tentativa, ou recusa. Quem está bloqueado não estende o próprio bloqueio."""
         key = hmac.new(self.secret, f"{action}:{value}".encode(), hashlib.sha256).digest()
         with self.engine.begin() as connection:
+            connection.execute(LOCK, {"lock": int.from_bytes(key[:8], "big", signed=True)})
             connection.execute(FORGET, {"key": key, "window": window})
             if connection.execute(COUNT, {"key": key}).scalar_one() >= limit:
                 retry = str(int(window.total_seconds()))

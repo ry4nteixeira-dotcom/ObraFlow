@@ -4,7 +4,7 @@ from datetime import timedelta
 from typing import Annotated
 from uuid import UUID
 
-from fastapi import APIRouter, BackgroundTasks, Depends, Path, Query, Request, Response
+from fastapi import APIRouter, BackgroundTasks, Depends, Query, Request, Response
 
 from app.core.auth import (
     Db,
@@ -34,6 +34,7 @@ from app.modules.identity.schemas import (
     MeOut,
     OrganizationIn,
     OrganizationOut,
+    TokenIn,
     TransferIn,
 )
 from app.modules.identity.service import Actor
@@ -116,12 +117,11 @@ def revoke_invitation(invitation_id: UUID, actor: Admin, db: Db) -> None:
     team.revoke(db, actor, invitation_id)
 
 
-@router.get("/public/invitations/{token}", dependencies=[Depends(public)])
-def open_invitation(
-    token: Annotated[str, Path(min_length=20, max_length=100)], request: Request, db: Db
-) -> InvitationPreview:
+# POST para o token ir no corpo: o caminho aparece no log de quem hospeda (SEC-11)
+@router.post("/public/invitations", dependencies=[Depends(public)])
+def open_invitation(data: TokenIn, request: Request, db: Db) -> InvitationPreview:
     throttle_of(request).check("invite-view:ip", client_ip(request), 30, QUARTER)
-    return team.preview(db, token)
+    return team.preview(db, data.token)
 
 
 @router.post("/invitations/accept", dependencies=[Depends(public)])

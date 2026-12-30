@@ -20,7 +20,7 @@ export function InvitationPage() {
   const preview = useQuery({
     queryKey: ['invitation', token],
     queryFn: ({ signal }) =>
-      call(api.GET('/api/v1/public/invitations/{token}', { params: { path: { token } }, signal })),
+      call(api.POST('/api/v1/public/invitations', { body: { token }, signal })),
   })
   const me = useMe()
 

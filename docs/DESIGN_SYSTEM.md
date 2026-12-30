@@ -145,7 +145,7 @@ Componentes da versão 1:
 
 Botão, campo, seletor, data, dinheiro, quantidade, caixa de seleção, diálogo, painel lateral, menu, aviso, abas, tabela/lista, paginação, situação (ícone e palavra, sem etiqueta colorida), estado vazio, esqueleto, Régua e resumo de valores.
 
-Detalhes em [componentes.md](telas/componentes.md), [navegacao.md](telas/navegacao.md), [textos.md](telas/textos.md) e nos quatro `padrao-*.md`. Cada um documenta: padrão, sobre, foco, pressionado, desabilitado, carregando e erro. Foco visível com 2 px e afastamento de 2 px, azul na folha e branco na moldura. Comportamento e acessibilidade vêm do Base UI; aparência é nossa.
+Detalhes em [componentes.md](telas/componentes.md), [navegacao.md](telas/navegacao.md), [textos.md](telas/textos.md) e nos quatro `padrao-*.md`. Cada um documenta: padrão, sobre, foco, pressionado, desabilitado, carregando e erro. Foco visível com 2 px e afastamento de 2 px, azul na folha e branco na moldura. Comportamento e acessibilidade vêm do Base UI; aparência é nossa. Na Fase 2 bastaram os elementos do próprio navegador (`<dialog>` e `popover`), sem Base UI nem classes do Tailwind; a decisão de manter ou tirar os dois da stack aguarda o usuário.
 
 ## 8. Texto
 

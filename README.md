@@ -6,7 +6,7 @@ Sistema para empresas de obra e reforma: orçamento, obra, finanças, equipe e p
 
 ## Andamento
 
-**Atualizado em 29/12/2026: a base da Fase 0 está publicada em <https://obraflux.onrender.com>. Faltam o teste no seu computador e a medição de velocidade. Ainda não há funcionalidades do produto.**
+**Atualizado em 30/12/2026: a base da Fase 0 está publicada em <https://obraflux.onrender.com>. Contas, empresas e convites (Fase 2) estão prontos no ramo `feat/fase-2-identidade`, ainda não publicados.**
 
 | Etapa | Situação |
 |---|---|
@@ -14,7 +14,7 @@ Sistema para empresas de obra e reforma: orçamento, obra, finanças, equipe e p
 | Spec Kit 1.5.1 | Instalado |
 | Constituição do projeto | Aprovada |
 | Plano da versão 1 (`specs/001-nucleo`) | Aprovado |
-| Tarefas (`tasks.md`) | Fase 0: 48 de 53 feitas · Fase 1: 5 de 32 feitas |
+| Tarefas (`tasks.md`) | Fase 0: 48 de 53 feitas · Fase 1: 13 de 32 feitas · Fase 2: 13 de 14 feitas |
 
 ### Versão 1 — núcleo
 
@@ -22,7 +22,7 @@ Sistema para empresas de obra e reforma: orçamento, obra, finanças, equipe e p
 |---|---|
 | 0. Fundação | Em andamento: API, página mínima, CI e instruções prontos; publicados; faltam o teste no seu computador, a medição e a sua aprovação |
 | 1. Direção visual | Em andamento: [plano](specs/001-nucleo/fase-1-design.md) aprovado; [tela de exemplo](docs/telas/prototipos/obra.html) e [amostra](docs/telas/prototipos/amostra.html) aguardando a sua aprovação. No site: `/prototipos/obra.html` |
-| 2. Identidade e empresas | Não iniciada |
+| 2. Identidade e empresas | Pronta no ramo `feat/fase-2-identidade`; falta publicar e a sua aprovação |
 | 3. Clientes e orçamentos | Não iniciada |
 | 4. Proposta e aceite | Não iniciada |
 | 5. Obras e alterações | Não iniciada |

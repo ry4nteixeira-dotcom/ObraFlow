@@ -48,12 +48,12 @@ Inclui as rotas da versão 2 (fotos, atividades, relatórios e portal).
 | Método e rota | Requisito |
 |---|---|
 | `POST /auth/signup` · `/auth/login` · `/auth/logout` | RF-01, RF-02 |
-| `POST /auth/verify-email` · `/auth/forgot-password` · `/auth/reset-password` | RF-01, RF-02 |
+| `POST /auth/verify-email` · `/auth/resend-verification` · `/auth/forgot-password` · `/auth/reset-password` | RF-01, RF-02 |
 | `GET /me` · `POST /me/active-organization` | RF-04 |
 | `GET PATCH /organization` · `POST /organization/transfer-ownership` | RF-01 |
 | `GET /members` · `PATCH /members/{id}` | RF-03 |
 | `GET POST /invitations` · `POST /invitations/{id}/revoke` | RF-03 |
-| `GET /public/invitations/{token}` · `POST /invitations/accept` | RF-03 |
+| `POST /public/invitations` (o token vai no corpo) · `POST /invitations/accept` | RF-03 |
 | `GET POST /clients` · `GET PATCH /clients/{id}` · `POST /clients/{id}/archive` | RF-05 |
 | `GET POST /budgets` · `GET PUT DELETE /budgets/{id}` | RF-06 |
 | `POST /budgets/{id}/duplicate` · `/revise` · `/send` | RF-07, RF-08, RF-09 |

@@ -248,3 +248,12 @@ Não usar `scripts.setup_local_db`, que só aceita banco local. Nada disto foi t
 | Os tempos máximos do papel valem pelo pooler do Neon? | Conferir contra o Neon | Definir por transação |
 
 Nenhum item `NEEDS CLARIFICATION` bloqueia o plano. O sistema operacional é necessário antes das tarefas da Fase 0.
+
+## Fase 2: o que foi decidido e o que falta conferir (30/12/2026)
+
+- **Estilo**: a interface importa as folhas de `docs/telas/prototipos/`, fonte única dos padrões.
+- **Sem Tailwind nem Base UI**: nenhum foi instalado; `<dialog>` e `popover` atenderam. A stack oficial ainda os cita.
+- **Convite**: a consulta passou a `POST /public/invitations`, para o token não entrar em log de acesso.
+- **Revisões**: a `code-review` achou quatro falhas (limite furado por pedidos simultâneos, convite dado como enviado, links de senha antigos válidos e token no caminho), todas corrigidas com teste. A análise de segurança do ramo foi feita sem subagentes e não achou outra falha explorável.
+- **Em aberto, para decidir**: convites feitos por um administrador continuam válidos depois que ele é removido. Eles aparecem em "Convites esperando" e podem ser cancelados.
+- **Não verificado**: Firefox e WebKit (só o CI roda), leitor de tela, envio real pela Resend, `CLIENT_IP_HOPS` no Render e o site publicado.

@@ -334,7 +334,7 @@ test('an invitation opens without an account and joins the company', async () =>
   open('/convite#tokendoconvite-tokendoconvite')
   serve({
     ...signedOut,
-    'GET /api/v1/public/invitations/tokendoconvite-tokendoconvite': answer(200, {
+    'POST /api/v1/public/invitations': answer(200, {
       organization_name: 'Reformas Souza',
       email: 'joao@exemplo.com',
       role: 'field',
@@ -411,4 +411,31 @@ test('closes the dialog before taking it off the page, so the focus goes back', 
 
   expect(screen.queryByRole('dialog')).toBeNull()
   expect(connected).toEqual([true])
+})
+
+test('a changed invitation is a new one, not a repeat of the one that was lost', async () => {
+  let posts = 0
+  serve({
+    ...signedIn(),
+    'GET /api/v1/members': answer(200, { items: [member()], total: 1, page: 1, page_size: 50 }),
+    'GET /api/v1/invitations': answer(200, { items: [] }),
+    'POST /api/v1/invitations': () => {
+      // o primeiro envio chega ao servidor, mas a resposta se perde
+      if (posts++ === 0) throw new TypeError('Failed to fetch')
+      return answer(201, { id: 'i1' })()
+    },
+  })
+  open('/pessoas')
+  render(<App />)
+  await screen.findByRole('heading', { name: 'Pessoas' })
+
+  type('E-mail de quem vai entrar', 'um@exemplo.com')
+  click('Enviar convite')
+  await screen.findByRole('alert')
+  type('E-mail de quem vai entrar', 'outro@exemplo.com')
+  click('Enviar convite')
+  await screen.findByText('Convite enviado para outro@exemplo.com.')
+
+  const [first, second] = (await requests('POST /api/v1/invitations')) as { id: string }[]
+  expect(second!.id).not.toBe(first!.id)
 })

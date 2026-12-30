@@ -4,7 +4,7 @@ SaaS multiempresa para pequenas empresas de obra e reforma. Liga orçamento, ace
 
 ## Estado
 
-Fase atual: **0, em andamento** (autorizadas T001 a T053; as marcadas com "(você)" em `tasks.md` dependem do usuário). **Fase 1 aprovada** em 29/12/2026 (T054 a T085), em paralelo, sem código de produto. Atualize esta linha ao concluir uma fase. Só implemente fases aprovadas pelo usuário.
+Fase atual: **0, em andamento** (autorizadas T001 a T053; as marcadas com "(você)" em `tasks.md` dependem do usuário). **Fase 1 aprovada** em 29/12/2026 (T054 a T085), em paralelo, sem código de produto. **Fase 2** (identidade e empresas, T086 a T099) autorizada em 30/12/2026, implementada no ramo `feat/fase-2-identidade`, sem publicar. Atualize esta linha ao concluir uma fase. Só implemente fases aprovadas pelo usuário.
 
 ## Stack oficial
 

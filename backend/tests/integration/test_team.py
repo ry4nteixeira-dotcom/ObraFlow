@@ -1,5 +1,7 @@
 """RF-03 e RF-04: empresa, pessoas, papéis e convites."""
 
+from typing import Any
+
 import pytest
 from fastapi import FastAPI
 from sqlalchemy import Engine, text
@@ -16,6 +18,11 @@ from tests.integration.accounts import (
     owner,
     signup,
 )
+
+
+def open_link(app: FastAPI, token: str) -> Any:
+    """O token vai no corpo, para não aparecer em log de acesso (SEC-11)."""
+    return browser(app).post("/api/v1/public/invitations", json={"token": token})
 
 
 def run(engine: Engine, statement: str, **values: object) -> list[tuple]:
@@ -152,7 +159,7 @@ def test_a_revoked_invitation_stops_working(identity_app: FastAPI, outbox: Outbo
     invitation = invite(boss, email).json()
 
     revoked = boss.client.post(f"/api/v1/invitations/{invitation['id']}/revoke")
-    opened = browser(identity_app).get(f"/api/v1/public/invitations/{outbox.last(email).token}")
+    opened = open_link(identity_app, outbox.last(email).token)
 
     assert revoked.status_code == 204
     assert opened.status_code == 404
@@ -173,7 +180,7 @@ def test_an_expired_invitation_can_be_sent_again(
     )
 
     listed = boss.client.get("/api/v1/invitations").json()["items"]
-    opened = browser(identity_app).get(f"/api/v1/public/invitations/{token}")
+    opened = open_link(identity_app, token)
     again = invite(boss, email)
 
     assert listed[0]["expired"] is True
@@ -214,7 +221,7 @@ def test_opening_an_invitation_shows_who_invited(identity_app: FastAPI, outbox: 
     email = new_email()
     invite(boss, email, "admin")
 
-    response = browser(identity_app).get(f"/api/v1/public/invitations/{outbox.last(email).token}")
+    response = open_link(identity_app, outbox.last(email).token)
 
     assert response.json() == {
         "organization_name": "Reformas Souza",

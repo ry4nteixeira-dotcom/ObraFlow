@@ -232,6 +232,16 @@ def unverified_email(db: Session, user_id: UUID) -> tuple[str, str] | None:
 def reset_password(db: Session, token: str, password: str) -> None:
     _check_new_password(password)  # antes de gastar o link
     user_id = _use_token(db, token, "reset_password")
+    # os outros links de senha já enviados deixam de valer
+    db.execute(
+        update(UserToken)
+        .where(
+            UserToken.user_id == user_id,
+            UserToken.purpose == "reset_password",
+            UserToken.used_at.is_(None),
+        )
+        .values(used_at=func.now())
+    )
     db.execute(
         update(User)
         .where(User.id == user_id)

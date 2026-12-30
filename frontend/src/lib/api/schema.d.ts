@@ -278,17 +278,17 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/public/invitations/{token}": {
+    "/api/v1/public/invitations": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /** Open Invitation */
-        get: operations["open_invitation_api_v1_public_invitations__token__get"];
+        get?: never;
         put?: never;
-        post?: never;
+        /** Open Invitation */
+        post: operations["open_invitation_api_v1_public_invitations_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1069,16 +1069,18 @@ export interface operations {
             };
         };
     };
-    open_invitation_api_v1_public_invitations__token__get: {
+    open_invitation_api_v1_public_invitations_post: {
         parameters: {
             query?: never;
             header?: never;
-            path: {
-                token: string;
-            };
+            path?: never;
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TokenIn"];
+            };
+        };
         responses: {
             /** @description Successful Response */
             200: {
