@@ -2,7 +2,7 @@
 
 Situação em 30/12/2026. O ramo `feat/fase-14-landing` contém todas as fases e está à frente da `main` sem conflito. A `main` publica sozinha: o GitHub testa, migra o banco no Neon e pede a publicação ao Render (`.github/workflows/deploy.yml`). As migrações 0002 a 0007 criam o que é novo; nenhum dado existente é apagado.
 
-**Pendente e recomendado antes:** a revisão de segurança das Fases 3 a 8 (T147).
+**Revisão de segurança:** feita em 30/12/2026, sem falhas altas ou médias (`specs/001-nucleo/research.md`).
 
 ## 1. Render (você, antes de publicar)
 

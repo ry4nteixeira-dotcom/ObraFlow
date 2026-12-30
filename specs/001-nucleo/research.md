@@ -344,4 +344,4 @@ Corrigidos com teste: contrato negativo ao baixar o valor-base; obra com mais de
 6. ~~Excluir rascunho alterado perguntava se queria salvar~~ (corrigido).
 7. ~~A tela do caixa quebrava ao trocar o período~~ (corrigido).
 
-A revisão de segurança (`security-review`) das Fases 3 a 8 ainda não foi feita.
+Revisão de segurança feita em 30/12/2026, só por leitura do código, sobre tudo o que ainda não está na `main`: nenhuma falha alta ou média. Ponto a confirmar: convite feito por um administrador depois desativado continua valendo até ser cancelado ou vencer (7 dias).
