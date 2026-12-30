@@ -1,6 +1,6 @@
 # Design system
 
-**Situação: direção proposta.** É a terceira, de 29/12/2026. A primeira seguiu o modelo que você enviou; a segunda tirou os cartões, por causa da "cara de IA"; esta refaz o visual inteiro, a seu pedido. Do modelo ficam a barra de cima, a lateral e o azul. Vira regra com a sua aprovação (T059 e T067). Exemplos: [visão geral da obra](telas/prototipos/obra.html) e [amostra](telas/prototipos/amostra.html).
+**Situação: direção aprovada em 30/12/2026** (T059); componentes e padrões ainda são proposta (T067). É a terceira direção, de 29/12/2026. A primeira seguiu o modelo que você enviou; a segunda tirou os cartões, por causa da "cara de IA"; esta refaz o visual inteiro, a seu pedido. Do modelo ficam a barra de cima, a lateral e o azul. Exemplos: [visão geral da obra](telas/prototipos/obra.html) e [amostra](telas/prototipos/amostra.html).
 
 ## 1. Ideia central
 
@@ -145,7 +145,7 @@ Componentes da versão 1:
 
 Botão, campo, seletor, data, dinheiro, quantidade, caixa de seleção, diálogo, painel lateral, menu, aviso, abas, tabela/lista, paginação, situação (ícone e palavra, sem etiqueta colorida), estado vazio, esqueleto, Régua e resumo de valores.
 
-Cada um documenta: padrão, sobre, foco, pressionado, desabilitado, carregando e erro. Foco visível com 2 px e afastamento de 2 px, azul na folha e branco na moldura. Comportamento e acessibilidade vêm do Base UI; aparência é nossa.
+Detalhes em [componentes.md](telas/componentes.md), [navegacao.md](telas/navegacao.md), [textos.md](telas/textos.md) e nos quatro `padrao-*.md`. Cada um documenta: padrão, sobre, foco, pressionado, desabilitado, carregando e erro. Foco visível com 2 px e afastamento de 2 px, azul na folha e branco na moldura. Comportamento e acessibilidade vêm do Base UI; aparência é nossa.
 
 ## 8. Texto
 

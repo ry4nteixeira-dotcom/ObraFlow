@@ -134,7 +134,7 @@ Contas de usuário e empresas (Fase 2), qualquer tabela de negócio, design das 
 
 # Fase 1: Direção visual
 
-**Situação**: aprovada em 29/12/2026. T054 a T058 feitas; a T059 é sua.
+**Situação**: aprovada em 29/12/2026. T054 a T066 feitas; a direção foi aprovada em 30/12/2026. Os componentes e padrões aguardam a sua aprovação (T067).
 
 **Objetivo e critérios**: [fase-1-design.md](fase-1-design.md). Sem código de produto. Os marcadores `[US2]`, `[US5]` e `[US6]` são as jornadas de [spec.md](spec.md). Nas telas, o papel do teste que vem antes é cumprido pelos critérios de aceitação, escritos antes do desenho.
 
@@ -147,19 +147,19 @@ Contas de usuário e empresas (Fase 2), qualquer tabela de negócio, design das 
 - [X] T056 Escrever os tokens de `docs/DESIGN_SYSTEM.md`, seções 3 a 5, e de `docs/MOTION_GUIDELINES.md`, seção 2, em `docs/telas/prototipos/tokens.css`, completando os que faltam (sobre, pressionado, desabilitado, situação, sombra e ícones), cada valor novo marcado como proposta
 - [X] T057 Calcular o contraste de todo par de cores usado, inclusive os novos, e registrar em `docs/DESIGN_SYSTEM.md`, seção 3
 - [X] T058 Criar a amostra em `docs/telas/prototipos/amostra.html`, com a Régua em: zero; atenção (40% e 59%); 100%; custo de 130% e de 400%; sem custo previsto; só progresso, para o campo, que nunca vê dinheiro (REQUIREMENTS §3); e 360 px (RN-26)
-- [ ] T059 (você) Aprovar ou pedir ajuste da direção, vendo a amostra no celular e no computador. 29/12/2026: primeiro ajuste pedido (seguir o modelo enviado); feito em `obra.html` e nos tokens. Segundo ajuste ("cara de IA"): tela refeita como cronograma de obra. Terceiro ajuste (redesenhar tudo): moldura azul, folha branca e a Régua como trena, em `obra.html` e `amostra.html`
+- [X] T059 (você) Aprovar ou pedir ajuste da direção, vendo a amostra no celular e no computador. 29/12/2026: primeiro ajuste pedido (seguir o modelo enviado); feito em `obra.html` e nos tokens. Segundo ajuste ("cara de IA"): tela refeita como cronograma de obra. Terceiro ajuste (redesenhar tudo): moldura azul, folha branca e a Régua como trena, em `obra.html` e `amostra.html`. Direção aprovada em 30/12/2026 ("Podemos avançar, siga o plano")
 
 ## Marco 2: Componentes e padrões (libera a Fase 2)
 
 **Teste independente**: cada padrão mostra carregando, vazio, erro, sem permissão e conteúdo, só com tokens.
 
-- [ ] T060 Escrever os textos de ações, erros, vazios e confirmações em `docs/telas/textos.md` (REQUIREMENTS §5, RNF-11, RNF-12)
-- [ ] T061 Documentar os componentes e seus estados em `docs/telas/componentes.md`, com amostra em `docs/telas/prototipos/componentes.html` (RNF-04)
-- [ ] T062 Definir a navegação por largura e por papel, inclusive os quatro destinos da barra inferior, em `docs/telas/navegacao.md` e `docs/telas/prototipos/navegacao.html` (RNF-05)
-- [ ] T063 [P] Desenhar o padrão de lista em `docs/telas/padrao-lista.md` e `docs/telas/prototipos/padrao-lista.html`
-- [ ] T064 [P] Desenhar o padrão de formulário em `docs/telas/padrao-formulario.md` e `docs/telas/prototipos/padrao-formulario.html`
-- [ ] T065 [P] Desenhar o padrão de detalhe em `docs/telas/padrao-detalhe.md` e `docs/telas/prototipos/padrao-detalhe.html`
-- [ ] T066 [P] Desenhar o padrão de diálogo em `docs/telas/padrao-dialogo.md` e `docs/telas/prototipos/padrao-dialogo.html`
+- [X] T060 Escrever os textos de ações, erros, vazios e confirmações em `docs/telas/textos.md` (REQUIREMENTS §5, RNF-11, RNF-12)
+- [X] T061 Documentar os componentes e seus estados em `docs/telas/componentes.md`, com amostra em `docs/telas/prototipos/componentes.html` (RNF-04)
+- [X] T062 Definir a navegação por largura e por papel, inclusive os quatro destinos da barra inferior, em `docs/telas/navegacao.md` e `docs/telas/prototipos/navegacao.html` (RNF-05)
+- [X] T063 [P] Desenhar o padrão de lista em `docs/telas/padrao-lista.md` e `docs/telas/prototipos/padrao-lista.html`
+- [X] T064 [P] Desenhar o padrão de formulário em `docs/telas/padrao-formulario.md` e `docs/telas/prototipos/padrao-formulario.html`
+- [X] T065 [P] Desenhar o padrão de detalhe em `docs/telas/padrao-detalhe.md` e `docs/telas/prototipos/padrao-detalhe.html`
+- [X] T066 [P] Desenhar o padrão de diálogo em `docs/telas/padrao-dialogo.md` e `docs/telas/prototipos/padrao-dialogo.html`
 - [ ] T067 (você) Aprovar tokens, componentes, navegação e padrões; essas partes de `docs/DESIGN_SYSTEM.md` passam de proposta a regra
 
 ## Marco 3: Telas-chave e teste da Régua

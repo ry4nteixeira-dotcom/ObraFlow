@@ -1,0 +1,78 @@
+# Textos
+
+**Situação: proposta (T060), aguardando a sua aprovação (T067).** Vale o DESIGN_SYSTEM, seção 8: verbo que diz o que acontece, erro que diz o que houve e como resolver, sem pedir desculpas.
+
+## Ações
+
+| Ação | Botão | Enquanto envia | Aviso depois |
+|---|---|---|---|
+| Criar conta | Criar conta | Criando conta… | Conta criada. Enviamos um e-mail para confirmar. |
+| Entrar | Entrar | Entrando… | — |
+| Sair | Sair | Saindo… | — |
+| Pedir senha nova | Enviar link | Enviando… | Se houver uma conta com este e-mail, o link chega em alguns minutos. |
+| Trocar a senha | Salvar senha nova | Salvando… | Senha trocada. Entre com a nova. |
+| Confirmar e-mail | Confirmar e-mail | Confirmando… | E-mail confirmado. |
+| Convidar | Enviar convite | Enviando… | Convite enviado para {e-mail}. |
+| Cancelar convite | Cancelar convite | Cancelando… | Convite cancelado. |
+| Aceitar convite | Entrar na empresa | Entrando… | Você entrou em {empresa}. |
+| Mudar papel | Salvar papel | Salvando… | Papel salvo. |
+| Remover pessoa | Remover pessoa | Removendo… | {nome} não tem mais acesso. |
+| Devolver acesso | Devolver acesso | Devolvendo… | {nome} voltou a ter acesso. |
+| Passar a propriedade | Passar propriedade | Passando… | {nome} agora é o proprietário. |
+| Salvar dados da empresa | Salvar dados | Salvando… | Dados salvos. |
+| Trocar de empresa | {nome da empresa} | Trocando… | — |
+
+## Papéis
+
+| Código | Nome | Frase de apoio |
+|---|---|---|
+| `owner` | Proprietário | Faz tudo, inclusive passar a propriedade. |
+| `admin` | Administrador | Faz tudo, menos mexer no proprietário. |
+| `manager` | Gestor | Clientes, orçamentos, obras e equipe, sem o caixa. |
+| `field` | Campo | Só as obras atribuídas. Nunca vê valores. |
+
+## Erros
+
+A tela escolhe o texto pelo `code` da API. Erro de campo aparece junto ao campo.
+
+| `code` | Texto |
+|---|---|
+| `invalid_credentials` | E-mail ou senha não conferem. |
+| `email_in_use` | Já existe uma conta com este e-mail. Entre ou redefina a senha. |
+| `common_password` | Esta senha é muito usada. Escolha outra. |
+| `invalid_token` | Este link não vale mais. Peça um novo. |
+| `login_required` | Este e-mail já tem conta. Entre para aceitar o convite. |
+| `email_mismatch` | O convite é de outro e-mail. Saia e entre com o e-mail convidado. |
+| `email_not_verified` | Confirme seu e-mail antes de convidar pessoas. |
+| `already_member` | Esta pessoa já faz parte da empresa. |
+| `invitation_pending` | Já há um convite esperando este e-mail. Cancele o anterior para enviar outro. |
+| `owner_protected` | O proprietário só muda pela passagem de propriedade. |
+| `forbidden` | Você não tem acesso a esta ação. Peça a um administrador. |
+| `not_found` | Não encontramos o que você pediu. |
+| `too_many_attempts` | Muitas tentativas. Espere 15 minutos e tente de novo. |
+| `email_quota` | A empresa já enviou o máximo de e-mails de hoje. Tente amanhã. |
+| `busy` | Outra ação está alterando este registro. Tente de novo. |
+| `validation_error` | Confira os campos marcados. |
+| Outro, ou sem resposta | Não foi possível concluir. Confira a conexão e tente de novo. Código {request_id}. |
+
+Erros de campo: `missing` e `string_too_short` → "Preencha este campo." (senha: "Use pelo menos 12 caracteres."); `string_too_long` → "Texto longo demais."; e-mail inválido → "Escreva o e-mail completo, como nome@empresa.com.br."
+
+## Vazios
+
+| Onde | Título | Texto | Ação |
+|---|---|---|---|
+| Início, sem obras | Nenhuma obra ainda | Obras e orçamentos chegam nas próximas fases. | Convidar a equipe |
+| Pessoas, só você | Só você por aqui | Convide a equipe para dividir o trabalho. | Convidar pessoa |
+| Convites | Nenhum convite esperando | — | — |
+
+## Confirmações
+
+| Decisão | Título | Consequência | Botões |
+|---|---|---|---|
+| Remover pessoa | Remover {nome}? | {nome} perde o acesso na próxima ação que fizer. O que registrou continua no histórico. | Remover pessoa · Manter pessoa |
+| Cancelar convite | Cancelar o convite de {e-mail}? | O link enviado para de funcionar. | Cancelar convite · Manter convite |
+| Passar a propriedade | Passar a propriedade para {nome}? | {nome} passa a ser o proprietário e você vira administrador. | Passar propriedade · Voltar |
+
+## Espera
+
+Depois de 5 segundos sem resposta: "O servidor pode estar acordando. Isso pode levar até um minuto e meio." (RNF-15)

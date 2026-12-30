@@ -49,6 +49,7 @@
   --color-danger-soft: #fdeae6;
   --color-disabled-background: #e6e9f0;
   --color-disabled-text: #5b6378;
+  --color-scrim: rgb(22 28 51 / 0.5);
 
   /* Régua: amarelo é só o que foi medido; custo é risco de lápis */
   --color-tape: var(--color-trena);

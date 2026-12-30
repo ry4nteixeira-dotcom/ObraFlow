@@ -118,3 +118,26 @@ for (const width of WIDTHS) {
     })
   })
 }
+
+test('the pattern prototypes are accessible and fit the screen', async ({ page }) => {
+  const problems: string[] = []
+  page.on('pageerror', (error) => problems.push(error.message))
+  page.on('requestfailed', (request) => problems.push(request.url()))
+  const names = [
+    'componentes',
+    'navegacao',
+    'padrao-lista',
+    'padrao-formulario',
+    'padrao-detalhe',
+    'padrao-dialogo',
+  ]
+
+  for (const width of [320, 768]) {
+    await page.setViewportSize({ width, height: 800 })
+    for (const name of names) {
+      await page.goto(`/prototipos/${name}.html`)
+      await expectAccessibleAndFitting(page)
+    }
+  }
+  expect(problems).toEqual([])
+})

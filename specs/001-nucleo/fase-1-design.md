@@ -1,6 +1,6 @@
 # Plano da Fase 1 · Direção visual
 
-**Situação: aprovado em 29/12/2026.** A [amostra](../../docs/telas/prototipos/amostra.html) e a [visão geral da obra](../../docs/telas/prototipos/obra.html) aguardam a sua aprovação da direção (T059). As tarefas estão em [tasks.md](tasks.md).
+**Situação: aprovado em 29/12/2026.** A [amostra](../../docs/telas/prototipos/amostra.html) e a [visão geral da obra](../../docs/telas/prototipos/obra.html) tiveram a direção aprovada em 30/12/2026 (T059). Os componentes, a navegação e os quatro padrões estão prontos e aguardam a sua aprovação (T067). As tarefas estão em [tasks.md](tasks.md).
 
 ## Objetivo e aceitação
 
@@ -39,7 +39,7 @@ Com a A, os valores saem dos próprios tokens, sem etapa de extração. Os prot�
 
 ## Direção
 
-Vale o [DESIGN_SYSTEM](../../docs/DESIGN_SYSTEM.md): moldura Azul, folha Branca, Trena só no serviço medido, Tinta, Verde e Vermelho; fonte Archivo em duas larguras; espaço 4 a 64. Ele ainda é proposta, por isso o primeiro portão é a sua aprovação, antes das demais telas.
+Vale o [DESIGN_SYSTEM](../../docs/DESIGN_SYSTEM.md): moldura Azul, folha Branca, Trena só no serviço medido, Tinta, Verde e Vermelho; fonte Archivo em duas larguras; espaço 4 a 64. A direção foi aprovada em 30/12/2026.
 
 - Um só elemento chama atenção, a **Régua**. O resto é quieto.
 - Texto alinhado à esquerda; dinheiro e quantidades à direita, com algarismos tabulares.
