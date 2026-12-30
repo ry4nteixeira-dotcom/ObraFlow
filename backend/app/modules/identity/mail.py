@@ -5,7 +5,7 @@ Os e-mails de conta não repetem o que foi digitado, para ninguém usar o ObraFl
 texto a terceiros.
 """
 
-from app.core.email import Mailer
+from app.core.email import Mailer, one_line
 
 
 def send_verification(mailer: Mailer, origin: str, to: str, token: str) -> None:
@@ -29,11 +29,10 @@ def send_password_reset(mailer: Mailer, origin: str, to: str, token: str) -> Non
 
 
 def send_invitation(mailer: Mailer, origin: str, to: str, token: str, company: str) -> None:
-    name = " ".join(company.split())  # o nome vem digitado: sem quebras de linha
     mailer.send(
         to,
         "Convite para o ObraFlux",
-        f"Você foi convidado para a empresa {name} no ObraFlux. Para aceitar, abra:\n"
+        f"Você foi convidado para a empresa {one_line(company)} no ObraFlux. Para aceitar, abra:\n"
         f"{origin}/convite#{token}\n\n"
         "O convite vale 7 dias e só funciona com este e-mail.",
     )

@@ -60,6 +60,13 @@ MATRIX = {
     "POST /budgets/{budget_id}/duplicate": OFFICE,
     "POST /budgets/{budget_id}/revise": OFFICE,
     "POST /budgets/{budget_id}/send": OFFICE,
+    # proposta e aceite
+    "GET /budgets/{budget_id}/share-link": OFFICE,
+    "POST /budgets/{budget_id}/decision": OFFICE,
+    "POST /budgets/{budget_id}/send-email": OFFICE,
+    "POST /budgets/{budget_id}/notify-decision": OFFICE,
+    "POST /public/budgets": OPEN,
+    "POST /public/budgets/decision": OPEN,
 }
 
 BUDGET = {
@@ -87,6 +94,10 @@ BODIES: dict[str, Any] = {
     "POST /budgets/{budget_id}/duplicate": {},
     "POST /budgets/{budget_id}/revise": None,
     "POST /budgets/{budget_id}/send": {"lock_version": 1},
+    "GET /budgets/{budget_id}/share-link": None,
+    "POST /budgets/{budget_id}/decision": {"decision": "approved", "name": "Invasão"},
+    "POST /budgets/{budget_id}/send-email": None,
+    "POST /budgets/{budget_id}/notify-decision": None,
 }
 
 

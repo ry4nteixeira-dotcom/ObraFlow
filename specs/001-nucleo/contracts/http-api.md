@@ -49,18 +49,18 @@ Papéis: proprietário e administrador.
 
 Vencimento em dia inexistente no mês usa o último dia do mês.
 
-## POST /public/budgets/{token}/decision (RF-10)
+## POST /public/budgets/decision (RF-10)
 
 ```json
-{ "decision": "approved", "name": "Nome de quem decide", "note": null, "revision": 1 }
+{ "token": "…", "decision": "approved", "name": "Nome de quem decide", "note": null, "revision": 1 }
 ```
 
 `200` devolve a visão do cliente. Nunca há campo de custo, markup ou margem.
 
 | Situação | Resposta |
 |---|---|
-| Token inexistente ou revogado | `404` |
-| Vencido ou já decidido | `409` |
+| Token inexistente ou revogado | `404 invalid_token` |
+| Vencido · já decidido · substituído | `409 budget_expired` · `budget_decided` · `budget_superseded` |
 | Obra concluída ou cancelada | `409 project_closed` |
 | Supressão maior que o previsto ou o contratado | `409 suppression_exceeds` |
 | Revisão diferente da atual | `409 stale_version` |
@@ -84,7 +84,11 @@ Sem conta: `{ "token": "…", "name": "Nome", "password": "…" }`. Com sessão 
 
 ## POST /budgets/{id}/notify-decision (RF-37)
 
-Reenvia o aviso. Só para decisão externa ainda não avisada; caso contrário `409`.
+Reenvia o aviso. Só para decisão externa ainda não avisada; caso contrário `409 nothing_to_notify`.
+
+## POST /budgets/{id}/send-email (RF-24)
+
+`202`: o envio roda depois da resposta. Quando o e-mail sai, `email_sent_at` do orçamento muda; se não sair, a data não muda e a tela oferece copiar o link. `409 budget_not_open` fora da espera por resposta, `409 client_without_email` e `429 email_quota`.
 
 ## POST /finance/entries/{id}/split (RF-16)
 

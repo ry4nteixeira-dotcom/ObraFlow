@@ -14,10 +14,12 @@ from app.core.config import ConfigError, Settings, load_settings
 from app.core.db import check_role, create_app_engine, create_session_factory
 from app.core.email import ConsoleMailer, DisabledMailer, Mailer, ResendMailer
 from app.core.errors import register_error_handlers
+from app.core.links import PublicLinks
 from app.core.logging import configure_logging, log
 from app.core.middleware import add_middlewares
 from app.core.security import hash_password
 from app.core.static import serve_interface
+from app.modules.budgets.public_router import router as proposals_router
 from app.modules.budgets.router import router as budgets_router
 from app.modules.clients.router import router as clients_router
 from app.modules.identity.router import router as identity_router
@@ -114,11 +116,18 @@ def create_app(settings: Settings | None = None, interface_dir: Path | None = No
     app.state.settings = settings
     app.state.sessions = create_session_factory(engine)
     app.state.throttle = Throttle(engine, settings.throttle_key.get_secret_value())
+    app.state.links = PublicLinks(settings.public_link_key.get_secret_value())
     app.state.mailer = _mailer(settings)
     register_error_handlers(app)
     add_middlewares(app, production, settings.app_origin)
     app.include_router(_operation_routes(settings, engine))
-    for router in (identity_router, team_router, clients_router, budgets_router):
+    for router in (
+        identity_router,
+        team_router,
+        clients_router,
+        budgets_router,
+        proposals_router,
+    ):
         app.include_router(router)
     if built:
         serve_interface(app, interface_dir)

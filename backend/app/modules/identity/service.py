@@ -303,3 +303,38 @@ def next_number(db: Session, company: UUID, kind: Literal["budget", "project"]) 
     """Um comando só: dois pedidos ao mesmo tempo nunca recebem o mesmo número."""
     number: int = db.execute(NEXT_NUMBER, {"company": company, "kind": kind}).scalar_one()
     return number
+
+
+@dataclass(frozen=True)
+class CompanyCard:
+    """A empresa como o cliente dela a vê, e o dia de hoje lá."""
+
+    name: str
+    phone: str | None
+    email: str | None
+    today: date
+
+
+def company_card(db: Session, company: UUID) -> CompanyCard:
+    row = db.execute(
+        select(
+            Organization.name, Organization.phone, Organization.email, COMPANY_DAY.label("today")
+        ).where(Organization.id == company)
+    ).one()
+    return CompanyCard(row.name, row.phone, row.email, row.today)
+
+
+def contact_email(db: Session, company: UUID, user_id: UUID) -> str | None:
+    """O e-mail desta pessoa ou, se ela saiu da empresa, o do proprietário (RF-37)."""
+    email: str | None = db.scalar(
+        select(User.email)
+        .join(Membership, Membership.user_id == User.id)
+        .where(
+            Membership.organization_id == company,
+            Membership.disabled_at.is_(None),
+            (Membership.user_id == user_id) | (Membership.role == "owner"),
+        )
+        .order_by((Membership.user_id == user_id).desc())
+        .limit(1)
+    )
+    return email

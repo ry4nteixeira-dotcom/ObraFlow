@@ -19,6 +19,7 @@ class Message:
     to: str
     subject: str
     text: str
+    reply_to: str | None = None
 
     @property
     def token(self) -> str:
@@ -31,12 +32,16 @@ class Message:
 class Outbox:
     messages: list[Message] = field(default_factory=list)
     on_send: Callable[[Message], None] | None = None
+    works: bool = True
 
-    def send(self, to: str, subject: str, text: str) -> None:
-        message = Message(to, subject, text)
+    def send(self, to: str, subject: str, text: str, reply_to: str | None = None) -> bool:
+        if not self.works:
+            return False
+        message = Message(to, subject, text, reply_to)
         self.messages.append(message)
         if self.on_send:
             self.on_send(message)
+        return True
 
     def last(self, to: str) -> Message:
         return [message for message in self.messages if message.to == to][-1]

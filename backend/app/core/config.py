@@ -25,6 +25,7 @@ VARIABLES = {
     "diag_enabled": "DIAG_ENABLED",
     "version": "RENDER_GIT_COMMIT",
     "throttle_key": "THROTTLE_KEY",
+    "public_link_key": "PUBLIC_LINK_KEY",
     "client_ip_hops": "CLIENT_IP_HOPS",
     "resend_api_key": "RESEND_API_KEY",
     "email_from": "EMAIL_FROM",
@@ -45,6 +46,8 @@ class Settings(BaseModel):
     version: str = Field(default="dev")
     # HMAC das chaves do limite de tentativas (SEC-06)
     throttle_key: SecretStr = Field(min_length=32)
+    # HMAC dos links de proposta (SEC-10): trocar esta chave invalida todos os que já saíram
+    public_link_key: SecretStr = Field(min_length=32)
     # quantos proxies confiáveis põem o IP em X-Forwarded-For (SEC-23); 0 ignora o cabeçalho
     client_ip_hops: int = Field(default=0, ge=0, le=5)
     # sem chave, o e-mail não sai: fora de produção ele é impresso no terminal

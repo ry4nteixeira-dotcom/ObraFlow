@@ -47,3 +47,9 @@ def check_amount(value: Decimal, field: str) -> Decimal:
     if value > MAX_AMOUNT:
         raise AppError(422, "amount_too_large", [{"field": field, "code": "amount_too_large"}])
     return value
+
+
+def reais(value: Decimal) -> str:
+    """R$ 8.200,00, para e-mail: na tela, quem escreve é a interface."""
+    text = f"{value:,.2f}".replace(",", " ").replace(".", ",").replace(" ", ".")
+    return f"R$ {text}"

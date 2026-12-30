@@ -8,6 +8,7 @@ VALID = {
     "APP_ENV": "development",
     "APP_ORIGIN": "http://localhost:5173",
     "THROTTLE_KEY": "chave-de-teste-com-mais-de-32-caracteres",
+    "PUBLIC_LINK_KEY": "outra-chave-de-teste-com-mais-de-32-caracteres",
 }
 
 
@@ -47,6 +48,7 @@ def test_missing_variable_stops_the_start(name: str, value: str | None) -> None:
         ("DATABASE_URL", {"DATABASE_URL": "s3nh4-secreta"}),
         ("DIAG_ENABLED", {"DIAG_ENABLED": "talvez"}),
         ("THROTTLE_KEY", {"THROTTLE_KEY": "s3nh4-secreta"}),
+        ("PUBLIC_LINK_KEY", {"PUBLIC_LINK_KEY": "s3nh4-secreta"}),
         ("CLIENT_IP_HOPS", {"CLIENT_IP_HOPS": "-1"}),
         ("CLIENT_IP_HOPS", {"CLIENT_IP_HOPS": "9"}),
         ("EMAIL_FROM", {"RESEND_API_KEY": "re_s3nh4-secreta"}),

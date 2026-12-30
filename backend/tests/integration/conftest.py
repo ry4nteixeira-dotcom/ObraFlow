@@ -14,6 +14,7 @@ if TYPE_CHECKING:
 
 ORIGIN = "http://localhost:5173"
 THROTTLE_KEY = "chave-de-teste-" + "x" * 32
+PUBLIC_LINK_KEY = "chave-dos-links-" + "y" * 32
 
 MakeSettings = Callable[..., Settings]
 MakeApp = Callable[..., FastAPI]
@@ -29,6 +30,7 @@ def make_settings(app_url: URL) -> MakeSettings:
             "APP_ENV": "test",
             "APP_ORIGIN": ORIGIN,
             "THROTTLE_KEY": THROTTLE_KEY,
+            "PUBLIC_LINK_KEY": PUBLIC_LINK_KEY,
         }
         return load_settings(base | environ)
 

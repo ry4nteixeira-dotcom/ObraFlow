@@ -11,6 +11,7 @@ from fastapi.routing import APIRoute, iter_route_contexts
 from app.core.config import Settings
 from app.core.db import AppSession
 from app.core.errors import AppError
+from app.core.links import PublicLinks
 from app.modules.identity import service
 from app.modules.identity.schemas import Role
 from app.modules.identity.service import SESSION_LIFETIME, Actor
@@ -49,6 +50,11 @@ def settings_of(request: Request) -> Settings:
 def throttle_of(request: Request) -> Throttle:
     throttle: Throttle = request.app.state.throttle
     return throttle
+
+
+def links_of(request: Request) -> PublicLinks:
+    links: PublicLinks = request.app.state.links
+    return links
 
 
 def client_ip(request: Request) -> str:

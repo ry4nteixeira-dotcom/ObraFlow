@@ -114,3 +114,13 @@ def test_diag_queries_the_database(make_app: MakeApp) -> None:
     client = client_for(make_app, DIAG_ENABLED="true", DATABASE_URL=UNREACHABLE)
 
     assert client.get("/api/v1/diag").status_code == 503
+
+
+def test_the_proposal_page_is_not_indexed_nor_leaks_its_address(make_app: MakeApp) -> None:
+    with TestClient(make_app()) as client:
+        page = client.get("/proposta")
+        other = client.get("/entrar")
+
+    assert page.headers["X-Robots-Tag"] == "noindex, nofollow"
+    assert page.headers["Referrer-Policy"] == "no-referrer"
+    assert "X-Robots-Tag" not in other.headers

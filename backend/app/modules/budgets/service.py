@@ -11,8 +11,10 @@ from sqlalchemy.orm import Session
 
 from app.core.auth import Paging
 from app.core.errors import AppError, field_error
+from app.core.links import PublicLinks
 from app.core.money import ZERO, check_amount, line_cost, line_price, margin_of
 from app.core.search import contains
+from app.core.security import token_hash
 from app.modules.audit import service as audit
 from app.modules.budgets.models import Budget, BudgetItem, BudgetStage
 from app.modules.budgets.schemas import (
@@ -21,6 +23,10 @@ from app.modules.budgets.schemas import (
     BudgetOut,
     BudgetRow,
     BudgetsOut,
+    DecidedVia,
+    Decision,
+    DecisionIn,
+    DecisionOut,
     DuplicateIn,
     ItemOut,
     NewBudgetIn,
@@ -41,7 +47,7 @@ Row = dict[str, Any]
 # leitura
 
 
-def _content(db: Session, budget: Budget) -> Content:
+def content(db: Session, budget: Budget) -> Content:
     """Etapas e itens na ordem, em duas consultas, sejam quantos forem (RNF-14)."""
     stages = db.scalars(
         select(BudgetStage)
@@ -64,11 +70,11 @@ def _content(db: Session, budget: Budget) -> Content:
     return [(stage, lines[stage.id]) for stage in stages]
 
 
-def _expired(budget: Budget, today: date) -> bool:
+def is_expired(budget: Budget, today: date) -> bool:
     return budget.status == "sent" and budget.valid_until is not None and budget.valid_until < today
 
 
-def _sum(values: Sequence[Decimal]) -> Decimal:
+def total(values: Sequence[Decimal]) -> Decimal:
     return sum(values, ZERO)
 
 
@@ -76,8 +82,8 @@ def _stage_out(stage: BudgetStage, items: list[BudgetItem]) -> StageOut:
     return StageOut(
         id=stage.id,
         name=stage.name,
-        cost=_sum([line.line_cost for line in items]),
-        price=_sum([line.line_price for line in items]),
+        cost=total([line.line_cost for line in items]),
+        price=total([line.line_price for line in items]),
         items=[
             ItemOut(
                 id=line.id,
@@ -94,11 +100,25 @@ def _stage_out(stage: BudgetStage, items: list[BudgetItem]) -> StageOut:
     )
 
 
+def _decision_out(budget: Budget) -> DecisionOut | None:
+    if budget.decided_at is None:
+        return None
+    assert budget.decided_by_name and budget.decided_via
+    external = budget.decided_via == "public_link"
+    return DecisionOut(
+        name=budget.decided_by_name,
+        at=budget.decided_at,
+        via=budget.decided_via,
+        note=budget.decision_note,
+        notified=budget.decision_notified_at is not None if external else None,
+    )
+
+
 def _out(
     db: Session, actor: Actor, budget: Budget, revisions: Sequence[Budget] | None = None
 ) -> BudgetOut:
     company = budget.organization_id
-    stages = [_stage_out(stage, items) for stage, items in _content(db, budget)]
+    stages = [_stage_out(stage, items) for stage, items in content(db, budget)]
     if revisions is None:
         revisions = _revisions(db, company, Budget.number == budget.number)
     client = clients.refs(db, company, [budget.client_id])[budget.client_id]
@@ -109,7 +129,7 @@ def _out(
         number=budget.number,
         revision=budget.revision,
         status=budget.status,
-        expired=_expired(budget, actor.today),
+        expired=is_expired(budget, actor.today),
         title=budget.title,
         client=client,
         markup_percent=budget.markup_percent,
@@ -123,6 +143,8 @@ def _out(
         terms=budget.terms,
         stages=stages,
         sent_at=budget.sent_at,
+        email_sent_at=budget.email_sent_at,
+        decision=_decision_out(budget),
         lock_version=budget.lock_version,
         updated_at=budget.updated_at,
         updated_by_name=identity.person_names(db, company, [budget.updated_by]).get(
@@ -187,7 +209,7 @@ def budgets(
                 Budget.client_id.in_(clients.ids_named(actor.company, search)),
             )
         )
-    total = db.scalar(select(func.count()).select_from(Budget).where(*where))
+    count = db.scalar(select(func.count()).select_from(Budget).where(*where))
     rows = db.scalars(
         select(Budget)
         .where(*where)
@@ -205,14 +227,14 @@ def budgets(
                 title=row.title,
                 client_name=names[row.client_id].name,
                 status=row.status,
-                expired=_expired(row, actor.today),
+                expired=is_expired(row, actor.today),
                 price_total=row.price_total,
                 valid_until=row.valid_until,
                 updated_at=row.updated_at,
             )
             for row in rows
         ],
-        total=total or 0,
+        total=count or 0,
         page=pages.page,
         page_size=pages.page_size,
     )
@@ -308,8 +330,8 @@ def save(db: Session, actor: Actor, budget_id: UUID, data: BudgetIn) -> BudgetOu
     if data.client_id != budget.client_id:
         clients.for_new_work(db, actor.company, data.client_id)
     stages, items = _calculate(actor.company, budget.id, data)
-    cost = check_amount(_sum([line["line_cost"] for line in items]), "cost_total")
-    prices = check_amount(_sum([line["line_price"] for line in items]), "price_total")
+    cost = check_amount(total([line["line_cost"] for line in items]), "cost_total")
+    prices = check_amount(total([line["line_price"] for line in items]), "price_total")
     if data.discount_amount > prices:  # RN-02
         raise field_error("discount_amount", "discount_exceeds_sum")
 
@@ -369,12 +391,12 @@ def _copy(db: Session, actor: Actor, source: Budget, **changes: Any) -> Budget:
         }
         | changes
     )
-    content = _content(db, source)
+    source_content = content(db, source)
     db.add(copy)
     db.flush()
     stages: list[Row] = []
     items: list[Row] = []
-    for stage, lines in content:
+    for stage, lines in source_content:
         stage_id = uuid4()
         stages.append(
             {
@@ -436,13 +458,13 @@ def revise(db: Session, actor: Actor, budget_id: UUID) -> BudgetOut:
     return _out(db, actor, copy)
 
 
-def _missing(budget: Budget, content: Content, today: date) -> list[dict[str, str]]:
+def _missing(budget: Budget, lines: Content, today: date) -> list[dict[str, str]]:
     """Tudo que falta para enviar, de uma vez (RN-05)."""
     found = []
-    empty = not any(items for _, items in content)
+    empty = not any(items for _, items in lines)
     if empty:
         found.append({"field": "stages", "code": "missing"})
-    for index, (stage, items) in enumerate(content):
+    for index, (stage, items) in enumerate(lines):
         if not stage.name:
             found.append({"field": f"stages.{index}.name", "code": "missing"})
         found += [
@@ -457,17 +479,91 @@ def _missing(budget: Budget, content: Content, today: date) -> list[dict[str, st
     return found
 
 
-def send(db: Session, actor: Actor, budget_id: UUID, lock_version: int) -> BudgetOut:
-    """Congela a revisão. O que se envia é o que a pessoa estava vendo."""
+def send(
+    db: Session, actor: Actor, budget_id: UUID, lock_version: int, links: PublicLinks
+) -> BudgetOut:
+    """Congela a revisão e cria o link dela. O que se envia é o que a pessoa estava vendo."""
     identity.require_verified_email(db, actor)
     budget = _open_draft(db, actor, budget_id, lock_version)
-    missing = _missing(budget, _content(db, budget), actor.today)
+    missing = _missing(budget, content(db, budget), actor.today)
     if missing:
         raise AppError(422, "budget_incomplete", missing)
     budget.status = "sent"
     budget.sent_at = datetime.now(UTC)
     budget.sent_by = actor.user_id
+    budget.share_nonce = links.new_nonce()
+    budget.share_token_hash = token_hash(links.token(budget.id, budget.share_nonce))
     _touch(budget, actor)
     audit.record(db, actor.company, actor.user_id, "budget.sent", "budget", budget.id)
     db.flush()
+    return _out(db, actor, budget)
+
+
+# link e decisão
+
+
+def find(db: Session, company: UUID, budget_id: UUID) -> Budget:
+    found = db.scalar(
+        select(Budget).where(Budget.id == budget_id, Budget.organization_id == company)
+    )
+    if found is None:
+        raise AppError(404, "not_found")
+    return found
+
+
+def share_token(db: Session, actor: Actor, budget_id: UUID, links: PublicLinks) -> str:
+    budget = find(db, actor.company, budget_id)
+    if budget.share_nonce is None:
+        raise AppError(409, "budget_not_sent")
+    return links.token(budget.id, budget.share_nonce)
+
+
+def open_for_answer(db: Session, actor: Actor, budget_id: UUID) -> Budget:
+    """A proposta que ainda espera resposta: só essa vai por e-mail."""
+    budget = find(db, actor.company, budget_id)
+    if budget.status != "sent" or is_expired(budget, actor.today):
+        raise AppError(409, "budget_not_open")
+    return budget
+
+
+def settle(
+    db: Session,
+    budget: Budget,
+    decision: Decision,
+    name: str,
+    note: str | None,
+    via: DecidedVia,
+    actor_id: UUID | None,
+    today: date,
+) -> None:
+    """A resposta do cliente, por qualquer caminho. Quem chama já travou o orçamento."""
+    if budget.status in ("approved", "rejected"):
+        raise AppError(409, "budget_decided")
+    if budget.status == "superseded":
+        raise AppError(409, "budget_superseded")
+    if budget.status != "sent":
+        raise AppError(409, "budget_not_sent")
+    # recusar uma proposta vencida só registra o que já aconteceu; aceitar pede versão nova (RN-06)
+    if is_expired(budget, today) and (decision == "approved" or via == "public_link"):
+        raise AppError(409, "budget_expired")
+    budget.status = decision
+    budget.decided_at = datetime.now(UTC)
+    budget.decided_by_name = name
+    budget.decided_via = via
+    budget.decision_note = note or None
+    audit.record(
+        db,
+        budget.organization_id,
+        actor_id,
+        f"budget.{decision}",
+        "budget",
+        budget.id,
+        {"via": via},
+    )
+    db.flush()
+
+
+def decide(db: Session, actor: Actor, budget_id: UUID, data: DecisionIn) -> BudgetOut:
+    budget = _locked(db, actor, budget_id)
+    settle(db, budget, data.decision, data.name, data.note, "internal", actor.user_id, actor.today)
     return _out(db, actor, budget)

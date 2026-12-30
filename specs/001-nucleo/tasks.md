@@ -233,6 +233,8 @@ Direção → Componentes e padrões → Telas-chave e teste da Régua → Fecha
 
 **Para decidir depois**: conta de demonstração, domínio e envio de e-mail de verdade.
 
+**Antes de publicar** (você), além do que a Fase 2 já pede: cadastrar `PUBLIC_LINK_KEY` no Render, diferente da `THROTTLE_KEY`. Sem ela, a API não sobe.
+
 ## Fase 3: Clientes e orçamentos
 
 Ramo `feat/fase-3-orcamentos`. RF-05 a RF-08 e RF-23; RN-01 a RN-07 e RN-28.
@@ -253,10 +255,10 @@ Ramo `feat/fase-3-orcamentos`. RF-05 a RF-08 e RF-23; RN-01 a RN-07 e RN-28.
 
 Ramo `feat/fase-4-aceite`. RF-09, RF-10, RF-24 e RF-37; RN-06, RN-08 e RN-09; SEC-10, SEC-11, SEC-22 e SEC-24.
 
-- [ ] T111 Link público: chave própria, token derivado, só o hash no banco e função que traduz o token (SEC-10)
-- [ ] T112 Visão do cliente sem custo, markup nem margem, e decisão pelo link com limite de tentativas (RF-09, RF-10; RN-08)
-- [ ] T113 Decisão registrada pela equipe, com origem e auditoria (RF-10; SEC-17)
-- [ ] T114 E-mail da proposta e aviso da decisão, depois do commit, com reenvio do que falhar (RF-24, RF-37)
+- [X] T111 Link público: chave própria, token derivado, só o hash no banco e função que traduz o token (SEC-10)
+- [X] T112 Visão do cliente sem custo, markup nem margem, e decisão pelo link com limite de tentativas (RF-09, RF-10; RN-08)
+- [X] T113 Decisão registrada pela equipe, com origem e auditoria (RF-10; SEC-17)
+- [X] T114 E-mail da proposta e aviso da decisão, depois do commit, com reenvio do que falhar (RF-24, RF-37)
 - [ ] T115 Página pública, composição B, com impressão em A4 (T076)
 - [ ] T116 Na tela do orçamento enviado: copiar link, mandar por e-mail, registrar decisão e reenviar aviso
 - [ ] T117 Ponta a ponta do aceite pelo celular, vencida, substituída, decisão dupla e textos gigantes

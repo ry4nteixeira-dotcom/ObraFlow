@@ -43,6 +43,13 @@ TITLES = {
     "budget_not_deletable": "Este orçamento não pode ser excluído",
     "budget_not_revisable": "Este orçamento não aceita revisão",
     "budget_incomplete": "Falta pouco para enviar",
+    "budget_not_sent": "Orçamento ainda não enviado",
+    "budget_not_open": "Este orçamento não espera mais resposta",
+    "budget_decided": "Esta proposta já foi respondida",
+    "budget_expired": "Esta proposta venceu",
+    "budget_superseded": "Existe uma versão mais nova",
+    "client_without_email": "Cliente sem e-mail",
+    "nothing_to_notify": "Não há aviso para enviar",
 }
 DETAILS = {
     "busy": "Outra ação está alterando este registro. Tente de novo.",
@@ -59,6 +66,10 @@ DETAILS = {
     "budget_not_editable": "Crie uma revisão para alterar este orçamento.",
     "budget_not_deletable": "Só se exclui rascunho da primeira revisão. Os demais são histórico.",
     "budget_not_revisable": "Só orçamento enviado ou recusado vira revisão.",
+    "budget_not_sent": "Envie o orçamento para ter o link.",
+    "budget_expired": "Peça uma versão nova.",
+    "budget_superseded": "Peça o link novo.",
+    "client_without_email": "Cadastre o e-mail do cliente ou copie o link.",
 }
 HTTP_CODES = {404: "not_found", 405: "method_not_allowed"}
 

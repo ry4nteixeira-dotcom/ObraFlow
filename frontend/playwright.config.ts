@@ -45,6 +45,7 @@ export default defineConfig({
       // cada teste finge um IP, para o limite de cadastro não misturar os navegadores
       CLIENT_IP_HOPS: '1',
       THROTTLE_KEY: 'chave-usada-so-nos-testes-de-ponta-a-ponta',
+      PUBLIC_LINK_KEY: 'outra-chave-usada-so-nos-testes-de-ponta-a-ponta',
     },
   },
 })

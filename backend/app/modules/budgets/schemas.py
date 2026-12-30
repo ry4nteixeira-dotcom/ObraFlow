@@ -19,6 +19,7 @@ from app.core.schemas import (
     QuantityOut,
 )
 from app.modules.clients.schemas import ClientRef
+from app.modules.identity.schemas import Token
 
 MAX_STAGES = 50
 MAX_ITEMS = 500
@@ -77,6 +78,30 @@ class SendIn(InputModel):
     lock_version: int
 
 
+Decision = Literal["approved", "rejected"]
+Note = Annotated[str, StringConstraints(strip_whitespace=True, max_length=1000)]
+
+
+class DecisionIn(InputModel):
+    """Resposta que chegou por outro meio, registrada pela equipe."""
+
+    decision: Decision
+    name: Name
+    note: Note | None = None
+
+
+class ShareLinkOut(BaseModel):
+    url: str
+
+
+class DecisionOut(BaseModel):
+    name: str
+    at: datetime
+    via: DecidedVia
+    note: str | None
+    notified: bool | None  # nulo quando foi a própria equipe que registrou
+
+
 class ItemOut(BaseModel):
     id: UUID
     category: Category
@@ -121,6 +146,8 @@ class BudgetOut(BaseModel):
     terms: str | None
     stages: list[StageOut]
     sent_at: datetime | None
+    email_sent_at: datetime | None
+    decision: DecisionOut | None
     lock_version: int
     updated_at: datetime
     updated_by_name: str | None
@@ -142,3 +169,58 @@ class BudgetRow(BaseModel):
 
 class BudgetsOut(Page[BudgetRow]):
     pass
+
+
+# o que o cliente vê: nenhum campo de custo, markup ou margem existe aqui (RN-08)
+
+
+class OpenProposalIn(InputModel):
+    token: Token
+
+
+class ProposalDecisionIn(InputModel):
+    token: Token
+    decision: Decision
+    name: Name
+    note: Note | None = None
+    revision: int  # a que a pessoa leu
+
+
+Situation = Literal["open", "approved", "rejected", "expired", "superseded"]
+
+
+class ProposalCompany(BaseModel):
+    name: str
+    phone: str | None
+    email: str | None
+
+
+class ProposalItem(BaseModel):
+    description: str
+    quantity: QuantityOut
+    unit: str
+    price: MoneyOut
+
+
+class ProposalStage(BaseModel):
+    name: str
+    price: MoneyOut
+    items: list[ProposalItem]
+
+
+class ProposalOut(BaseModel):
+    company: ProposalCompany
+    number: int
+    revision: int
+    title: str
+    client_name: str
+    sent_at: datetime
+    valid_until: date
+    terms: str | None
+    stages: list[ProposalStage]
+    items_total: MoneyOut
+    discount_amount: MoneyOut
+    price_total: MoneyOut
+    situation: Situation
+    decided_by_name: str | None
+    decided_at: datetime | None

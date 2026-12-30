@@ -19,6 +19,7 @@ CONTENT_SECURITY_POLICY = (
     "form-action 'self'; frame-ancestors 'none'"
 )
 DOCS_PATHS = ("/docs", "/docs/oauth2-redirect")
+PROPOSAL_PATH = "/proposta"  # a página do cliente, aberta por link (SEC-10)
 
 
 class RequestLogMiddleware:
@@ -79,6 +80,9 @@ class SecurityHeadersMiddleware:
                 headers["X-Content-Type-Options"] = "nosniff"
                 if path.startswith("/api/"):
                     headers["Cache-Control"] = "no-store"
+                if path == PROPOSAL_PATH:
+                    headers["X-Robots-Tag"] = "noindex, nofollow"
+                    headers["Referrer-Policy"] = "no-referrer"
             await send(message)
 
         await self.app(scope, receive, send_with_headers)

@@ -73,7 +73,7 @@ Inclui as rotas da versão 2 (fotos, atividades, relatórios e portal).
 | `POST /work-logs/closing/preview` · `POST /work-logs/closing` | RF-19 |
 | `GET /dashboard` | RF-21 |
 | `GET /exports/finance.csv` · `/exports/work-logs.csv` | RF-22 |
-| `GET /public/budgets/{token}` · `POST /public/budgets/{token}/decision` | RF-09, RF-10 |
+| `POST /public/budgets` · `POST /public/budgets/decision` (o token vai no corpo) | RF-09, RF-10 |
 | `POST /budgets/{id}/send-email` | RF-24 |
 | `GET POST /projects/{id}/photos` · `PATCH DELETE /photos/{id}` | RF-25 |
 | `GET POST /projects/{id}/change-requests` · `PATCH /change-requests/{id}` | RF-26 |
@@ -110,6 +110,8 @@ O aviso do RF-37 é enviado após o commit da decisão; a rota `notify-decision`
 
 **`POST /work-logs/closing`** recebe os IDs exibidos na prévia. Se algum mudou ou já foi fechado, responde `409` e nada é gravado: a pessoa nunca fecha algo diferente do que viu.
 
-**`POST /public/budgets/{token}/decision`** recebe `decision`, `name`, `note` e a `revision` visualizada. Só funciona para orçamento enviado e dentro da validade.
+**`POST /public/budgets`** devolve a visão do cliente. É `POST` para o token ir no corpo: no caminho, ele apareceria no log de quem hospeda. O link que o cliente recebe é `/proposta#token`, e o navegador não manda ao servidor o que vem depois do `#`.
+
+**`POST /public/budgets/decision`** recebe `token`, `decision`, `name`, `note` e a `revision` visualizada. Só funciona para orçamento enviado e dentro da validade.
 
 **`GET /projects/{id}/result`** devolve cada parcela da conta (contratado, previsto, comprometido, pago, diárias em aberto, sem etapa) e as margens já calculadas. O frontend não refaz a conta.
