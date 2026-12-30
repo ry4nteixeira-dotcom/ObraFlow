@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="base.css" />
     <link rel="stylesheet" href="ruler.css" />
     <link rel="stylesheet" href="amostra.css" />
+    <link rel="stylesheet" href="prototipo.css" />
   </head>
   <body>
     <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -71,7 +72,7 @@
     <header class="cover on-frame">
       <div class="cover-bar">
         <a class="brand" href="obra.html">ObraFlux</a>
-        <a class="cover-link" href="obra.html">Ver a tela da obra</a>
+        <a class="cover-link" href="index.html">Ver todas as telas</a>
       </div>
       <h1 class="text-title-1">Direção visual do ObraFlux</h1>
       <p>
@@ -418,13 +419,44 @@
       <section aria-labelledby="movimento">
         <h2 id="movimento" class="text-title-2">Movimento</h2>
         <p class="measure">
-          Botão encolhe 3% ao toque, menu cresce do botão que o abriu, e a trena anda até o valor
-          novo quando alguém informa o progresso. Troca de tela, filtros e números aparecem na hora.
+          Um gesto só marca o ObraFlux: a trena é puxada. Ao abrir uma tela ela sai do gancho e para
+          na leitura; tocar numa obra do painel faz a trena da linha crescer até a tela dela. O
+          resto responde a quem usa e some rápido. Números e textos nunca se mexem.
         </p>
+        <div class="motion">
+          <div>
+            <h3 class="text-title-3">Abrir uma tela</h3>
+            <div
+              id="abertura"
+              class="ruler"
+              data-layout="list"
+              data-progress="40"
+              data-planned="3200.00"
+              data-committed="1900.00"
+            ></div>
+            <button id="de-novo" class="button button-secondary" type="button">Ver de novo</button>
+          </div>
+          <div>
+            <h3 class="text-title-3">Informar o progresso</h3>
+            <p class="text-caption">Puxe com o dedo ou com o mouse.</p>
+            <div class="pull">
+              <div class="ruler" data-layout="pull" data-progress="40"></div>
+              <input
+                type="range"
+                min="0"
+                max="100"
+                step="1"
+                value="40"
+                aria-label="Progresso, para experimentar"
+              />
+            </div>
+          </div>
+        </div>
       </section>
     </main>
 
     <script src="ruler.js"></script>
+    <script src="ruler-input.js"></script>
     <script src="amostra.js"></script>
   </body>
 </html>

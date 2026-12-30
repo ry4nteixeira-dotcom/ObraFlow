@@ -9,6 +9,10 @@
   background: var(--color-surface);
 }
 
+html:has(> .proposal-a)::view-transition {
+  background: var(--color-surface);
+}
+
 .sheet {
   max-width: calc(62rem + 2 * var(--page-padding));
   margin-inline: auto;

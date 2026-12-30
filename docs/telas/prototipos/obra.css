@@ -236,6 +236,11 @@ h1,
   }
 }
 
+/* quem abre a obra pelo painel vê a trena da linha crescer até esta (painel-a.js) */
+.work .ruler-scale {
+  view-transition-name: trena;
+}
+
 .work .ruler {
   grid-column: 1 / -1;
   /* o zero da trena fica no prumo do título */
@@ -855,9 +860,9 @@ h1,
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     height: calc(var(--bottombar-height) + env(safe-area-inset-bottom));
-    padding-bottom: env(safe-area-inset-bottom);
+    padding: var(--space-1) var(--space-2) calc(var(--space-1) + env(safe-area-inset-bottom));
     border-top: var(--border-width) solid transparent;
-    background: var(--color-surface);
+    background: var(--color-frame);
     /* sobe por trás dos cantos dos botões flutuantes, para o texto da folha não aparecer cortado */
     box-shadow: 0 calc(-1 * (var(--space-2) + var(--radius-float))) 0 var(--color-surface);
   }
@@ -867,22 +872,23 @@ h1,
     place-content: center;
     justify-items: center;
     gap: 2px;
-    color: var(--color-text-muted);
+    border-radius: var(--radius-control);
+    color: var(--color-on-frame-muted);
     font-size: 0.75rem;
-    font-stretch: 87.5%;
     line-height: 1rem;
-    font-weight: 600;
+    font-weight: 500;
     text-decoration: none;
     -webkit-tap-highlight-color: transparent;
   }
 
   .bottombar a[aria-current] {
-    color: var(--color-action);
-    font-weight: 700;
+    background: var(--color-frame-selected);
+    color: var(--color-on-frame);
+    font-weight: 650;
   }
 
   .bottombar a:active {
-    color: var(--color-action);
+    background: var(--color-frame-selected);
   }
 
   .bottombar a:focus-visible {

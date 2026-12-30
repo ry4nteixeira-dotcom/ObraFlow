@@ -11,9 +11,17 @@
     <link rel="stylesheet" href="base.css" />
     <link rel="stylesheet" href="ruler.css" />
     <link rel="stylesheet" href="obra.css" />
+    <link rel="stylesheet" href="prototipo.css" />
+    <!-- na troca de tela, a trena da lista vira a trena da obra: a página espera por ela -->
+    <link rel="expect" href="#fim" blocking="render" />
   </head>
   <body>
     <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+    <aside class="proto on-frame" aria-label="Controles do protótipo">
+      <p>Visão geral da obra</p>
+      <a href="index.html">Telas</a>
+    </aside>
 
     <!-- desenhados em 20 × 20; o da página atual vem preenchido -->
     <svg class="sprite" aria-hidden="true" focusable="false">
@@ -82,9 +90,9 @@
     <header class="topbar on-frame">
       <a class="brand" href="obra.html">ObraFlux</a>
       <nav class="mainnav" aria-label="Principal">
-        <a href="#conteudo">Painel</a>
-        <a href="#conteudo">Orçamentos</a>
+        <a href="painel-a.html">Painel</a>
         <a href="#conteudo" aria-current="page">Obras</a>
+        <a href="editor-a.html">Orçamentos</a>
         <a href="#conteudo">Financeiro</a>
       </nav>
       <a class="who" href="#conteudo">
@@ -396,14 +404,14 @@
       </main>
     </div>
 
-    <nav class="bottombar on-surface" aria-label="Principal no celular">
-      <a href="#conteudo"
+    <nav class="bottombar on-frame" aria-label="Principal no celular">
+      <a href="painel-a.html"
         ><svg class="icon" aria-hidden="true"><use href="#i-painel" /></svg>Painel</a
       >
       <a href="#conteudo" aria-current="page"
         ><svg class="icon" aria-hidden="true"><use href="#i-obras-cheio" /></svg>Obras</a
       >
-      <a href="#conteudo"
+      <a href="editor-a.html"
         ><svg class="icon" aria-hidden="true"><use href="#i-orcamentos" /></svg>Orçamentos</a
       >
       <a href="#conteudo"
@@ -416,5 +424,6 @@
 
     <script src="ruler.js"></script>
     <script src="obra.js"></script>
+    <i id="fim"></i>
   </body>
 </html>

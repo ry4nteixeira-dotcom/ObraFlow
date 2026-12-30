@@ -38,8 +38,20 @@
 
 .work-row {
   position: relative;
+  view-transition-class: mesma-linha;
   padding-block: var(--space-4);
   border-bottom: var(--border-width) solid var(--color-divider);
+}
+
+/* trocar a ordem leva cada linha ao lugar novo; o que não muda nem pisca */
+::view-transition-group(*.mesma-linha) {
+  background: var(--color-surface);
+}
+
+.is-sorting::view-transition-old(*),
+.is-sorting::view-transition-new(*) {
+  animation-duration: var(--dur-screen);
+  animation-delay: 0ms;
 }
 
 .work-name {

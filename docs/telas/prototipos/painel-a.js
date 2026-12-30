@@ -19,6 +19,19 @@
   const order = document.getElementById('ordem')
   let state = {}
 
+  /** Só a obra do cenário de referência tem tela; a trena da linha vira a trena dela. */
+  function link(work) {
+    const opens = work.name === 'Reforma do apartamento 302'
+    const node = el('a', { href: opens ? 'obra.html' : '#conteudo' }, work.name)
+    if (!opens) return node
+    node.addEventListener('click', () => {
+      const scale = node.closest('.work-row').querySelector('.ruler-scale')
+      scale.style.viewTransitionName = 'trena'
+      sessionStorage.setItem('trena', '1')
+    })
+    return node
+  }
+
   function row(work) {
     const why = work.reasons.map(({ text }) => alert(text))
     const item = el(
@@ -27,7 +40,7 @@
       el(
         'div.work-name',
         null,
-        el('h3.text-title-3', null, el('a', { href: 'obra.html' }, work.name)),
+        el('h3.text-title-3', null, link(work)),
         el('p.text-caption', null, work.client),
         el('p.text-caption', null, `Entrega ${Apoio.date(work.due)}`),
       ),
@@ -60,8 +73,13 @@
 
   order.addEventListener('change', () => {
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (still || !document.startViewTransition) render()
-    else document.startViewTransition(render)
+    if (still || !document.startViewTransition) {
+      render()
+      return
+    }
+    const root = document.documentElement
+    root.classList.add('is-sorting')
+    void document.startViewTransition(render).finished.finally(() => root.classList.remove('is-sorting'))
   })
 
   document.addEventListener('proto:state', ({ detail }) => {

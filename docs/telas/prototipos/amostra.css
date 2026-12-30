@@ -433,3 +433,23 @@ section > h2 + p {
     font-weight: 400;
   }
 }
+
+/* movimento: a mesma abertura e o mesmo gesto das telas */
+.motion {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: var(--space-6) var(--space-7);
+  margin-top: var(--space-4);
+}
+
+.motion :is(.ruler, .pull) {
+  margin: var(--space-2) calc(-1 * var(--space-2)) 0;
+}
+
+.motion .pull .ruler {
+  margin: 0;
+}
+
+.motion .button {
+  margin-top: var(--space-4);
+}

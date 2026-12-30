@@ -369,8 +369,8 @@ td.right {
 
 /*
  * Troca de tela (MOTION_GUIDELINES §3). A moldura não se move: a folha desliza do lugar antigo ao
- * novo, abrindo mais ou menos azul, e o conteúdo troca por transparência. Sem suporte do navegador,
- * a tela troca na hora.
+ * novo, abrindo mais ou menos azul, e só o que está escrito troca. O texto antigo sai antes de o
+ * novo entrar, para os dois não se misturarem. Sem suporte do navegador, a tela troca na hora.
  */
 .app-top,
 .topbar {
@@ -381,20 +381,53 @@ td.right {
   view-transition-name: folha;
 }
 
-::view-transition-group(*),
-::view-transition-old(*),
-::view-transition-new(*) {
+::view-transition {
+  background: var(--color-frame);
+}
+
+::view-transition-group(*) {
   animation-duration: var(--dur-screen);
   animation-timing-function: var(--ease-out);
 }
 
-/* a folha muda de altura entre as telas: o desenho dela não pode esticar junto */
+::view-transition-old(*) {
+  animation-duration: calc(var(--dur-screen) * 0.35);
+}
+
+::view-transition-new(*) {
+  animation-duration: calc(var(--dur-screen) * 0.75);
+  animation-delay: calc(var(--dur-screen) * 0.25);
+}
+
+/* a folha é um objeto só: continua branca enquanto o texto dela troca, e o desenho não estica */
+::view-transition-group(folha) {
+  border-top-left-radius: var(--radius-sheet);
+  background: var(--color-surface);
+}
+
 ::view-transition-old(folha),
 ::view-transition-new(folha) {
   width: 100%;
   height: 100%;
   object-fit: none;
   object-position: left top;
+}
+
+/* o que é a mesma coisa nas duas telas não some no meio do caminho */
+::view-transition-old(trena),
+::view-transition-new(trena),
+::view-transition-old(moldura),
+::view-transition-new(moldura),
+::view-transition-old(*.mesma-linha),
+::view-transition-new(*.mesma-linha) {
+  animation-duration: var(--dur-screen);
+  animation-delay: 0ms;
+}
+
+@media (max-width: 47.99rem) {
+  ::view-transition-group(folha) {
+    border-top-right-radius: var(--radius-sheet);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

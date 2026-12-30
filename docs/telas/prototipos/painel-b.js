@@ -28,6 +28,9 @@
     document.getElementById('foco-medida').textContent = measured(work)
     Object.assign(tape.dataset, ruler(work, 'hero').dataset)
     tape.dispatchEvent(new Event('ruler:update'))
+    // só a obra do cenário de referência tem tela
+    const opens = work.name === 'Reforma do apartamento 302'
+    document.getElementById('abrir').href = opens ? 'obra.html' : '#conteudo'
     for (const tab of queue.querySelectorAll('button')) {
       tab.setAttribute('aria-pressed', String(tab.dataset.name === work.name))
     }
@@ -56,7 +59,7 @@
       el(
         'div.work-name',
         null,
-        el('h3.text-title-3', null, el('a', { href: 'obra.html' }, work.name)),
+        el('h3.text-title-3', null, el('a', { href: '#conteudo' }, work.name)),
         el('p.text-caption.num', null, `Entrega ${date(work.due)}`),
         el(
           'p.text-caption.num',
