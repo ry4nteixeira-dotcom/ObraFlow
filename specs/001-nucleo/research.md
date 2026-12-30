@@ -334,14 +334,14 @@ Decisões tomadas sem você, para confirmar:
 
 Corrigidos com teste: contrato negativo ao baixar o valor-base; obra com mais de 50 etapas travada; 500 ao mover conta de obra; aviso com valor indo para quem virou Campo; supressão recusada sem explicação; marcas perdidas na tela Hoje (ao salvar, ao recarregar a lista e à meia-noite); e-mail longo empurrando a tela.
 
-**Ainda por corrigir:**
+**Os demais achados, todos corrigidos depois:**
 
-1. `EditorPage.tsx`: o diálogo de envio mostra o e-mail do cliente anterior quando o cliente foi trocado e não salvo.
+1. ~~Diálogo de envio com o e-mail do cliente anterior~~ (corrigido).
 2. ~~A busca voltava ao texto anterior~~ (corrigido).
 3. ~~Formulários que abrem com dado velho do cache~~ (corrigido).
 4. ~~Trocar de empresa ou sair perdia o que não foi salvo~~ (corrigido).
 5. ~~"Valor do dia" vazio vira R$ 0,00~~ (corrigido).
-6. `EditorPage.tsx`: excluir rascunho alterado pergunta "Salvar antes de sair?" sobre o que já foi excluído.
+6. ~~Excluir rascunho alterado perguntava se queria salvar~~ (corrigido).
 7. ~~A tela do caixa quebrava ao trocar o período~~ (corrigido).
 
 A revisão de segurança (`security-review`) das Fases 3 a 8 ainda não foi feita.

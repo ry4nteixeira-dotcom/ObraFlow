@@ -3,6 +3,7 @@
  * dividido em custo e lucro; na folha, uma etapa aberta por vez, e cada item num painel.
  */
 import { useEffect, useReducer, useRef, useState, type ReactNode } from 'react'
+import { flushSync } from 'react-dom'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useNavigate, useParams } from 'react-router'
 import { ApiError, call } from '../../lib/api/call'
@@ -200,7 +201,10 @@ function Editor({ budget }: { budget: Budget }) {
   async function askToSend() {
     const lacking = missing(draft, totals, todayHere())
     setPending(lacking)
-    if (lacking.length === 0) setAsking('send')
+    if (lacking.length > 0) return
+    // o e-mail do diálogo é o do cliente salvo: trocado o cliente, grava antes de perguntar
+    if (draft.client.id !== budget.client.id && !(await save())) return
+    setAsking('send')
   }
 
   const send = () =>
@@ -239,7 +243,8 @@ function Editor({ budget }: { budget: Budget }) {
   const remove = () =>
     attempt('other', async () => {
       await call(api.DELETE('/api/v1/budgets/{budget_id}', { params: { path } }))
-      setSaved(draft) // não há mais o que salvar: sair não pergunta
+      // não há mais o que salvar; a tela precisa saber disso antes de trocar, para não perguntar
+      flushSync(() => setSaved(draft))
       await forgetLists()
       const back = addendum ? `/obras/${budget.project!.id}/aditivos` : LIST
       await navigate(back, { replace: true, viewTransition: true })

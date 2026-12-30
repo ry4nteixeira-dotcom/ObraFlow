@@ -269,3 +269,34 @@ test('the field role does not reach budgets', async () => {
   expect(await screen.findByRole('heading', { name: 'Sem acesso' })).toBeTruthy()
   expect(await requests('GET /api/v1/budgets/b1')).toHaveLength(0)
 })
+
+test('changing the client saves first, so the send dialog shows the right e-mail', async () => {
+  const paulo = { id: 'c2', name: 'Paulo Lima', email: 'paulo@exemplo.com' }
+  await openEditor(undefined, {
+    [PUT]: answer(200, referenceBudget({ lock_version: 3, client: paulo })),
+    'GET /api/v1/clients': listOf([paulo]),
+  })
+  click('Dados da proposta')
+  click('Trocar')
+  fireEvent.click(await screen.findByRole('button', { name: 'Paulo Lima' }))
+  click('Usar estes dados')
+
+  click('Enviar proposta')
+
+  const dialog = await screen.findByRole('dialog', { name: 'Enviar a proposta para Paulo Lima?' })
+  expect(dialog.textContent).toContain('paulo@exemplo.com')
+  expect(dialog.textContent).not.toContain('marina@exemplo.com')
+  expect(await requests(PUT)).toHaveLength(1)
+})
+
+test('deleting a changed draft does not ask to save it', async () => {
+  await openEditor(undefined, { 'DELETE /api/v1/budgets/b1': answer(204) })
+  type('Desconto', '10')
+
+  click('Excluir rascunho')
+  const dialog = await screen.findByRole('dialog', { name: 'Excluir este rascunho?' })
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Excluir rascunho' }))
+
+  await waitFor(() => expect(window.location.pathname).toBe('/orcamentos'))
+  expect(screen.queryByRole('dialog', { name: 'Salvar antes de sair?' })).toBeNull()
+})
