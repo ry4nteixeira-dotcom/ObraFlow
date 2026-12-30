@@ -29,6 +29,7 @@ Sistema para empresas de obra e reforma: orçamento, obra, finanças, equipe e p
 | 6. Financeiro e fluxo de caixa | Pronta no ramo `feat/fase-6-financeiro`, sem publicar |
 | 7. Equipe e diárias | Pronta no ramo `feat/fase-7-equipe`, sem publicar |
 | 8. Resultado e painel | Pronta no ramo `feat/fase-8-resultado`, sem publicar |
+| 14. Página de apresentação | Primeira versão em `landing/`, no ramo `feat/fase-14-landing`, sem publicar |
 | 9. Portão do piloto | Não iniciada |
 
 ### Versão 2

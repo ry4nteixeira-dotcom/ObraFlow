@@ -179,6 +179,7 @@ Cada fase ganha sua própria especificação em `specs/` quando chegar a vez.
 
 ## Fase 14 — Landing
 
+- **Situação (30/12/2026):** primeira versão em `landing/`, no ramo `feat/fase-14-landing`, sem publicar. É uma proposta: o desenho espera a sua aprovação. As telas são fotos do produto com dados fictícios. Publicar no Cloudflare Pages exige criar a conta. Os botões apontam para `obraflux.onrender.com`, que ainda não tem as Fases 3 a 8.
 - **Funcionalidades:** landing com parallax conforme MOTION_GUIDELINES.
 - **Dependências:** telas reais do produto.
 - **Aceitação:** RNF-03 e RNF-04; página completa sem o efeito.
