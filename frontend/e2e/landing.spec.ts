@@ -1,4 +1,4 @@
-// A página de apresentação (Fase 14): estática, sem script, servida aqui direto dos arquivos.
+// A página de apresentação (Fase 14): estática, só com script próprio, servida aqui direto dos arquivos.
 import { readFileSync } from 'node:fs'
 import { extname } from 'node:path'
 import { expect, test, type Page } from '@playwright/test'
@@ -8,6 +8,7 @@ const file = (path: string) => readFileSync(new URL(`../../${path}`, import.meta
 const TYPES: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css',
+  '.js': 'text/javascript',
   '.svg': 'image/svg+xml',
   '.webp': 'image/webp',
   '.woff2': 'font/woff2',
@@ -30,7 +31,7 @@ async function open(page: Page) {
   return problems
 }
 
-test('says what the product does, leads to the account and has no script', async ({ page }) => {
+test('says what the product does, leads to the account and only runs its own scripts', async ({ page }) => {
   const problems = await open(page)
 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
@@ -41,7 +42,9 @@ test('says what the product does, leads to the account and has no script', async
     'https://obraflux.onrender.com/cadastrar',
   )
   await expect(page.getByText('dados fictícios')).toBeVisible()
-  expect(await page.locator('script').count()).toBe(0)
+  for (const script of await page.locator('script').all()) {
+    expect(await script.getAttribute('src')).toMatch(/^(vendor\/)?[\w.]+\.js$/)
+  }
   for (const image of await page.locator('img').all()) {
     await image.scrollIntoViewIfNeeded()
     await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth)).not.toBe(0)
@@ -51,21 +54,25 @@ test('says what the product does, leads to the account and has no script', async
 })
 
 test('fits and is accessible from the small phone to the computer', async ({ page }) => {
+  // parada: as entradas não podem deixar a auditoria medir texto pela metade
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   await open(page)
   await expectAccessibleAndFitting(page)
 })
 
-test('the layers move with the scroll, and stand still with reduced motion', async ({ page }) => {
+test('the layers move with the scroll on the computer, and stand still with reduced motion', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
   await open(page)
-  const moving = () =>
-    page
-      .locator('.layer')
-      .evaluateAll((layers) => layers.map((layer) => getComputedStyle(layer).animationName))
-  const supported = await page.evaluate(() => CSS.supports('animation-timeline', 'view()'))
-  if (supported) expect(await moving()).not.toContain('none')
+  const layer = page.locator('.layer-back')
+  const position = () => layer.evaluate((element) => getComputedStyle(element).transform)
+  const before = await position()
+  await page.evaluate(() => window.scrollTo(0, 300))
+  await expect.poll(position).not.toBe(before)
 
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  expect(new Set(await moving())).toEqual(new Set(['none']))
+  await expect.poll(position).toBe('none')
 })
 
 test('the colors and sizes are the same as in the product', () => {
