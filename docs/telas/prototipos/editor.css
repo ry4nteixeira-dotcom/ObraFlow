@@ -120,7 +120,7 @@
 }
 
 .budget .col-total {
-  width: 7.25rem;
+  width: 7.75rem;
 }
 
 .budget .col-remove {
@@ -351,6 +351,7 @@ textarea.cell {
   /* 27rem dos campos, 3 de intervalo e a conta: juntos têm a largura da planilha */
   grid-template-columns: auto minmax(0, 42rem);
   align-items: end;
+  justify-content: start;
   gap: var(--space-4) var(--space-7);
   margin-top: auto;
   padding-block: var(--space-3) var(--space-4);

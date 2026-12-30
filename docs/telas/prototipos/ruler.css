@@ -250,7 +250,7 @@
   animation-name: ruler-body;
 }
 
-.ruler-pulling :is(.ruler-excess, .ruler-cost, .ruler-read-cost) {
+.ruler-pulling :is(.ruler-excess, .ruler-cost) {
   animation: ruler-tape calc(var(--pull) * 0.6) var(--ease-out)
     calc(var(--pull-delay, 0ms) + var(--pull) * 0.45) backwards;
 }
@@ -262,10 +262,6 @@
 /* os números de giz só somem quando a fita ou a hachura chega em cima deles */
 .ruler-pulling .ruler-ghost.ruler-covered {
   animation: ruler-ghost calc(var(--pull) * 0.45) linear var(--pull-delay, 0ms) backwards;
-}
-
-.ruler-pulling .ruler-read-cost {
-  animation-name: ruler-fade;
 }
 
 @keyframes ruler-tape {
@@ -300,12 +296,6 @@
 @keyframes ruler-ghost {
   from {
     visibility: visible;
-  }
-}
-
-@keyframes ruler-fade {
-  from {
-    opacity: 0;
   }
 }
 

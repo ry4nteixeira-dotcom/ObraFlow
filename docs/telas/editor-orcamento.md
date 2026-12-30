@@ -39,7 +39,7 @@ Na folha, uma tabela só, com um grupo por etapa:
 | Quantidade | 6,75 rem | ✓ |
 | Unidade | 5,75 rem | ✓ |
 | Custo unitário | 7,5 rem | ✓ |
-| Custo · Preço | 7,25 rem cada | calculado |
+| Custo · Preço | 7,75 rem cada | calculado |
 
 O que se digita tem uma linha embaixo, como no talão de orçamento de papel; o que a tela calcula não tem. O cabeçalho das colunas acompanha a rolagem.
 

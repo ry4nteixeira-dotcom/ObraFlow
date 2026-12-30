@@ -4,16 +4,16 @@
   margin-top: var(--space-1);
 }
 
-.screens {
-  border-top: var(--border-width) solid var(--color-divider);
-}
-
 .screen {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   gap: var(--space-4) var(--space-6);
   padding-block: var(--space-5);
   border-bottom: var(--border-width) solid var(--color-divider);
+}
+
+.screen:first-child {
+  padding-top: 0;
 }
 
 .options {
@@ -58,6 +58,10 @@
   font-size: var(--text-caption-size);
   line-height: var(--text-caption-line);
   font-weight: 600;
+}
+
+.screens + .section {
+  margin-top: var(--space-6);
 }
 
 .more-screens {

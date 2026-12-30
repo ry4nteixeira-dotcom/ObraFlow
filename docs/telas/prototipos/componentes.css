@@ -20,7 +20,8 @@
   align-items: center;
   gap: var(--space-5);
   min-height: var(--topbar-height);
-  padding-inline: var(--space-5);
+  /* a marca fica no prumo do título, e a conta, no da margem direita */
+  padding-inline: var(--space-6);
   background: var(--color-frame);
   color: var(--color-on-frame);
 }
@@ -70,7 +71,7 @@
   align-content: center;
   justify-items: end;
   min-height: var(--target-min);
-  margin-left: auto;
+  margin: 0 calc(-1 * var(--space-2)) 0 auto;
   padding: 0 var(--space-2);
   border: 0;
   border-radius: var(--radius-control);

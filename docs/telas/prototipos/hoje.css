@@ -417,6 +417,10 @@
     width: 100%;
   }
 
+  .day-stage {
+    max-width: none;
+  }
+
   .crew-row:has(.choice) {
     grid-template-columns: minmax(0, 1fr);
   }

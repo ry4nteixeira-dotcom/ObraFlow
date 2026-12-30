@@ -246,7 +246,8 @@ test('losing the connection keeps what was marked (RNF-12)', async ({ page }) =>
 test('with reduced motion nothing moves by itself', async ({ page }) => {
   for (const screen of ['painel-a', 'painel-b', 'obra', 'hoje-a', 'proposta-a']) {
     await page.goto(`/prototipos/${screen}.html`)
-    // trocar de cor ou de transparência continua valendo; deslocar, recortar e esticar, não
+    // trocar de cor ou de transparência continua valendo, inclusive na troca de página; deslocar,
+    // recortar e esticar, não
     const moving = await page.evaluate(() =>
       document
         .getAnimations()
@@ -261,7 +262,12 @@ test('with reduced motion nothing moves by itself', async ({ page }) => {
                 : 'script'
           return `${name} em .${target?.getAttribute('class') ?? '?'}`
         })
-        .filter((text) => !/^(background-color|color|opacity|border-)/.test(text)),
+        .filter(
+          (text) =>
+            !/^(background-color|color|opacity|border-|-ua-view-transition-fade|-ua-mix-blend)/.test(
+              text,
+            ),
+        ),
     )
     expect(moving, screen).toEqual([])
   }

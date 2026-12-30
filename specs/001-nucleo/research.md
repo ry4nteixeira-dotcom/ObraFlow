@@ -283,3 +283,29 @@ O que faltou ou atrapalhou (T050):
 - **Revisões**: a `code-review` achou quatro falhas (limite furado por pedidos simultâneos, convite dado como enviado, links de senha antigos válidos e token no caminho), todas corrigidas com teste. A análise de segurança do ramo foi feita sem subagentes e não achou outra falha explorável.
 - **Em aberto, para decidir**: convites feitos por um administrador continuam válidos depois que ele é removido. Eles aparecem em "Convites esperando" e podem ser cancelados.
 - **Não verificado**: Firefox e WebKit (só o CI roda), leitor de tela, envio real pela Resend, `CLIENT_IP_HOPS` no Render e o site publicado.
+
+## Fase 1: telas-chave e movimento (30/12/2026)
+
+Conferência das oito composições (T083 e T084), em cada situação do seletor "Situações":
+
+| O que | Como | Resultado |
+|---|---|---|
+| WCAG 2.2 AA | axe em 172 combinações de tela, situação e largura (320 e 1280 px), com movimento reduzido | Nenhum problema. Corrigidos no caminho: lista de dados do editor malformada e alvo coberto pela barra |
+| Larguras | 320, 360, 768 e 1280 px | Sem rolagem lateral, inclusive com nome de 160 caracteres e R$ 999.999.999,99 |
+| Teclado | Orçamento montado só com ele; painel, diálogo e trena com setas e Esc | Funciona, e o foco volta a quem abriu |
+| Toque | Puxar a trena com o dedo; rolar por cima dela | Puxa de 5 em 5; rolar não muda o valor |
+| Contas do editor | Cenário de referência | 6.200,00 de custo, 8.200,00 de total, 24,39% de margem; 30% de markup vira 23,08% |
+| Papel | A4, com 4 e com 72 itens | Sem etapa cortada nem título sozinho |
+| Dado proibido | Busca no documento inteiro | A proposta não tem custo, markup, margem nem lucro; "Hoje" não tem dinheiro |
+| Valores | Busca de cor, duração e curva fora de `tokens.css`; requisitos citados; links | Nenhum valor solto, 44 requisitos citados existem, nenhum link quebrado |
+| Navegadores | Testes de ponta a ponta no CI, em Chromium, Firefox e WebKit | Ver o CI do ramo `feat/fase-1-telas-chave` |
+
+Decisões tomadas sem você, para confirmar:
+
+- A versão **A** é a sugerida nas quatro telas; os motivos estão em cada especificação.
+- A abertura da trena, a troca de tela e a ordenação passaram a se mover, a seu pedido de "animações simples, mas que fazem o site parecer caro".
+- O telefone, o e-mail da empresa e a linha de assinatura no papel entraram na proposta sem requisito escrito.
+- A visão geral da obra ganhou a barra inferior azul e a ordem de destinos de `navegacao.md`.
+
+**Não verificado:** leitor de tela, celular de verdade (dedo com luva, sol, internet ruim), fluidez em aparelho intermediário, digitação com 500 itens num computador comum e alto contraste do Windows.
+

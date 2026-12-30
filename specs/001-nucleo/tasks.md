@@ -184,8 +184,8 @@ Contas de usuário e empresas (Fase 2), qualquer tabela de negócio, design das 
 
 ## Marco 4: Fechamento
 
-- [ ] T083 Revisar o conjunto: WCAG 2.2, 320, 360, 768 e 1280 px, teclado, movimento reduzido e conteúdo extremo; registrar o não verificado em `specs/001-nucleo/research.md` (RNF-04, RNF-05)
-- [ ] T084 Conferir que todo valor das especificações vem de um token e que todo RF e RN citado existe; registrar em `specs/001-nucleo/research.md`
+- [X] T083 Revisar o conjunto: WCAG 2.2, 320, 360, 768 e 1280 px, teclado, movimento reduzido e conteúdo extremo; registrar o não verificado em `specs/001-nucleo/research.md` (RNF-04, RNF-05)
+- [X] T084 Conferir que todo valor das especificações vem de um token e que todo RF e RN citado existe; registrar em `specs/001-nucleo/research.md`
 - [ ] T085 Atualizar `docs/DESIGN_SYSTEM.md`, `docs/ROADMAP.md` e `README.md` e pedir a sua aprovação da fase
 
 ## Dependências da Fase 1
