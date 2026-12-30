@@ -319,3 +319,4 @@ Ramo `feat/fase-8-resultado`. RF-20 a RF-22; RN-23 a RN-27, RN-33, RN-38 e RN-44
 - [x] T149 (você) Cadastrar `BACKUP_PASSPHRASE` e guardar a senha fora do GitHub
 - [ ] T150 Ensaiar a troca para um banco recuperado, antes do piloto (RNF-06)
 - [x] T151 Exclusão a pedido e encerramento de empresa, ensaiados no banco de teste (SEC-20): `backend/scripts/privacy.py`
+- [x] T152 Conferência de `docs/SECURITY.md` item a item e tentativa de cruzar empresas: [resultado](../../docs/CONFERENCIA_SEGURANCA.md)

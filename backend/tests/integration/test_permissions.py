@@ -339,3 +339,68 @@ def test_one_company_never_reaches_another(identity_app: FastAPI, outbox: Outbox
     own = reference_budget(second)
     copy = f"/api/v1/budgets/{own['id']}/duplicate"
     assert second.client.post(copy, json={"client_id": ids["client_id"]}).status_code == 404
+
+
+def test_another_company_record_is_refused_inside_a_form(
+    identity_app: FastAPI, outbox: Outbox
+) -> None:
+    """A tentativa de cruzar empresas pelo corpo do pedido, e não pelo endereço (Fase 9)."""
+    first = owner(identity_app, outbox, "Primeira")
+    second = owner(identity_app, outbox, "Segunda")
+    theirs = everything(identity_app, outbox, first)
+    mine = everything(identity_app, outbox, second)
+    wait = {"project_id": theirs["project_id"], "until": in_days(0)}
+    preview = ok(first.client.post("/api/v1/work-logs/closing/preview", json=wait))
+    before = snapshot(first)
+
+    project = f"/api/v1/projects/{mine['project_id']}"
+    bill = {
+        "direction": "payable",
+        "category": "material",
+        "description": "Invasão",
+        "amount": "1.00",
+        "due_on": in_days(1),
+        "project_id": mine["project_id"],
+        "stage_id": theirs["stage_id"],
+    }
+    day = {"project_id": mine["project_id"], "work_date": in_days(0)}
+    log = {"worker_id": mine["worker_id"], "day_fraction": "1", "stage_id": theirs["stage_id"]}
+    attempts: list[tuple[str, str, Any]] = [
+        ("POST", "/api/v1/finance/entries", bill),
+        ("PATCH", f"/api/v1/finance/entries/{mine['entry_id']}", {"stage_id": theirs["stage_id"]}),
+        ("POST", "/api/v1/work-logs/batch", day | {"logs": [log]}),
+        ("PUT", f"{project}/members", {"membership_ids": [theirs["membership_id"]]}),
+        ("PUT", f"{project}/workers", {"workers": [{"worker_id": theirs["worker_id"]}]}),
+        (
+            "POST",
+            f"{project}/addenda",
+            {"kind": "addition", "title": "Extra", "change_request_id": theirs["request_id"]},
+        ),
+        (
+            "POST",
+            "/api/v1/work-logs/closing",
+            {
+                "work_log_ids": preview["groups"][0]["work_log_ids"],
+                "fingerprint": preview["fingerprint"],
+                "due_on": in_days(1),
+            },
+        ),
+        (
+            "POST",
+            "/api/v1/organization/transfer-ownership",
+            {"membership_id": theirs["membership_id"]},
+        ),
+        (
+            "POST",
+            "/api/v1/me/active-organization",
+            {"organization_id": first.me["organization"]["id"]},
+        ),
+    ]
+    for method, path, body in attempts:
+        response = second.client.request(method, path, json=body)
+        assert response.status_code in (403, 404, 409, 422), f"{method} {path}: {response.text}"
+
+    assert snapshot(first) == before
+    seen = "".join(snapshot(second))
+    for value in theirs.values():
+        assert value not in seen
