@@ -1022,3 +1022,40 @@ a.button {
 .skeleton.is-row {
   height: calc(var(--space-8) + var(--space-5));
 }
+
+/* resposta rápida não pisca "Carregando": o aviso só aparece se a espera passar de um instante */
+.loading {
+  animation: loading var(--dur-menu) var(--ease-out) var(--dur-panel) backwards;
+}
+
+@keyframes loading {
+  from {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+
+/*
+ * Abertura, uma vez por visita: a trena da marca é puxada. A classe está no documento e sai quando
+ * ela para (frontend/src/app/opening.ts).
+ */
+.is-opening .brand::after {
+  animation: brand-tape var(--dur-tape) var(--ease-out) backwards;
+}
+
+@keyframes brand-tape {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+/* a folha de entrar é a mesma que vira a do app */
+.auth-sheet {
+  view-transition-name: folha;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-opening .brand::after {
+    animation: none;
+  }
+}

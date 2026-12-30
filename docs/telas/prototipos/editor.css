@@ -23,12 +23,19 @@
   gap: var(--space-2);
 }
 
+.editor-meta,
 .editor-facts {
-  grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0 var(--space-5);
+}
+
+.editor-meta {
+  grid-column: 1 / -1;
+}
+
+.editor-facts {
   font-size: var(--text-ui-size);
   font-variant-numeric: tabular-nums;
 }
@@ -48,7 +55,7 @@
   overflow-wrap: anywhere;
 }
 
-.editor-facts .link-button {
+.editor-meta .link-button {
   color: var(--color-on-frame);
 }
 
@@ -600,6 +607,20 @@ body:has(.price) {
   text-align: right;
 }
 
+.money.is-long .money-sum {
+  gap: var(--space-2) var(--space-5);
+}
+
+.money.is-long .is-total dd {
+  font-size: 1.75rem;
+  line-height: 2.125rem;
+}
+
+.money.is-long .text-figure-2 {
+  font-size: var(--text-title-3-size);
+  line-height: var(--text-title-3-line);
+}
+
 /*
  * O preço inteiro numa barra: o que é custo e o que sobra. A divisa é a margem, e puxá-la muda o
  * preço. Não é a Régua: não tem traços, números nem amarelo, que só medem serviço.
@@ -803,6 +824,16 @@ body:has(.price) {
 
   .money-sum > :nth-child(3) {
     text-align: right;
+  }
+
+  /* acima de cem milhões, um valor por linha */
+  .money.is-long .money-sum {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .money.is-long .money-sum > * {
+    grid-area: auto;
+    text-align: left;
   }
 
   .fold summary {

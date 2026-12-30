@@ -162,7 +162,8 @@ const Editor = (() => {
       if (!quiet) fresh(node)
     }
     // acima de cem milhões a conta não cabe no rodapé com a letra grande
-    document.querySelector('.price')?.classList.toggle('is-long', result.values.total.length > 15)
+    const money = document.querySelector('.price, .money')
+    money?.classList.toggle('is-long', result.values.total.length > 15)
     for (const listen of listeners) listen(result, quiet)
   }
 

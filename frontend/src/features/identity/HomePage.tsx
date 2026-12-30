@@ -16,7 +16,7 @@ export function HomePage({ me }: { me: Me }) {
             <h2 className="text-title-3">Nenhuma obra ainda</h2>
             <p>Obras e orçamentos chegam nas próximas fases.</p>
             {admin && (
-              <Link className="button" to="/pessoas">
+              <Link className="button" to="/pessoas" viewTransition>
                 Convidar a equipe
               </Link>
             )}

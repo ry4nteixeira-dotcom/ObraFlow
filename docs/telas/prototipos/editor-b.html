@@ -74,27 +74,29 @@
           <a class="button button-secondary" href="proposta-a.html">Ver a proposta</a>
           <button class="button" type="button">Criar revisão</button>
         </div>
-        <dl class="editor-facts" data-when="situacao:rascunho|novo|invalido|falha|conflito|enviado|grande">
-          <div>
-            <dt>Cliente</dt>
-            <dd>Marina Costa</dd>
-          </div>
-          <div class="is-detail">
-            <dt>Orçamento</dt>
-            <dd>14, revisão 2</dd>
-          </div>
-          <div class="is-detail">
-            <dt>Vale até</dt>
-            <dd>08/12/2026</dd>
-          </div>
-          <div>
-            <dt class="sr-only">Situação</dt>
-            <dd id="salvo" role="status">Salvo às 14:32</dd>
-          </div>
+        <div class="editor-meta" data-when="situacao:rascunho|novo|invalido|falha|conflito|enviado|grande">
+          <dl class="editor-facts">
+            <div>
+              <dt>Cliente</dt>
+              <dd>Marina Costa</dd>
+            </div>
+            <div class="is-detail">
+              <dt>Orçamento</dt>
+              <dd>14, revisão 2</dd>
+            </div>
+            <div class="is-detail">
+              <dt>Vale até</dt>
+              <dd>08/12/2026</dd>
+            </div>
+            <div>
+              <dt class="sr-only">Situação</dt>
+              <dd><span id="salvo" role="status">Salvo às 14:32</span></dd>
+            </div>
+          </dl>
           <button class="link-button when-open" type="button" data-open="dados">
             Dados da proposta
           </button>
-        </dl>
+        </div>
         <div class="money" data-when="situacao:rascunho|novo|invalido|falha|conflito|enviado|grande">
           <dl class="money-sum">
             <div class="is-total">

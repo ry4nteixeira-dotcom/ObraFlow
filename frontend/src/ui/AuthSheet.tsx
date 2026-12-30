@@ -7,7 +7,7 @@ export function AuthSheet({ title, children }: { title: string; children: ReactN
   useTitle(title)
   return (
     <div className="auth">
-      <Link className="brand on-frame" to="/">
+      <Link className="brand on-frame" to="/" viewTransition>
         ObraFlux
       </Link>
       <main className="auth-sheet on-surface">

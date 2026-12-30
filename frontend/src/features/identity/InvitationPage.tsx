@@ -29,7 +29,9 @@ export function InvitationPage() {
       <AuthSheet title="Convite">
         <Failure error={preview.error} retry={() => void preview.refetch()} />
         <p className="auth-links">
-          <Link to="/">Ir para o início</Link>
+          <Link to="/" viewTransition>
+            Ir para o início
+          </Link>
         </p>
       </AuthSheet>
     )
@@ -54,7 +56,7 @@ function Invitation({ token, preview }: { token: string; preview: Preview }) {
 
   async function join(body: { token: string; name?: string; password?: string }) {
     replace(await call(api.POST('/api/v1/invitations/accept', { body })))
-    await navigate('/', { replace: true })
+    await navigate('/', { replace: true, viewTransition: true })
   }
 
   const newAccount = useSubmit(form, (values) => join({ token, ...values }))
@@ -101,7 +103,7 @@ function Invitation({ token, preview }: { token: string; preview: Preview }) {
     action = (
       <div className="stack">
         <p>Este e-mail já tem conta.</p>
-        <Link className="button" to="/entrar" state={{ from: `/convite#${token}` }}>
+        <Link className="button" to="/entrar" state={{ from: `/convite#${token}` }} viewTransition>
           Entrar para aceitar
         </Link>
       </div>

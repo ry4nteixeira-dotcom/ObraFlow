@@ -1,9 +1,10 @@
 // @vitest-environment jsdom
 import { onlineManager } from '@tanstack/react-query'
-import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { App } from './App'
 import { ErrorBoundary } from './ErrorBoundary'
+import { watchOpening } from './opening'
 import {
   answer,
   company,
@@ -438,4 +439,94 @@ test('a changed invitation is a new one, not a repeat of the one that was lost',
 
   const [first, second] = (await requests('POST /api/v1/invitations')) as { id: string }[]
   expect(second!.id).not.toBe(first!.id)
+})
+
+// movimento (MOTION_GUIDELINES §3): a folha desliza entre as telas; onde o navegador não sabe
+// fazer, os outros testes já provam que a tela troca na hora
+
+function countTransitions() {
+  const started = vi.fn((update: () => unknown) => {
+    const done = Promise.resolve(update()).then(() => undefined)
+    return { ready: done, updateCallbackDone: done, finished: done, skipTransition: () => {} }
+  })
+  Object.assign(document, { startViewTransition: started })
+  return started
+}
+
+afterEach(() => {
+  Reflect.deleteProperty(document, 'startViewTransition')
+})
+
+test('choosing a destination slides the sheet to the new screen', async () => {
+  const started = countTransitions()
+  serve({
+    ...signedIn(),
+    'GET /api/v1/members': answer(200, { items: [member()], total: 1, page: 1, page_size: 50 }),
+    'GET /api/v1/invitations': answer(200, { items: [] }),
+  })
+  render(<App />)
+  await screen.findByRole('heading', { name: 'Olá, Ana' })
+  expect(started).not.toHaveBeenCalled()
+
+  fireEvent.click(screen.getAllByRole('link', { name: 'Pessoas' })[0]!)
+
+  expect(await screen.findByRole('heading', { name: 'Pessoas' })).toBeTruthy()
+  expect(started).toHaveBeenCalledOnce()
+})
+
+test('signing in grows the sheet of the form into the app', async () => {
+  const started = countTransitions()
+  serve({ ...signedOut, 'POST /api/v1/auth/login': answer(200, me('owner')) })
+  render(<App />)
+  await screen.findByRole('heading', { name: 'Entrar' })
+
+  type('E-mail', 'ana@exemplo.com')
+  type('Senha', 'telhado azul de agosto')
+  click('Entrar')
+
+  expect(await screen.findByRole('heading', { name: 'Olá, Ana' })).toBeTruthy()
+  expect(started).toHaveBeenCalledOnce()
+})
+
+test('a dialog leaves the page only after it has finished closing', async () => {
+  let finish = () => {}
+  HTMLDialogElement.prototype.getAnimations = () => [
+    { finished: new Promise<void>((resolve) => (finish = resolve)) } as unknown as Animation,
+  ]
+  serve({
+    ...signedIn(),
+    'GET /api/v1/members': answer(200, {
+      items: [member(), member({ id: 'm2', name: 'João Pereira', role: 'field', is_you: false })],
+      total: 2,
+      page: 1,
+      page_size: 50,
+    }),
+    'GET /api/v1/invitations': answer(200, { items: [] }),
+  })
+  open('/pessoas')
+  render(<App />)
+  fireEvent.click(await screen.findByRole('button', { name: 'Gerenciar João Pereira' }))
+
+  click('Fechar')
+
+  const dialog = document.querySelector('dialog')
+  expect(dialog?.open).toBe(false)
+  finish()
+  await waitFor(() => expect(document.querySelector('dialog')).toBeNull())
+  Reflect.deleteProperty(HTMLDialogElement.prototype, 'getAnimations')
+})
+
+test('the brand tape is pulled once per visit', () => {
+  const root = document.documentElement
+  root.classList.add('is-opening')
+  watchOpening()
+  const ended = (animationName: string) =>
+    document.body.dispatchEvent(
+      Object.assign(new Event('animationend', { bubbles: true }), { animationName }),
+    )
+
+  ended('fresh')
+  expect(root.classList.contains('is-opening')).toBe(true)
+  ended('brand-tape')
+  expect(root.classList.contains('is-opening')).toBe(false)
 })

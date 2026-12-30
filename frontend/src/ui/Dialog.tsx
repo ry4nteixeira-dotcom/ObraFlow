@@ -1,4 +1,7 @@
-/** `<dialog>` modal: o navegador prende o foco e o Esc fecha sem agir (padrao-dialogo.md). */
+/**
+ * `<dialog>` modal: o navegador prende o foco e o Esc fecha sem agir (padrao-dialogo.md). O conteúdo
+ * recebe `leave`, que fecha e só avisa quem abriu quando a saída termina.
+ */
 import { useId, useLayoutEffect, useRef, type ReactNode } from 'react'
 
 export function Dialog({
@@ -8,7 +11,7 @@ export function Dialog({
 }: {
   title: string
   onClose: () => void
-  children: ReactNode
+  children: (leave: () => void) => ReactNode
 }) {
   const ref = useRef<HTMLDialogElement>(null)
   const heading = useId()
@@ -16,8 +19,20 @@ export function Dialog({
   useLayoutEffect(() => {
     const dialog = ref.current
     if (dialog && !dialog.open) dialog.showModal()
-    return () => dialog?.close()
+    return () => {
+      if (dialog?.open) dialog.close()
+    }
   }, [])
+
+  function leave() {
+    const dialog = ref.current
+    if (!dialog?.open) return
+    dialog.close()
+    // `getAnimations` falta em navegador antigo: sem saída animada, sai na hora
+    const moves = dialog.getAnimations?.().map((move) => move.finished) ?? []
+    void Promise.allSettled(moves).then(onClose)
+  }
+
   return (
     <dialog
       ref={ref}
@@ -25,14 +40,14 @@ export function Dialog({
       aria-labelledby={heading}
       onCancel={(event) => {
         event.preventDefault()
-        onClose()
+        leave()
       }}
     >
       <div className="stack">
         <h2 id={heading} className="text-title-2">
           {title}
         </h2>
-        {children}
+        {children(leave)}
       </div>
     </dialog>
   )

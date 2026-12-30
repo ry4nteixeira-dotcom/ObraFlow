@@ -1,6 +1,7 @@
 /** Entrar e criar conta (RF-01, RF-02). */
+import { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
-import { Link, Navigate, useLocation } from 'react-router'
+import { Link, useLocation, useNavigate } from 'react-router'
 import { call } from '../../lib/api/call'
 import { api } from '../../lib/api/client'
 import { useSubmit } from '../../lib/forms'
@@ -9,23 +10,24 @@ import { AuthSheet } from '../../ui/AuthSheet'
 import { Notice } from '../../ui/feedback'
 import { Field } from '../../ui/Field'
 
-/** Quem já entrou não vê estas telas: volta para onde queria ir. */
-function useAlreadyIn() {
-  const me = useMe()
-  const location = useLocation()
-  const from = (location.state as { from?: unknown } | null)?.from
-  return me.data ? <Navigate to={insidePath(from)} replace /> : null
+/** Quem já entrou volta para onde queria ir, e a folha do formulário cresce até a do app. */
+function useLeaveWhenIn() {
+  const inside = Boolean(useMe().data)
+  const navigate = useNavigate()
+  const from = (useLocation().state as { from?: unknown } | null)?.from
+  useEffect(() => {
+    if (inside) void navigate(insidePath(from), { replace: true, viewTransition: true })
+  }, [inside, navigate, from])
 }
 
 export function LoginPage() {
   const form = useForm({ defaultValues: { email: '', password: '' } })
   const replace = useReplaceSession()
-  const alreadyIn = useAlreadyIn()
   const location = useLocation()
+  useLeaveWhenIn()
   const { submit, failure, sending } = useSubmit(form, async (body) => {
     replace(await call(api.POST('/api/v1/auth/login', { body })))
   })
-  if (alreadyIn) return alreadyIn
   const errors = form.formState.errors
 
   return (
@@ -53,10 +55,12 @@ export function LoginPage() {
         </div>
       </form>
       <p className="auth-links">
-        <Link to="/cadastrar" state={location.state}>
+        <Link to="/cadastrar" state={location.state} viewTransition>
           Criar conta
         </Link>
-        <Link to="/recuperar-senha">Esqueci a senha</Link>
+        <Link to="/recuperar-senha" viewTransition>
+          Esqueci a senha
+        </Link>
       </p>
     </AuthSheet>
   )
@@ -67,11 +71,10 @@ export function SignupPage() {
     defaultValues: { name: '', organization_name: '', email: '', password: '' },
   })
   const replace = useReplaceSession()
-  const alreadyIn = useAlreadyIn()
+  useLeaveWhenIn()
   const { submit, failure, sending } = useSubmit(form, async (body) => {
     replace(await call(api.POST('/api/v1/auth/signup', { body })))
   })
-  if (alreadyIn) return alreadyIn
   const errors = form.formState.errors
 
   return (
@@ -112,7 +115,9 @@ export function SignupPage() {
         </div>
       </form>
       <p className="auth-links">
-        <Link to="/entrar">Já tenho conta</Link>
+        <Link to="/entrar" viewTransition>
+          Já tenho conta
+        </Link>
       </p>
     </AuthSheet>
   )

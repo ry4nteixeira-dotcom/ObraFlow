@@ -8,6 +8,7 @@ import { useMe, useReplaceSession, type Me } from '../lib/session'
 import { AuthSheet } from '../ui/AuthSheet'
 import { Failure, Loading, Notice } from '../ui/feedback'
 import { Icon, type IconName } from '../ui/icons'
+import { preloadInside } from './screens'
 
 const hideMenu = () => document.getElementById('conta')?.hidePopover?.()
 
@@ -52,6 +53,8 @@ function Shell({ me }: { me: Me }) {
   const [failure, setFailure] = useState<string | null>(null)
   const links = destinations(me)
 
+  useEffect(preloadInside, [])
+
   // a sessão acabou com a tela aberta: volta para a entrada, sem nada no cache
   useEffect(() => {
     const leave = () => replace(null)
@@ -85,12 +88,12 @@ function Shell({ me }: { me: Me }) {
         Pular para o conteúdo
       </a>
       <header className="app-top on-frame">
-        <Link className="brand" to="/">
+        <Link className="brand" to="/" viewTransition>
           ObraFlux
         </Link>
         <nav className="app-nav" aria-label="Principal">
           {links.map((link) => (
-            <NavLink key={link.to} to={link.to} end>
+            <NavLink key={link.to} to={link.to} end viewTransition>
               {link.label}
             </NavLink>
           ))}
@@ -126,7 +129,7 @@ function Shell({ me }: { me: Me }) {
       <Outlet key={me.organization?.id ?? 'none'} context={me} />
       <nav className="app-bottom" aria-label="Atalhos">
         {links.map((link) => (
-          <NavLink key={link.to} to={link.to} end>
+          <NavLink key={link.to} to={link.to} end viewTransition>
             <Icon name={link.icon} />
             <span>{link.label}</span>
           </NavLink>

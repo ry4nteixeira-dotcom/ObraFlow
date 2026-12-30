@@ -182,115 +182,125 @@ function ManageMember({
 
   return (
     <Dialog title={title} onClose={onClose}>
-      {failure && <Notice tone="danger">{failure}</Notice>}
-      {asking === 'remove' && (
+      {(leave) => (
         <>
-          <p>
-            {person.name} perde o acesso na próxima ação que fizer. O que registrou continua no
-            histórico.
-          </p>
-          <div className="form-actions">
-            <button
-              type="button"
-              className="button button-danger"
-              disabled={sending}
-              onClick={() =>
-                void run(() => change({ disabled: true }), `${person.name} não tem mais acesso.`)
-              }
-            >
-              Remover pessoa
-            </button>
-            <button type="button" className="button button-secondary" onClick={onClose}>
-              Manter pessoa
-            </button>
-          </div>
-        </>
-      )}
-      {asking === 'transfer' && (
-        <>
-          <p>{person.name} passa a ser o proprietário e você vira administrador.</p>
-          <div className="form-actions">
-            <button
-              type="button"
-              className="button button-danger"
-              disabled={sending}
-              onClick={() =>
-                void run(
-                  () =>
-                    call(
-                      api.POST('/api/v1/organization/transfer-ownership', {
-                        body: { membership_id: person.id },
-                      }),
-                    ),
-                  `${person.name} agora é o proprietário.`,
-                )
-              }
-            >
-              Passar propriedade
-            </button>
-            <button type="button" className="button button-secondary" onClick={onClose}>
-              Voltar
-            </button>
-          </div>
-        </>
-      )}
-      {!asking && (
-        <>
-          <Select
-            label="Papel"
-            value={role}
-            onChange={(event) => setRole(event.target.value as AssignableRole)}
-          >
-            {ASSIGNABLE.map((value) => (
-              <option key={value} value={value}>
-                {ROLE_NAMES[value]}
-              </option>
-            ))}
-          </Select>
-          <div className="form-actions">
-            <button
-              type="button"
-              className="button"
-              disabled={sending || role === person.role}
-              onClick={() => void run(() => change({ role }), 'Papel salvo.')}
-            >
-              Salvar papel
-            </button>
-            {person.disabled ? (
-              <button
-                type="button"
-                className="button button-secondary"
-                disabled={sending}
-                onClick={() =>
-                  void run(() => change({ disabled: false }), `${person.name} voltou a ter acesso.`)
-                }
-              >
-                Devolver acesso
-              </button>
-            ) : (
-              <>
+          {failure && <Notice tone="danger">{failure}</Notice>}
+          {asking === 'remove' && (
+            <>
+              <p>
+                {person.name} perde o acesso na próxima ação que fizer. O que registrou continua no
+                histórico.
+              </p>
+              <div className="form-actions">
                 <button
                   type="button"
-                  className="button button-secondary"
-                  onClick={() => setAsking('remove')}
+                  className="button button-danger"
+                  disabled={sending}
+                  onClick={() =>
+                    void run(
+                      () => change({ disabled: true }),
+                      `${person.name} não tem mais acesso.`,
+                    )
+                  }
                 >
                   Remover pessoa
                 </button>
-                {owner && (
+                <button type="button" className="button button-secondary" onClick={leave}>
+                  Manter pessoa
+                </button>
+              </div>
+            </>
+          )}
+          {asking === 'transfer' && (
+            <>
+              <p>{person.name} passa a ser o proprietário e você vira administrador.</p>
+              <div className="form-actions">
+                <button
+                  type="button"
+                  className="button button-danger"
+                  disabled={sending}
+                  onClick={() =>
+                    void run(
+                      () =>
+                        call(
+                          api.POST('/api/v1/organization/transfer-ownership', {
+                            body: { membership_id: person.id },
+                          }),
+                        ),
+                      `${person.name} agora é o proprietário.`,
+                    )
+                  }
+                >
+                  Passar propriedade
+                </button>
+                <button type="button" className="button button-secondary" onClick={leave}>
+                  Voltar
+                </button>
+              </div>
+            </>
+          )}
+          {!asking && (
+            <>
+              <Select
+                label="Papel"
+                value={role}
+                onChange={(event) => setRole(event.target.value as AssignableRole)}
+              >
+                {ASSIGNABLE.map((value) => (
+                  <option key={value} value={value}>
+                    {ROLE_NAMES[value]}
+                  </option>
+                ))}
+              </Select>
+              <div className="form-actions">
+                <button
+                  type="button"
+                  className="button"
+                  disabled={sending || role === person.role}
+                  onClick={() => void run(() => change({ role }), 'Papel salvo.')}
+                >
+                  Salvar papel
+                </button>
+                {person.disabled ? (
                   <button
                     type="button"
-                    className="button button-quiet"
-                    onClick={() => setAsking('transfer')}
+                    className="button button-secondary"
+                    disabled={sending}
+                    onClick={() =>
+                      void run(
+                        () => change({ disabled: false }),
+                        `${person.name} voltou a ter acesso.`,
+                      )
+                    }
                   >
-                    Passar propriedade
+                    Devolver acesso
                   </button>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      className="button button-secondary"
+                      onClick={() => setAsking('remove')}
+                    >
+                      Remover pessoa
+                    </button>
+                    {owner && (
+                      <button
+                        type="button"
+                        className="button button-quiet"
+                        onClick={() => setAsking('transfer')}
+                      >
+                        Passar propriedade
+                      </button>
+                    )}
+                  </>
                 )}
-              </>
-            )}
-            <button type="button" className="button button-quiet" onClick={onClose}>
-              Fechar
-            </button>
-          </div>
+                <button type="button" className="button button-quiet" onClick={leave}>
+                  Fechar
+                </button>
+              </div>
+            </>
+          )}
         </>
       )}
     </Dialog>
@@ -448,21 +458,25 @@ function CancelInvitation({
 
   return (
     <Dialog title={`Cancelar o convite de ${invitation.email}?`} onClose={onClose}>
-      {failure && <Notice tone="danger">{failure}</Notice>}
-      <p>O link enviado para de funcionar.</p>
-      <div className="form-actions">
-        <button
-          type="button"
-          className="button button-danger"
-          disabled={sending}
-          onClick={() => void cancel()}
-        >
-          Cancelar convite
-        </button>
-        <button type="button" className="button button-secondary" onClick={onClose}>
-          Manter convite
-        </button>
-      </div>
+      {(leave) => (
+        <>
+          {failure && <Notice tone="danger">{failure}</Notice>}
+          <p>O link enviado para de funcionar.</p>
+          <div className="form-actions">
+            <button
+              type="button"
+              className="button button-danger"
+              disabled={sending}
+              onClick={() => void cancel()}
+            >
+              Cancelar convite
+            </button>
+            <button type="button" className="button button-secondary" onClick={leave}>
+              Manter convite
+            </button>
+          </div>
+        </>
+      )}
     </Dialog>
   )
 }

@@ -44,7 +44,9 @@ export function ForgotPasswordPage() {
         </form>
       )}
       <p className="auth-links">
-        <Link to="/entrar">Voltar para entrar</Link>
+        <Link to="/entrar" viewTransition>
+          Voltar para entrar
+        </Link>
       </p>
     </AuthSheet>
   )
@@ -84,8 +86,14 @@ export function ResetPasswordPage() {
         </form>
       )}
       <p className="auth-links">
-        <Link to="/entrar">Ir para entrar</Link>
-        {!done && <Link to="/recuperar-senha">Pedir outro link</Link>}
+        <Link to="/entrar" viewTransition>
+          Ir para entrar
+        </Link>
+        {!done && (
+          <Link to="/recuperar-senha" viewTransition>
+            Pedir outro link
+          </Link>
+        )}
       </p>
     </AuthSheet>
   )
@@ -126,7 +134,9 @@ export function VerifyEmailPage() {
         </div>
       )}
       <p className="auth-links">
-        <Link to="/">Ir para o início</Link>
+        <Link to="/" viewTransition>
+          Ir para o início
+        </Link>
       </p>
     </AuthSheet>
   )

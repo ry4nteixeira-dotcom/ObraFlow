@@ -6,6 +6,7 @@ import { AuthSheet } from '../ui/AuthSheet'
 import { Loading } from '../ui/feedback'
 import { NoAccess } from '../ui/Page'
 import { AppLayout } from './AppLayout'
+import { screens } from './screens'
 
 function screen<K extends string, P extends object>(
   load: () => Promise<Record<K, ComponentType<P>>>,
@@ -14,17 +15,15 @@ function screen<K extends string, P extends object>(
   return lazy(async () => ({ default: (await load())[name] }))
 }
 
-const signIn = () => import('../features/identity/SignInPages')
-const emailLinks = () => import('../features/identity/EmailLinkPages')
-const LoginPage = screen(signIn, 'LoginPage')
-const SignupPage = screen(signIn, 'SignupPage')
-const ForgotPasswordPage = screen(emailLinks, 'ForgotPasswordPage')
-const ResetPasswordPage = screen(emailLinks, 'ResetPasswordPage')
-const VerifyEmailPage = screen(emailLinks, 'VerifyEmailPage')
-const InvitationPage = screen(() => import('../features/identity/InvitationPage'), 'InvitationPage')
-const HomePage = screen(() => import('../features/identity/HomePage'), 'HomePage')
-const PeoplePage = screen(() => import('../features/identity/PeoplePage'), 'PeoplePage')
-const CompanyPage = screen(() => import('../features/identity/CompanyPage'), 'CompanyPage')
+const LoginPage = screen(screens.signIn, 'LoginPage')
+const SignupPage = screen(screens.signIn, 'SignupPage')
+const ForgotPasswordPage = screen(screens.emailLinks, 'ForgotPasswordPage')
+const ResetPasswordPage = screen(screens.emailLinks, 'ResetPasswordPage')
+const VerifyEmailPage = screen(screens.emailLinks, 'VerifyEmailPage')
+const InvitationPage = screen(screens.invitation, 'InvitationPage')
+const HomePage = screen(screens.home, 'HomePage')
+const PeoplePage = screen(screens.people, 'PeoplePage')
+const CompanyPage = screen(screens.company, 'CompanyPage')
 
 /** Enquanto a tela é baixada, o aviso fica numa folha branca, como o resto. */
 function Waiting({ inside, children }: { inside?: boolean; children: ReactNode }) {
@@ -59,7 +58,9 @@ function NotFound() {
   return (
     <AuthSheet title="Página não encontrada">
       <p className="auth-links">
-        <Link to="/">Ir para o início</Link>
+        <Link to="/" viewTransition>
+          Ir para o início
+        </Link>
       </p>
     </AuthSheet>
   )

@@ -26,7 +26,7 @@ export function Loading() {
     return () => clearTimeout(timer)
   }, [])
   return (
-    <div className="stack" role="status">
+    <div className="stack loading" role="status">
       <p>Carregando…</p>
       {slow && <p>O servidor pode estar acordando. Isso pode levar até um minuto e meio.</p>}
       <span className="skeleton" />
