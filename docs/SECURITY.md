@@ -15,6 +15,7 @@
 | Link falso em e-mail legítimo | Roubo de conta | SEC-24 |
 | Erro ou documentação da API expõe o interior do sistema | Facilita o ataque | SEC-25 |
 | Texto digitado vira comando no banco | Vazamento ou perda | SEC-27 |
+| SEC-28 | Segunda etapa opcional por pessoa (TOTP, RFC 6238). O segredo sai de uma chave do servidor e de um nonce; o banco não o guarda. Cada código vale uma vez; 5 tentativas por conta em 15 min. 8 códigos de recuperação de uso único, guardados só como hash. Ligar encerra as outras sessões; redefinir a senha não desliga |
 
 ## 2. Controles
 
@@ -50,7 +51,7 @@
 
 ## 3. Riscos aceitos na versão 1
 
-- **Sem segundo fator.** Mitigado por SEC-05 e SEC-06. Entra antes da abertura pública.
+- **Segunda etapa opcional** (SEC-28). Quem não liga depende de SEC-05 e SEC-06; antes da abertura pública, decidir se proprietário e administrador serão obrigados.
 - **`users` sem RLS.** O login precisa buscar por e-mail. Só o módulo `identity` acessa, e a regra de importação é testada.
 - **Quem tem o link público pode aceitar.** É o preço de não exigir conta do cliente final. O nome é declarado, não verificado, e a empresa recebe aviso por e-mail para contestar (RF-37). O portal exige código porque mostra mais: pagamentos, fotos e andamento.
 - **Papéis internos dependem da aplicação.** O RLS isola empresas, não cargos.
@@ -71,7 +72,7 @@ Orientação técnica, **não parecer jurídico**. Termos, política e contrato 
 - **Localização:** no plano gratuito os dados ficam nos EUA. Isso precisa constar na política e ter base adequada para transferência internacional.
 - **Direitos:** exportação pelo produto (RF-22); fotos são entregues sob pedido, por script; correção na tela; exclusão por solicitação, com anonimização do que o histórico financeiro precise manter (SEC-20).
 - **Encerramento:** dados exportáveis por 30 dias (a exportação da RF-22 não cobre tudo; o restante sai pelo script da SEC-20, sob pedido) e depois excluídos. Backups expiram em mais 30.
-- **Incidente:** definir responsável e canal antes do piloto.
+- **Incidente:** [INCIDENTE.md](INCIDENTE.md).
 - **Pilotos** precisam saber por escrito que o sistema está em teste e onde os dados ficam.
 
 ## 5. Verificação

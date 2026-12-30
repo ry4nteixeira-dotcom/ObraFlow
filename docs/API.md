@@ -50,6 +50,7 @@ Inclui as rotas da versão 2 (fotos, atividades, relatórios e portal).
 | `POST /auth/signup` · `/auth/login` · `/auth/logout` | RF-01, RF-02 |
 | `POST /auth/verify-email` · `/auth/resend-verification` · `/auth/forgot-password` · `/auth/reset-password` | RF-01, RF-02 |
 | `GET /me` · `POST /me/active-organization` | RF-04 |
+| `GET /me/two-factor` · `POST /me/two-factor/setup` · `/enable` · `/disable` (`/auth/login` aceita `code`) | SEC-28 |
 | `GET PATCH /organization` · `POST /organization/transfer-ownership` | RF-01 |
 | `GET /members` · `PATCH /members/{id}` | RF-03 |
 | `GET POST /invitations` · `POST /invitations/{id}/revoke` | RF-03 |

@@ -22,6 +22,9 @@ const hideMenu = () => document.getElementById('conta')?.hidePopover?.()
 
 type Destination = { to: string; label: string; icon: IconName }
 
+// a segunda etapa é de cada pessoa, em qualquer papel
+const SECURITY = { to: '/conta', label: 'Segurança da conta' }
+
 /** Os destinos de cada papel (navegacao.md): até quatro à vista, o resto no menu. */
 function destinations(me: Me): { main: Destination[]; more: { to: string; label: string }[] } {
   const role = me.organization?.role
@@ -33,7 +36,7 @@ function destinations(me: Me): { main: Destination[]; more: { to: string; label:
         { to: '/hoje', label: 'Hoje', icon: 'hoje' },
         { to: '/obras', label: 'Obras', icon: 'obras' },
       ],
-      more: [],
+      more: [SECURITY],
     }
   }
   return {
@@ -63,6 +66,7 @@ function destinations(me: Me): { main: Destination[]; more: { to: string; label:
             { to: '/empresa', label: 'Dados da empresa' },
           ]
         : []),
+      SECURITY,
     ],
   }
 }

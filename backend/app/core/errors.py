@@ -66,6 +66,9 @@ TITLES = {
     "log_closed": "Diária já fechada",
     "log_of_other": "Diária registrada por outra pessoa",
     "closing_changed": "As diárias mudaram",
+    "second_factor_required": "Falta o código",
+    "invalid_second_factor": "Código não confere",
+    "two_factor_already_on": "A segunda etapa já está ligada",
 }
 DETAILS = {
     "busy": "Outra ação está alterando este registro. Tente de novo.",
@@ -100,6 +103,8 @@ DETAILS = {
     "log_closed": "Para corrigir, cancele a conta a pagar do fechamento.",
     "log_of_other": "O campo corrige só as diárias que registrou.",
     "closing_changed": "Alguma diária mudou depois da prévia. Confira de novo.",
+    "second_factor_required": "Escreva o código do aplicativo autenticador.",
+    "invalid_second_factor": "Use o código atual do aplicativo ou um código de recuperação.",
 }
 HTTP_CODES = {404: "not_found", 405: "method_not_allowed"}
 

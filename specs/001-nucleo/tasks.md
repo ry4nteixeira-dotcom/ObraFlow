@@ -317,6 +317,10 @@ Ramo `feat/fase-8-resultado`. RF-20 a RF-22; RN-23 a RN-27, RN-33, RN-38 e RN-44
 
 - [x] T148 Cópia diária, cifrada e conferida do banco, guardada no GitHub (SEC-14, RNF-06): primeira execução verde em 30/12/2026, com 22 tabelas recuperadas
 - [x] T149 (você) Cadastrar `BACKUP_PASSPHRASE` e guardar a senha fora do GitHub
-- [ ] T150 Ensaiar a troca para um banco recuperado, antes do piloto (RNF-06)
+- [ ] T150 Ensaiar a troca para um banco recuperado, antes do piloto (RNF-06): ensaiada no computador por teste automatizado em 30/12/2026; falta no Neon e no Render
 - [x] T151 Exclusão a pedido e encerramento de empresa, ensaiados no banco de teste (SEC-20): `backend/scripts/privacy.py`
 - [x] T152 Conferência de `docs/SECURITY.md` item a item e tentativa de cruzar empresas: [resultado](../../docs/CONFERENCIA_SEGURANCA.md)
+- [x] T153 Segunda etapa na entrada, opcional, com códigos de recuperação (SEC-28)
+- [x] T154 Vigia do site publicado e aviso opcional de erro por e-mail (Fase 9)
+- [x] T155 Cabeçalhos `Referrer-Policy`, `Permissions-Policy` e `Cross-Origin-Opener-Policy` (SEC-13)
+- [ ] T156 Termos e política de privacidade revisados por advogado e publicados (rascunhos em `docs/`)

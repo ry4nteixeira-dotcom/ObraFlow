@@ -23,17 +23,25 @@ Prova: **T** = teste automatizado (627 passaram nesse dia, antes do teste novo d
 | SEC-17 | Auditoria | Atende o registro | C e T. Não há tela para consultar; hoje é pelo banco |
 | SEC-18, 19 | Portal do cliente e fotos | Não se aplica | Versão 2, não construídos |
 | SEC-20 | Exclusão a pedido | Atende em teste | T. Nunca rodado em produção |
+| SEC-28 | Segunda etapa na entrada | Atende em teste | T, e teste no navegador |
 
 ## O que o navegador mostra
 
 Quem entra pode ver, nas ferramentas do navegador, tudo o que o servidor manda para ela. Nenhum site impede isso. A proteção é mandar só o que o cargo pode ver (SEC-09). O site não guarda dados no navegador, e o cookie da sessão não é lido por scripts.
 
-## Falta antes de abrir a empresas
+## Feito depois, no mesmo dia
 
-1. **Domínio próprio para o e-mail.** Sem ele o envio só chega ao dono da conta da Resend, então outra empresa não confirma o cadastro, e não há SPF, DKIM e DMARC em nome do produto, que dificultam e-mail falso.
-2. Ensaio da recuperação (T150).
-3. Aviso de erro em produção.
-4. Termos e política de privacidade, com responsável por incidentes.
+- Segunda etapa opcional na entrada (SEC-28).
+- [Vigia do site](../.github/workflows/vigia.yml) a cada 3 horas e aviso opcional de erro (`ALERT_EMAIL`).
+- Recuperação da cópia ensaiada por teste: o sistema sobe no banco recuperado, com login e dados.
+- Rascunhos de [termos](TERMOS_RASCUNHO.md) e [privacidade](POLITICA_PRIVACIDADE_RASCUNHO.md), e [plano para incidente](INCIDENTE.md).
+
+## Falta, e depende de você
+
+1. **Domínio próprio para o e-mail** (pago). Sem ele o envio só chega ao dono da conta da Resend, e não há SPF, DKIM e DMARC em nome do produto.
+2. Verificação em duas etapas nas contas do GitHub, Render, Neon, Resend e Cloudflare.
+3. Ensaio da troca de banco no Neon e no Render (T150).
+4. Advogado revisar termos e privacidade (T156).
 5. Teste em celular real.
 
-Antes da abertura pública: confirmação em duas etapas. Antes de cobrar: teste de invasão por terceiros.
+Antes de cobrar: teste de invasão por terceiros.

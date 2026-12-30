@@ -1,0 +1,49 @@
+# Confere o site publicado. Quando falha, o GitHub avisa por e-mail quem cuida do repositório.
+name: Vigia do site
+
+on:
+  schedule:
+    - cron: '41 */3 * * *' # a cada 3 horas: o repositório privado tem minutos contados
+  workflow_dispatch:
+    inputs:
+      testar_aviso:
+        description: Falhar de propósito, para ver se o e-mail chega
+        type: boolean
+        default: false
+
+permissions: {}
+
+jobs:
+  vigia:
+    name: O site responde e continua fechado
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      SITE: https://obraflux.onrender.com
+      LANDING: https://obraflow.ry4nteixeira.workers.dev
+      TEST_ALERT: ${{ inputs.testar_aviso }}
+    steps:
+      - name: Conferir
+        run: |
+          set -uo pipefail
+          failed=0
+          wrong() { echo "::error::$1"; failed=1; }
+          # o plano gratuito dorme: a primeira resposta pode levar um minuto
+          code=$(curl -s -o /tmp/health -w '%{http_code}' --max-time 90 --retry 4 --retry-delay 20 \
+            --retry-all-errors -D /tmp/headers "$SITE/api/v1/health")
+          [ "$code" = 200 ] && grep -q '"status":"ok"' /tmp/health || wrong "O site não respondeu ($code)"
+          for header in strict-transport-security content-security-policy x-content-type-options; do
+            grep -qi "^$header:" /tmp/headers || wrong "Falta o cabeçalho $header"
+          done
+          expect() {
+            got=$(curl -s -o /dev/null -w '%{http_code}' --max-time 60 "$SITE$1")
+            [ "$got" = "$2" ] || wrong "$1 respondeu $got, e não $2"
+          }
+          expect /api/v1/clients 401
+          expect /docs 404
+          expect /openapi.json 404
+          expect /api/v1/diag 404
+          got=$(curl -s -o /dev/null -w '%{http_code}' --max-time 60 "$LANDING/")
+          [ "$got" = 200 ] || wrong "A página de apresentação respondeu $got"
+          [ "$TEST_ALERT" = true ] && wrong "Falha de propósito: é só o teste do aviso"
+          exit $failed

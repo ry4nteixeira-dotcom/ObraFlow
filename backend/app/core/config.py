@@ -29,6 +29,7 @@ VARIABLES = {
     "client_ip_hops": "CLIENT_IP_HOPS",
     "resend_api_key": "RESEND_API_KEY",
     "email_from": "EMAIL_FROM",
+    "alert_email": "ALERT_EMAIL",
 }
 
 
@@ -53,6 +54,8 @@ class Settings(BaseModel):
     # sem chave, o e-mail não sai: fora de produção ele é impresso no terminal
     resend_api_key: SecretStr | None = None
     email_from: str | None = Field(default=None, validate_default=True)
+    # quem recebe o aviso de erro inesperado; vazio, ninguém
+    alert_email: str | None = Field(default=None, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
     @field_validator("database_url")
     @classmethod

@@ -1,5 +1,6 @@
 """Camadas em volta da aplicação: log, cabeçalhos, compressão, erro e limites."""
 
+import asyncio
 import time
 import uuid
 
@@ -18,6 +19,7 @@ CONTENT_SECURITY_POLICY = (
     "font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; "
     "form-action 'self'; frame-ancestors 'none'"
 )
+PERMISSIONS_POLICY = "camera=(), geolocation=(), microphone=(), payment=()"
 DOCS_PATHS = ("/docs", "/docs/oauth2-redirect")
 PROPOSAL_PATH = "/proposta"  # a página do cliente, aberta por link (SEC-10)
 
@@ -78,6 +80,9 @@ class SecurityHeadersMiddleware:
                     headers["Content-Security-Policy"] = CONTENT_SECURITY_POLICY
                 headers["Strict-Transport-Security"] = "max-age=31536000"
                 headers["X-Content-Type-Options"] = "nosniff"
+                headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+                headers["Permissions-Policy"] = PERMISSIONS_POLICY
+                headers["Cross-Origin-Opener-Policy"] = "same-origin"
                 if path.startswith("/api/"):
                     headers["Cache-Control"] = "no-store"
                 if path == PROPOSAL_PATH:
@@ -112,6 +117,12 @@ class CatchErrorsMiddleware:
             if started:
                 raise RuntimeError("resposta interrompida") from None
             await problem(scope, 500, "internal_error")(scope, receive, send)
+            state = scope["app"].state
+            if state.alert.due():  # depois da resposta: o envio não segura quem pediu
+                name = type(error).__name__
+                await asyncio.to_thread(
+                    state.alert.send, state.mailer, scope["state"]["request_id"], name
+                )
 
 
 class InputLimitsMiddleware:

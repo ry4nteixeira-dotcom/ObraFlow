@@ -12,6 +12,7 @@ from sqlalchemy import Engine, create_engine, text
 
 from app.core.logging import JsonFormatter
 from app.core.schemas import InputModel
+from tests.integration.accounts import Outbox
 from tests.integration.conftest import ORIGIN, MakeApp
 
 LOCK_KEY = 910_001
@@ -268,3 +269,34 @@ def test_unreadable_body_is_422(client: TestClient, body: bytes) -> None:
 
     assert response.status_code == 422
     assert response.json()["errors"] == [{"field": "body", "code": "body_invalid"}]
+
+
+def _failing(make_app: MakeApp, outbox: Outbox, **environ: str) -> TestClient:
+    app: FastAPI = make_app(**environ)
+    app.state.mailer = outbox
+
+    @app.get("/api/v1/__test__/broken")
+    def broken() -> None:
+        raise RuntimeError(SECRET)
+
+    return TestClient(app, raise_server_exceptions=False)
+
+
+def test_an_unexpected_error_warns_whoever_looks_after_the_system(make_app: MakeApp) -> None:
+    outbox = Outbox()
+    client = _failing(make_app, outbox, ALERT_EMAIL="dono@exemplo.com")
+
+    first = client.get("/api/v1/__test__/broken").json()
+    client.get("/api/v1/__test__/broken")
+
+    # um aviso por hora, sem o texto do erro, que pode ter dado pessoal
+    assert [message.to for message in outbox.messages] == ["dono@exemplo.com"]
+    assert first["request_id"] in outbox.messages[0].text
+    assert "RuntimeError" in outbox.messages[0].text
+    assert "segredo-interno" not in outbox.messages[0].text
+
+
+def test_without_an_address_nobody_is_written_to(make_app: MakeApp) -> None:
+    outbox = Outbox()
+    assert _failing(make_app, outbox).get("/api/v1/__test__/broken").status_code == 500
+    assert outbox.messages == []

@@ -16,6 +16,7 @@ from tests.integration.builders import (
     ok,
     sent_budget,
 )
+from tests.integration.test_two_factor import turn_on
 from tests.integration.test_workforce import close, log, preview, record
 
 NAME = "Zuleide Marinho"
@@ -141,6 +142,7 @@ def test_an_account_is_closed(identity_app: FastAPI, outbox: Outbox, owner_engin
     boss = owner(identity_app, outbox)
     person = member(identity_app, outbox, boss, "manager")
     person.refresh()
+    turn_on(person)
 
     privacy.run(owner_engine, "user", UUID(person.me["user"]["id"]), apply=True)
 

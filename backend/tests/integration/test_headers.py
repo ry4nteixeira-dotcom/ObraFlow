@@ -124,3 +124,10 @@ def test_the_proposal_page_is_not_indexed_nor_leaks_its_address(make_app: MakeAp
     assert page.headers["X-Robots-Tag"] == "noindex, nofollow"
     assert page.headers["Referrer-Policy"] == "no-referrer"
     assert "X-Robots-Tag" not in other.headers
+
+
+def test_the_browser_gives_the_site_no_extra_powers(make_app: MakeApp) -> None:
+    headers = client_for(make_app, **HTTPS).get("/api/v1/health").headers
+    assert headers["referrer-policy"] == "strict-origin-when-cross-origin"
+    assert headers["permissions-policy"] == "camera=(), geolocation=(), microphone=(), payment=()"
+    assert headers["cross-origin-opener-policy"] == "same-origin"

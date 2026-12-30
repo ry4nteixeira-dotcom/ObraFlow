@@ -207,6 +207,7 @@ main → os mesmos testes → migração com papel dono → deploy no Render →
 | `CLIENT_IP_HOPS` | App | Quantos proxies confiáveis há antes da API (0 a 5). Com 0, `X-Forwarded-For` é ignorado |
 | `PUBLIC_LINK_KEY`, `THROTTLE_KEY` | App | Chaves HMAC, distintas por ambiente |
 | `RESEND_API_KEY`, `EMAIL_FROM` | App | Vazias em desenvolvimento: o e-mail é impresso no terminal |
+| `ALERT_EMAIL` | App | Opcional: recebe o aviso de erro inesperado, no máximo um por hora |
 | `STORAGE_ENDPOINT`, `STORAGE_BUCKET`, `STORAGE_KEY_ID`, `STORAGE_SECRET` | App | R2. Vazias em desenvolvimento: fotos vão para uma pasta local |
 
 Tudo é validado ao iniciar; valor ausente impede a subida. O repositório contém apenas `.env.example`.
