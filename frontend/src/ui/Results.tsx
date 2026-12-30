@@ -43,18 +43,22 @@ export function SearchBox({
   onSearch: (text: string) => void
 }) {
   const [text, setText] = useState(value)
-  const [shown, setShown] = useState(value)
-  // "Limpar a busca" e o voltar do navegador mudam o valor por fora
-  if (value !== shown) {
-    setShown(value)
-    setText(value)
+  const [seen, setSeen] = useState(value)
+  const [sent, setSent] = useState(value)
+  // o endereço muda depois do envio: só o que vier de fora ("Limpar a busca", voltar) troca o texto
+  if (value !== seen) {
+    setSeen(value)
+    if (value !== sent) {
+      setSent(value)
+      setText(value)
+    }
   }
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
   useEffect(() => () => clearTimeout(timer.current), [])
 
   function search(next: string) {
     clearTimeout(timer.current)
-    setShown(next.trim())
+    setSent(next.trim())
     onSearch(next.trim())
   }
 

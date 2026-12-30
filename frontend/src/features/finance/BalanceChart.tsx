@@ -77,7 +77,8 @@ export function BalanceChart({ flow, group }: { flow: CashFlow; group: Group }) 
   // o valor do último ponto fica acima da linha, também onde ela passa por trás dele
   const near = [...done, ...expected].filter((point) => point.x > 55)
   const label = Math.min(...near.map((point) => y(point.value))) - 12
-  const chosen = periods[on ?? periods.length - 1]!
+  // o período apontado pode não existir mais depois de trocar a lista
+  const chosen = periods[on ?? periods.length - 1] ?? periods.at(-1)!
   const value = chosen.projected_balance ?? chosen.balance
   const every = Math.ceil(periods.length / 8)
 
