@@ -40,7 +40,13 @@ const MESSAGES: Record<string, string> = {
   budget_superseded: 'Existe uma versão mais nova desta proposta.',
   client_without_email: 'Este cliente não tem e-mail cadastrado. Copie o link.',
   nothing_to_notify: 'Não há aviso para enviar.',
-  budget_not_ready: 'Só orçamento aceito, que não seja aditivo, inicia uma obra.',
+  budget_not_ready: 'Só orçamento aceito inicia obra, e só depois dela gera parcelas.',
+  already_generated:
+    'As parcelas deste orçamento já existem. Para gerar de novo, cancele todas elas.',
+  entry_paid: 'Esta conta já foi paga. Estorne a baixa antes de mudar.',
+  entry_not_paid: 'Esta conta ainda não foi paga.',
+  entry_canceled: 'Esta conta foi cancelada e fica só no histórico.',
+  entry_from_closing: 'Esta conta representa diárias. Para mudar, cancele e feche de novo.',
   project_closed: 'Esta obra está concluída ou cancelada e não recebe mudanças.',
   invalid_transition: 'A situação desta obra já mudou. Atualize a página e escolha de novo.',
   stage_from_budget: 'Etapa do contrato só sai com uma supressão aceita pelo cliente.',
@@ -69,6 +75,10 @@ export function fieldMessage(field: string, code: string): string {
   if (code === 'decimal_text') return 'Escreva um valor como 1.250,90.'
   if (code === 'must_be_positive') return 'Precisa ser maior que zero.'
   if (code === 'amount_too_large') return 'O máximo é R$ 999.999.999,99.'
+  if (code === 'future_day') return 'Escolha hoje ou um dia que já passou.'
+  if (code === 'split_too_large') return 'Precisa ser menor que o valor da conta.'
+  if (code === 'installment_too_small') return 'Cada parcela precisa ter ao menos um centavo.'
+  if (code === 'wrong_category') return 'Contrato é só para conta a receber.'
   if (code === 'due_before_start') return 'A entrega precisa vir depois do começo.'
   if (code === 'wrong_stage') return 'Escolha uma etapa desta obra.'
   if (code === 'planned_from_budget') return 'Este custo só muda por aditivo ou supressão.'

@@ -31,6 +31,27 @@ export const todayHere = () => isoOf(new Date())
 export const addDays = (day: string, count: number) =>
   new Date(Date.parse(day) + count * DAY_MS).toISOString().slice(0, 10)
 
+/** O mesmo dia do mês, tantos meses depois; se não existir, o último do mês (RN-40). */
+export function addMonths(day: string, count: number): string {
+  const [year, month, date] = day.split('-').map(Number) as [number, number, number]
+  const index = year * 12 + month - 1 + count
+  const [nextYear, nextMonth] = [Math.floor(index / 12), (index % 12) + 1]
+  const last = new Date(Date.UTC(nextYear, nextMonth, 0)).getUTCDate()
+  return `${nextYear}-${pad(nextMonth)}-${pad(Math.min(date, last))}`
+}
+
+const monthName = new Intl.DateTimeFormat('pt-BR', {
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+})
+
+/** Para começar uma linha: "Janeiro de 2027". */
+export const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
+
+/** "janeiro de 2027" */
+export const showMonth = (day: string) => monthName.format(Date.parse(day))
+
 /** Dias de `from` até `day`; negativo quando já passou. */
 export const daysUntil = (day: string, from = todayHere()) =>
   Math.round((Date.parse(day) - Date.parse(from)) / DAY_MS)

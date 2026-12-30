@@ -15,6 +15,7 @@ import { Failure, Loading, Notice } from '../../ui/feedback'
 import { Icon } from '../../ui/icons'
 import { useTitle } from '../../ui/Page'
 import { Toast } from '../../ui/Toast'
+import { GenerateReceivables } from '../finance/GenerateReceivables'
 import { EmailBanner } from '../identity/EmailBanner'
 import { projectQuery } from '../projects/api'
 import { StartProject } from '../projects/StartProject'
@@ -385,6 +386,7 @@ function Editor({ budget }: { budget: Budget }) {
                   Criar revisão
                 </button>
               )}
+              <GenerateReceivables budget={budget} />
               <StartProject budget={budget} />
               {budget.status === 'superseded' && (
                 <Link className="button" to={`${LIST}/${newest.id}`} viewTransition>

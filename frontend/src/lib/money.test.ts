@@ -3,6 +3,7 @@ import { expect, test } from 'vitest'
 import cases from '../../../specs/001-nucleo/calculos.json'
 import {
   fromText,
+  installments,
   lineCost,
   linePrice,
   marginOf,
@@ -31,6 +32,10 @@ test.each(cases.margem_efetiva)('$price over $cost leaves $margin%', ({ price, c
   const found = marginOf(cents(price), cents(cost))
 
   expect(found === null ? null : toText(found, 2)).toBe(margin)
+})
+
+test.each(cases.parcelas)('$amount in $count parts adds up', ({ amount, count, parts }) => {
+  expect(installments(cents(amount), count).map((part) => toText(part, 2))).toEqual(parts)
 })
 
 test.each([

@@ -285,8 +285,8 @@ Ramo `feat/fase-6-financeiro`. RF-15, RF-16, RF-22 (lançamentos), RF-27 e RF-36
 - [X] T128 Parcelas do orçamento aprovado e saldo inicial do caixa (RF-36, RF-27)
 - [X] T129 Fluxo de caixa realizado e previsto (RF-27; RN-32, RN-37, RN-42)
 - [X] T130 CSV de lançamentos, sem fórmula escondida (RF-22; SEC-16)
-- [ ] T131 Telas: contas a pagar e a receber, lançamento, caixa e lançamentos da obra
-- [ ] T132 Concorrência, papéis (gestor só vê contas a pagar de obra), isolamento e ponta a ponta
+- [X] T131 Telas: contas a pagar e a receber, lançamento, caixa e lançamentos da obra
+- [X] T132 Concorrência, papéis (gestor só vê contas a pagar de obra), isolamento e ponta a ponta
 
 ## Fase 7: Equipe e diárias
 

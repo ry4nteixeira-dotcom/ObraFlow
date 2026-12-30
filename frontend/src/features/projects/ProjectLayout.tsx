@@ -11,7 +11,15 @@ import { Failure, Loading } from '../../ui/feedback'
 import { Icon, type IconName } from '../../ui/icons'
 import { useTitle } from '../../ui/Page'
 import { Ruler } from '../../ui/Ruler'
-import { projectQuery, rowInCache, seesMoney, STATUS, type FieldProject, type Project } from './api'
+import {
+  isOpen,
+  projectQuery,
+  rowInCache,
+  seesMoney,
+  STATUS,
+  type FieldProject,
+  type Project,
+} from './api'
 import { FieldProjectView } from './FieldProjectView'
 import { ProjectDataDialog } from './ProjectDataDialog'
 import { StatusDialog } from './StatusDialog'
@@ -20,6 +28,7 @@ import './project.css'
 const SECTIONS: { to: string; label: string; icon: IconName }[] = [
   { to: '', label: 'Visão geral', icon: 'geral' },
   { to: 'etapas', label: 'Etapas', icon: 'etapas' },
+  { to: 'lancamentos', label: 'Lançamentos', icon: 'lancamentos' },
   { to: 'aditivos', label: 'Aditivos', icon: 'aditivos' },
   { to: 'alteracoes', label: 'Alterações pedidas', icon: 'pedidos' },
   { to: 'acesso', label: 'Acesso de campo', icon: 'ver' },
@@ -137,23 +146,20 @@ function Head({
         </button>
       </div>
       <h1 className="text-title-1">{name}</h1>
-      {overview &&
-        project &&
-        project.next_statuses.length > 0 &&
-        project.status !== 'completed' && (
-          <div className="actions">
-            <button
-              type="button"
-              className="button button-secondary"
-              onClick={() => setAsking('data')}
-            >
-              Editar dados
-            </button>
-            <Link className="button" to={`/obras/${id}/etapas`} viewTransition>
-              Informar progresso
-            </Link>
-          </div>
-        )}
+      {overview && project && isOpen(project.status) && (
+        <div className="actions">
+          <Link
+            className="button button-secondary"
+            to={`/financeiro/nova?obra=${id}`}
+            viewTransition
+          >
+            Lançar custo
+          </Link>
+          <Link className="button" to={`/obras/${id}/etapas`} viewTransition>
+            Informar progresso
+          </Link>
+        </div>
+      )}
       {project && (
         <div className="work-status">
           <dl className="facts">
@@ -169,6 +175,11 @@ function Head({
           {project.next_statuses.length > 0 && (
             <button type="button" className="link-button" onClick={() => setAsking('status')}>
               Mudar situação
+            </button>
+          )}
+          {isOpen(project.status) && (
+            <button type="button" className="link-button" onClick={() => setAsking('data')}>
+              Editar dados
             </button>
           )}
           {project.overdue && (

@@ -14,10 +14,13 @@ export function Page({
   title,
   description,
   back,
+  head,
   children,
 }: {
   title: string
   description?: ReactNode
+  /** O que mais vai na moldura: as telas irmãs, um número que responde à tela. */
+  head?: ReactNode
   /** De onde esta tela veio, na linha de cima do título. */
   back?: { to: string; label: string }
   children: ReactNode
@@ -35,6 +38,7 @@ export function Page({
           <h1 className="text-title-1">{title}</h1>
           {description && <p>{description}</p>}
         </div>
+        {head}
       </div>
       <main id="conteudo" className="paper on-surface">
         <div>

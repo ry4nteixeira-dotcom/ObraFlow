@@ -135,3 +135,48 @@
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
+
+/* telas irmãs, na moldura: as mesmas formas da navegação de cima */
+.frame-tabs {
+  display: flex;
+  gap: var(--space-1);
+  /* o nome da primeira fica no prumo do título */
+  margin-left: -14px;
+}
+
+.frame-tabs a {
+  display: flex;
+  align-items: center;
+  min-height: var(--target-min);
+  padding-inline: 14px;
+  border-radius: var(--radius-control);
+  color: var(--color-on-frame-muted);
+  font-size: var(--text-ui-size);
+  font-weight: 500;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.frame-tabs a[aria-current] {
+  background: var(--color-frame-selected);
+  color: var(--color-on-frame);
+  font-weight: 650;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .frame-tabs a:not([aria-current]):hover {
+    background: var(--color-frame-hover);
+    color: var(--color-on-frame);
+  }
+}
+
+/* cinco destinos num celular pequeno: a letra estreita não deixa um nome encostar no outro */
+.app-bottom span {
+  font-stretch: 86%;
+}
+
+@media (max-width: 47.99rem) {
+  .frame-tabs {
+    flex-basis: 100%;
+  }
+}

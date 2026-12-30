@@ -1,5 +1,5 @@
 import { expect, test, vi } from 'vitest'
-import { addDays, daysUntil, showDay, showInstant, showTime, todayHere } from './dates'
+import { addMonths, addDays, daysUntil, showDay, showInstant, showTime, todayHere } from './dates'
 
 test('a day is written without passing through a time zone', () => {
   expect(showDay('2026-12-08')).toBe('08/12/2026')
@@ -25,4 +25,10 @@ test('today is the local day, even late at night', () => {
   expect(todayHere()).toBe('2026-12-31')
 
   vi.useRealTimers()
+})
+
+test('a month later keeps the day, or stops at the end of the month', () => {
+  expect(addMonths('2027-01-31', 1)).toBe('2027-02-28')
+  expect(addMonths('2027-11-15', 3)).toBe('2028-02-15')
+  expect(addMonths('2027-01-10', -1)).toBe('2026-12-10')
 })

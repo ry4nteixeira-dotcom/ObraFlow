@@ -42,6 +42,13 @@ const StagesPage = screenOf(() => import('../features/projects/StagesPage'), 'St
 const AddendaPage = screenOf(() => import('../features/projects/AddendaPage'), 'AddendaPage')
 const RequestsPage = screenOf(() => import('../features/projects/RequestsPage'), 'RequestsPage')
 const AccessPage = screenOf(() => import('../features/projects/AccessPage'), 'AccessPage')
+const EntriesPage = screenOf(() => import('../features/projects/EntriesPage'), 'EntriesPage')
+const entryForm = () => import('../features/finance/EntryFormPage')
+const AccountsPage = screenOf(() => import('../features/finance/AccountsPage'), 'AccountsPage')
+const EntryPage = screenOf(() => import('../features/finance/EntryPage'), 'EntryPage')
+const NewEntryPage = screenOf(entryForm, 'NewEntryPage')
+const EditEntryPage = screenOf(entryForm, 'EditEntryPage')
+const CashPage = screenOf(() => import('../features/finance/CashPage'), 'CashPage')
 
 /** As telas de quem entrou, baixadas de antemão. */
 export const insideScreens = [
@@ -54,6 +61,11 @@ export const insideScreens = [
   RequestsPage,
   AccessPage,
   NewProjectPage,
+  EntriesPage,
+  AccountsPage,
+  EntryPage,
+  NewEntryPage,
+  CashPage,
   BudgetsPage,
   EditorPage,
   NewBudgetPage,
@@ -157,6 +169,16 @@ export const routes: RouteObject[] = [
       office('/orcamentos', <BudgetsPage />),
       office('/orcamentos/novo', <NewBudgetPage />),
       office('/orcamentos/:id', <EditorPage />),
+      office('/financeiro', <AccountsPage key="payable" direction="payable" />),
+      open(
+        '/financeiro/receber',
+        <AdminOnly>{() => <AccountsPage key="receivable" direction="receivable" />}</AdminOnly>,
+        true,
+      ),
+      open('/financeiro/caixa', <AdminOnly>{() => <CashPage />}</AdminOnly>, true),
+      office('/financeiro/nova', <NewEntryPage />),
+      office('/financeiro/:id', <EntryPage />),
+      office('/financeiro/:id/editar', <EditEntryPage />),
       open('/obras', <Projects />, true),
       office('/obras/nova', <NewProjectPage />),
       {
@@ -169,6 +191,7 @@ export const routes: RouteObject[] = [
         children: [
           section('', <Overview />),
           section('etapas', <StagesPage />),
+          section('lancamentos', <EntriesPage />),
           section('aditivos', <AddendaPage />),
           section('alteracoes', <RequestsPage />),
           section('acesso', <AccessPage />),

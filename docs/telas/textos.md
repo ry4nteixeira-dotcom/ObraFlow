@@ -22,7 +22,7 @@
 | Salvar dados da empresa | Salvar dados | Salvando… | Dados salvos. |
 | Trocar de empresa | {nome da empresa} | Trocando… | — |
 
-Os textos das telas-chave estão na especificação de cada uma: [painel](painel.md), [proposta](proposta-publica.md), [editor](editor-orcamento.md), [obras](obras.md) e [Hoje](hoje.md).
+Os textos das telas-chave estão na especificação de cada uma: [painel](painel.md), [proposta](proposta-publica.md), [editor](editor-orcamento.md), [obras](obras.md), [financeiro](financeiro.md) e [Hoje](hoje.md).
 
 ## Papéis
 
@@ -52,7 +52,12 @@ A tela escolhe o texto pelo `code` da API. Erro de campo aparece junto ao campo.
 | `budget_not_editable` | Este orçamento já foi enviado. Para mudar, crie uma revisão. |
 | `budget_not_deletable` | Só se exclui rascunho da primeira revisão. Os demais são histórico. |
 | `budget_not_revisable` | Este orçamento não aceita revisão. Abra a versão mais nova. |
-| `budget_not_ready` | Só orçamento aceito, que não seja aditivo, inicia uma obra. |
+| `budget_not_ready` | Só orçamento aceito inicia obra, e só depois dela gera parcelas. |
+| `already_generated` | As parcelas deste orçamento já existem. Para gerar de novo, cancele todas elas. |
+| `entry_paid` | Esta conta já foi paga. Estorne a baixa antes de mudar. |
+| `entry_not_paid` | Esta conta ainda não foi paga. |
+| `entry_canceled` | Esta conta foi cancelada e fica só no histórico. |
+| `entry_from_closing` | Esta conta representa diárias. Para mudar, cancele e feche de novo. |
 | `project_closed` | Esta obra está concluída ou cancelada e não recebe mudanças. |
 | `invalid_transition` | A situação desta obra já mudou. Atualize a página e escolha de novo. |
 | `stage_from_budget` | Etapa do contrato só sai com uma supressão aceita pelo cliente. |
@@ -70,7 +75,7 @@ A tela escolhe o texto pelo `code` da API. Erro de campo aparece junto ao campo.
 | `validation_error` | Confira os campos marcados. |
 | Outro, ou sem resposta | Não foi possível concluir. Confira a conexão e tente de novo. Código {request_id}. |
 
-Erros de campo: `missing` e `string_too_short` → "Preencha este campo." (senha: "Use pelo menos 12 caracteres."); `string_too_long` → "Texto longo demais."; e-mail inválido → "Escreva o e-mail completo, como nome@empresa.com.br."; `due_before_start` → "A entrega precisa vir depois do começo."; `wrong_stage` → "Escolha uma etapa desta obra."; `planned_from_budget` → "Este custo só muda por aditivo ou supressão."
+Erros de campo: `missing` e `string_too_short` → "Preencha este campo." (senha: "Use pelo menos 12 caracteres."); `string_too_long` → "Texto longo demais."; e-mail inválido → "Escreva o e-mail completo, como nome@empresa.com.br."; `due_before_start` → "A entrega precisa vir depois do começo."; `wrong_stage` → "Escolha uma etapa desta obra."; `planned_from_budget` → "Este custo só muda por aditivo ou supressão."; `future_day` → "Escolha hoje ou um dia que já passou."; `split_too_large` → "Precisa ser menor que o valor da conta."; `installment_too_small` → "Cada parcela precisa ter ao menos um centavo."; `wrong_category` → "Contrato é só para conta a receber."
 
 ## Vazios
 

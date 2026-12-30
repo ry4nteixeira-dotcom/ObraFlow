@@ -26,6 +26,12 @@ export function useMe() {
   })
 }
 
+/** Quem administra vê o caixa e dá baixa; a permissão de verdade é do servidor. */
+export function useAdmin(): boolean {
+  const role = useMe().data?.organization?.role
+  return role === 'owner' || role === 'admin'
+}
+
 /** Ao entrar, sair ou trocar de empresa, nada da anterior fica no cache. */
 export function useReplaceSession() {
   const client = useQueryClient()

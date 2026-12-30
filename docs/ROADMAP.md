@@ -96,6 +96,7 @@ A divisão em duas versões foi aprovada. A ordem da versão 2 deve ser revista 
 
 ## Fase 6 — Financeiro e fluxo de caixa
 
+- **Situação (30/12/2026):** pronta no ramo `feat/fase-6-financeiro`, sem publicar. T126 a T132 feitas. A diferença entre contratado e contas a receber entra com o resultado da obra, na Fase 8.
 - **Objetivo:** contas confiáveis por obra e por empresa.
 - **Funcionalidades:** RF-15, RF-16, RF-27, RF-36 e a parte financeira do RF-22.
 - **Dependências:** Fase 5.

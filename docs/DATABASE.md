@@ -393,6 +393,10 @@ create index finance_due_idx on finance_entries (organization_id, direction, due
   where paid_on is null and canceled_at is null;
 create index finance_project_idx on finance_entries (organization_id, project_id, direction)
   where canceled_at is null;
+create index finance_paid_idx on finance_entries (organization_id, paid_on)
+  where paid_on is not null;
+create index finance_stage_idx on finance_entries (organization_id, stage_id);
+create index finance_group_idx on finance_entries (organization_id, installment_group);
 
 create table workers (                           -- profissional; pode não ter login
   id               uuid primary key default gen_random_uuid(),

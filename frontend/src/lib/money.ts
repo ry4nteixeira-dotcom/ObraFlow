@@ -63,6 +63,13 @@ export function quantity(text: string): string {
   return grouped.format(BigInt(whole)) + (fraction ? `,${fraction}` : '')
 }
 
+/** Partes que somam o total exato: o centavo restante vai para as primeiras (RN-16). */
+export function installments(total: bigint, count: number): bigint[] {
+  const base = total / BigInt(count)
+  const extra = Number(total % BigInt(count))
+  return Array.from({ length: count }, (_, index) => base + (index < extra ? 1n : 0n))
+}
+
 /** Quantidade em décimos de milésimo × custo unitário em centavos. */
 export const lineCost = (amount: bigint, unitCost: bigint) => divide(amount * unitCost, 10_000n)
 
