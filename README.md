@@ -6,7 +6,7 @@ Sistema para empresas de obra e reforma: orçamento, obra, finanças, equipe e p
 
 ## Andamento
 
-**Atualizado em 30/12/2026: a base da Fase 0 está publicada em <https://obraflux.onrender.com>. Contas, empresas e convites (Fase 2) estão prontos no ramo `feat/fase-2-identidade`, ainda não publicados.**
+**Atualizado em 30/12/2026: as Fases 0 e 2 a 8 estão publicadas em <https://obraflux.onrender.com>. A landing (Fase 14) ainda não.**
 
 | Etapa | Situação |
 |---|---|
@@ -14,7 +14,7 @@ Sistema para empresas de obra e reforma: orçamento, obra, finanças, equipe e p
 | Spec Kit 1.5.1 | Instalado |
 | Constituição do projeto | Aprovada |
 | Plano da versão 1 (`specs/001-nucleo`) | Aprovado |
-| Tarefas (`tasks.md`) | Fase 0: 53 de 53 · Fase 1: 24 de 32 · Fase 2: 13 de 14 · Fases 3 a 8: em andamento |
+| Tarefas (`tasks.md`) | Fase 0: 53 de 53 · Fase 1: 24 de 32 · Fase 2: 13 de 14 · Fases 3 a 8: publicadas |
 
 ### Versão 1 — núcleo
 
@@ -22,13 +22,13 @@ Sistema para empresas de obra e reforma: orçamento, obra, finanças, equipe e p
 |---|---|
 | 0. Fundação | Concluída e aprovada em 29/12/2026. Publicada, testada no seu computador e medida (o p95 passou da meta de 400 ms) |
 | 1. Direção visual | Direção aprovada e composição B escolhida nas quatro telas-chave ([índice](docs/telas/prototipos/index.html)). Falta o [teste da Régua](docs/telas/teste-regua.md), que é seu |
-| 2. Identidade e empresas | Pronta no ramo `feat/fase-2-identidade`; falta publicar e a sua aprovação |
-| 3. Clientes e orçamentos | Pronta no ramo `feat/fase-3-orcamentos`, sem publicar |
-| 4. Proposta e aceite | Pronta no ramo `feat/fase-4-aceite`, sem publicar |
-| 5. Obras e alterações | Pronta no ramo `feat/fase-5-obras`, sem publicar |
-| 6. Financeiro e fluxo de caixa | Pronta no ramo `feat/fase-6-financeiro`, sem publicar |
-| 7. Equipe e diárias | Pronta no ramo `feat/fase-7-equipe`, sem publicar |
-| 8. Resultado e painel | Pronta no ramo `feat/fase-8-resultado`, sem publicar |
+| 2. Identidade e empresas | Publicada em 30/12/2026; falta a sua aprovação |
+| 3. Clientes e orçamentos | Publicada em 30/12/2026; falta a sua aprovação |
+| 4. Proposta e aceite | Publicada em 30/12/2026; falta a sua aprovação |
+| 5. Obras e alterações | Publicada em 30/12/2026; falta a sua aprovação |
+| 6. Financeiro e fluxo de caixa | Publicada em 30/12/2026; falta a sua aprovação |
+| 7. Equipe e diárias | Publicada em 30/12/2026; falta a sua aprovação |
+| 8. Resultado e painel | Publicada em 30/12/2026; falta a sua aprovação |
 | 9. Portão do piloto | Não iniciada |
 
 ### Versão 2
@@ -39,7 +39,7 @@ Sistema para empresas de obra e reforma: orçamento, obra, finanças, equipe e p
 | 11. Atividades e produtividade | Não iniciada |
 | 12. Relatórios | Não iniciada |
 | 13. Portal do cliente | Não iniciada |
-| 14. Landing | Primeira versão em `landing/`, no ramo `feat/fase-14-landing`, aprovada em 30/12/2026, sem publicar |
+| 14. Landing | Primeira versão em `landing/`, aprovada em 30/12/2026; falta colocar no Cloudflare Pages |
 
 ## Funcionalidades planejadas
 
