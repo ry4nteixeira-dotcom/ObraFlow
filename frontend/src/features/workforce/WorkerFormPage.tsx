@@ -53,7 +53,11 @@ function WorkerForm({ worker }: { worker?: Worker }) {
     },
   })
   const { submit, failure, sending } = useSubmit(form, async (values) => {
-    const rate = parseTyped(values.daily_rate || '0', 2)
+    // vazio não é zero: sem valor, a mão de obra não entraria no custo da obra
+    if (!values.daily_rate.trim()) {
+      return form.setError('daily_rate', { message: 'Escreva o valor. Se não houver, escreva 0.' })
+    }
+    const rate = parseTyped(values.daily_rate, 2)
     if (rate === null || rate > LIMIT) {
       return form.setError('daily_rate', { message: 'Escreva um valor como 200,00.' })
     }

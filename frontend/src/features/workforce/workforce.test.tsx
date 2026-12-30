@@ -200,3 +200,21 @@ test('a project with open logs is not finished, and the way out is one link', as
     '/diarias?obra=o1',
   )
 })
+
+test('an empty daily rate is asked for, and zero counts only when typed', async () => {
+  start('/profissionais/novo', {
+    'POST /api/v1/workers': answer(201, worker()),
+    'GET /api/v1/workers': listOf([worker()]),
+  })
+  await screen.findByLabelText('Nome')
+  type('Nome', 'João Pereira')
+  click('Cadastrar profissional')
+
+  expect(await screen.findByText('Escreva o valor. Se não houver, escreva 0.')).toBeTruthy()
+  expect(await requests('POST /api/v1/workers')).toEqual([])
+  type('Valor do dia', '0')
+  click('Cadastrar profissional')
+  await waitFor(async () =>
+    expect(await requests('POST /api/v1/workers')).toMatchObject([{ daily_rate: '0.00' }]),
+  )
+})

@@ -340,7 +340,7 @@ Corrigidos com teste: contrato negativo ao baixar o valor-base; obra com mais de
 2. `Results.tsx` (`SearchBox`): o texto da busca volta ao anterior e perde letras em celular lento.
 3. Formulários que abrem com dado velho do cache (`EntryFormPage`, `CrewPage`, `WorkerFormPage`, `ClientFormPage`); dividir conta não invalida a original.
 4. `AppLayout.tsx`: trocar de empresa ou sair com algo por salvar perde o trabalho sem perguntar.
-5. `WorkerFormPage.tsx`: "Valor do dia" vazio vira R$ 0,00 sem aviso.
+5. ~~"Valor do dia" vazio vira R$ 0,00~~ (corrigido).
 6. `EditorPage.tsx`: excluir rascunho alterado pergunta "Salvar antes de sair?" sobre o que já foi excluído.
 7. `BalanceChart.tsx`: a tela do caixa quebra ao trocar o período com o ponteiro sobre o gráfico.
 
