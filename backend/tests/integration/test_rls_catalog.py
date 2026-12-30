@@ -1,6 +1,7 @@
 """Toda tabela com organization_id precisa de RLS e política (SEC-02).
 
-sessions é a exceção de SEC-01: é consultada antes de haver empresa ativa.
+sessions é a exceção de SEC-01: é consultada antes de haver empresa ativa. Ela existe de
+verdade, sem política, então o primeiro teste também prova a exceção.
 """
 
 from sqlalchemy import Connection, Engine, text
@@ -47,7 +48,6 @@ def test_the_check_catches_unprotected_tables(owner_engine: Engine) -> None:
                 "alter table probe_ok enable row level security",
                 "create policy probe_ok_isolation on probe_ok "
                 "using (organization_id = current_org_id())",
-                "create table sessions (organization_id uuid)",
                 "create table probe_global (id int)",
             ):
                 connection.execute(text(statement))
