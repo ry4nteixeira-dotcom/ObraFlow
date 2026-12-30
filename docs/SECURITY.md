@@ -33,7 +33,7 @@
 | SEC-11 | Logs sem corpo, e-mail, documento, cookie ou token. **Os caminhos de link público, convite e portal contêm token e são mascarados** |
 | SEC-12 | Segredos só no provedor e no GitHub Secrets, distintos por ambiente. Varredura de segredos no CI |
 | SEC-13 | CSP sem script inline, HSTS, `frame-ancestors 'none'`, `nosniff`. React sem HTML bruto |
-| SEC-14 | Backup diário por `pg_dump`, cifrado antes de sair do executor, guardado em R2 por 30 dias. A partir das fotos, cópia semanal delas em um segundo bucket, sem propagar exclusões. Restauração ensaiada antes do piloto e a cada trimestre |
+| SEC-14 | Backup diário por `pg_dump`, cifrado antes de sair do executor, guardado como artefato do GitHub por 30 dias ([BACKUP.md](BACKUP.md)). A partir das fotos, cópia semanal delas em um segundo local, sem propagar exclusões. Restauração ensaiada antes do piloto e a cada trimestre |
 | SEC-15 | Dependências com lockfile e auditoria no CI, que falha com vulnerabilidade alta ou crítica já corrigível. Skills de terceiros são lidas antes de instalar |
 | SEC-16 | CSV: célula de texto iniciada por `=`, `+`, `-`, `@`, tabulação ou retorno de linha é neutralizada, evitando execução de fórmula na planilha |
 | SEC-17 | Ações sensíveis entram na auditoria na mesma transação: papéis, decisão de orçamento, baixa, estorno, cancelamento, fechamento, saldo inicial do caixa, supressão e exportação |

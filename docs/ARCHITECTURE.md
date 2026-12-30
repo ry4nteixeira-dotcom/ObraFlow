@@ -160,7 +160,8 @@ O CI pode usar o PostgreSQL fornecido pelos executores do GitHub. Nada disso exi
 | Banco | Neon Free | [1 GB e 100 CU-h por projeto; suspende após 5 min](https://neon.com/faqs/free-plan-limits-and-quotas) |
 | Landing | Cloudflare Pages | [500 builds/mês](https://developers.cloudflare.com/pages/platform/limits) |
 | E-mail | Resend Free | [100 por dia, 3.000 por mês](https://resend.com/docs/knowledge-base/resend-sending-limits) |
-| Backup e fotos | Cloudflare R2 | [10 GB](https://developers.cloudflare.com/r2/pricing/) |
+| Backup do banco | Artefato do GitHub Actions ([BACKUP.md](BACKUP.md)) | Cota de armazenamento da conta, 30 dias |
+| Fotos | Cloudflare R2 (a decidir) | [10 GB](https://developers.cloudflare.com/r2/pricing/) |
 | CI | GitHub Actions | Cota mensal em repositório privado |
 
 Alternativas descartadas:
@@ -173,7 +174,7 @@ Alternativas descartadas:
 
 **Custo que não é zero:** para enviar e-mail a clientes, o Resend exige um [domínio próprio verificado](https://resend.com/docs/dashboard/domains/introduction). Proposta, convite, confirmação de conta e código do portal dependem disso. O domínio é um custo anual pequeno e a única exceção ao RNF-10; em desenvolvimento não é necessário.
 
-**Fotos:** 10 GB comportam cerca de 30 mil fotos de 300 KB. A CSP libera imagens do R2. A ativação do R2 pede cartão (conferido em 29/12/2026), e nada foi ativado: o armazenamento do backup será decidido antes da Fase 9.
+**Fotos:** 10 GB comportam cerca de 30 mil fotos de 300 KB. A CSP libera imagens do R2. A ativação do R2 pede cartão (conferido em 29/12/2026), e nada foi ativado. O backup do banco fica no GitHub (decidido em 30/12/2026); o das fotos será decidido na Fase 10.
 
 ### Regra de saída do gratuito
 

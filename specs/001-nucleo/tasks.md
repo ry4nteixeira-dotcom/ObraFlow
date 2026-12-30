@@ -312,3 +312,9 @@ Ramo `feat/fase-8-resultado`. RF-20 a RF-22; RN-23 a RN-27, RN-33, RN-38 e RN-44
 - [X] T145 Cenário de referência inteiro, da proposta à supressão, na API e no navegador
 - [X] T146 Carga com 200 obras e 20 mil lançamentos, com `backend/scripts/measure_volume.py`; números em `research.md` (RNF-02, RNF-13)
 - [ ] T147 Revisão final de código e de segurança, documentação e pedido da sua aprovação
+
+## Fase 9 — Portão do piloto (começada em 30/12/2026, a seu pedido)
+
+- [ ] T148 Cópia diária, cifrada e conferida do banco, guardada no GitHub (SEC-14, RNF-06): código e tarefa prontos; falta ligar e ver a primeira execução
+- [ ] T149 (você) Cadastrar `BACKUP_PASSPHRASE` e guardar a senha fora do GitHub
+- [ ] T150 Ensaiar a troca para um banco recuperado, antes do piloto (RNF-06)

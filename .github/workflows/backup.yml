@@ -1,0 +1,64 @@
+name: Cópia de segurança
+
+# SEC-14 e RNF-06: todo dia, cifrada antes de ser guardada e recuperada para provar que abre.
+on:
+  schedule:
+    - cron: '17 6 * * *' # 3h17 em Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    name: Copiar, conferir e guardar
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Conferir que os segredos foram cadastrados
+        env:
+          MIGRATION_DATABASE_URL: ${{ secrets.MIGRATION_DATABASE_URL }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          missing=0
+          for name in MIGRATION_DATABASE_URL BACKUP_PASSPHRASE; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Falta cadastrar $name nos segredos do GitHub (docs/BACKUP.md)."
+              missing=1
+            fi
+          done
+          exit $missing
+      # o banco descartável onde a cópia é recuperada; as ferramentas são da versão 17
+      - uses: ./.github/actions/postgres17
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.11.32'
+          python-version: '3.13'
+      - run: uv sync --locked
+      - name: Copiar o banco e cifrar
+        env:
+          CHECK_SERVER: ${{ env.MIGRATION_DATABASE_URL }}
+          MIGRATION_DATABASE_URL: ${{ secrets.MIGRATION_DATABASE_URL }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          export PATH="/usr/lib/postgresql/17/bin:$PATH"
+          file="$RUNNER_TEMP/obraflux-$(date -u +%Y-%m-%d).dump.gpg"
+          uv run python -m scripts.backup make "$file"
+          CHECK_DATABASE_URL="$CHECK_SERVER" uv run python -m scripts.backup check "$file"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: copia-do-banco
+          path: ${{ runner.temp }}/obraflux-*.dump.gpg
+          retention-days: 30
+          if-no-files-found: error
+          compression-level: 0
