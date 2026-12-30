@@ -289,20 +289,21 @@ html:has(> .proposal-a)::view-transition {
  * tudo pronto.
  */
 .is-signing .signed-name {
-  animation: sign 420ms var(--ease-in-out) backwards;
+  animation: sign calc(var(--dur-rare) * 0.7) var(--ease-in-out) backwards;
 }
 
 .is-signing .signed-line {
-  animation: stroke 420ms var(--ease-in-out) backwards;
+  animation: stroke calc(var(--dur-rare) * 0.7) var(--ease-in-out) backwards;
 }
 
 .is-signing .is-accepted-icon path {
   stroke-dasharray: 1;
-  animation: draw 220ms var(--ease-out) 340ms backwards;
+  animation: draw calc(var(--dur-rare) * 0.4) var(--ease-out) calc(var(--dur-rare) * 0.55) backwards;
 }
 
 .is-signing :is(.signed-when, .signed-note) {
-  animation: appear 200ms var(--ease-out) 400ms backwards;
+  animation: appear calc(var(--dur-rare) * 0.35) var(--ease-out) calc(var(--dur-rare) * 0.65)
+    backwards;
 }
 
 @keyframes sign {
@@ -334,7 +335,7 @@ html:has(> .proposal-a)::view-transition {
   }
 
   .is-signing .signed-name {
-    animation: appear 200ms var(--ease-out);
+    animation: appear var(--dur-menu) var(--ease-out);
   }
 
   .is-signing :is(.signed-when, .signed-note) {

@@ -22,6 +22,8 @@
 | Salvar dados da empresa | Salvar dados | Salvando… | Dados salvos. |
 | Trocar de empresa | {nome da empresa} | Trocando… | — |
 
+Os textos das telas-chave estão na especificação de cada uma: [painel](painel.md), [proposta](proposta-publica.md), [editor](editor-orcamento.md) e [Hoje](hoje.md).
+
 ## Papéis
 
 | Código | Nome | Frase de apoio |

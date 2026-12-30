@@ -8,7 +8,6 @@ import { useMe, useReplaceSession, type Me } from '../lib/session'
 import { AuthSheet } from '../ui/AuthSheet'
 import { Failure, Loading, Notice } from '../ui/feedback'
 import { Icon, type IconName } from '../ui/icons'
-import { preloadInside } from './screens'
 
 const hideMenu = () => document.getElementById('conta')?.hidePopover?.()
 
@@ -52,8 +51,6 @@ function Shell({ me }: { me: Me }) {
   const navigate = useNavigate()
   const [failure, setFailure] = useState<string | null>(null)
   const links = destinations(me)
-
-  useEffect(preloadInside, [])
 
   // a sessão acabou com a tela aberta: volta para a entrada, sem nada no cache
   useEffect(() => {

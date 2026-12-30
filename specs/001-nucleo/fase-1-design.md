@@ -1,6 +1,6 @@
 # Plano da Fase 1 · Direção visual
 
-**Situação: aprovado em 29/12/2026.** A [amostra](../../docs/telas/prototipos/amostra.html) e a [visão geral da obra](../../docs/telas/prototipos/obra.html) tiveram a direção aprovada em 30/12/2026 (T059). Os componentes, a navegação e os quatro padrões estão prontos e aguardam a sua aprovação (T067). As tarefas estão em [tasks.md](tasks.md).
+**Situação: aprovado em 29/12/2026.** A [amostra](../../docs/telas/prototipos/amostra.html) e a [visão geral da obra](../../docs/telas/prototipos/obra.html) tiveram a direção aprovada em 30/12/2026 (T059). Os componentes, a navegação e os quatro padrões estão prontos e aguardam a sua aprovação (T067). As quatro telas-chave estão desenhadas em duas versões cada e esperam a sua escolha: comece pelo [índice](../../docs/telas/prototipos/index.html). As tarefas estão em [tasks.md](tasks.md).
 
 ## Objetivo e aceitação
 
@@ -36,6 +36,17 @@ Com a A, os valores saem dos próprios tokens, sem etapa de extração. Os prot�
 **6. Menos cara de IA:** em 29/12/2026, com `frontend-design` e `ux-copy`, a visão geral virou carimbo, cronograma com uma Régua só e contas como extrato. Saíram a rosca, o cartão de prazo, as barras do financeiro, as setas e as etiquetas.
 
 **7. Redesenho completo:** ainda em 29/12/2026, você pediu para refazer todo o visual com `design-critique`, `frontend-design`, `better-ui` e `emil-design-eng`, o que vale mais que o limite de duas skills por tarefa. A crítica apontou a paleta comum de SaaS, a Régua com cara de barra de progresso e a resposta da tela escondida. Ficou uma moldura azul, uma folha branca e a Régua desenhada como trena; saíram o laranja, o carimbo e as folhas separadas. Quatro cores de moldura foram comparadas com o azul (azul escuro, petróleo, tinta e verde); o azul ficou por ser o do seu modelo.
+
+**8. Movimento:** em 30/12/2026 você pediu "animações simples, mas que fazem o site parecer caro". A resposta foi um gesto só, a trena sendo puxada, e uma folha que desliza entre as telas ([MOTION_GUIDELINES](../../docs/MOTION_GUIDELINES.md)). O app da Fase 2 recebeu o mesmo movimento, porque usa as mesmas folhas de estilo.
+
+**9. Escolhas provisórias:** você pediu para eu avançar sem esperar. Nas quatro telas **sugiro a versão A**, e a especificação foi escrita para ela; o motivo está no começo de cada uma. Nada foi programado a partir disso: trocar para a B só custa reescrever o texto.
+
+| Tela | A (sugerida) | B |
+|---|---|---|
+| [Painel](../../docs/telas/painel.md) | Todas as obras na mesma escala | Uma obra por vez |
+| [Proposta](../../docs/telas/proposta-publica.md) | Documento, com o aceite no pé | Total e aceite primeiro |
+| [Editor](../../docs/telas/editor-orcamento.md) | Planilha com o preço à vista | O dinheiro primeiro, com a divisa que se puxa |
+| [Hoje](../../docs/telas/hoje.md) | Equipe primeiro | Etapa primeiro |
 
 ## Direção
 

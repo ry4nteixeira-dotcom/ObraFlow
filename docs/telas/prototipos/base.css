@@ -381,6 +381,10 @@ td.right {
   view-transition-name: folha;
 }
 
+.brand {
+  view-transition-name: marca;
+}
+
 ::view-transition {
   background: var(--color-frame);
 }
@@ -401,6 +405,7 @@ td.right {
 
 /* a folha é um objeto só: continua branca enquanto o texto dela troca, e o desenho não estica */
 ::view-transition-group(folha) {
+  overflow: clip;
   border-top-left-radius: var(--radius-sheet);
   background: var(--color-surface);
 }
@@ -413,15 +418,29 @@ td.right {
   object-position: left top;
 }
 
+/* a marca e a trena passam por cima da moldura e da folha */
+::view-transition-group(marca),
+::view-transition-group(trena) {
+  z-index: 1;
+}
+
 /* o que é a mesma coisa nas duas telas não some no meio do caminho */
 ::view-transition-old(trena),
 ::view-transition-new(trena),
+::view-transition-old(marca),
+::view-transition-new(marca),
 ::view-transition-old(moldura),
 ::view-transition-new(moldura),
 ::view-transition-old(*.mesma-linha),
 ::view-transition-new(*.mesma-linha) {
   animation-duration: var(--dur-screen);
   animation-delay: 0ms;
+}
+
+/* quem acaba de entrar vê a marca chegar ao canto, e só então os destinos ao lado dela */
+::view-transition-new(moldura):only-child {
+  animation-duration: calc(var(--dur-screen) * 0.5);
+  animation-delay: calc(var(--dur-screen) * 0.5);
 }
 
 @media (max-width: 47.99rem) {

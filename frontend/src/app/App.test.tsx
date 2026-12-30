@@ -1,10 +1,12 @@
 // @vitest-environment jsdom
 import { onlineManager } from '@tanstack/react-query'
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { Suspense } from 'react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { App } from './App'
 import { ErrorBoundary } from './ErrorBoundary'
 import { watchOpening } from './opening'
+import { screenOf } from './screens'
 import {
   answer,
   company,
@@ -514,6 +516,19 @@ test('a dialog leaves the page only after it has finished closing', async () => 
   finish()
   await waitFor(() => expect(document.querySelector('dialog')).toBeNull())
   Reflect.deleteProperty(HTMLDialogElement.prototype, 'getAnimations')
+})
+
+test('a screen already downloaded appears at once, without the loading notice', async () => {
+  const Page = screenOf(() => Promise.resolve({ Page: () => <p>Pronta</p> }), 'Page')
+  await Page.preload()
+
+  render(
+    <Suspense fallback="Carregando">
+      <Page />
+    </Suspense>,
+  )
+
+  expect(document.body.textContent).toBe('Pronta')
 })
 
 test('the brand tape is pulled once per visit', () => {

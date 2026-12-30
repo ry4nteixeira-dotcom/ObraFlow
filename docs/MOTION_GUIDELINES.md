@@ -2,6 +2,22 @@
 
 Base: a filosofia de Emil Kowalski, lida na [skill original](https://github.com/emilkowalski/skills) em 29/12/2026. Os valores são adotados daqui, mesmo que a skill não esteja instalada.
 
+**Revisto em 30/12/2026**, a seu pedido: "animações simples, mas que fazem o site parecer caro". Mudaram a abertura das telas, a troca de tela e a ordenação, que antes não se moviam. A revisão aguarda a sua aprovação junto com as telas-chave (T085).
+
+## 0. O gesto do ObraFlux
+
+**A trena é puxada.** É o único movimento que chama atenção, e quase tudo nasce dele:
+
+| Onde | O que acontece |
+|---|---|
+| Abrir uma tela | A fita sai do gancho e para na leitura, levando o corpo da trena junto. Quando ela está parando, a hachura sai da boca e o risco do custo é traçado |
+| Tocar numa obra do painel | A trena da linha cresce e vira a trena da obra |
+| Trocar a obra em foco | A mesma trena vai do valor de uma até o da outra |
+| Informar o progresso | A pessoa puxa a trena com o dedo |
+| Abrir o app | A trena da marca é puxada, uma vez por visita |
+
+O outro material é o papel: a **folha** desliza sobre a moldura, que fica parada. O que parece caro é a contenção: um gesto por tela, curva forte, fim curto e nada balançando. Números e textos já nascem no lugar.
+
 ## 1. Antes de animar
 
 1. **Com que frequência acontece?** Mais de 100 vezes por dia, ou iniciado pelo teclado: não anima. Dezenas: quase imperceptível. Ocasional: animação padrão. Raro: pode encantar.
@@ -14,6 +30,7 @@ Base: a filosofia de Emil Kowalski, lida na [skill original](https://github.com/
 --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+--dur-hover: 120ms;
 --dur-press: 140ms;
 --dur-small: 160ms;
 --dur-menu: 200ms;
@@ -22,6 +39,10 @@ Base: a filosofia de Emil Kowalski, lida na [skill original](https://github.com/
 --dur-toast: 220ms;
 --dur-exit: 180ms;        /* saída de diálogo, aviso e painel */
 --dur-menu-exit: 150ms;
+--dur-screen: 260ms;      /* a folha, na troca de tela */
+--dur-tape-row: 560ms;    /* puxar a trena de uma linha */
+--dur-tape: 800ms;        /* puxar a trena da obra inteira e a da marca */
+--dur-fresh: 900ms;       /* o realce do valor que mudou se apaga */
 --dur-rare: 600ms;        /* teto do momento raro */
 ```
 
@@ -31,15 +52,26 @@ Base: a filosofia de Emil Kowalski, lida na [skill original](https://github.com/
 |---|---|---|---|---|
 | Botão pressionado | Retorno | `scale(.97)` | 140 ms | Transição CSS |
 | Menu e seletor | Origem espacial | Opacidade e escala desde .96, a partir do gatilho | 200 / 150 ms | Reverte do ponto atual |
-| Diálogo | Evitar salto | Opacidade e escala desde .97 | 240 / 180 ms | Reverte |
-| Painel lateral | Origem espacial | `translateX` | 280 / 180 ms, curva de gaveta | Reverte |
-| Aviso | Retorno | `translateY` e opacidade | 220 / 180 ms | Transição, nunca keyframes |
+| Escolha entre poucas opções | Mudança de estado | `translateX` da marca até a escolhida | 160 ms | Transição CSS |
+| Diálogo | Evitar salto | Opacidade e escala desde .97; no celular, sobe de baixo. O fundo escurece junto | 240 / 180 ms; no celular, 280 | Reverte |
+| Painel lateral | Origem espacial | `translateX`; no celular, `translateY` | 280 / 180 ms, curva de gaveta | Reverte |
+| Aviso | Retorno | `translateY` | 220 / 180 ms | Transição, nunca keyframes |
+| Régua ao abrir a tela | Explicar a leitura | `clip-path` da fita, `translateX` da boca e do corpo, `clip-path` da hachura e do risco | 800 ms na obra inteira, 560 nas linhas, com 70 ms ou menos entre uma e outra | Não bloqueia: tudo já é clicável |
 | Régua após atualizar progresso | Mostrar a mudança | `clip-path` da fita e `translateX` da boca; `scaleX` esticaria os números impressos | 280 ms | Continua do valor atual |
-| Orçamento aceito pelo cliente | Momento raro | Uma sequência única | Até 600 ms | Não bloqueia a leitura |
+| Régua puxada com o dedo | Manipulação direta | As mesmas, sem transição: a trena é o dedo | 0 ms | Se o navegador tomar o gesto para rolar, ela volta |
+| Troca de tela | Orientação espacial | A folha desliza e muda de tamanho; o texto antigo sai antes de o novo entrar; moldura, marca e trena só vão de um lugar ao outro | 260 ms | Transição de página do navegador |
+| Trocar a ordem do painel | Mostrar para onde cada obra foi | As linhas deslizam até o lugar novo; o resto da tela não pisca | 260 ms | Transição de página do navegador |
+| Etapa que abre e fecha | Evitar salto | Altura | 240 ms | Reverte |
+| Valor recalculado | Achar o que mudou | Fundo que se apaga; o número troca na hora | 900 ms | Recomeça; puxando a divisa, não acende |
+| Orçamento aceito pelo cliente | Momento raro | O nome é escrito sobre a linha enquanto ela é riscada, o visto fecha o gesto e a data aparece | Até 600 ms | Não bloqueia a leitura |
 
-**Não anima:** troca de rota, ordenação, filtros, abas, busca, digitação, totais, carregamento de tabela e abertura do painel.
+**Uma vez por tela.** A abertura da trena vale só para o que já está na primeira tela e não se repete ao voltar, filtrar, ordenar ou carregar mais.
 
-CSS resolve toda a lista. A biblioteca `motion` só entra se surgir gesto de arrastar ou saída que o CSS não resolva.
+**Não anima:** filtros, abas, busca, digitação, totais e carregamento de tabela. Nenhum número faz contagem.
+
+CSS resolve toda a lista; a troca de tela usa a transição de página do navegador (`viewTransition` do React Router) e, sem suporte, acontece na hora. Os dois gestos de arrastar (a trena e a divisa do preço) são poucas linhas com eventos de ponteiro. A biblioteca `motion` continua fora.
+
+A tela seguinte é baixada antes, com o navegador parado, para a folha deslizar até ela pronta, e não até um "Carregando". O próprio "Carregando" só aparece se a espera passar de 280 ms.
 
 ## 4. Parallax
 
@@ -73,7 +105,7 @@ A profundidade deve contar algo: a obra em camadas, do orçamento ao resultado.
 
 ## 5. Movimento reduzido no app
 
-Reduzido não é zero: opacidade continua, deslocamento e escala saem. Toda mudança de estado também tem texto, cor ou ícone.
+Reduzido não é zero: opacidade continua, deslocamento e escala saem. A trena aparece no valor, sem ser puxada; puxá-la com o dedo continua funcionando, porque quem move é a pessoa. Toda mudança de estado também tem texto, cor ou ícone.
 
 ## 6. Critérios de revisão
 

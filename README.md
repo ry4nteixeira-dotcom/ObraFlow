@@ -14,14 +14,14 @@ Sistema para empresas de obra e reforma: orçamento, obra, finanças, equipe e p
 | Spec Kit 1.5.1 | Instalado |
 | Constituição do projeto | Aprovada |
 | Plano da versão 1 (`specs/001-nucleo`) | Aprovado |
-| Tarefas (`tasks.md`) | Fase 0: 53 de 53 feitas · Fase 1: 13 de 32 feitas · Fase 2: 13 de 14 feitas |
+| Tarefas (`tasks.md`) | Fase 0: 53 de 53 feitas · Fase 1: 20 de 32 feitas · Fase 2: 13 de 14 feitas |
 
 ### Versão 1 — núcleo
 
 | Fase | Situação |
 |---|---|
 | 0. Fundação | Concluída e aprovada em 29/12/2026. Publicada, testada no seu computador e medida (o p95 passou da meta de 400 ms) |
-| 1. Direção visual | Em andamento: [plano](specs/001-nucleo/fase-1-design.md) aprovado; [tela de exemplo](docs/telas/prototipos/obra.html) e [amostra](docs/telas/prototipos/amostra.html) aguardando a sua aprovação. No site: `/prototipos/obra.html` |
+| 1. Direção visual | Direção aprovada. As quatro telas-chave estão desenhadas em duas versões, com movimento, no ramo `feat/fase-1-telas-chave`: comece pelo [índice](docs/telas/prototipos/index.html). Falta você escolher as versões e aplicar o [teste da Régua](docs/telas/teste-regua.md) |
 | 2. Identidade e empresas | Pronta no ramo `feat/fase-2-identidade`; falta publicar e a sua aprovação |
 | 3. Clientes e orçamentos | Não iniciada |
 | 4. Proposta e aceite | Não iniciada |
@@ -59,7 +59,7 @@ React e TypeScript, Python e FastAPI, PostgreSQL. Sem Docker. Detalhes em [docs/
 
 ## Qualidade
 
-O [plano](specs/001-nucleo/plan.md#critérios-de-qualidade) define critérios para tratamento de erros, segurança e velocidade. Os de erro e segurança da base têm teste, e o CI reprova segredo no repositório, dependência vulnerável, teste quebrado e SQL montado com texto. Velocidade ainda não foi medida no servidor de destino.
+O [plano](specs/001-nucleo/plan.md#critérios-de-qualidade) define critérios para tratamento de erros, segurança e velocidade. Os de erro e segurança da base têm teste, e o CI reprova segredo no repositório, dependência vulnerável, teste quebrado e SQL montado com texto. No servidor de destino, 95% das respostas saem em até 720 ms, acima da meta de 400 ms; a decisão sobre plano pago está em aberto.
 
 ## Como rodar
 

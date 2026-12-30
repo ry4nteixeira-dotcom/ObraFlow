@@ -390,8 +390,8 @@
     overflow: clip;
     overflow-clip-margin: var(--space-3);
     transition:
-      height var(--dur-panel) var(--ease-out),
-      content-visibility var(--dur-panel) allow-discrete;
+      height var(--dur-dialog) var(--ease-out),
+      content-visibility var(--dur-dialog) allow-discrete;
   }
 
   .day-fold[open]::details-content {

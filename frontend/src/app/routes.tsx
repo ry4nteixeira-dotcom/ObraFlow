@@ -1,29 +1,30 @@
 /** Endereços. As telas são carregadas quando pedidas (RNF-15). */
-import { lazy, Suspense, type ComponentType, type ReactNode } from 'react'
+import { Suspense, type ReactNode } from 'react'
 import { Link, useOutletContext, type RouteObject } from 'react-router'
 import type { Me } from '../lib/session'
 import { AuthSheet } from '../ui/AuthSheet'
 import { Loading } from '../ui/feedback'
 import { NoAccess } from '../ui/Page'
 import { AppLayout } from './AppLayout'
-import { screens } from './screens'
+import { screenOf } from './screens'
 
-function screen<K extends string, P extends object>(
-  load: () => Promise<Record<K, ComponentType<P>>>,
-  name: K,
-) {
-  return lazy(async () => ({ default: (await load())[name] }))
-}
+const signIn = () => import('../features/identity/SignInPages')
+const emailLinks = () => import('../features/identity/EmailLinkPages')
+const LoginPage = screenOf(signIn, 'LoginPage')
+const SignupPage = screenOf(signIn, 'SignupPage')
+const ForgotPasswordPage = screenOf(emailLinks, 'ForgotPasswordPage')
+const ResetPasswordPage = screenOf(emailLinks, 'ResetPasswordPage')
+const VerifyEmailPage = screenOf(emailLinks, 'VerifyEmailPage')
+const InvitationPage = screenOf(
+  () => import('../features/identity/InvitationPage'),
+  'InvitationPage',
+)
+const HomePage = screenOf(() => import('../features/identity/HomePage'), 'HomePage')
+const PeoplePage = screenOf(() => import('../features/identity/PeoplePage'), 'PeoplePage')
+const CompanyPage = screenOf(() => import('../features/identity/CompanyPage'), 'CompanyPage')
 
-const LoginPage = screen(screens.signIn, 'LoginPage')
-const SignupPage = screen(screens.signIn, 'SignupPage')
-const ForgotPasswordPage = screen(screens.emailLinks, 'ForgotPasswordPage')
-const ResetPasswordPage = screen(screens.emailLinks, 'ResetPasswordPage')
-const VerifyEmailPage = screen(screens.emailLinks, 'VerifyEmailPage')
-const InvitationPage = screen(screens.invitation, 'InvitationPage')
-const HomePage = screen(screens.home, 'HomePage')
-const PeoplePage = screen(screens.people, 'PeoplePage')
-const CompanyPage = screen(screens.company, 'CompanyPage')
+/** As telas de quem entrou, baixadas de antemão. */
+export const insideScreens = [HomePage, PeoplePage, CompanyPage]
 
 /** Enquanto a tela é baixada, o aviso fica numa folha branca, como o resto. */
 function Waiting({ inside, children }: { inside?: boolean; children: ReactNode }) {

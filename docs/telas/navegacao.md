@@ -10,6 +10,8 @@
 | 768 px ou mais | Destinos na barra do topo; conta à direita |
 | Dentro de uma obra | Lateral com as seções (recolhida até 1199 px); no celular, o menu "Seções da obra" |
 
+Em 30/12/2026 a [visão geral da obra](prototipos/obra.html) passou a seguir esta página: destinos na mesma ordem e barra inferior azul, como nas outras telas. O endereço "Hoje" abre direto para o papel de campo.
+
 ## Por papel
 
 | Destino | Proprietário e administrador | Gestor | Campo |

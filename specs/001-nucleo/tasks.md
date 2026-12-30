@@ -134,7 +134,7 @@ Contas de usuário e empresas (Fase 2), qualquer tabela de negócio, design das 
 
 # Fase 1: Direção visual
 
-**Situação**: aprovada em 29/12/2026. T054 a T066 feitas; a direção foi aprovada em 30/12/2026. Os componentes e padrões aguardam a sua aprovação (T067).
+**Situação**: aprovada em 29/12/2026. Feitas: T054 a T066, T068, T071, T074, T077, T080, T083 e T084. A direção foi aprovada em 30/12/2026. **Dependem de você**: aprovar componentes e padrões (T067), escolher a versão de cada tela (T069, T075, T078, T081), aplicar o teste da Régua (T072) e aprovar a fase (T085).
 
 **Objetivo e critérios**: [fase-1-design.md](fase-1-design.md). Sem código de produto. Os marcadores `[US2]`, `[US5]` e `[US6]` são as jornadas de [spec.md](spec.md). Nas telas, o papel do teste que vem antes é cumprido pelos critérios de aceitação, escritos antes do desenho.
 
@@ -166,21 +166,21 @@ Contas de usuário e empresas (Fase 2), qualquer tabela de negócio, design das 
 
 **Teste independente**: cada tela é escolhida entre duas composições e ganha uma especificação sem valor inventado, no modelo de `docs/AI_WORKFLOW.md`, seção 3.
 
-- [ ] T068 [US6] Escrever critérios, estados e permissões e criar as duas composições do painel em `docs/telas/prototipos/painel-a.html` e `painel-b.html`, revisadas e conferidas (RF-21, RN-26, RN-38, RN-44)
+- [X] T068 [US6] Escrever critérios, estados e permissões e criar as duas composições do painel em `docs/telas/prototipos/painel-a.html` e `painel-b.html`, revisadas e conferidas (RF-21, RN-26, RN-38, RN-44)
 - [ ] T069 [US6] (você) Escolher e ajustar a composição do painel
-- [ ] T070 [US6] Escrever a especificação em `docs/telas/painel.md`
-- [ ] T071 [US6] Escrever o roteiro e a ficha do teste da Régua em `docs/telas/teste-regua.md`
+- [ ] T070 [US6] Escrever a especificação em `docs/telas/painel.md`. Escrita para a versão A, que é provisória; fecha com a T069
+- [X] T071 [US6] Escrever o roteiro e a ficha do teste da Régua em `docs/telas/teste-regua.md`
 - [ ] T072 [US6] (você) Aplicar o teste a 5 pessoas do público e anotar as respostas em `docs/telas/teste-regua.md`, sem nome nem contato
 - [ ] T073 [US6] Ajustar a Régua conforme o resultado; com menos de 3 de 5, propor outra ideia em `docs/DESIGN_SYSTEM.md`, seção 1
-- [ ] T074 [US2] Escrever critérios, estados e permissões e criar as duas composições da proposta pública, com impressão A4 e o momento do aceite, em `docs/telas/prototipos/proposta-a.html` e `proposta-b.html`, revisadas e conferidas (RF-09, RF-10, RN-06, RN-08, RN-09, RN-45)
+- [X] T074 [US2] Escrever critérios, estados e permissões e criar as duas composições da proposta pública, com impressão A4 e o momento do aceite, em `docs/telas/prototipos/proposta-a.html` e `proposta-b.html`, revisadas e conferidas (RF-09, RF-10, RN-06, RN-08, RN-09, RN-45)
 - [ ] T075 [US2] (você) Escolher e ajustar a composição da proposta
-- [ ] T076 [US2] Escrever a especificação em `docs/telas/proposta-publica.md`
-- [ ] T077 [US2] Escrever critérios, estados e permissões e criar as duas composições do editor de orçamento em `docs/telas/prototipos/editor-a.html` e `editor-b.html`, revisadas e conferidas (RF-06, RF-23, RN-01 a RN-07, RN-28)
+- [ ] T076 [US2] Escrever a especificação em `docs/telas/proposta-publica.md`. Escrita para a versão A, que é provisória; fecha com a T075
+- [X] T077 [US2] Escrever critérios, estados e permissões e criar as duas composições do editor de orçamento em `docs/telas/prototipos/editor-a.html` e `editor-b.html`, revisadas e conferidas (RF-06, RF-23, RN-01 a RN-07, RN-28)
 - [ ] T078 [US2] (você) Escolher e ajustar a composição do editor
-- [ ] T079 [US2] Escrever a especificação em `docs/telas/editor-orcamento.md`
-- [ ] T080 [US5] Escrever critérios, estados e permissões e criar as duas composições de "Hoje" em `docs/telas/prototipos/hoje-a.html` e `hoje-b.html`, revisadas e conferidas (RF-18, RF-39, RN-20, RN-41, RN-43)
+- [ ] T079 [US2] Escrever a especificação em `docs/telas/editor-orcamento.md`. Escrita para a versão A, que é provisória; fecha com a T078
+- [X] T080 [US5] Escrever critérios, estados e permissões e criar as duas composições de "Hoje" em `docs/telas/prototipos/hoje-a.html` e `hoje-b.html`, revisadas e conferidas (RF-18, RF-39, RN-20, RN-41, RN-43)
 - [ ] T081 [US5] (você) Escolher e ajustar a composição de "Hoje"
-- [ ] T082 [US5] Escrever a especificação em `docs/telas/hoje.md`
+- [ ] T082 [US5] Escrever a especificação em `docs/telas/hoje.md`. Escrita para a versão A, que é provisória; fecha com a T081
 
 ## Marco 4: Fechamento
 

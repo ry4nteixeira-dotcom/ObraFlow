@@ -211,9 +211,12 @@
     const from = agreement.offsetHeight
     agreement.style.minHeight = ''
     const to = agreement.offsetHeight
-    const time = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 280
-    const frames = [{ minHeight: `${from}px` }, { minHeight: `${to}px` }]
-    agreement.animate(frames, { duration: time, easing: 'cubic-bezier(0.77, 0, 0.175, 1)' })
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const token = (name) => getComputedStyle(agreement).getPropertyValue(name).trim()
+    agreement.animate([{ minHeight: `${from}px` }, { minHeight: `${to}px` }], {
+      duration: parseFloat(token('--dur-panel')),
+      easing: token('--ease-in-out'),
+    })
   }
 
   /** Mostra a decisão no lugar do formulário. `now`: a pessoa acabou de decidir, então anima. */

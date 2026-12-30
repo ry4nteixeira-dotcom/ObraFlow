@@ -243,10 +243,26 @@ test('losing the connection keeps what was marked (RNF-12)', async ({ page }) =>
   await expect(page.getByRole('button', { name: 'Salvar o dia' })).toBeEnabled()
 })
 
-test('with reduced motion no tape moves by itself', async ({ page }) => {
+test('with reduced motion nothing moves by itself', async ({ page }) => {
   for (const screen of ['painel-a', 'painel-b', 'obra', 'hoje-a', 'proposta-a']) {
     await page.goto(`/prototipos/${screen}.html`)
-    const moving = await page.evaluate(() => document.getAnimations().length)
-    expect(moving, screen).toBe(0)
+    // trocar de cor ou de transparência continua valendo; deslocar, recortar e esticar, não
+    const moving = await page.evaluate(() =>
+      document
+        .getAnimations()
+        .map((move) => {
+          const { effect } = move
+          const target = effect instanceof KeyframeEffect ? effect.target : null
+          const name =
+            move instanceof CSSTransition
+              ? move.transitionProperty
+              : move instanceof CSSAnimation
+                ? move.animationName
+                : 'script'
+          return `${name} em .${target?.getAttribute('class') ?? '?'}`
+        })
+        .filter((text) => !/^(background-color|color|opacity|border-)/.test(text)),
+    )
+    expect(moving, screen).toEqual([])
   }
 })

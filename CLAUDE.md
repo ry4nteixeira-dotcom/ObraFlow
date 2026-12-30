@@ -4,7 +4,7 @@ SaaS multiempresa para pequenas empresas de obra e reforma. Liga orçamento, ace
 
 ## Estado
 
-Fase atual: **0, em andamento** (autorizadas T001 a T053; as marcadas com "(você)" em `tasks.md` dependem do usuário). **Fase 1 aprovada** em 29/12/2026 (T054 a T085), em paralelo, sem código de produto. **Fase 2** (identidade e empresas, T086 a T099) autorizada em 30/12/2026, implementada no ramo `feat/fase-2-identidade`, sem publicar. Atualize esta linha ao concluir uma fase. Só implemente fases aprovadas pelo usuário.
+**Fase 0 concluída** e aprovada em 29/12/2026. **Fase 1** (T054 a T085): telas-chave desenhadas em duas versões no ramo `feat/fase-1-telas-chave`; faltam as escolhas e o teste da Régua, que são do usuário. **Fase 2** (identidade e empresas, T086 a T099) autorizada em 30/12/2026 e implementada, sem publicar; o ramo da Fase 1 parte dela. Atualize esta linha ao concluir uma fase. Só implemente fases aprovadas pelo usuário.
 
 ## Stack oficial
 
@@ -76,7 +76,7 @@ Testados em Linux em 29/12/2026. Antes, copie `.env.example` para `.env` e troqu
 | Gerar o cliente da API | `backend` | `uv run python -m scripts.export_openapi` |
 | Auditar dependências | `backend` | `uv run python -m scripts.audit` |
 
-Na sessão na nuvem só há Chromium: `CHROMIUM_PATH=/opt/pw-browsers/chromium npm run e2e -- --project=chromium --trace off`.
+Na sessão na nuvem só há Chromium: `CHROMIUM_PATH=/opt/pw-browsers/chromium npm run e2e -- --project=chromium --trace off`. Para ver os protótipos com a troca de tela, sirva a pasta por HTTP: `python3 -m http.server` em `docs/telas/prototipos`; abertos como arquivo, a transição entre páginas não acontece.
 
 ## Skills
 

@@ -227,13 +227,13 @@ Windows, 6 GB de RAM. Usar o PostgreSQL 17 nativo (opção A de `docs/ARCHITECTU
 
 ### Onde paramos para rodar no computador
 
-Passou-se a preferir um branch `dev` no Neon (opção B) em vez do PostgreSQL nativo. O branch copia tabelas, papéis e senhas do principal, sem mexer no banco do site. Falta:
+**Resolvido em 29/12/2026**: ver a seção seguinte. O caminho foi um branch `dev` no Neon (opção B) em vez do PostgreSQL nativo. O branch copia tabelas, papéis e senhas do principal, sem mexer no banco do site. Os passos:
 
 1. No Neon, criar o branch `dev` e copiar o endereço em **Connect**.
 2. Clonar o repositório (`git clone -b feat/fase-0-fundacao`), copiar `.env.example` para `.env` e preencher `DATABASE_URL` (`obraflux_app`) e `MIGRATION_DATABASE_URL` (`neondb_owner`) com esse endereço. O `.env` não vai para o repositório.
 3. Em `backend`: `uv sync` e `uv run --env-file ../.env uvicorn app.main:create_app --factory`.
 
-Não usar `scripts.setup_local_db`, que só aceita banco local. Nada disto foi testado no Windows.
+Não usar `scripts.setup_local_db`, que só aceita banco local.
 
 ## Computador, medição e fechamento (T044, T049 a T051, 29/12/2026)
 
@@ -263,19 +263,17 @@ O que faltou ou atrapalhou (T050):
 
 **Aprovação:** você aprovou a Fase 0 em 29/12/2026.
 
-## Pendências que só a Fase 0 resolve
+## Pendências que só a Fase 0 resolvia
 
-| Pendência | Como resolver | Plano B |
-|---|---|---|
-| Render compila o frontend no ambiente Python? | Primeiro deploy vazio | Compilar no GitHub Actions |
-| RLS com o pooler do Neon | Teste de isolamento contra o Neon | Conexão direta |
-| Instalação do PostgreSQL no seu computador | Seguir o README | Branch no Neon |
-| Ativar o R2 pede cartão? | Conferir na conta | Escolher outro armazenamento para o backup |
-| As metas de tempo cabem em 0,1 CPU? | Medir uma rota e o cálculo de senha no Render | Plano pago, com sua aprovação |
-| Qual valor de `X-Forwarded-For` é confiável no Render? Os relatos encontrados divergem | Requisição de teste com cabeçalho forjado | Limitar só por conta até resolver |
-| Os tempos máximos do papel valem pelo pooler do Neon? | Conferir contra o Neon | Definir por transação |
-
-Nenhum item `NEEDS CLARIFICATION` bloqueia o plano. O sistema operacional é necessário antes das tarefas da Fase 0.
+| Pendência | Resposta |
+|---|---|
+| Render compila o frontend no ambiente Python? | Sim; o site está no ar |
+| RLS com o pooler do Neon | Conferido a cada publicação por `check_environment.py` |
+| Instalação do PostgreSQL no seu computador | Trocada por um branch no Neon |
+| Ativar o R2 pede cartão? | Sim. Armazenamento do backup a decidir antes da Fase 9 |
+| As metas de tempo cabem em 0,1 CPU? | A de 400 ms, não: p95 de 720 e 592 ms. Plano pago em aberto |
+| Qual valor de `X-Forwarded-For` é confiável no Render? | O terceiro de trás para frente: `CLIENT_IP_HOPS=3` |
+| Os tempos máximos do papel valem pelo pooler do Neon? | Conferido a cada publicação por `check_environment.py` |
 
 ## Fase 2: o que foi decidido e o que falta conferir (30/12/2026)
 

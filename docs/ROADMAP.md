@@ -28,7 +28,7 @@ A divisão em duas versões foi aprovada. A ordem da versão 2 deve ser revista 
 - **Situação (29/12/2026):** 53 de 53 tarefas, **concluída e aprovada**. Publicada em https://obraflux.onrender.com, testada no seu computador e medida. Em aberto: p95 acima de 400 ms no servidor gratuito e R2 pede cartão (`specs/001-nucleo/research.md`).
 - **Objetivo:** projeto vazio rodando no seu computador, no CI e na internet.
 - **Funcionalidades:** `/health`, rota de medição desligada por padrão, página mínima, conexão com o papel restrito, primeira migração.
-- **Dependências:** aprovação do plano, contas no Neon e no Render, seu sistema operacional. Conferir também se o R2 pede cartão.
+- **Dependências:** aprovação do plano, contas no Neon e no Render, seu sistema operacional.
 - **Arquivos:** `backend/app/core/`, `backend/alembic/`, `frontend/`, `.github/workflows/`, `README.md`, `CLAUDE.md`.
 - **Skills:** `speckit-tasks`, `test-driven-development`.
 - **Aceitação:** RNF-09 e RNF-10; tempos máximos do banco ativos (RNF-12); tempo de uma rota e do cálculo de senha medidos no Render; a API recusa subir com papel que ignora RLS (SEC-03); deploy automático a partir de `main`.
@@ -37,6 +37,7 @@ A divisão em duas versões foi aprovada. A ordem da versão 2 deve ser revista 
 
 ## Fase 1 — Direção visual
 
+- **Situação (30/12/2026):** 20 de 32 tarefas. Direção aprovada; telas-chave desenhadas em duas versões cada, com movimento. Dependem de você: escolher as versões, aprovar componentes e padrões e aplicar o teste da Régua.
 - **Objetivo:** provar que a identidade funciona nas telas difíceis. Pode correr em paralelo à Fase 0.
 - **Funcionalidades:** quatro telas-chave em protótipos HTML (editor de orçamento, painel, proposta pública e "Hoje" do campo) e os quatro padrões das demais (lista, formulário, detalhe e diálogo).
 - **Dependências:** sua escolha de direção, vista nos protótipos.

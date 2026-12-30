@@ -173,7 +173,7 @@ Alternativas descartadas:
 
 **Custo que não é zero:** para enviar e-mail a clientes, o Resend exige um [domínio próprio verificado](https://resend.com/docs/dashboard/domains/introduction). Proposta, convite, confirmação de conta e código do portal dependem disso. O domínio é um custo anual pequeno e a única exceção ao RNF-10; em desenvolvimento não é necessário.
 
-**Fotos:** 10 GB comportam cerca de 30 mil fotos de 300 KB. A CSP libera imagens do R2. Confirmar na Fase 0 se a ativação do R2 pede cartão: o backup da Fase 9 depende dele, antes mesmo das fotos.
+**Fotos:** 10 GB comportam cerca de 30 mil fotos de 300 KB. A CSP libera imagens do R2. A ativação do R2 pede cartão (conferido em 29/12/2026), e nada foi ativado: o armazenamento do backup será decidido antes da Fase 9.
 
 ### Regra de saída do gratuito
 

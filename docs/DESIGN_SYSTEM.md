@@ -1,6 +1,6 @@
 # Design system
 
-**Situação: direção aprovada em 30/12/2026** (T059); componentes e padrões ainda são proposta (T067). É a terceira direção, de 29/12/2026. A primeira seguiu o modelo que você enviou; a segunda tirou os cartões, por causa da "cara de IA"; esta refaz o visual inteiro, a seu pedido. Do modelo ficam a barra de cima, a lateral e o azul. Exemplos: [visão geral da obra](telas/prototipos/obra.html) e [amostra](telas/prototipos/amostra.html).
+**Situação: direção aprovada em 30/12/2026** (T059); componentes, padrões e telas-chave ainda são proposta (T067, T085). As telas: [índice dos protótipos](telas/prototipos/index.html). É a terceira direção, de 29/12/2026. A primeira seguiu o modelo que você enviou; a segunda tirou os cartões, por causa da "cara de IA"; esta refaz o visual inteiro, a seu pedido. Do modelo ficam a barra de cima, a lateral e o azul. Exemplos: [visão geral da obra](telas/prototipos/obra.html) e [amostra](telas/prototipos/amostra.html).
 
 ## 1. Ideia central
 
@@ -28,11 +28,14 @@ Regras da Régua:
 
 - Aparece no painel, na obra e na etapa, sempre com o mesmo significado. Não é decoração nem divisória. A única exceção é a marca: o nome ObraFlux se apoia num pedaço de trena, e o [ícone](telas/prototipos/icone.svg) repete a ideia.
 - Sempre acompanhada dos números em texto. O desenho fica escondido dos leitores de tela, que recebem os números e a frase.
-- O número é impresso logo antes do traço dele, como na trena de verdade. Sobre a fita, o risco do custo ocupa só a parte dos traços, para não cortar um número.
+- O número é impresso logo antes do traço dele, como na trena de verdade, e só aparece quando a boca passa desse traço: ela nunca corta um número ao meio. Sobre a fita, o risco do custo ocupa só a parte dos traços, pelo mesmo motivo.
 - A escala vai até 100 e reserva um trecho até 120 para o custo que estourou. Acima disso, dois traços marcam o corte, e o número continua exato.
 - **Obra inteira:** grande, na moldura, com cada leitura presa à sua ponta. Não fica vermelha: o alerta é de uma etapa, e o aviso diz qual.
 - **Etapas:** todas na mesma escala, uma embaixo da outra. Sem custo, não há risco: a frase diz.
 - No celular, os traços vão de 5 em 5; os números continuam de 10 em 10.
+- **Lista de obras:** o desenho e os dois números ("Feito 21%", "Custo 31% do previsto"); o motivo do alerta vem embaixo, com o nome da etapa.
+- **Para informar o progresso:** a própria trena é o campo, e puxá-la muda o valor. Só progresso, na escala de 0 a 100, sem o trecho reservado. É a única Régua que o papel de campo vê.
+- **Ela se move.** Abrir a tela puxa a trena uma vez, e a da lista cresce até a da obra ([MOTION_GUIDELINES](MOTION_GUIDELINES.md), seção 0).
 
 ## 2. O que evitar
 
@@ -86,7 +89,7 @@ Cor nunca é o único sinal: todo estado tem texto ou ícone. Lucro não fica ve
 
 | Token | Tamanho / linha | Peso | Largura | Uso |
 |---|---|---|---|---|
-| `display` | 44 / 48 | 750 | 80% | Landing e proposta |
+| `display` | 44 / 48; na proposta, 64 / 64 no computador e 40 / 42 no celular | 750 | 80% | Landing e proposta |
 | `title-1` | 40 / 44; no celular, 32 / 34 | 750 | 80% | Nome da obra, título de página |
 | `title-2` | 24 / 28 | 700 | 80% | Seção |
 | `title-3` | 17 / 24 | 650 | 100% | Nome na lista |
@@ -124,7 +127,9 @@ No celular, tabela vira lista estruturada, não rolagem horizontal. O editor de 
 
 **Painel:** abre com as obras que pedem atenção, em ordem, com os motivos (custo à frente do progresso, prazo vencido), e não com quatro cartões de números. Cada linha é uma obra com sua Régua, seguida de vencidos e caixa.
 
-**Página pública da proposta:** é a vitrine da empresa cliente, não do ObraFlux. O nome dela vem em primeiro plano, e a nossa marca fica discreta no rodapé.
+**Página pública da proposta:** é a vitrine da empresa cliente, não do ObraFlux. O nome dela vem em primeiro plano, e a nossa marca fica discreta no rodapé. Não tem Régua, que só mede obra. Um traço abre o documento e outro, no fim, recebe o nome de quem aceita.
+
+**Editor de orçamento:** o que se digita tem uma linha embaixo, como no talão de papel; o que a tela calcula não tem.
 
 **Papel de campo:** abre direto em "Hoje", com a obra atribuída, a equipe e o progresso.
 
@@ -143,7 +148,7 @@ Se uma tela não couber em nenhum, ela vira tela-chave e precisa de desenho.
 
 Componentes da versão 1:
 
-Botão, campo, seletor, data, dinheiro, quantidade, caixa de seleção, diálogo, painel lateral, menu, aviso, abas, tabela/lista, paginação, situação (ícone e palavra, sem etiqueta colorida), estado vazio, esqueleto, Régua e resumo de valores.
+Botão, campo, seletor, data, dinheiro, quantidade, caixa de seleção, escolha entre poucas opções, contador, diálogo, painel lateral, menu, aviso, aviso que passa, abas, tabela/lista, paginação, situação (ícone e palavra, sem etiqueta colorida), estado vazio, esqueleto, Régua, Régua que se puxa, divisa do preço e resumo de valores.
 
 Detalhes em [componentes.md](telas/componentes.md), [navegacao.md](telas/navegacao.md), [textos.md](telas/textos.md) e nos quatro `padrao-*.md`. Cada um documenta: padrão, sobre, foco, pressionado, desabilitado, carregando e erro. Foco visível com 2 px e afastamento de 2 px, azul na folha e branco na moldura. Comportamento e acessibilidade vêm do Base UI; aparência é nossa. Na Fase 2 bastaram os elementos do próprio navegador (`<dialog>` e `popover`), sem Base UI nem classes do Tailwind; a decisão de manter ou tirar os dois da stack aguarda o usuário.
 

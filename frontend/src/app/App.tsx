@@ -1,9 +1,10 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { createBrowserRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
 import { ErrorBoundary } from './ErrorBoundary'
-import { routes } from './routes'
+import { insideScreens, routes } from './routes'
+import { preloadWhenIdle } from './screens'
 
 export function App() {
   const [queries] = useState(
@@ -17,6 +18,8 @@ export function App() {
       }),
   )
   const [router] = useState(() => createBrowserRouter(routes))
+  // também antes de entrar: a folha do formulário cresce até uma tela que já chegou
+  useEffect(() => preloadWhenIdle(insideScreens), [])
   return (
     <ErrorBoundary>
       <QueryClientProvider client={queries}>
