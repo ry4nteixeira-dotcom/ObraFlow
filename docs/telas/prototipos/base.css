@@ -1,4 +1,4 @@
-/* Base comum dos protótipos: fonte, texto, foco e botão. */
+/* Base comum dos protótipos: fonte, texto, foco, ícone e botão. */
 @font-face {
   font-family: 'Archivo';
   font-weight: 100 900;
@@ -13,13 +13,19 @@
   box-sizing: border-box;
 }
 
+/* a moldura é o fundo de tudo: é ela que aparece quando a página passa do fim */
+html {
+  background: var(--color-frame);
+}
+
 body {
   margin: 0;
-  background: var(--color-background);
   color: var(--color-text);
   font-family: var(--font-family);
   font-size: var(--text-body-size);
   line-height: var(--text-body-line);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 h1,
@@ -27,40 +33,73 @@ h2,
 h3,
 p,
 ul,
+ol,
+dl,
+dd,
 figure {
   margin: 0;
   padding: 0;
 }
 
-ul {
+ul,
+ol {
   list-style: none;
+}
+
+p,
+dd {
+  text-wrap: pretty;
+}
+
+/* títulos e resultados: a largura estreita da Archivo, como numeração de trena e placa de obra */
+.text-display,
+.text-title-1,
+.text-title-2,
+.text-figure-1,
+.text-figure-2 {
+  font-stretch: var(--width-narrow);
 }
 
 .text-display {
   font-size: var(--text-display-size);
   line-height: var(--text-display-line);
-  font-weight: 650;
-  font-stretch: 112%;
+  font-weight: 750;
 }
 
 .text-title-1 {
   font-size: var(--text-title-1-size);
   line-height: var(--text-title-1-line);
-  font-weight: 650;
-  font-stretch: 108%;
+  font-weight: 750;
+  text-wrap: balance;
 }
 
 .text-title-2 {
   font-size: var(--text-title-2-size);
   line-height: var(--text-title-2-line);
-  font-weight: 600;
-  font-stretch: 104%;
+  font-weight: 700;
+}
+
+.text-title-3 {
+  font-size: var(--text-title-3-size);
+  line-height: var(--text-title-3-line);
+  font-weight: 650;
+}
+
+.text-figure-1 {
+  font-size: var(--text-figure-1-size);
+  line-height: var(--text-figure-1-line);
+  font-weight: 750;
+}
+
+.text-figure-2 {
+  font-size: var(--text-figure-2-size);
+  line-height: var(--text-figure-2-line);
+  font-weight: 700;
 }
 
 .text-ui {
   font-size: var(--text-ui-size);
   line-height: var(--text-ui-line);
-  font-weight: 500;
 }
 
 .text-caption {
@@ -73,74 +112,141 @@ ul {
   font-variant-numeric: tabular-nums;
 }
 
-a {
-  color: var(--color-action);
+.nowrap {
+  white-space: nowrap;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+a {
+  color: var(--color-action);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+/* sobre a moldura o foco é branco; na folha, azul */
 :focus-visible {
-  outline: var(--focus-width) solid var(--color-focus);
+  outline: var(--focus-width) solid var(--focus-color, var(--color-focus));
   outline-offset: var(--focus-offset);
 }
 
+.on-frame {
+  --focus-color: var(--color-on-frame);
+}
+
+.on-surface {
+  --focus-color: var(--color-focus);
+}
+
+.skip {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 4;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  transform: translateY(-200%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+/* ícones desenhados em 20 × 20: o traço de 2 acompanha o texto de peso 500 a 600 */
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.icon {
+  flex: none;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: var(--icon-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* botão: cada variante só troca as cores, e a moldura tem as dela */
 .button {
+  --button-background: var(--color-action);
+  --button-text: var(--color-on-action);
+  --button-edge: transparent;
+  --button-hover: var(--color-action-hover);
+  --button-pressed: var(--color-action-pressed);
+
   min-height: var(--target-min);
   padding: var(--space-2) var(--space-4);
-  border: var(--border-width) solid transparent;
+  border: var(--border-width) solid var(--button-edge);
   border-radius: var(--radius-control);
-  background: var(--color-action);
-  color: var(--color-on-action);
+  background: var(--button-background);
+  color: var(--button-text);
   font: inherit;
   font-size: var(--text-ui-size);
-  font-weight: 500;
+  line-height: var(--text-ui-line);
+  font-weight: 600;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   transition:
     transform var(--dur-press) var(--ease-out),
-    background-color var(--dur-small) var(--ease-out);
+    background-color var(--dur-small) ease;
+}
+
+.button-secondary {
+  --button-background: var(--color-surface);
+  --button-text: var(--color-action);
+  --button-edge: var(--color-border);
+  --button-hover: var(--color-row-hover);
+  --button-pressed: var(--color-selected);
+}
+
+.button-danger {
+  --button-background: var(--color-danger);
+  --button-text: var(--color-on-danger);
+  --button-hover: var(--color-danger-hover);
+  --button-pressed: var(--color-danger-pressed);
+}
+
+.on-frame .button {
+  --button-background: var(--color-surface);
+  --button-text: var(--color-action);
+  --button-hover: var(--color-selected);
+  --button-pressed: var(--color-selected);
+}
+
+.on-frame .button-secondary {
+  --button-background: var(--color-frame);
+  --button-text: var(--color-on-frame);
+  --button-edge: var(--color-on-frame-line);
+  --button-hover: var(--color-frame-hover);
+  --button-pressed: var(--color-frame-selected);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .button:hover {
-    background: var(--color-action-hover);
+    background: var(--button-hover);
   }
 }
 
 .button:active {
-  background: var(--color-action-pressed);
+  background: var(--button-pressed);
   transform: scale(0.97);
 }
 
-.button-secondary {
-  background: var(--color-surface);
-  border-color: var(--color-border);
-  color: var(--color-action);
-}
-
-.button-danger {
-  background: var(--color-danger);
-  color: var(--color-on-danger);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .button-secondary:hover {
-    background: var(--color-row-hover);
-  }
-
-  .button-danger:hover {
-    background: var(--color-danger-hover);
-  }
-}
-
-.button-secondary:active {
-  background: var(--color-selected);
-}
-
-.button-danger:active {
-  background: var(--color-danger-pressed);
-}
-
 .button:disabled {
-  background: var(--color-disabled-background);
   border-color: transparent;
+  background: var(--color-disabled-background);
   color: var(--color-disabled-text);
   cursor: default;
   transform: none;
@@ -150,4 +256,112 @@ a {
   .button:active {
     transform: none;
   }
+}
+
+/* campo: 16 px no celular evita o zoom automático do iOS */
+.field {
+  min-height: var(--target-min);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.field-label {
+  font-size: var(--text-ui-size);
+  line-height: var(--text-ui-line);
+  font-weight: 600;
+}
+
+/* o nome apoiado num pedaço de trena */
+.brand {
+  display: grid;
+  align-content: center;
+  justify-self: start;
+  gap: var(--space-1);
+  min-height: var(--target-min);
+  margin-left: var(--space-5);
+  color: var(--color-on-frame);
+  font-size: var(--text-title-2-size);
+  line-height: 1;
+  font-weight: 800;
+  font-stretch: var(--width-narrow);
+  text-decoration: none;
+}
+
+.brand::after {
+  content: '';
+  height: 7px;
+  background:
+    linear-gradient(to left, var(--color-on-tape) 1px, transparent 1px) 0 0 / calc(100% / 3) 100%,
+    linear-gradient(to left, var(--color-on-tape) 1px, transparent 1px) 0 100% / calc(100% / 15) 3px
+      repeat-x,
+    var(--color-tape);
+}
+
+/* folha */
+.paper {
+  flex: 1;
+  padding-block: var(--space-6);
+  border-top-left-radius: var(--radius-sheet);
+  background: var(--color-surface);
+}
+
+.paper > * {
+  max-width: calc(var(--content-width) + 2 * var(--space-6));
+  padding-inline: var(--space-6);
+}
+
+@media (max-width: 47.99rem) {
+  .paper {
+    padding-block: var(--space-5);
+    border-top-right-radius: var(--radius-sheet);
+  }
+
+  .paper > * {
+    padding-inline: var(--space-4);
+  }
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--space-4);
+}
+
+/* tabelas */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-ui-size);
+  line-height: var(--text-ui-line);
+}
+
+th,
+td {
+  padding: var(--space-3) var(--space-4) var(--space-3) 0;
+  text-align: left;
+  vertical-align: top;
+  font-weight: 400;
+}
+
+thead th {
+  padding-block: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-caption-size);
+}
+
+tbody tr {
+  border-top: var(--border-width) solid var(--color-divider);
+}
+
+th.right,
+td.right {
+  padding-right: 0;
+  text-align: right;
 }

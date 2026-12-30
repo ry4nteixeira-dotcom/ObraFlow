@@ -34,7 +34,7 @@ Base: a filosofia de Emil Kowalski, lida na [skill original](https://github.com/
 | Diálogo | Evitar salto | Opacidade e escala desde .97 | 240 / 180 ms | Reverte |
 | Painel lateral | Origem espacial | `translateX` | 280 / 180 ms, curva de gaveta | Reverte |
 | Aviso | Retorno | `translateY` e opacidade | 220 / 180 ms | Transição, nunca keyframes |
-| Régua após atualizar progresso | Mostrar a mudança | `scaleX` do preenchimento | 280 ms | Continua do valor atual |
+| Régua após atualizar progresso | Mostrar a mudança | `clip-path` da fita e `translateX` da boca; `scaleX` esticaria os números impressos | 280 ms | Continua do valor atual |
 | Orçamento aceito pelo cliente | Momento raro | Uma sequência única | Até 600 ms | Não bloqueia a leitura |
 
 **Não anima:** troca de rota, ordenação, filtros, abas, busca, digitação, totais, carregamento de tabela e abertura do painel.

@@ -4,7 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="robots" content="noindex" />
-    <title>Reforma do apartamento 302 · ObraFlux</title>
+    <meta name="theme-color" content="#1f35b5" />
+    <title>Reforma do apartamento 302, ObraFlux</title>
+    <link rel="icon" type="image/svg+xml" href="icone.svg" />
     <link rel="stylesheet" href="tokens.css" />
     <link rel="stylesheet" href="base.css" />
     <link rel="stylesheet" href="ruler.css" />
@@ -13,51 +15,72 @@
   <body>
     <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
+    <!-- desenhados em 20 × 20; o da página atual vem preenchido -->
     <svg class="sprite" aria-hidden="true" focusable="false">
-      <symbol id="i-geral" viewBox="0 0 24 24">
-        <path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" />
-      </symbol>
-      <symbol id="i-etapas" viewBox="0 0 24 24">
-        <path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5" />
-      </symbol>
-      <symbol id="i-lancamentos" viewBox="0 0 24 24">
-        <path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Zm3 5h6M9 12h6" />
-      </symbol>
-      <symbol id="i-diarias" viewBox="0 0 24 24">
-        <path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M9 15l2 2 4-4" />
-      </symbol>
-      <symbol id="i-equipe" viewBox="0 0 24 24">
+      <symbol id="i-geral-cheio" viewBox="0 0 20 20">
         <path
-          d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 10a7 7 0 0 1 14 0M16 3.5a4 4 0 0 1 0 7M18 14.5a7 7 0 0 1 4 6.5"
+          fill="currentcolor"
+          fill-rule="evenodd"
+          stroke="none"
+          d="M7 2a5 5 0 0 0-5 5v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8a6 6 0 0 0-6-6H7Zm2 10a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"
+        />
+        <path d="M15 16h3v2" />
+      </symbol>
+      <symbol id="i-etapas" viewBox="0 0 20 20">
+        <path d="M2.5 4.5h8M5.5 10h9M9.5 15.5h8" />
+      </symbol>
+      <symbol id="i-lancamentos" viewBox="0 0 20 20">
+        <path d="M4.5 3h11v14.5L12.75 16 10 17.5 7.25 16 4.5 17.5V3ZM8 7h4M8 10.5h4" />
+      </symbol>
+      <symbol id="i-diarias" viewBox="0 0 20 20">
+        <path d="M3 5h14v12H3zM3 9h14M7 2.5V6M13 2.5V6" />
+      </symbol>
+      <symbol id="i-equipe" viewBox="0 0 20 20">
+        <path
+          d="M7.5 9.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2 17a5.5 5.5 0 0 1 11 0M13 4a3 3 0 0 1 0 5M15.5 12.5A5.5 5.5 0 0 1 18 17"
         />
       </symbol>
-      <symbol id="i-aditivos" viewBox="0 0 24 24">
-        <path d="M6 3h8l4 4v14H6V3Zm8 0v4h4M12 11v6M9 14h6" />
+      <symbol id="i-aditivos" viewBox="0 0 20 20">
+        <path d="M4.5 2.5H12l3.5 3.5v11.5h-11zM10 8.5v5M7.5 11h5" />
       </symbol>
-      <symbol id="i-pedidos" viewBox="0 0 24 24">
-        <path d="M4 5h16v11H9l-5 4V5ZM8 9h8M8 12h5" />
+      <symbol id="i-pedidos" viewBox="0 0 20 20">
+        <path d="M3 3.5h14V13H9.5L6 16.5V13H3z" />
       </symbol>
-      <symbol id="i-obras" viewBox="0 0 24 24">
-        <path d="M3 21h18M5 21V9l7-5 7 5v12M10 21v-6h4v6" />
+      <symbol id="i-painel" viewBox="0 0 20 20">
+        <path d="M3 3h6v7H3zM13 3h4v4h-4zM13 11h4v6h-4zM3 14h6v3H3z" />
       </symbol>
-      <symbol id="i-orcamentos" viewBox="0 0 24 24">
-        <path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3" />
+      <symbol id="i-obras-cheio" viewBox="0 0 20 20">
+        <path
+          fill="currentcolor"
+          stroke="none"
+          d="M9.35 2.26a1 1 0 0 1 1.3 0l7 6A1 1 0 0 1 18 9.02V17a1 1 0 0 1-1 1h-4v-5.5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0-.5.5V18H3a1 1 0 0 1-1-1V9.02a1 1 0 0 1 .35-.76l7-6Z"
+        />
       </symbol>
-      <symbol id="i-financeiro" viewBox="0 0 24 24">
-        <path d="M3 6h18v13H3zM3 10h18M15 15h3" />
+      <symbol id="i-orcamentos" viewBox="0 0 20 20">
+        <path d="M4.5 2.5h11v15h-11zM8 6.5h4M8 10.5h.01M12 10.5h.01M8 14h.01M12 14h.01" />
       </symbol>
-      <symbol id="i-mais" viewBox="0 0 24 24">
-        <path d="M5 12h.01M12 12h.01M19 12h.01" />
+      <symbol id="i-financeiro" viewBox="0 0 20 20">
+        <path d="M2.5 4.5h15v11h-15zM10 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" />
+      </symbol>
+      <symbol id="i-mais" viewBox="0 0 20 20">
+        <path stroke-width="3" d="M4 10h.01M10 10h.01M16 10h.01" />
+      </symbol>
+      <symbol id="i-abrir" viewBox="0 0 20 20">
+        <path d="m6 8 4 4 4-4" />
+      </symbol>
+      <symbol id="i-atencao" viewBox="0 0 20 20">
+        <path d="M10 3 18 17H2L10 3Zm0 5v4m0 2.5v.5" />
+      </symbol>
+      <symbol id="i-feito" viewBox="0 0 20 20">
+        <path d="m4 10.5 4 4 8-9" />
+      </symbol>
+      <symbol id="i-espera" viewBox="0 0 20 20">
+        <path d="M10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM10 6.5V10l2.5 1.5" />
       </symbol>
     </svg>
 
-    <header class="topbar">
-      <a class="brand" href="obra.html">
-        ObraFlux
-        <svg class="brand-ticks" aria-hidden="true" focusable="false">
-          <path d="M1 0v7M9 0v4M17 0v4M25 0v4M33 0v7M41 0v4M49 0v4M57 0v4M65 0v7M73 0v4M81 0v4M89 0v4M97 0v7" />
-        </svg>
-      </a>
+    <header class="topbar on-frame">
+      <a class="brand" href="obra.html">ObraFlux</a>
       <nav class="mainnav" aria-label="Principal">
         <a href="#conteudo">Painel</a>
         <a href="#conteudo">Orçamentos</a>
@@ -68,225 +91,275 @@
         <span class="who-person">Paulo Lima</span>
         <span class="who-company">Reformas Horizonte</span>
       </a>
+      <button class="sections-button" type="button" popovertarget="secoes">
+        Seções da obra
+        <svg class="icon" aria-hidden="true"><use href="#i-abrir" /></svg>
+      </button>
     </header>
 
     <div class="shell">
-      <aside class="sidebar">
-        <nav aria-label="Seções da obra">
-          <ul class="sidenav">
-            <li>
-              <a href="#conteudo" aria-current="page" title="Visão geral">
-                <svg class="icon" aria-hidden="true"><use href="#i-geral" /></svg>
-                <span>Visão geral</span>
-              </a>
-            </li>
-            <li>
-              <a href="#etapas" title="Etapas">
-                <svg class="icon" aria-hidden="true"><use href="#i-etapas" /></svg>
-                <span>Etapas</span>
-              </a>
-            </li>
-            <li>
-              <a href="#lancamentos" title="Lançamentos">
-                <svg class="icon" aria-hidden="true"><use href="#i-lancamentos" /></svg>
-                <span>Lançamentos</span>
-              </a>
-            </li>
-            <li>
-              <a href="#diarias" title="Diárias">
-                <svg class="icon" aria-hidden="true"><use href="#i-diarias" /></svg>
-                <span>Diárias</span>
-              </a>
-            </li>
-            <li>
-              <a href="#diarias" title="Equipe">
-                <svg class="icon" aria-hidden="true"><use href="#i-equipe" /></svg>
-                <span>Equipe</span>
-              </a>
-            </li>
-            <li>
-              <a href="#conteudo" title="Aditivos">
-                <svg class="icon" aria-hidden="true"><use href="#i-aditivos" /></svg>
-                <span>Aditivos</span>
-              </a>
-            </li>
-            <li>
-              <a href="#conteudo" title="Alterações pedidas">
-                <svg class="icon" aria-hidden="true"><use href="#i-pedidos" /></svg>
-                <span>Alterações pedidas</span>
-              </a>
-            </li>
-          </ul>
-        </nav>
-      </aside>
+      <!-- a mesma lista é a lateral no computador e o menu "Seções da obra" no celular -->
+      <nav id="secoes" class="sidebar on-frame" aria-label="Seções da obra" popover>
+        <ul>
+          <li>
+            <a href="#conteudo" aria-current="page" title="Visão geral">
+              <svg class="icon" aria-hidden="true"><use href="#i-geral-cheio" /></svg>
+              <span>Visão geral</span>
+            </a>
+          </li>
+          <li>
+            <a href="#etapas" title="Etapas">
+              <svg class="icon" aria-hidden="true"><use href="#i-etapas" /></svg>
+              <span>Etapas</span>
+            </a>
+          </li>
+          <li>
+            <a href="#lancamentos" title="Lançamentos">
+              <svg class="icon" aria-hidden="true"><use href="#i-lancamentos" /></svg>
+              <span>Lançamentos</span>
+            </a>
+          </li>
+          <li>
+            <a href="#diarias" title="Diárias">
+              <svg class="icon" aria-hidden="true"><use href="#i-diarias" /></svg>
+              <span>Diárias</span>
+            </a>
+          </li>
+          <li>
+            <a href="#diarias" title="Equipe">
+              <svg class="icon" aria-hidden="true"><use href="#i-equipe" /></svg>
+              <span>Equipe</span>
+            </a>
+          </li>
+          <li>
+            <a href="#conteudo" title="Aditivos">
+              <svg class="icon" aria-hidden="true"><use href="#i-aditivos" /></svg>
+              <span>Aditivos</span>
+            </a>
+          </li>
+          <li>
+            <a href="#conteudo" title="Alterações pedidas">
+              <svg class="icon" aria-hidden="true"><use href="#i-pedidos" /></svg>
+              <span>Alterações pedidas</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
 
       <main id="conteudo" tabindex="-1">
-        <div class="page-head">
-          <h1>Reforma do apartamento 302</h1>
+        <header class="work on-frame">
+          <h1 class="text-title-1">Reforma do apartamento 302</h1>
           <div class="actions">
             <button class="button button-secondary" type="button">Lançar custo</button>
             <button class="button" type="button">Registrar diária</button>
           </div>
-        </div>
 
-        <dl class="titleblock num">
-          <div>
-            <dt>Cliente</dt>
-            <dd>Marina Costa</dd>
+          <div class="work-status">
+            <dl class="facts">
+              <div>
+                <dt>Cliente</dt>
+                <dd>Marina Costa</dd>
+              </div>
+              <div>
+                <dt>Situação</dt>
+                <dd>Ativa</dd>
+              </div>
+            </dl>
+            <a class="notice" href="#etapa-alvenaria">
+              <svg class="icon" aria-hidden="true"><use href="#i-atencao" /></svg>
+              <span
+                >Alvenaria pede atenção<span class="notice-why"
+                  >: custo na frente do serviço</span
+                ></span
+              >
+              <span class="notice-go">Ver etapa</span>
+            </a>
           </div>
-          <div>
-            <dt>Situação</dt>
-            <dd>Ativa</dd>
-          </div>
-          <div>
-            <dt>Começou em</dt>
-            <dd>01/12/2026</dd>
-          </div>
-          <div>
-            <dt>Entrega prevista</dt>
-            <dd>26/02/2027, <span class="nowrap">em 59 dias</span></dd>
-          </div>
-        </dl>
 
-        <p class="warning">
-          <a href="#etapa-alvenaria">Alvenaria</a> pede atenção: o custo está correndo na frente do
-          serviço.
-        </p>
+          <div
+            class="ruler"
+            data-layout="hero"
+            data-level="work"
+            data-progress="20.645161"
+            data-planned="6200.00"
+            data-committed="1900.00"
+          ></div>
 
-        <details class="section-menu">
-          <summary>Seções da obra</summary>
-          <ul>
-            <li><a href="#conteudo" aria-current="page">Visão geral</a></li>
-            <li><a href="#etapas">Etapas</a></li>
-            <li><a href="#lancamentos">Lançamentos</a></li>
-            <li><a href="#diarias">Diárias e equipe</a></li>
-            <li><a href="#conteudo">Aditivos</a></li>
-            <li><a href="#conteudo">Alterações pedidas</a></li>
-          </ul>
-        </details>
+          <dl class="period num">
+            <div>
+              <dt>Começou em</dt>
+              <dd>01/12/2026</dd>
+            </div>
+            <div>
+              <dt>Entrega prevista</dt>
+              <dd>26/02/2027, <span class="nowrap">em 59 dias</span></dd>
+            </div>
+          </dl>
+        </header>
 
-        <section id="etapas" class="sheet schedule" aria-labelledby="h-etapas">
-          <div class="sheet-head">
-            <h2 id="h-etapas">Etapas</h2>
-            <p class="text-caption num">Progresso informado em 27/12/2026</p>
-          </div>
-          <p class="legend">
-            <span><i class="key-done"></i>Barra: serviço feito</span>
-            <span><i class="key-cost"></i>Seta: custo comprometido, pago ou a pagar</span>
-          </p>
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Etapa</th>
-                <th scope="col" class="col-ruler">
-                  <span class="sr-only">Comparação em uma escala de 0 a 100%</span>
-                  <div class="ruler" data-layout="scale" aria-hidden="true"></div>
-                </th>
-                <th scope="col" class="right col-done">Feito</th>
-                <th scope="col" class="right col-money">Comprometido</th>
-                <th scope="col" class="right col-due">Entrega</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr id="etapa-alvenaria">
-                <th scope="row">Alvenaria</th>
-                <td class="col-ruler">
-                  <div
-                    class="ruler"
-                    data-layout="row"
-                    data-progress="40"
-                    data-planned="3200.00"
-                    data-committed="1900.00"
-                  ></div>
-                </td>
-                <td class="right num col-done" data-label="Feito">40%</td>
-                <td class="right num col-money" data-label="Comprometido">
-                  <b>R$ 1.900,00</b> <span class="of">59% de R$ 3.200,00</span>
-                </td>
-                <td class="right num col-due" data-label="Entrega">15/01/2027</td>
-              </tr>
-              <tr>
-                <th scope="row">Revestimento</th>
-                <td class="col-ruler">
-                  <div
-                    class="ruler"
-                    data-layout="row"
-                    data-progress="0"
-                    data-planned="3000.00"
-                    data-committed="0"
-                  ></div>
-                </td>
-                <td class="right num col-done" data-label="Feito">0%</td>
-                <td class="right num col-money" data-label="Comprometido">
-                  <b>R$ 0,00</b> <span class="of">0% de R$ 3.000,00</span>
-                </td>
-                <td class="right num col-due" data-label="Entrega">26/02/2027</td>
-              </tr>
-            </tbody>
-            <tfoot>
-              <tr>
-                <th scope="row">Obra inteira</th>
-                <td class="col-ruler">
-                  <div
-                    class="ruler"
-                    data-layout="row" data-level="work"
-                    data-progress="20.645161"
-                    data-planned="6200.00"
-                    data-committed="1900.00"
-                  ></div>
-                </td>
-                <td class="right num col-done" data-label="Feito">21%</td>
-                <td class="right num col-money" data-label="Comprometido">
-                  <b>R$ 1.900,00</b> <span class="of">31% de R$ 6.200,00</span>
-                </td>
-                <td class="col-due"></td>
-              </tr>
-            </tfoot>
-          </table>
-        </section>
+        <div class="paper on-surface">
+          <section id="etapas" aria-labelledby="h-etapas">
+            <div class="section-head">
+              <h2 id="h-etapas" class="text-title-2">Etapas</h2>
+              <p class="text-caption num">Progresso informado em 27/12/2026</p>
+            </div>
+            <!-- os papéis ficam escritos porque, no celular, o CSS muda o display da tabela -->
+            <table class="stages" role="table">
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th scope="col" role="columnheader">Etapa</th>
+                  <th scope="col" role="columnheader">
+                    <span class="sr-only">Serviço e custo na mesma escala, de 0 a 100%</span>
+                  </th>
+                  <th scope="col" role="columnheader" class="right">Feito</th>
+                  <th scope="col" role="columnheader" class="right">Comprometido</th>
+                </tr>
+              </thead>
+              <tbody role="rowgroup">
+                <tr id="etapa-alvenaria" role="row">
+                  <th scope="row" role="rowheader" class="stage-name">
+                    <span class="text-title-3">Alvenaria</span>
+                    <span class="text-caption num">Entrega 15/01/2027</span>
+                  </th>
+                  <td role="cell" class="stage-ruler">
+                    <div
+                      class="ruler"
+                      data-layout="row"
+                      data-progress="40"
+                      data-planned="3200.00"
+                      data-committed="1900.00"
+                    ></div>
+                  </td>
+                  <td role="cell" class="stage-done right num">
+                    <b class="text-figure-2">40%</b>
+                    <span class="stage-unit text-caption">feito</span>
+                  </td>
+                  <td role="cell" class="stage-money right num">
+                    <b class="text-figure-2">R$&nbsp;1.900,00</b>
+                    <span class="text-caption"
+                      ><span class="stage-unit">comprometidos, </span>59% de R$&nbsp;3.200,00</span
+                    >
+                  </td>
+                </tr>
+                <tr role="row">
+                  <th scope="row" role="rowheader" class="stage-name">
+                    <span class="text-title-3">Revestimento</span>
+                    <span class="text-caption num">Entrega 26/02/2027</span>
+                  </th>
+                  <td role="cell" class="stage-ruler">
+                    <div
+                      class="ruler"
+                      data-layout="row"
+                      data-progress="0"
+                      data-planned="3000.00"
+                      data-committed="0"
+                    ></div>
+                  </td>
+                  <td role="cell" class="stage-done right num">
+                    <b class="text-figure-2">0%</b>
+                    <span class="stage-unit text-caption">feito</span>
+                  </td>
+                  <td role="cell" class="stage-money right num">
+                    <b class="text-figure-2">R$&nbsp;0,00</b>
+                    <span class="text-caption"
+                      ><span class="stage-unit">comprometidos, </span>0% de R$&nbsp;3.000,00</span
+                    >
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
 
-        <div class="columns">
-          <div class="column">
-            <section class="sheet" aria-labelledby="h-contas">
-              <h2 id="h-contas">Contas da obra</h2>
-              <h3>Até o fim da obra</h3>
-              <dl class="ledger num">
-                <div>
-                  <dt>Contratado</dt>
-                  <dd>R$ 8.200,00</dd>
-                </div>
-                <div>
-                  <dt>Custo previsto</dt>
-                  <dd>R$ 6.200,00</dd>
-                </div>
-                <div class="ledger-total">
-                  <dt>Margem projetada</dt>
-                  <dd>24,39%</dd>
-                </div>
-              </dl>
-              <h3>Até hoje</h3>
-              <dl class="ledger num">
-                <div>
-                  <dt>Recebido</dt>
-                  <dd>R$ 2.733,34</dd>
-                </div>
-                <div>
-                  <dt>Pago</dt>
-                  <dd>− R$ 1.300,00</dd>
-                </div>
-                <div class="ledger-total">
-                  <dt>Lucro realizado</dt>
-                  <dd>R$ 1.433,34</dd>
-                </div>
-              </dl>
+          <section class="accounts" aria-labelledby="h-contas">
+            <h2 id="h-contas" class="text-title-2">Contas da obra</h2>
+            <div class="sums">
+              <div class="sum">
+                <h3 class="text-title-3">Até hoje</h3>
+                <dl class="num">
+                  <div>
+                    <dt><a href="#lancamentos">Recebido</a></dt>
+                    <dd class="text-figure-2">R$&nbsp;2.733,34</dd>
+                  </div>
+                  <div class="sum-minus">
+                    <dt><a href="#lancamentos">Pago</a></dt>
+                    <dd class="text-figure-2">R$&nbsp;1.300,00</dd>
+                  </div>
+                  <div class="sum-result">
+                    <dt>Lucro realizado</dt>
+                    <dd class="text-figure-1">R$&nbsp;1.433,34</dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="sum">
+                <h3 class="text-title-3">Até o fim</h3>
+                <dl class="num">
+                  <div>
+                    <dt>Contratado</dt>
+                    <dd class="text-figure-2">R$&nbsp;8.200,00</dd>
+                  </div>
+                  <div class="sum-minus">
+                    <dt><a href="#etapas">Custo previsto</a></dt>
+                    <dd class="text-figure-2">R$&nbsp;6.200,00</dd>
+                  </div>
+                  <div class="sum-result">
+                    <dt>Margem projetada <span class="nowrap">sobre o contratado</span></dt>
+                    <dd class="text-figure-1">24,39%</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+            <p class="text-caption num">
+              Do custo previsto, <a href="#lancamentos">R$&nbsp;1.900,00</a> já estão comprometidos:
+              pagos, a pagar ou em diárias abertas.
+            </p>
+          </section>
+
+          <div class="columns">
+            <section id="lancamentos" aria-labelledby="h-lancamentos">
+              <h2 id="h-lancamentos" class="text-title-2">Lançamentos</h2>
+              <ol class="entries num">
+                <li>
+                  <time datetime="2026-12-05">05/12/2026</time>
+                  <span class="entry-what">Parcela 1 de 3</span>
+                  <span class="entry-state entry-settled">
+                    <svg class="icon" aria-hidden="true"><use href="#i-feito" /></svg>Recebido
+                  </span>
+                  <b class="entry-value">+&nbsp;R$&nbsp;2.733,34</b>
+                </li>
+                <li>
+                  <time datetime="2026-12-10">10/12/2026</time>
+                  <span class="entry-what">Material de alvenaria</span>
+                  <span class="entry-state entry-settled">
+                    <svg class="icon" aria-hidden="true"><use href="#i-feito" /></svg>Pago
+                  </span>
+                  <b class="entry-value">−&nbsp;R$&nbsp;1.300,00</b>
+                </li>
+                <li class="entries-today">Hoje, <time datetime="2026-12-29">29/12/2026</time></li>
+                <li>
+                  <time datetime="2027-01-05">05/01/2027</time>
+                  <span class="entry-what">Parcela 2 de 3</span>
+                  <span class="entry-state">
+                    <svg class="icon" aria-hidden="true"><use href="#i-espera" /></svg>A receber
+                  </span>
+                  <b class="entry-value">+&nbsp;R$&nbsp;2.733,33</b>
+                </li>
+                <li>
+                  <time datetime="2027-02-05">05/02/2027</time>
+                  <span class="entry-what">Parcela 3 de 3</span>
+                  <span class="entry-state">
+                    <svg class="icon" aria-hidden="true"><use href="#i-espera" /></svg>A receber
+                  </span>
+                  <b class="entry-value">+&nbsp;R$&nbsp;2.733,33</b>
+                </li>
+              </ol>
             </section>
 
-            <section id="diarias" class="sheet" aria-labelledby="h-diarias">
-              <h2 id="h-diarias">Diárias</h2>
-              <p class="num">
-                3 em aberto, R$ 600,00. Já contam no comprometido; no lucro, só depois de pagas.
+            <section id="diarias" aria-labelledby="h-diarias">
+              <h2 id="h-diarias" class="text-title-2">Diárias</h2>
+              <p class="text-caption num">
+                3 em aberto, R$&nbsp;600,00. No lucro, só entram depois de pagas.
               </p>
-              <table class="crew">
+              <table class="crew num">
                 <thead>
                   <tr>
                     <th scope="col">Profissional</th>
@@ -298,69 +371,37 @@
                   <tr>
                     <th scope="row">João Pereira</th>
                     <td>Pedreiro</td>
-                    <td class="right num">2</td>
+                    <td class="right">2</td>
                   </tr>
                   <tr>
                     <th scope="row">Carlos Souza</th>
                     <td>Servente</td>
-                    <td class="right num">1</td>
+                    <td class="right">1</td>
                   </tr>
                   <tr>
                     <th scope="row">Ana Ribeiro</th>
                     <td>Azulejista</td>
-                    <td class="right num">0</td>
+                    <td class="right">0</td>
                   </tr>
                 </tbody>
               </table>
             </section>
           </div>
 
-          <section id="lancamentos" class="sheet" aria-labelledby="h-lancamentos">
-            <h2 id="h-lancamentos">Lançamentos</h2>
-            <h3 id="h-passado">Já aconteceu</h3>
-            <ul class="entries num" aria-labelledby="h-passado">
-              <li>
-                <span class="when">10/12/2026</span>
-                <span class="what">Material de alvenaria</span>
-                <b class="value">− R$ 1.300,00</b>
-                <span class="state state-settled">Pago</span>
-              </li>
-              <li>
-                <span class="when">05/12/2026</span>
-                <span class="what">Parcela 1 de 3</span>
-                <b class="value">+ R$ 2.733,34</b>
-                <span class="state state-settled">Recebido</span>
-              </li>
-            </ul>
-            <h3 id="h-futuro">A vencer</h3>
-            <ul class="entries num" aria-labelledby="h-futuro">
-              <li>
-                <span class="when">05/01/2027</span>
-                <span class="what">Parcela 2 de 3</span>
-                <b class="value">+ R$ 2.733,33</b>
-                <span class="state">A receber</span>
-              </li>
-              <li>
-                <span class="when">05/02/2027</span>
-                <span class="what">Parcela 3 de 3</span>
-                <b class="value">+ R$ 2.733,33</b>
-                <span class="state">A receber</span>
-              </li>
-            </ul>
-          </section>
+          <p class="foot text-caption">
+            Protótipo com dados fictícios: os botões e boa parte dos menus ainda não funcionam.
+            <a href="amostra.html">Ver a trena, as cores e a letra</a>
+          </p>
         </div>
-
-        <p class="foot text-caption">
-          Protótipo com dados fictícios: os botões e boa parte dos menus ainda não funcionam.
-          <a href="amostra.html">Ver cores, letra e botões</a>
-        </p>
       </main>
     </div>
 
-    <nav class="bottombar" aria-label="Principal no celular">
-      <a href="#conteudo"><svg class="icon" aria-hidden="true"><use href="#i-geral" /></svg>Painel</a>
+    <nav class="bottombar on-surface" aria-label="Principal no celular">
+      <a href="#conteudo"
+        ><svg class="icon" aria-hidden="true"><use href="#i-painel" /></svg>Painel</a
+      >
       <a href="#conteudo" aria-current="page"
-        ><svg class="icon" aria-hidden="true"><use href="#i-obras" /></svg>Obras</a
+        ><svg class="icon" aria-hidden="true"><use href="#i-obras-cheio" /></svg>Obras</a
       >
       <a href="#conteudo"
         ><svg class="icon" aria-hidden="true"><use href="#i-orcamentos" /></svg>Orçamentos</a
@@ -368,9 +409,12 @@
       <a href="#conteudo"
         ><svg class="icon" aria-hidden="true"><use href="#i-financeiro" /></svg>Financeiro</a
       >
-      <a href="#conteudo"><svg class="icon" aria-hidden="true"><use href="#i-mais" /></svg>Mais</a>
+      <a href="#conteudo"
+        ><svg class="icon" aria-hidden="true"><use href="#i-mais" /></svg>Mais</a
+      >
     </nav>
 
     <script src="ruler.js"></script>
+    <script src="obra.js"></script>
   </body>
 </html>

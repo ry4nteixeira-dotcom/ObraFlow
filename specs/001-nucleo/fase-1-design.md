@@ -35,9 +35,11 @@ Com a A, os valores saem dos próprios tokens, sem etapa de extração. Os prot�
 
 **6. Menos cara de IA:** em 29/12/2026, com `frontend-design` e `ux-copy`, a visão geral virou carimbo, cronograma com uma Régua só e contas como extrato. Saíram a rosca, o cartão de prazo, as barras do financeiro, as setas e as etiquetas.
 
+**7. Redesenho completo:** ainda em 29/12/2026, você pediu para refazer todo o visual com `design-critique`, `frontend-design`, `better-ui` e `emil-design-eng`, o que vale mais que o limite de duas skills por tarefa. A crítica apontou a paleta comum de SaaS, a Régua com cara de barra de progresso e a resposta da tela escondida. Ficou uma moldura azul, uma folha branca e a Régua desenhada como trena; saíram o laranja, o carimbo e as folhas separadas. Quatro cores de moldura foram comparadas com o azul (azul escuro, petróleo, tinta e verde); o azul ficou por ser o do seu modelo.
+
 ## Direção
 
-Vale o [DESIGN_SYSTEM](../../docs/DESIGN_SYSTEM.md): Névoa, Tinta, Azul, Laranja, Verde e Vermelho; fonte Archivo; espaço 4 a 64. Ele ainda é proposta, por isso o primeiro portão é a sua aprovação, antes das demais telas.
+Vale o [DESIGN_SYSTEM](../../docs/DESIGN_SYSTEM.md): moldura Azul, folha Branca, Trena só no serviço medido, Tinta, Verde e Vermelho; fonte Archivo em duas larguras; espaço 4 a 64. Ele ainda é proposta, por isso o primeiro portão é a sua aprovação, antes das demais telas.
 
 - Um só elemento chama atenção, a **Régua**. O resto é quieto.
 - Texto alinhado à esquerda; dinheiro e quantidades à direita, com algarismos tabulares.

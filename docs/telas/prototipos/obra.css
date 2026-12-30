@@ -1,43 +1,9 @@
-/* Visão geral da obra: barra de cima, lateral e folhas, como um cronograma de obra. */
-
+/*
+ * Visão geral da obra. Moldura azul com a navegação, o nome da obra e a trena; folha branca com os
+ * dados. A folha sai pela direita e por baixo, por isso só tem canto onde encontra a moldura.
+ */
 html {
   scroll-padding-top: calc(var(--topbar-height) + var(--space-4));
-}
-
-.sprite {
-  position: absolute;
-  width: 0;
-  height: 0;
-}
-
-.skip {
-  position: absolute;
-  top: var(--space-2);
-  left: var(--space-2);
-  z-index: 3;
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
-  transform: translateY(-200%);
-}
-
-.skip:focus {
-  transform: none;
-}
-
-.icon,
-.sprite symbol {
-  fill: none;
-  stroke: currentcolor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.icon {
-  flex: none;
-  width: var(--icon-size);
-  height: var(--icon-size);
 }
 
 /* barra de cima */
@@ -45,77 +11,68 @@ html {
   position: sticky;
   top: 0;
   z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: var(--space-6);
-  height: var(--topbar-height);
-  padding: 0 var(--space-5);
-  border-bottom: var(--border-width) solid var(--color-divider);
-  background: var(--color-surface);
-}
-
-/* nome com as marcas da trena embaixo: a mesma linguagem da Régua */
-.brand {
   display: grid;
-  align-content: center;
-  min-height: var(--target-min);
-  color: var(--color-text);
-  font-size: var(--text-title-2-size);
-  line-height: 1.25rem;
-  font-weight: 650;
-  font-stretch: 120%;
-  text-decoration: none;
-}
-
-.brand-ticks {
-  width: 98px;
-  height: 7px;
-  fill: none;
-  stroke: var(--color-action);
-  stroke-width: 1.5;
+  /* a primeira coluna tem a largura da lateral: o menu começa no prumo do título */
+  grid-template-columns: calc(var(--sidebar-width) + var(--space-6) - 14px) auto 1fr;
+  align-items: center;
+  height: var(--topbar-height);
+  padding-right: var(--space-6);
+  background: var(--color-frame);
+  color: var(--color-on-frame);
 }
 
 .mainnav {
   display: flex;
-  align-self: stretch;
-  gap: var(--space-2);
+  gap: var(--space-1);
+}
+
+.mainnav a,
+.sidebar a {
+  display: flex;
+  align-items: center;
+  min-height: var(--target-min);
+  border-radius: var(--radius-control);
+  color: var(--color-on-frame-muted);
+  font-size: var(--text-ui-size);
+  line-height: var(--text-ui-line);
+  font-weight: 500;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .mainnav a {
-  display: flex;
-  align-items: center;
-  padding: 0 var(--space-3);
-  border-bottom: 3px solid transparent;
-  border-top: 3px solid transparent;
-  color: var(--color-text);
-  font-size: var(--text-ui-size);
-  font-weight: 500;
-  text-decoration: none;
+  padding: 0 14px;
 }
 
-.mainnav a[aria-current] {
-  border-bottom-color: var(--color-action);
-  color: var(--color-action);
-}
-
-.mainnav a:focus-visible {
-  outline-offset: -4px;
+.mainnav a[aria-current],
+.sidebar a[aria-current] {
+  background: var(--color-frame-selected);
+  color: var(--color-on-frame);
+  font-weight: 650;
 }
 
 .who {
   display: grid;
   align-content: center;
+  justify-self: end;
   min-height: var(--target-min);
-  margin-left: auto;
-  color: var(--color-text);
-  font-size: var(--text-ui-size);
-  line-height: var(--text-ui-line);
+  color: var(--color-on-frame);
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-line);
   text-align: right;
   text-decoration: none;
 }
 
+.who-person {
+  font-weight: 600;
+}
+
 .who-company {
-  color: var(--color-text-muted);
+  color: var(--color-on-frame-muted);
+}
+
+.sections-button {
+  display: none;
 }
 
 /* lateral */
@@ -125,514 +82,404 @@ html {
   min-height: calc(100vh - var(--topbar-height));
 }
 
+/* é um popover, mas só no celular: aqui os estilos do navegador para ele são desfeitos */
 .sidebar {
+  position: sticky;
+  inset: var(--topbar-height) auto auto;
+  display: block;
+  width: auto;
+  height: auto;
+  max-height: calc(100vh - var(--topbar-height));
+  margin: 0;
   padding: var(--space-4) var(--space-3);
-  border-right: var(--border-width) solid var(--color-divider);
-  background: var(--color-surface);
+  overflow: auto;
+  align-self: start;
+  border: 0;
+  background: var(--color-frame);
+  color: var(--color-on-frame);
 }
 
-.sidenav {
+.sidebar ul {
   display: grid;
-  gap: var(--space-1);
+  gap: 2px;
 }
 
-.sidenav a {
-  display: flex;
-  align-items: center;
+.sidebar a {
   gap: var(--space-3);
-  min-height: var(--target-min);
   padding: 0 var(--space-3);
-  border-radius: var(--radius-control);
-  color: var(--color-text);
-  font-size: var(--text-ui-size);
-  font-weight: 500;
-  text-decoration: none;
 }
 
-/* com o nome escrito, o ícone só repete; ele volta quando a lateral é recolhida */
-.sidenav .icon {
-  display: none;
-}
-
-.sidenav a[aria-current] {
-  background: var(--color-selected);
-  color: var(--color-action);
+/* resposta imediata ao toque; navegar acontece dezenas de vezes por dia, então nada se move */
+.mainnav a:active,
+.sidebar a:active {
+  background: var(--color-frame-selected);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .sidenav a:hover {
-    background: var(--color-row-hover);
+  .mainnav a:not([aria-current]):hover,
+  .sidebar a:not([aria-current]):hover {
+    background: var(--color-frame-hover);
+    color: var(--color-on-frame);
   }
 
-  .mainnav a:hover {
-    color: var(--color-action);
+  .stages tbody tr:hover,
+  .crew tbody tr:hover,
+  .entries li:not(.entries-today):hover {
+    background: var(--color-row-hover);
   }
 }
 
 /* conteúdo */
 main {
-  width: 100%;
-  max-width: 72rem;
-  padding: var(--space-6) var(--space-5) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
   outline: none;
 }
 
-.page-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--space-4);
-}
-
-h1 {
-  font-size: var(--text-title-1-size);
-  line-height: var(--text-title-1-line);
-  font-weight: 650;
-  font-stretch: 118%;
-  text-wrap: balance;
-}
-
-h2 {
-  font-size: var(--text-title-2-size);
-  line-height: var(--text-title-2-line);
-  font-weight: 600;
-  font-stretch: 108%;
-}
-
-h3 {
-  margin-top: var(--space-3);
-  color: var(--color-text-muted);
-  font-size: var(--text-ui-size);
-  line-height: var(--text-ui-line);
-  font-weight: 500;
+/* o nome da obra, a situação e a trena */
+.work {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 var(--space-5);
+  width: 100%;
+  max-width: calc(var(--content-width) + 2 * var(--space-6));
+  padding: var(--space-4) var(--space-6) var(--space-5);
+  color: var(--color-on-frame);
 }
 
 .actions {
   display: flex;
-  gap: var(--space-3);
+  align-self: start;
+  gap: var(--space-2);
 }
 
-/* carimbo: os dados da obra, como no canto de uma planta */
-.titleblock {
+.work-status {
+  grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
-  margin: var(--space-4) 0 0;
-  border-block: var(--border-width) solid var(--color-border);
+  align-items: center;
+  gap: var(--space-2) var(--space-5);
+  margin-top: var(--space-2);
 }
 
-.titleblock div {
-  flex: 1 1 10rem;
-  padding: var(--space-2) var(--space-3) var(--space-2) 0;
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-5);
+  font-size: var(--text-ui-size);
 }
 
-.titleblock div + div {
-  padding-left: var(--space-3);
-  border-left: var(--border-width) solid var(--color-divider);
+.facts div {
+  display: flex;
+  gap: 6px;
 }
 
-.titleblock dt {
-  color: var(--color-text-muted);
-  font-size: var(--text-caption-size);
-  line-height: var(--text-caption-line);
+.facts dt,
+.period dt {
+  flex: none;
+  color: var(--color-on-frame-muted);
 }
 
-.titleblock dd {
-  margin: 0;
+.facts dd,
+.period dd {
   font-weight: 600;
 }
 
 /* nomes vêm do usuário: um nome sem espaços quebra em vez de alargar a página */
 h1,
-.titleblock dd,
-.schedule th[scope='row'],
+.facts dd,
+.stage-name,
 .crew th,
-.what {
+.entry-what,
+.notice {
   overflow-wrap: anywhere;
 }
 
-.nowrap {
-  white-space: nowrap;
+.notice {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 100%;
+  min-height: var(--target-min);
+  padding: var(--space-2) var(--space-4) var(--space-2) 14px;
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-ui-size);
+  line-height: var(--text-ui-line);
+  font-weight: 600;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--dur-press) var(--ease-out);
 }
 
-.section-menu {
+.notice .icon {
+  color: var(--color-danger);
+}
+
+.notice-go {
+  flex: none;
+  margin-left: auto;
+  padding-left: var(--space-2);
+  color: var(--color-action);
+}
+
+.notice:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .notice:hover .notice-go {
+    text-decoration: underline;
+  }
+}
+
+.work .ruler {
+  grid-column: 1 / -1;
+  /* o zero da trena fica no prumo do título */
+  margin: var(--space-5) calc(-1 * var(--space-2)) 0;
+  /* guarda o lugar do desenho, que chega por script, para a página não pular */
+  min-height: 140px;
+}
+
+/* a entrega fica embaixo da marca de 100 */
+.period {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  width: calc(100% / 1.2);
+  margin-top: var(--space-3);
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-line);
+}
+
+.period div:last-child {
+  text-align: right;
+}
+
+.stages {
+  margin-top: var(--space-2);
+  table-layout: fixed;
+}
+
+.stages th:nth-child(1) {
+  width: 12rem;
+}
+
+.stages th:nth-child(3) {
+  width: 5.5rem;
+}
+
+.stages th:nth-child(4) {
+  width: 11.5rem;
+}
+
+.stages tbody th,
+.stages tbody td {
+  padding-block: var(--space-4);
+}
+
+.stage-name span,
+.stage-money > * {
+  display: block;
+}
+
+/* guarda o lugar do desenho, como na trena de cima */
+.stages .ruler {
+  min-height: 64px;
+}
+
+/* no celular o cabeçalho da tabela some, e o número leva o rótulo junto */
+.stage-unit {
   display: none;
 }
 
-.warning {
-  max-width: var(--measure);
-  margin-top: var(--space-4);
-  font-weight: 600;
+.stages tbody tr:target {
+  background: var(--color-selected);
 }
 
-/* o mesmo triângulo vermelho da seta na Régua */
-.warning::before {
+/* contas: entra, sai e o que fica, na ordem em que se faz a conta no papel */
+.accounts {
+  margin-top: var(--space-4);
+  padding-block: var(--space-5);
+  background: var(--color-band);
+}
+
+/* a faixa vai até a borda da folha, mesmo em tela larga */
+.paper > .accounts {
+  max-width: none;
+}
+
+.accounts > * {
+  max-width: var(--content-width);
+}
+
+/* as duas contas dividem as mesmas colunas: números e sinais ficam no prumo entre uma e outra */
+.sums {
+  display: grid;
+  grid-template-columns:
+    12rem minmax(var(--space-5), 2fr) auto minmax(var(--space-6), 3fr) auto
+    minmax(var(--space-6), 3fr) auto;
+}
+
+.sum,
+.sum dl,
+.sum dl > div {
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: end;
+  align-items: last baseline;
+}
+
+.sum {
+  grid-column: 1 / -1;
+  padding-block: var(--space-3);
+}
+
+.sum + .sum {
+  border-top: var(--border-width) solid var(--color-divider);
+}
+
+.sum dl {
+  grid-column: 2 / -1;
+}
+
+.sum dl > div {
+  position: relative;
+  grid-column: span 2;
+  text-align: right;
+}
+
+/* o link vale para o número também, não só para o nome dele */
+.sum a::after {
   content: '';
-  display: inline-block;
-  margin-right: var(--space-2);
-  border-inline: 6px solid transparent;
-  border-bottom: 10px solid var(--color-danger);
+  position: absolute;
+  inset: 0;
 }
 
-.sheet {
-  min-width: 0;
-  padding: var(--space-4) var(--space-5);
-  border-radius: var(--radius-card);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-card);
-}
-
-.schedule {
-  container-type: inline-size;
-  margin-top: var(--space-4);
-}
-
-.sheet-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-1) var(--space-4);
-}
-
-.legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1) var(--space-5);
-  margin-top: var(--space-1);
+.sum dt {
+  grid-column: 1 / -1;
   color: var(--color-text-muted);
   font-size: var(--text-caption-size);
+  line-height: var(--text-caption-line);
 }
 
-.legend span {
-  display: inline-flex;
-  align-items: baseline;
-  gap: var(--space-2);
+.sum dd {
+  grid-area: 2 / 2;
+  white-space: nowrap;
 }
 
-/* o símbolo fica na primeira linha quando a legenda quebra */
-.legend i {
-  flex: none;
+.sum-minus::before,
+.sum-result::before {
+  grid-area: 2 / 1;
+  color: var(--color-text-muted);
+  font-size: var(--text-figure-2-size);
+  line-height: var(--text-figure-2-line);
+  text-align: center;
 }
 
-.key-done {
-  width: var(--space-4);
-  height: var(--space-3);
-  background: var(--color-progress);
+.sum-minus::before {
+  content: '−';
+  content: '−' / 'menos';
 }
 
-.key-cost {
-  border-inline: 6px solid transparent;
-  border-bottom: 10px solid var(--color-cost);
+.sum-result::before {
+  content: '=';
+  content: '=' / 'igual a';
 }
 
-/* tabelas */
-table {
-  width: 100%;
-  border-collapse: collapse;
+.accounts > p {
+  margin-top: var(--space-2);
+}
+
+/* lançamentos e diárias */
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--space-6) var(--space-7);
+  padding-top: var(--space-6);
+}
+
+.entries {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  gap: 0 var(--space-5);
+  margin-top: var(--space-2);
   font-size: var(--text-ui-size);
   line-height: var(--text-ui-line);
 }
 
-th,
-td {
-  padding: var(--space-2) var(--space-3) var(--space-2) 0;
-  text-align: left;
-  font-weight: 400;
+/* cada linha herda as colunas da lista, para os valores e as situações ficarem no prumo */
+.entries li {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  padding: var(--space-3) 0;
 }
 
-thead th {
-  border-bottom: var(--border-width) solid var(--color-border);
-  color: var(--color-text-muted);
-  font-size: var(--text-caption-size);
-  vertical-align: bottom;
-}
-
-tbody th {
-  font-weight: 600;
-}
-
-tbody tr + tr > * {
+.entries li + li {
   border-top: var(--border-width) solid var(--color-divider);
 }
 
-th.right,
-td.right {
-  padding-right: 0;
-  padding-left: var(--space-3);
-  text-align: right;
-}
-
-.schedule table {
-  margin-top: var(--space-4);
-  table-layout: fixed;
-}
-
-.schedule th:first-child {
-  width: 8.5rem;
-}
-
-.schedule .col-done {
-  width: 4.5rem;
-}
-
-.schedule .col-money {
-  width: 10.5rem;
-}
-
-.schedule .col-due {
-  width: 6.5rem;
-}
-
-.schedule tbody th,
-.schedule tbody td,
-.schedule tfoot th,
-.schedule tfoot td {
-  padding-block: var(--space-3);
-  vertical-align: top;
-}
-
-.schedule tfoot > tr > * {
-  border-top: 3px double var(--color-text);
-  font-weight: 600;
-}
-
-.col-money b {
-  display: block;
-  font-weight: 600;
-}
-
-.of {
-  display: block;
+.entries time {
   color: var(--color-text-muted);
-  font-size: var(--text-caption-size);
-  font-weight: 400;
 }
 
-/* a Régua dentro da tabela ocupa a linha, sem cabeçalho próprio */
-.schedule .ruler {
-  padding: 0;
+.entry-what {
+  font-weight: 550;
 }
 
-/* guarda o lugar do desenho, que chega por script, para a página não pular */
-.schedule thead .ruler {
-  min-height: 30px;
-}
-
-.schedule tbody .ruler,
-.schedule tfoot .ruler {
-  min-height: 58px;
-}
-
-.schedule .ruler-scale {
-  padding-top: 0;
-}
-
-.schedule .ruler-note {
-  margin-top: 0;
-  padding: 0 var(--space-2);
-  font-size: var(--text-caption-size);
-  font-weight: 400;
-}
-
-.schedule .ruler-alert .ruler-note {
-  font-weight: 600;
-}
-
-/* os números de 20 em 20 cabem mesmo na coluna estreita */
-.schedule .ruler-wide {
-  display: inline;
-}
-
-.schedule .ruler-narrow {
-  display: none;
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-/* folha estreita: cada etapa vira um bloco, ainda na mesma escala (DESIGN_SYSTEM §6) */
-@container (max-width: 44rem) {
-  .schedule table,
-  .schedule thead,
-  .schedule tbody,
-  .schedule tfoot {
-    display: block;
-  }
-
-  .schedule thead tr {
-    display: block;
-  }
-
-  .schedule thead th {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-
-  .schedule thead th.col-ruler {
-    position: static;
-    display: block;
-    width: auto;
-    height: auto;
-    padding: 0;
-    clip-path: none;
-  }
-
-  .schedule tbody tr,
-  .schedule tfoot tr {
-    display: grid;
-    /* a coluna do meio absorve a sobra: a Régua tem a mesma largura em todas as linhas */
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    gap: var(--space-1) var(--space-5);
-    padding: var(--space-3) 0;
-    border-bottom: var(--border-width) solid var(--color-divider);
-  }
-
-  .schedule tfoot tr {
-    border-top: 3px double var(--color-text);
-    border-bottom: 0;
-  }
-
-  .schedule tbody th,
-  .schedule tbody td,
-  .schedule tfoot th,
-  .schedule tfoot td {
-    width: auto;
-    padding: 0;
-    border: 0;
-    text-align: left;
-  }
-
-  .schedule .col-done,
-  .schedule .col-money,
-  .schedule .col-due {
-    width: auto;
-  }
-
-  .schedule th[scope='row'],
-  .schedule td.col-ruler {
-    grid-column: 1 / -1;
-  }
-
-  .schedule td[data-label]::before {
-    content: attr(data-label);
-    display: block;
-    color: var(--color-text-muted);
-    font-size: var(--text-caption-size);
-    font-weight: 400;
-  }
-
-  .schedule td.col-due {
-    text-align: right;
-  }
-
-  .schedule td.col-due:empty {
-    display: none;
-  }
-}
-
-.columns {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  align-items: start;
-  gap: var(--space-4);
-  margin-top: var(--space-4);
-}
-
-.column {
-  display: grid;
-  gap: var(--space-4);
-}
-
-/* contas escritas como extrato: parcelas em cima, resultado sob traço duplo */
-.ledger {
-  margin: var(--space-1) 0 0;
-}
-
-.ledger div {
+.entry-state {
   display: flex;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding: var(--space-1) 0;
+  gap: 6px;
+  color: var(--color-text-muted);
+  font-weight: 500;
 }
 
-.ledger dd {
-  margin: 0;
+.entry-settled {
+  color: var(--color-success);
+}
+
+.entry-value {
+  font-weight: 600;
   text-align: right;
   white-space: nowrap;
 }
 
-.ledger .ledger-total {
-  border-top: 3px double var(--color-text);
+/* o que já aconteceu fica acima desta linha; o que vai vencer, abaixo */
+.entries .entries-today {
+  display: block;
+  padding-block: var(--space-2);
+  border-top: 2px solid var(--color-action);
+  color: var(--color-action);
   font-weight: 600;
+}
+
+.entries .entries-today time {
+  color: inherit;
+}
+
+.entries .entries-today + li {
+  border-top: 0;
 }
 
 .crew {
-  margin-top: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.crew tbody th {
+  font-weight: 550;
 }
 
 .crew .right {
   white-space: nowrap;
 }
 
-#diarias > p {
-  margin-top: var(--space-1);
-  font-size: var(--text-ui-size);
-  color: var(--color-text-muted);
-}
-
-.entries li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 0 var(--space-3);
-  padding: var(--space-3) 0;
-  border-bottom: var(--border-width) solid var(--color-divider);
-  font-size: var(--text-ui-size);
-  line-height: var(--text-ui-line);
-}
-
-.entries li:last-child {
-  border-bottom: 0;
-}
-
-.when {
-  grid-column: 1 / -1;
-  color: var(--color-text-muted);
-  font-size: var(--text-caption-size);
-}
-
-.what {
-  font-weight: 500;
-}
-
-.value {
-  text-align: right;
-  white-space: nowrap;
-}
-
-.state {
-  grid-column: 2;
-  color: var(--color-text-muted);
-  font-size: var(--text-caption-size);
-  text-align: right;
-}
-
-.state-settled {
-  color: var(--color-success);
-  font-weight: 600;
-}
-
 .foot {
-  margin-top: var(--space-5);
+  margin-top: var(--space-6);
 }
 
 .bottombar {
@@ -641,19 +488,20 @@ td.right {
 
 /* tela média: lateral recolhida */
 @media (max-width: 74.99rem) {
-  .shell {
-    grid-template-columns: var(--sidebar-collapsed) minmax(0, 1fr);
+  :root {
+    --sidebar-width: var(--sidebar-collapsed);
   }
 
-  .sidenav a {
+  .topbar {
+    grid-template-columns: auto auto 1fr;
+    gap: var(--space-4);
+  }
+
+  .sidebar a {
     justify-content: center;
   }
 
-  .sidenav .icon {
-    display: block;
-  }
-
-  .sidenav span {
+  .sidebar span {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -667,93 +515,335 @@ td.right {
   .columns {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  /* contas: uma linha por número e o resultado embaixo, maior */
+  .sums {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--space-7);
+  }
+
+  .sum {
+    display: block;
+    grid-column: auto;
+    padding-block: var(--space-4) var(--space-3);
+  }
+
+  .sum + .sum {
+    border-top: 0;
+  }
+
+  .sum dl {
+    display: block;
+  }
+
+  /* 28 de linha e 16 de respiro: cada número é um alvo de 44 px */
+  .sum dl > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 var(--space-3);
+    padding-block: var(--space-2);
+  }
+
+  .sum dd {
+    margin-left: auto;
+  }
+
+  .sum dt {
+    font-size: var(--text-ui-size);
+    text-align: left;
+  }
+
+  .sum-minus::before,
+  .sum-result::before {
+    content: none;
+  }
+
+  .sum-minus dd::before {
+    content: '− ';
+  }
+
+  .sum .sum-result {
+    border-top: 2px solid var(--color-text);
+  }
+
+  .sum-result dt {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  /* cada etapa vira um bloco, ainda na mesma escala (DESIGN_SYSTEM §6) */
+  .stages,
+  .stages tbody {
+    display: block;
+  }
+
+  .stages thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .stages tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-2) var(--space-4);
+    padding: var(--space-4) 0;
+  }
+
+  .stages tbody tr:first-child {
+    border-top: 0;
+    padding-top: var(--space-2);
+  }
+
+  .stages th:nth-child(n) {
+    width: auto;
+  }
+
+  .stages tbody th,
+  .stages tbody td {
+    padding: 0;
+  }
+
+  .stage-unit {
+    display: inline;
+  }
+
+  .stage-ruler {
+    order: 1;
+    grid-column: 1 / -1;
+    margin: 0 calc(-1 * var(--space-2));
+  }
+
+  .stages td.stage-money {
+    order: 2;
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+
+  .stage-money > * {
+    display: inline;
+  }
+
+  .stage-money b {
+    font-size: var(--text-caption-size);
+    font-stretch: 100%;
+  }
 }
 
-/* celular: uma coluna, barra embaixo, ação principal ao alcance do polegar */
+/* celular: folha por cima da moldura, navegação embaixo e ações ao alcance do polegar */
 @media (max-width: 47.99rem) {
   html {
     scroll-padding-bottom: calc(var(--bottombar-height) + 72px + var(--space-4));
   }
 
-  body {
-    padding-bottom: calc(var(--bottombar-height) + 72px + env(safe-area-inset-bottom));
-  }
-
   .topbar {
+    display: flex;
+    justify-content: space-between;
     padding: 0 var(--space-4);
   }
 
+  .brand {
+    margin-left: 0;
+  }
+
   .mainnav,
-  .sidebar,
-  .who-person {
+  .who {
     display: none;
+  }
+
+  .sections-button {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: var(--target-min);
+    margin-right: -10px;
+    padding: 0 10px 0 var(--space-3);
+    border: 0;
+    border-radius: var(--radius-control);
+    background: var(--color-frame);
+    color: var(--color-on-frame);
+    font: inherit;
+    font-size: var(--text-ui-size);
+    font-weight: 600;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .sections-button:active {
+    background: var(--color-frame-selected);
   }
 
   .shell {
     display: block;
   }
 
-  main {
-    padding: var(--space-4);
-  }
+  /* menu de seções: nasce do botão, no canto de cima à direita */
+  .sidebar {
+    --focus-color: var(--color-focus);
 
-  .actions {
     position: fixed;
-    right: 0;
-    bottom: calc(var(--bottombar-height) + env(safe-area-inset-bottom));
-    left: 0;
-    z-index: 2;
-    padding: var(--space-3) var(--space-4);
-    border-top: var(--border-width) solid var(--color-divider);
+    inset: calc(var(--topbar-height) + var(--space-1)) var(--space-2) auto auto;
+    display: none;
+    width: min(17rem, calc(100vw - 2 * var(--space-2)));
+    max-height: calc(100vh - var(--topbar-height) - var(--space-5));
+    padding: var(--float-padding);
+    overscroll-behavior: contain;
+    border: var(--border-width) solid transparent;
+    border-radius: var(--radius-float);
     background: var(--color-surface);
+    box-shadow: var(--shadow-float);
+    opacity: 0;
+    transform: scale(0.96);
+    transform-origin: top right;
+    transition:
+      opacity var(--dur-menu-exit) var(--ease-out),
+      transform var(--dur-menu-exit) var(--ease-out),
+      overlay var(--dur-menu-exit) allow-discrete,
+      display var(--dur-menu-exit) allow-discrete;
   }
 
-  .actions .button {
-    flex: 1;
-  }
-
-  .titleblock div {
-    flex-basis: 50%;
-  }
-
-  .titleblock div:nth-child(odd) {
-    padding-left: 0;
-    border-left: 0;
-  }
-
-  .titleblock div:nth-child(n + 3) {
-    border-top: var(--border-width) solid var(--color-divider);
-  }
-
-  .section-menu {
+  .sidebar:popover-open {
     display: block;
-    margin-top: var(--space-3);
-    border-radius: var(--radius-card);
-    background: var(--color-surface);
-    box-shadow: var(--shadow-card);
-    font-size: var(--text-ui-size);
-    font-weight: 500;
+    opacity: 1;
+    transform: none;
+    transition-duration: var(--dur-menu);
   }
 
-  .section-menu summary {
-    min-height: var(--target-min);
-    padding: var(--space-3) var(--space-4);
-    cursor: pointer;
+  @starting-style {
+    .sidebar:popover-open {
+      opacity: 0;
+      transform: scale(0.96);
+    }
   }
 
-  .section-menu a {
-    display: block;
-    padding: var(--space-3) var(--space-4);
-    border-top: var(--border-width) solid var(--color-divider);
-    text-decoration: none;
+  .sidebar a {
+    justify-content: flex-start;
+    min-height: 48px;
+    color: var(--color-text);
   }
 
-  .section-menu a[aria-current] {
+  .sidebar a[aria-current] {
+    background: var(--color-selected);
+    color: var(--color-action);
+  }
+
+  .sidebar a:active {
     background: var(--color-selected);
   }
 
-  .sheet {
-    padding: var(--space-4);
+  .sidebar span {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  .work {
+    display: block;
+    padding: var(--space-2) var(--space-4) var(--space-5);
+  }
+
+  .notice {
+    width: 100%;
+  }
+
+  .notice-why {
+    display: none;
+  }
+
+  .work .ruler {
+    margin-top: var(--space-4);
+  }
+
+  .period {
+    width: auto;
+  }
+
+  .period dt,
+  .period dd {
+    display: block;
+  }
+
+  /* as ações flutuam sobre a folha, com as cores dela */
+  .actions {
+    position: fixed;
+    right: var(--space-3);
+    bottom: calc(var(--bottombar-height) + env(safe-area-inset-bottom) + var(--space-2));
+    left: var(--space-3);
+    z-index: 3;
+    gap: var(--float-padding);
+    padding: var(--float-padding);
+    border: var(--border-width) solid transparent;
+    border-radius: var(--radius-float);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-float);
+  }
+
+  .on-frame .actions .button {
+    --button-background: var(--color-action);
+    --button-text: var(--color-on-action);
+    --button-hover: var(--color-action-hover);
+    --button-pressed: var(--color-action-pressed);
+    --focus-color: var(--color-focus);
+
+    flex: 1;
+    padding-inline: var(--space-2);
+  }
+
+  .on-frame .actions .button-secondary {
+    --button-background: var(--color-surface);
+    --button-text: var(--color-action);
+    --button-edge: var(--color-border);
+    --button-hover: var(--color-row-hover);
+    --button-pressed: var(--color-selected);
+  }
+
+  .paper {
+    /* o fim da folha passa por trás das barras fixas */
+    padding-bottom: calc(
+      var(--bottombar-height) + env(safe-area-inset-bottom) + 72px + var(--space-4)
+    );
+  }
+
+  .sums {
+    display: block;
+  }
+
+  .sum + .sum {
+    border-top: var(--border-width) solid var(--color-divider);
+  }
+
+  .entries {
+    display: block;
+  }
+
+  .entries li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--space-3);
+  }
+
+  .entry-what,
+  .entry-value {
+    order: -1;
+  }
+
+  .entry-state {
+    justify-content: flex-end;
+    font-size: var(--text-caption-size);
+  }
+
+  .entries time {
+    font-size: var(--text-caption-size);
+  }
+
+  .entries .entries-today time {
+    font-size: inherit;
   }
 
   .bottombar {
@@ -766,8 +856,10 @@ td.right {
     grid-template-columns: repeat(5, 1fr);
     height: calc(var(--bottombar-height) + env(safe-area-inset-bottom));
     padding-bottom: env(safe-area-inset-bottom);
-    border-top: var(--border-width) solid var(--color-divider);
+    border-top: var(--border-width) solid transparent;
     background: var(--color-surface);
+    /* sobe por trás dos cantos dos botões flutuantes, para o texto da folha não aparecer cortado */
+    box-shadow: 0 calc(-1 * (var(--space-2) + var(--radius-float))) 0 var(--color-surface);
   }
 
   .bottombar a {
@@ -781,9 +873,15 @@ td.right {
     line-height: 1rem;
     font-weight: 600;
     text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
   }
 
   .bottombar a[aria-current] {
+    color: var(--color-action);
+    font-weight: 700;
+  }
+
+  .bottombar a:active {
     color: var(--color-action);
   }
 
@@ -792,3 +890,17 @@ td.right {
   }
 }
 
+/* sem deslocamento nem escala; o menu ainda aparece em transparência */
+@media (prefers-reduced-motion: reduce) {
+  .notice:active,
+  .sidebar,
+  .sidebar:popover-open {
+    transform: none;
+  }
+
+  @starting-style {
+    .sidebar:popover-open {
+      transform: none;
+    }
+  }
+}

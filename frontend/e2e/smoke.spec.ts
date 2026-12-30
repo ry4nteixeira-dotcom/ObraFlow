@@ -67,6 +67,20 @@ test('the published prototypes work under the content security policy', async ({
   expect(problems).toEqual([])
 })
 
+test('the direction sample measures again when the progress is saved', async ({ page }) => {
+  await page.goto('/prototipos/amostra.html')
+  const sample = page.locator('#experimento')
+  await expect(sample).toContainText('Atenção: custo 19 pontos à frente do progresso')
+
+  await page.getByLabel('Quanto da alvenaria está feito, em %').fill('50')
+  await page.getByRole('button', { name: 'Salvar progresso' }).click()
+
+  // 59% do custo contra 50% do serviço: 9 pontos não pedem atenção (RN-26)
+  await expect(sample).toContainText('Custo 9 pontos à frente do progresso')
+  await expect(sample).not.toContainText('Atenção')
+  await expectAccessibleAndFitting(page)
+})
+
 for (const width of WIDTHS) {
   test.describe(`${width} px`, () => {
     test.use({ viewport: { width, height: 800 } })

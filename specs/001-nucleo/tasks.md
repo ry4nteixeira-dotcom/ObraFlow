@@ -147,7 +147,7 @@ Contas de usuário e empresas (Fase 2), qualquer tabela de negócio, design das 
 - [X] T056 Escrever os tokens de `docs/DESIGN_SYSTEM.md`, seções 3 a 5, e de `docs/MOTION_GUIDELINES.md`, seção 2, em `docs/telas/prototipos/tokens.css`, completando os que faltam (sobre, pressionado, desabilitado, situação, sombra e ícones), cada valor novo marcado como proposta
 - [X] T057 Calcular o contraste de todo par de cores usado, inclusive os novos, e registrar em `docs/DESIGN_SYSTEM.md`, seção 3
 - [X] T058 Criar a amostra em `docs/telas/prototipos/amostra.html`, com a Régua em: zero; atenção (40% e 59%); 100%; custo de 130% e de 400%; sem custo previsto; só progresso, para o campo, que nunca vê dinheiro (REQUIREMENTS §3); e 360 px (RN-26)
-- [ ] T059 (você) Aprovar ou pedir ajuste da direção, vendo a amostra no celular e no computador. 29/12/2026: primeiro ajuste pedido (seguir o modelo enviado); feito em `obra.html` e nos tokens. Segundo ajuste ("cara de IA"): tela refeita como cronograma de obra
+- [ ] T059 (você) Aprovar ou pedir ajuste da direção, vendo a amostra no celular e no computador. 29/12/2026: primeiro ajuste pedido (seguir o modelo enviado); feito em `obra.html` e nos tokens. Segundo ajuste ("cara de IA"): tela refeita como cronograma de obra. Terceiro ajuste (redesenhar tudo): moldura azul, folha branca e a Régua como trena, em `obra.html` e `amostra.html`
 
 ## Marco 2: Componentes e padrões (libera a Fase 2)
 
