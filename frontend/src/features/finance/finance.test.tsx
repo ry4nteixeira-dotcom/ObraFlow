@@ -161,6 +161,24 @@ test('a cost is written down from the project, with its stage', async () => {
   await waitFor(() => expect(window.location.pathname).toBe('/obras/o1/lancamentos'))
 })
 
+test('a bill to receive opened from its own link starts as contract money', async () => {
+  start('/financeiro/nova?tipo=receber', {
+    'POST /api/v1/finance/entries': answer(201, { entries: [entry()] }),
+    'GET /api/v1/finance/entries': entriesOf([]),
+  })
+  await screen.findByLabelText('Descrição')
+  type('Descrição', 'Sinal da obra')
+  type('Valor total', '500')
+
+  click('Lançar conta a receber')
+
+  await waitFor(async () =>
+    expect(await requests('POST /api/v1/finance/entries')).toMatchObject([
+      { direction: 'receivable', category: 'contract' },
+    ]),
+  )
+})
+
 test('installments are shown before they are written down', async () => {
   start('/financeiro/nova', {
     'POST /api/v1/finance/entries': answer(201, { entries: [] }),

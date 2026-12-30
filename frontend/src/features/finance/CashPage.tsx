@@ -44,7 +44,8 @@ const RANGES: Record<string, Range> = {
 
 export function CashPage() {
   const filters = useFilters()
-  const name = filters.get('periodo') in RANGES ? filters.get('periodo') : 'meses'
+  // hasOwn: com `in`, um endereço digitado como ?periodo=toString derrubava a tela
+  const name = Object.hasOwn(RANGES, filters.get('periodo')) ? filters.get('periodo') : 'meses'
   const range = RANGES[name]!
   const [from, to] = range.of(todayHere())
   const [asking, setAsking] = useState(false)

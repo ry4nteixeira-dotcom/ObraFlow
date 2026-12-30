@@ -4,7 +4,7 @@ SaaS multiempresa para pequenas empresas de obra e reforma. Liga orçamento, ace
 
 ## Estado
 
-**Fase 0 concluída** e aprovada em 29/12/2026. **Fase 1** (T054 a T085): composição **B** escolhida nas quatro telas-chave; o teste da Régua passou (5 de 5); falta a aprovação dos padrões, que é do usuário. **Fase 2** (identidade e empresas, T086 a T099) implementada, sem publicar. **Fases 3 a 8** (T100 a T147) autorizadas juntas em 30/12/2026, sem publicar, cada uma no próprio ramo, criado a partir do anterior. Fase 14 (landing) pedida em 30/12/2026: em `landing/`, aprovada, sem publicar. Projeto de portfólio: só dados fictícios. Atualize esta linha ao concluir uma fase. Só implemente fases aprovadas pelo usuário.
+**Fase 0 concluída** e aprovada em 29/12/2026. **Fase 1** (T054 a T085): composição **B** escolhida nas quatro telas-chave; o teste da Régua passou (5 de 5); falta a aprovação dos padrões, que é do usuário. **Fase 2** (identidade e empresas, T086 a T099) publicada. **Fases 3 a 8** (T100 a T147) autorizadas juntas e publicadas em 30/12/2026. Fase 14 (landing) pedida em 30/12/2026: em `landing/`, aprovada e publicada. Projeto de portfólio: só dados fictícios. Atualize esta linha ao concluir uma fase. Só implemente fases aprovadas pelo usuário.
 
 ## Stack oficial
 

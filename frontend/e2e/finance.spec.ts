@@ -129,3 +129,34 @@ test('the manager writes down project costs and never sees the cash', async ({ p
   await expect(manager.getByText('Você não tem acesso a esta página')).toBeVisible()
   expect(project.id).toBeTruthy()
 })
+
+test('a cost far above the contract does not widen the panel of the phone', async ({ page }) => {
+  const send = await signUpConfirmed(page)
+  const project = await referenceProject(send)
+  await send(`/projects/${project.id}/status`, { status: 'active' })
+  await send('/finance/entries', {
+    id: crypto.randomUUID(),
+    direction: 'payable',
+    project_id: project.id,
+    category: 'material',
+    description: 'Um zero a mais na digitação',
+    amount: '1234567.89',
+    due_on: day(-1),
+  })
+  await page.goto('/')
+  await expect(page.getByText(/14\.955,71/)).toBeVisible()
+  await expectAccessibleAndFitting(page)
+})
+
+test('a screen that no longer downloads says so in Portuguese and reloads', async ({ page }) => {
+  await signUpConfirmed(page)
+  // o que acontece numa aba aberta antes de uma publicação: o arquivo antigo da tela sumiu
+  await page.route('**/assets/CashPage-*.js', (route) => route.abort())
+  await page.goto('/financeiro/caixa')
+  await expect(page.getByRole('heading', { name: 'Algo deu errado' })).toBeVisible()
+  await expectAccessibleAndFitting(page)
+
+  await page.unroute('**/assets/CashPage-*.js')
+  await page.getByRole('button', { name: 'Recarregar a página' }).click()
+  await expect(page.getByRole('heading', { name: 'Caixa', level: 1 })).toBeVisible()
+})
