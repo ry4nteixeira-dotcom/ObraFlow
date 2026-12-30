@@ -51,9 +51,9 @@ function Tape({ project, stage, locked }: { project: string; stage: AnyStage; lo
     saving.current = true
     setState('saving')
     setFailure(null)
+    let next: Project | FieldProject | undefined
     try {
       const params = { path: { project_id: project, stage_id: stage.id } }
-      let next: Project | FieldProject | undefined
       let progress: number | null = last
       while (progress !== null) {
         wanted.current = null
@@ -71,6 +71,8 @@ function Tape({ project, stage, locked }: { project: string; stage: AnyStage; lo
       setState('idle')
       setValue(stage.progress)
       setFailure(messageFor(error))
+      // o que entrou antes da falha é o que o servidor tem: a trena vai para lá
+      if (next) await keepProject(queries, next)
     }
     saving.current = false
   }

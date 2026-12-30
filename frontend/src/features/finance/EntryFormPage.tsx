@@ -66,7 +66,8 @@ export function NewEntryPage() {
       due_on: todayHere(),
       installments: '1',
       stage_id: params.get('etapa') ?? '',
-      category: 'material',
+      // o link de "A receber" já abre como recebimento: sem isto ele sairia como material
+      category: params.get('tipo') === 'receber' ? 'contract' : 'material',
       counterparty: '',
     },
   })

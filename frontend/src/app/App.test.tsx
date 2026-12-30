@@ -104,6 +104,17 @@ test('shows a general error screen when a component breaks', () => {
   expect(screen.getByRole('alert').textContent).toContain('Algo deu errado')
 })
 
+test('a screen that breaks inside the app shows our error screen, not the router one', async () => {
+  vi.spyOn(console, 'error').mockImplementation(() => {}) // o React registra o erro capturado
+  vi.spyOn(console, 'warn').mockImplementation(() => {})
+  serve({ 'GET /api/v1/me': answer(200, {}) }) // resposta quebrada: a moldura não monta
+
+  render(<App />)
+
+  expect(await screen.findByRole('heading', { name: 'Algo deu errado' })).toBeTruthy()
+  expect(screen.getByRole('button', { name: 'Recarregar a página' })).toBeTruthy()
+})
+
 // entrar e criar conta
 
 test('without a session, any page leads to signing in', async () => {

@@ -6,6 +6,7 @@ import { AuthSheet } from '../ui/AuthSheet'
 import { Loading } from '../ui/feedback'
 import { NoAccess } from '../ui/Page'
 import { AppLayout } from './AppLayout'
+import { BrokenScreen } from './ErrorBoundary'
 import { screenOf } from './screens'
 
 const signIn = () => import('../features/identity/SignInPages')
@@ -165,7 +166,7 @@ const section = (path: string, element: ReactNode): RouteObject => ({
   element: <Suspense fallback={<Loading />}>{element}</Suspense>,
 })
 
-export const routes: RouteObject[] = [
+const screens: RouteObject[] = [
   open('/entrar', <LoginPage />),
   open('/cadastrar', <SignupPage />),
   open('/recuperar-senha', <ForgotPasswordPage />),
@@ -233,3 +234,6 @@ export const routes: RouteObject[] = [
   },
   { path: '*', element: <NotFound /> },
 ]
+
+/** O roteador apanha o erro antes do ErrorBoundary: sem isto, apareceria a tela dele, em inglês. */
+export const routes: RouteObject[] = [{ errorElement: <BrokenScreen />, children: screens }]

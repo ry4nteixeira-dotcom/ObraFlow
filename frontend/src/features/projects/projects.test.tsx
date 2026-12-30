@@ -293,6 +293,34 @@ test('a progress that was not saved goes back and says so', async () => {
   expect(tape.value).toBe('40')
 })
 
+test('when the second pull fails, the tape stays at what the first one saved', async () => {
+  const answers = [
+    answer(200, referenceProject({ stages: [stage({ progress: 50 })] })),
+    problem(500, 'internal_error'),
+  ]
+  let letGo = () => {}
+  const first = new Promise<void>((resolve) => (letGo = resolve))
+  start('/obras/o1/etapas', {
+    'PATCH /api/v1/projects/o1/stages/e1/progress': async () => {
+      const reply = answers.shift()!
+      if (answers.length === 1) await first
+      return reply()
+    },
+  })
+  const tape = await screen.findByRole<HTMLInputElement>('slider', {
+    name: 'Progresso de Alvenaria',
+  })
+
+  for (const value of ['50', '70']) {
+    fireEvent.change(tape, { target: { value } })
+    fireEvent.blur(tape)
+  }
+  letGo()
+
+  expect(await screen.findByRole('alert')).toBeTruthy()
+  await waitFor(() => expect(tape.value).toBe('50'))
+})
+
 test('a closed project shows the tapes without letting them move', async () => {
   start('/obras/o1/etapas', {
     'GET /api/v1/projects/o1': answer(

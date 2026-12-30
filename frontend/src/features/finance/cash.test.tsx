@@ -15,13 +15,13 @@ beforeEach(() => {
 
 type Routes = Parameters<typeof serve>[0]
 
-function start(routes: Routes = {}, role: Parameters<typeof me>[0] = 'owner') {
+function start(routes: Routes = {}, role: Parameters<typeof me>[0] = 'owner', search = '') {
   serve({
     'GET /api/v1/me': answer(200, me(role)),
     'GET /api/v1/finance/cash-flow': answer(200, cashFlow()),
     ...routes,
   })
-  open('/financeiro/caixa')
+  open(`/financeiro/caixa${search}`)
   render(<App />)
 }
 
@@ -102,6 +102,14 @@ test('the period changes what is asked', async () => {
   fireEvent.change(screen.getByLabelText('Período'), { target: { value: 'semanas' } })
 
   await waitFor(() => expect(asked().get('group')).toBe('week'))
+})
+
+test('a period typed wrong in the address opens the usual one', async () => {
+  start({}, 'owner', '?periodo=toString')
+
+  await screen.findByRole('table')
+  expect(asked().get('group')).toBe('month')
+  expect((screen.getByLabelText('Período') as HTMLSelectElement).value).toBe('meses')
 })
 
 test('the manager has no cash screen', async () => {

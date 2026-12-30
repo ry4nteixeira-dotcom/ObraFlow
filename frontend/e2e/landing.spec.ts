@@ -31,7 +31,9 @@ async function open(page: Page) {
   return problems
 }
 
-test('says what the product does, leads to the account and only runs its own scripts', async ({ page }) => {
+test('says what the product does, leads to the account and only runs its own scripts', async ({
+  page,
+}) => {
   const problems = await open(page)
 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
