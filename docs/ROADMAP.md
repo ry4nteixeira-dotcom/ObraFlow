@@ -25,7 +25,7 @@ A divisão em duas versões foi aprovada. A ordem da versão 2 deve ser revista 
 
 ## Fase 0 — Fundação
 
-- **Situação (29/12/2026):** 53 de 53 tarefas, **aguardando a sua aprovação**. Publicada em https://obraflux.onrender.com, testada no seu computador e medida. Em aberto: p95 acima de 400 ms no servidor gratuito e R2 pede cartão (`specs/001-nucleo/research.md`).
+- **Situação (29/12/2026):** 53 de 53 tarefas, **concluída e aprovada**. Publicada em https://obraflux.onrender.com, testada no seu computador e medida. Em aberto: p95 acima de 400 ms no servidor gratuito e R2 pede cartão (`specs/001-nucleo/research.md`).
 - **Objetivo:** projeto vazio rodando no seu computador, no CI e na internet.
 - **Funcionalidades:** `/health`, rota de medição desligada por padrão, página mínima, conexão com o papel restrito, primeira migração.
 - **Dependências:** aprovação do plano, contas no Neon e no Render, seu sistema operacional. Conferir também se o R2 pede cartão.

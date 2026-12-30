@@ -261,6 +261,8 @@ O que faltou ou atrapalhou (T050):
 
 **R2:** a ativação pede cartão. Nada foi ativado. Antes do backup (Fase 9), decidir entre cadastrar o cartão ou outro armazenamento.
 
+**Aprovação:** você aprovou a Fase 0 em 29/12/2026.
+
 ## Pendências que só a Fase 0 resolve
 
 | Pendência | Como resolver | Plano B |

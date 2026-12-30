@@ -20,7 +20,7 @@ Sistema para empresas de obra e reforma: orçamento, obra, finanças, equipe e p
 
 | Fase | Situação |
 |---|---|
-| 0. Fundação | Tarefas feitas, aguardando a sua aprovação. Publicada, testada no seu computador e medida (o p95 passou da meta de 400 ms) |
+| 0. Fundação | Concluída e aprovada em 29/12/2026. Publicada, testada no seu computador e medida (o p95 passou da meta de 400 ms) |
 | 1. Direção visual | Em andamento: [plano](specs/001-nucleo/fase-1-design.md) aprovado; [tela de exemplo](docs/telas/prototipos/obra.html) e [amostra](docs/telas/prototipos/amostra.html) aguardando a sua aprovação. No site: `/prototipos/obra.html` |
 | 2. Identidade e empresas | Pronta no ramo `feat/fase-2-identidade`; falta publicar e a sua aprovação |
 | 3. Clientes e orçamentos | Não iniciada |
