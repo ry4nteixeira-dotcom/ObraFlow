@@ -1,6 +1,6 @@
 # Editor de orçamento
 
-**Situação: duas composições prontas (T077); a escolha é sua (T078).** Este texto descreve a **A**, que é a minha sugestão provisória, e diz no fim o que muda se você ficar com a B.
+**Situação: composição B escolhida em 30/12/2026 (T078).** O que vale está em [Composição B, a escolhida](#composição-b-a-escolhida); a descrição da A fica como registro, e os critérios, estados, textos e limites valem para as duas.
 
 [Composição A](prototipos/editor-a.html) · [Composição B](prototipos/editor-b.html) · Requisitos: RF-06, RF-08 e RF-23; RN-01 a RN-07 e RN-28; RNF-11 e RNF-12.
 
@@ -14,7 +14,7 @@
 | Editar um item | Na linha; no celular, num painel | Sempre num painel |
 | Boa para | Digitar 40 itens só com o teclado | Negociar: puxar a divisa e ver o preço mudar |
 
-**Por que sugiro a A:** o objetivo da fase é orçar mais rápido que na planilha, e isso se ganha na digitação. A barra que se puxa, da B, é a melhor ideia das duas para conversar sobre preço e pode entrar na A depois.
+**Por que eu tinha sugerido a A:** o objetivo da fase é orçar mais rápido que na planilha, e isso se ganha na digitação. A barra que se puxa, da B, é a melhor ideia das duas para conversar sobre preço e pode entrar na A depois.
 
 ## Critérios de aceitação
 
@@ -75,7 +75,7 @@ Presos embaixo: margem desejada, markup e desconto; à direita, total − custo 
 
 Etapa com até 160 caracteres, descrição até 300, unidade até 10; 50 etapas e 500 itens; qualquer valor até R$ 999.999.999,99. Acima de cem milhões, a conta do rodapé usa letra menor.
 
-## Se a escolha for a B
+## Composição B, a escolhida
 
 A moldura mostra total, custo, lucro e margem efetiva, a barra que se puxa e os três campos. Na folha, uma etapa aberta por vez, com os itens em linhas que abrem o painel. A divisa anda de 0,1 em 0,1 com as setas do teclado.
 
@@ -87,5 +87,5 @@ A moldura mostra total, custo, lucro e margem efetiva, a barra que se puxa e os 
 
 ## Não informado
 
-- Mudar a ordem de itens e etapas não está em nenhum requisito. **Quer que entre?** Sem isso, a ordem é a de criação.
+- Mudar a ordem de itens e etapas não está em nenhum requisito. Decidido em 30/12/2026: a ordem é a de criação.
 - Com 500 itens, a velocidade ao digitar ainda não foi medida num computador comum.

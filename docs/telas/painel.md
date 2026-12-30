@@ -1,6 +1,6 @@
 # Painel da empresa
 
-**Situação: duas composições prontas (T068); a escolha é sua (T069).** Este texto descreve a **A**, que é a minha sugestão provisória, e diz no fim o que muda se você ficar com a B.
+**Situação: composição B escolhida em 30/12/2026 (T069).** O que vale está em [Composição B, a escolhida](#composição-b-a-escolhida); a descrição da A fica como registro, e os critérios, estados, textos e limites valem para as duas.
 
 [Composição A](prototipos/painel-a.html) · [Composição B](prototipos/painel-b.html) · Requisitos: RF-21; RN-17, RN-24 a RN-26, RN-37, RN-38, RN-42 e RN-44.
 
@@ -14,7 +14,7 @@
 | Boa para | Comparar, achar a pior margem, ter muitas obras | Decidir e agir na mais urgente |
 | Custo | Menos impacto à primeira vista | Compara mal: as trenas não ficam lado a lado |
 
-**Por que sugiro a A:** a RN-44 pede uma ordem e a RF-21 pede ordenar pela margem, o que só faz sentido numa lista. Ela também responde melhor ao SC-004 (achar a pior margem em 10 segundos) e aguenta 200 obras.
+**Por que eu tinha sugerido a A:** a RN-44 pede uma ordem e a RF-21 pede ordenar pela margem, o que só faz sentido numa lista. Ela também responde melhor ao SC-004 (achar a pior margem em 10 segundos) e aguenta 200 obras.
 
 ## Critérios de aceitação
 
@@ -72,7 +72,7 @@ Nome comprido quebra em linhas, sem cortar. Valores até R$ 999.999.999,99.
 - Ao abrir: as trenas da primeira tela são puxadas em sequência curta. Nomes e números já estão no lugar.
 - Ao tocar numa obra, a trena da linha cresce até a da tela da obra. Ao trocar a ordem, as linhas deslizam até o lugar novo. Tudo em [MOTION_GUIDELINES](../MOTION_GUIDELINES.md), seção 3.
 
-## Se a escolha for a B
+## Composição B, a escolhida
 
 A moldura passa a ser da obra em foco: contagem pequena, nome, motivo em frase, margem, trena da obra inteira, entrega embaixo do 100 e "Abrir obra". À direita (embaixo, no celular), a fila com até cinco nomes. Escolher outro nome leva a mesma trena até o valor dele. A folha tem as obras em dia em lista compacta, o caixa em pé e as contas vencidas.
 

@@ -14,14 +14,14 @@ Sistema para empresas de obra e reforma: orçamento, obra, finanças, equipe e p
 | Spec Kit 1.5.1 | Instalado |
 | Constituição do projeto | Aprovada |
 | Plano da versão 1 (`specs/001-nucleo`) | Aprovado |
-| Tarefas (`tasks.md`) | Fase 0: 53 de 53 feitas · Fase 1: 20 de 32 feitas · Fase 2: 13 de 14 feitas |
+| Tarefas (`tasks.md`) | Fase 0: 53 de 53 · Fase 1: 24 de 32 · Fase 2: 13 de 14 · Fases 3 a 8: em andamento |
 
 ### Versão 1 — núcleo
 
 | Fase | Situação |
 |---|---|
 | 0. Fundação | Concluída e aprovada em 29/12/2026. Publicada, testada no seu computador e medida (o p95 passou da meta de 400 ms) |
-| 1. Direção visual | Direção aprovada. As quatro telas-chave estão desenhadas em duas versões, com movimento, no ramo `feat/fase-1-telas-chave`: comece pelo [índice](docs/telas/prototipos/index.html). Falta você escolher as versões e aplicar o [teste da Régua](docs/telas/teste-regua.md) |
+| 1. Direção visual | Direção aprovada e composição B escolhida nas quatro telas-chave ([índice](docs/telas/prototipos/index.html)). Falta o [teste da Régua](docs/telas/teste-regua.md), que é seu |
 | 2. Identidade e empresas | Pronta no ramo `feat/fase-2-identidade`; falta publicar e a sua aprovação |
 | 3. Clientes e orçamentos | Não iniciada |
 | 4. Proposta e aceite | Não iniciada |

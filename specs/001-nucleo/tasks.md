@@ -167,19 +167,19 @@ Contas de usuário e empresas (Fase 2), qualquer tabela de negócio, design das 
 **Teste independente**: cada tela é escolhida entre duas composições e ganha uma especificação sem valor inventado, no modelo de `docs/AI_WORKFLOW.md`, seção 3.
 
 - [X] T068 [US6] Escrever critérios, estados e permissões e criar as duas composições do painel em `docs/telas/prototipos/painel-a.html` e `painel-b.html`, revisadas e conferidas (RF-21, RN-26, RN-38, RN-44)
-- [ ] T069 [US6] (você) Escolher e ajustar a composição do painel
+- [X] T069 [US6] (você) Escolher e ajustar a composição do painel. **Escolhida a B, em 30/12/2026**
 - [ ] T070 [US6] Escrever a especificação em `docs/telas/painel.md`. Escrita para a versão A, que é provisória; fecha com a T069
 - [X] T071 [US6] Escrever o roteiro e a ficha do teste da Régua em `docs/telas/teste-regua.md`
 - [ ] T072 [US6] (você) Aplicar o teste a 5 pessoas do público e anotar as respostas em `docs/telas/teste-regua.md`, sem nome nem contato
 - [ ] T073 [US6] Ajustar a Régua conforme o resultado; com menos de 3 de 5, propor outra ideia em `docs/DESIGN_SYSTEM.md`, seção 1
 - [X] T074 [US2] Escrever critérios, estados e permissões e criar as duas composições da proposta pública, com impressão A4 e o momento do aceite, em `docs/telas/prototipos/proposta-a.html` e `proposta-b.html`, revisadas e conferidas (RF-09, RF-10, RN-06, RN-08, RN-09, RN-45)
-- [ ] T075 [US2] (você) Escolher e ajustar a composição da proposta
+- [X] T075 [US2] (você) Escolher e ajustar a composição da proposta. **Escolhida a B, em 30/12/2026**
 - [ ] T076 [US2] Escrever a especificação em `docs/telas/proposta-publica.md`. Escrita para a versão A, que é provisória; fecha com a T075
 - [X] T077 [US2] Escrever critérios, estados e permissões e criar as duas composições do editor de orçamento em `docs/telas/prototipos/editor-a.html` e `editor-b.html`, revisadas e conferidas (RF-06, RF-23, RN-01 a RN-07, RN-28)
-- [ ] T078 [US2] (você) Escolher e ajustar a composição do editor
+- [X] T078 [US2] (você) Escolher e ajustar a composição do editor. **Escolhida a B, em 30/12/2026**
 - [ ] T079 [US2] Escrever a especificação em `docs/telas/editor-orcamento.md`. Escrita para a versão A, que é provisória; fecha com a T078
 - [X] T080 [US5] Escrever critérios, estados e permissões e criar as duas composições de "Hoje" em `docs/telas/prototipos/hoje-a.html` e `hoje-b.html`, revisadas e conferidas (RF-18, RF-39, RN-20, RN-41, RN-43)
-- [ ] T081 [US5] (você) Escolher e ajustar a composição de "Hoje"
+- [X] T081 [US5] (você) Escolher e ajustar a composição de "Hoje". **Escolhida a B, em 30/12/2026**
 - [ ] T082 [US5] Escrever a especificação em `docs/telas/hoje.md`. Escrita para a versão A, que é provisória; fecha com a T081
 
 ## Marco 4: Fechamento
@@ -223,3 +223,90 @@ Direção → Componentes e padrões → Telas-chave e teste da Régua → Fecha
 - [X] T097 Aceitar convite
 - [X] T098 Rodar `code-review` e `security-review`, conferir em 360 e 1280 px, teclado e movimento reduzido
 - [ ] T099 Atualizar documentação e `README.md` e pedir a sua aprovação da fase
+
+
+# Fases 3 a 8: o núcleo
+
+**Situação**: autorizadas juntas em 30/12/2026 ("faça o máximo até onde der, seguindo o roadmap"), sem publicar. Cada fase fica no próprio ramo, criado a partir do anterior, e termina com testes, revisão de segurança e este arquivo atualizado. O projeto é de **portfólio**: não haverá clientes reais, e só entram dados fictícios.
+
+**Decidido com você em 30/12/2026**: composição B nas quatro telas-chave · telefone e e-mail da empresa na proposta · linha de assinatura só no papel · itens e etapas na ordem de criação · o encarregado registra até 7 dias para trás · seguir sem esperar o teste da Régua (T072), sabendo que ela pode ser redesenhada.
+
+**Para decidir depois**: conta de demonstração, domínio e envio de e-mail de verdade.
+
+## Fase 3: Clientes e orçamentos
+
+Ramo `feat/fase-3-orcamentos`. RF-05 a RF-08 e RF-23; RN-01 a RN-07 e RN-28.
+
+- [ ] T100 Contas em `core/money.py`: arredondamento, markup, margem e limite, com os casos do cenário de referência em um arquivo que a tela também usa (RN-01 a RN-03, RN-28)
+- [ ] T101 Migração `0003`: `clients`, `budgets`, `budget_stages` e `budget_items`, com políticas, permissões e limites (DATABASE §6, §7 e §9)
+- [ ] T102 Clientes: cadastrar, buscar, editar, arquivar e desarquivar (RF-05)
+- [ ] T103 Orçamentos: criar, abrir, salvar inteiro com `lock_version`, excluir e listar (RF-06; RN-01, RN-02, RN-05, RN-07)
+- [ ] T104 Duplicar, revisar e enviar (RF-07, RF-08; RN-04 a RN-06)
+- [ ] T105 Isolamento, papéis, limites de entrada, consultas por requisição e edição simultânea (RNF-01, RNF-11, RNF-14)
+- [ ] T106 [P] Navegação por papel, com "Mais" no celular (navegacao.md)
+- [ ] T107 [P] Telas de clientes: lista, formulário e detalhe
+- [ ] T108 Lista de orçamentos e orçamento novo
+- [ ] T109 Editor, composição B: a divisa do preço, etapas que abrem e o painel do item (T079)
+- [ ] T110 Ponta a ponta do orçamento de referência, 40 itens só com o teclado, 320 a 1280 px e axe
+
+## Fase 4: Proposta e aceite
+
+Ramo `feat/fase-4-aceite`. RF-09, RF-10, RF-24 e RF-37; RN-06, RN-08 e RN-09; SEC-10, SEC-11, SEC-22 e SEC-24.
+
+- [ ] T111 Link público: chave própria, token derivado, só o hash no banco e função que traduz o token (SEC-10)
+- [ ] T112 Visão do cliente sem custo, markup nem margem, e decisão pelo link com limite de tentativas (RF-09, RF-10; RN-08)
+- [ ] T113 Decisão registrada pela equipe, com origem e auditoria (RF-10; SEC-17)
+- [ ] T114 E-mail da proposta e aviso da decisão, depois do commit, com reenvio do que falhar (RF-24, RF-37)
+- [ ] T115 Página pública, composição B, com impressão em A4 (T076)
+- [ ] T116 Na tela do orçamento enviado: copiar link, mandar por e-mail, registrar decisão e reenviar aviso
+- [ ] T117 Ponta a ponta do aceite pelo celular, vencida, substituída, decisão dupla e textos gigantes
+
+## Fase 5: Obras e alterações
+
+Ramo `feat/fase-5-obras`. RF-11 a RF-14, RF-26, RF-38 e RF-39; RN-10 a RN-12, RN-14, RN-31, RN-38, RN-43 e RN-45.
+
+- [ ] T118 Migração `0005`: `projects`, `project_stages`, `project_members`, `change_requests` e as colunas de aditivo
+- [ ] T119 Iniciar obra do orçamento, uma vez só, e cadastrar obra em andamento (RF-11, RF-12)
+- [ ] T120 Etapas, prazos, progresso e situações (RF-13; RN-12, RN-14, RN-43)
+- [ ] T121 Aditivo e supressão, aplicados na mesma transação do aceite (RF-14, RF-38; RN-10, RN-11, RN-45)
+- [ ] T122 Alterações pedidas e acesso de campo por obra, sem valores (RF-26, RF-39; SEC-09)
+- [ ] T123 Régua em React, lista de obras e visão geral da obra
+- [ ] T124 Telas de etapas, aditivos, alterações pedidas, acesso de campo e obra nova
+- [ ] T125 Concorrência, isolamento, papéis e ponta a ponta do aceite até a obra
+
+## Fase 6: Financeiro e fluxo de caixa
+
+Ramo `feat/fase-6-financeiro`. RF-15, RF-16, RF-22 (lançamentos), RF-27 e RF-36; RN-15 a RN-19, RN-32, RN-37, RN-40 e RN-42; SEC-16 e SEC-17.
+
+- [ ] T126 Migração `0006`: `finance_entries` e o grupo de parcelas do orçamento
+- [ ] T127 Lançar, parcelar, editar, dar baixa, estornar, cancelar e dividir (RF-15, RF-16)
+- [ ] T128 Parcelas do orçamento aprovado e saldo inicial do caixa (RF-36, RF-27)
+- [ ] T129 Fluxo de caixa realizado e previsto (RF-27; RN-32, RN-37, RN-42)
+- [ ] T130 CSV de lançamentos, sem fórmula escondida (RF-22; SEC-16)
+- [ ] T131 Telas: contas a pagar e a receber, lançamento, caixa e lançamentos da obra
+- [ ] T132 Concorrência, papéis (gestor só vê contas a pagar de obra), isolamento e ponta a ponta
+
+## Fase 7: Equipe e diárias
+
+Ramo `feat/fase-7-equipe`. RF-17 a RF-19, RF-22 (diárias) e RF-29; RN-13, RN-20 a RN-22, RN-35, RN-41 e RN-43.
+
+- [ ] T133 Migração `0007`: `workers`, `project_workers` e `work_logs`
+- [ ] T134 Profissionais e atribuição às obras (RF-17, RF-29)
+- [ ] T135 Diárias em lote, com limite por obra e dia, e correção (RF-18; RN-20, RN-41, RN-43)
+- [ ] T136 Fechamento com prévia, tudo ou nada, e bloqueio de obra com diária aberta (RF-19; RN-13, RN-21)
+- [ ] T137 Hoje, composição B, com a trena que se puxa (T082)
+- [ ] T138 Telas: profissionais, diárias da obra e fechamento; CSV de diárias
+- [ ] T139 Campo não recebe valor em nenhuma resposta, concorrência, rede caindo e ponta a ponta
+
+## Fase 8: Resultado e painel
+
+Ramo `feat/fase-8-resultado`. RF-20 a RF-22; RN-23 a RN-27, RN-33, RN-38 e RN-44; RNF-02 e RNF-14.
+
+- [ ] T140 Resultado da obra, com cada parcela da conta (RF-20; RN-23 a RN-27, RN-33)
+- [ ] T141 Painel na ordem da RN-44 e caixa dos próximos 30 dias (RF-21)
+- [ ] T142 CSV de clientes e de orçamentos (RF-22)
+- [ ] T143 Painel, composição B, com a ordem pela margem (T070)
+- [ ] T144 Resultado na tela da obra, com cada número levando aos lançamentos
+- [ ] T145 Cenário de referência inteiro, da proposta à supressão, na API e no navegador
+- [ ] T146 Carga com 200 obras e 20 mil lançamentos (RNF-02, RNF-13)
+- [ ] T147 Revisão final de código e de segurança, documentação e pedido da sua aprovação

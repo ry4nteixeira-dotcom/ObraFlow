@@ -1,6 +1,6 @@
 # Hoje, do papel de campo
 
-**Situação: duas composições prontas (T080); a escolha é sua (T081).** Este texto descreve a **A**, que é a minha sugestão provisória, e diz no fim o que muda se você ficar com a B.
+**Situação: composição B escolhida em 30/12/2026 (T081).** O que vale está em [Composição B, a escolhida](#composição-b-a-escolhida); a descrição da A fica como registro, e os critérios, estados, textos e limites valem para as duas.
 
 [Composição A](prototipos/hoje-a.html) · [Composição B](prototipos/hoje-b.html) · Requisitos: RF-13, RF-18, RF-29 e RF-39; RN-12, RN-20, RN-35, RN-41 e RN-43; RNF-12.
 
@@ -14,7 +14,7 @@
 | Marcar | Um toque para todos; depois, os que fugiram da regra | Meia diária por toque, em cada etapa |
 | Boa para | A maioria trabalhou o dia inteiro na mesma etapa | A equipe se divide entre etapas todo dia |
 
-**Por que sugiro a A:** "Todos com 1 diária" e "Salvar o dia" resolvem o dia comum em dois toques, o que cabe com folga nos 30 segundos do SC-003.
+**Por que eu tinha sugerido a A:** "Todos com 1 diária" e "Salvar o dia" resolvem o dia comum em dois toques, o que cabe com folga nos 30 segundos do SC-003.
 
 ## Critérios de aceitação
 
@@ -71,7 +71,7 @@ Um botão, dois envios: as diárias num pedido só (`POST /work-logs/batch`, RF-
 
 Diárias já salvas no dia aparecem preenchidas e podem ser corrigidas por quem as criou, enquanto não fechadas. Fechada, a linha mostra a situação e não se edita.
 
-## Se a escolha for a B
+## Composição B, a escolhida
 
 Uma etapa aberta por vez, com a trena em cima e a equipe embaixo, cada pessoa com − e +. O − e o + andam de meia em meia diária; quem já tem diária em outra etapa mostra quanto. Não precisa de "Dividir".
 
@@ -83,5 +83,5 @@ Uma etapa aberta por vez, com a trena em cima e a equipe embaixo, cada pessoa co
 
 ## Não informado
 
-- Até quantos dias para trás o encarregado pode registrar. O protótipo aceita qualquer dia até hoje. **Qual é o limite?**
+- Decidido em 30/12/2026: o encarregado registra o dia de hoje e até 7 dias para trás. Quem administra ou gerencia registra qualquer dia já passado.
 - Como a tela se comporta com luva ou dedo molhado: só num aparelho de verdade.

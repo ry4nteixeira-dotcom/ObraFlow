@@ -1,6 +1,6 @@
 # Proposta pública
 
-**Situação: duas composições prontas (T074); a escolha é sua (T075).** Este texto descreve a **A**, que é a minha sugestão provisória, e diz no fim o que muda se você ficar com a B.
+**Situação: composição B escolhida em 30/12/2026 (T075).** O que vale está em [Composição B, a escolhida](#composição-b-a-escolhida); a descrição da A fica como registro, e os critérios, estados, textos e limites valem para as duas.
 
 [Composição A](prototipos/proposta-a.html) · [Composição B](prototipos/proposta-b.html) · Requisitos: RF-08, RF-09, RF-10 e RF-37; RN-02, RN-06, RN-08, RN-09, RN-11 e RN-45; SEC-10.
 
@@ -14,7 +14,7 @@
 | Boa para | Passar confiança, imprimir, mandar para outra pessoa ler | Decidir rápido |
 | Cor | Branco, tinta e o azul só na ação | A moldura azul vira a capa da empresa |
 
-**Por que sugiro a A:** o que está na tela é o mesmo que sai no papel, e o cliente lê antes de decidir. No celular, uma barra embaixo leva o total e o atalho para o aceite, então o preço nunca fica longe.
+**Por que eu tinha sugerido a A:** o que está na tela é o mesmo que sai no papel, e o cliente lê antes de decidir. No celular, uma barra embaixo leva o total e o atalho para o aceite, então o preço nunca fica longe.
 
 ## Critérios de aceitação
 
@@ -77,7 +77,7 @@ Se a empresa enviar outra versão enquanto o cliente lê, a API recusa a decisã
 - Ao abrir, um traço é riscado embaixo do nome da obra. No aceite, o mesmo gesto volta: o nome é escrito enquanto a linha é riscada, o visto fecha e a data aparece, em 600 ms. Só acontece com quem acabou de aceitar; reabrir o link mostra tudo pronto.
 - O espaço do formulário se fecha depois, sem salto.
 
-## Se a escolha for a B
+## Composição B, a escolhida
 
 Capa azul fixa à esquerda (em cima, no celular), de 24 a 27 rem, com empresa, obra, conta, validade e o aceite em branco. Na folha, "O que está incluído" com uma etapa aberta por vez, condições e contato. Na impressão, tudo abre e vira texto preto.
 
@@ -86,7 +86,7 @@ Capa azul fixa à esquerda (em cima, no celular), de 24 a 27 rem, com empresa, o
 - O número, as datas e o contato são fictícios.
 - O envio é simulado.
 
-## Perguntas para você
+## Decidido em 30/12/2026
 
-- O telefone e o e-mail da empresa aparecem para o cliente. Isso não está escrito em nenhum requisito; é o que dá saída a uma proposta vencida. **Posso manter?**
-- A linha para assinar no papel também é acréscimo meu. **Posso manter?**
+- O telefone e o e-mail da empresa aparecem para o cliente: é o que dá saída a uma proposta vencida.
+- A linha para assinar aparece só na versão impressa, enquanto não há decisão.

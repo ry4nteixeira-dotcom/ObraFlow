@@ -37,7 +37,7 @@ A divisão em duas versões foi aprovada. A ordem da versão 2 deve ser revista 
 
 ## Fase 1 — Direção visual
 
-- **Situação (30/12/2026):** 20 de 32 tarefas. Direção aprovada; telas-chave desenhadas em duas versões cada, com movimento. Dependem de você: escolher as versões, aprovar componentes e padrões e aplicar o teste da Régua.
+- **Situação (30/12/2026):** 24 de 32 tarefas. Direção aprovada e composição B escolhida nas quatro telas-chave. Dependem de você: aprovar componentes e padrões e aplicar o teste da Régua. A seu pedido, as Fases 3 a 8 seguem sem esperar esse teste.
 - **Objetivo:** provar que a identidade funciona nas telas difíceis. Pode correr em paralelo à Fase 0.
 - **Funcionalidades:** quatro telas-chave em protótipos HTML (editor de orçamento, painel, proposta pública e "Hoje" do campo) e os quatro padrões das demais (lista, formulário, detalhe e diálogo).
 - **Dependências:** sua escolha de direção, vista nos protótipos.
