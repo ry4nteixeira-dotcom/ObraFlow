@@ -32,7 +32,7 @@ test('an accepted budget becomes a project, and its progress is measured', async
 
   // com o dedo: a boca da trena vai até onde ele solta, de 5 em 5
   await page.setViewportSize({ width: 1280, height: 900 })
-  const scale = page.locator('.tapes li').first().locator('.ruler-scale')
+  const scale = page.locator('.stage-tapes li').first().locator('.ruler-scale')
   const box = (await scale.boundingBox())!
   await page.mouse.move(box.x + box.width * 0.11, box.y + 10)
   await page.mouse.down()
