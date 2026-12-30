@@ -176,3 +176,9 @@ def new_entry(person: Person, **changes: Any) -> Json:
     } | changes
     made: Json = ok(person.client.post("/api/v1/finance/entries", json=body), 201)["entries"][0]
     return made
+
+
+def new_worker(person: Person, **changes: Any) -> Json:
+    body = {"name": "João Pereira", "trade": "Pedreiro", "daily_rate": "200.00"} | changes
+    worker: Json = ok(person.client.post("/api/v1/workers", json=body), 201)
+    return worker

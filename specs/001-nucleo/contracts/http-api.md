@@ -121,10 +121,22 @@ Exemplo com hoje em janeiro de 2027. Os períodos vêm inteiros: de segunda a do
 ## POST /work-logs/closing (RF-19)
 
 ```json
-{ "work_log_ids": ["uuid"], "due_on": "2027-01-08" }
+{ "work_log_ids": ["uuid"], "fingerprint": "…", "due_on": "2027-01-08" }
 ```
 
-Qualquer ID alterado ou já fechado: `409` e nada é gravado.
+`fingerprint` vem da prévia e muda se qualquer diária mudar de pessoa, obra, etapa, dia ou valor. Qualquer ID alterado ou já fechado: `409 closing_changed` e nada é gravado. `201` devolve quantas contas nasceram e o total. Vale mesmo em obra encerrada (RN-13).
+
+## POST /work-logs/batch (RF-18)
+
+```json
+{ "project_id": "uuid", "work_date": "2026-12-29", "logs": [
+  { "worker_id": "uuid", "stage_id": "uuid", "day_fraction": "1" },
+  { "worker_id": "uuid", "stage_id": null, "day_fraction": "0" } ] }
+```
+
+Cada linha diz quanto deve ficar; zero tira. `200` devolve a folha do dia, sem valores. Até 100 linhas por envio.
+
+Diária de quem tem valor do dia igual a zero não vira conta: não entra na prévia nem trava o encerramento da obra.
 
 ## GET /projects/{id}/result (RF-20)
 

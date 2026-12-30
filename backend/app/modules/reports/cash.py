@@ -14,6 +14,8 @@ from app.modules.finance.models import FinanceEntry
 from app.modules.identity.models import Organization
 from app.modules.projects.models import Project
 from app.modules.reports.schemas import CashFlowOut, Group, OpeningOut, OverdueOut, PeriodOut
+from app.modules.reports.service import is_open_log
+from app.modules.workforce.models import WorkLog
 
 MAX_PERIODS = 60
 
@@ -107,6 +109,12 @@ def cash_flow(
         .where(mine, OPEN)
     ).one()
 
+    waiting = db.scalar(
+        select(func.sum(WorkLog.amount)).where(
+            WorkLog.organization_id == company, is_open_log(company)
+        )
+    )
+
     balance = None if since is None else opening.cash_opening_balance + before
     today_balance = None if since is None else opening.cash_opening_balance + ever
     projected = None if today_balance is None else today_balance - late.out
@@ -138,5 +146,5 @@ def cash_flow(
         periods=found,
         overdue=OverdueOut(income=late.income, out=late.out),
         canceled_projects_in=late.lost,
-        unclosed_work_logs=ZERO,
+        unclosed_work_logs=waiting or ZERO,
     )

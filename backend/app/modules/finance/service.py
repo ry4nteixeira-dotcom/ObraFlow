@@ -1,6 +1,7 @@
 """Contas a pagar e a receber: lançar, dar baixa, dividir e cancelar (RF-15, RF-16, RF-36)."""
 
-from collections.abc import Sequence
+from collections.abc import Collection, Iterable, Sequence
+from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from decimal import Decimal
 from typing import Any
@@ -414,6 +415,57 @@ def has_active(db: Session, company: UUID, group: UUID) -> bool:
         .limit(1)
     )
     return found is not None
+
+
+def canceled(db: Session, company: UUID, ids: Collection[UUID]) -> set[UUID]:
+    """Destas contas, as canceladas: as diárias delas voltam a ficar abertas (RN-21)."""
+    return set(
+        db.scalars(
+            select(FinanceEntry.id).where(
+                FinanceEntry.organization_id == company,
+                FinanceEntry.id.in_(ids),
+                FinanceEntry.canceled_at.is_not(None),
+            )
+        )
+    )
+
+
+@dataclass(frozen=True)
+class ClosingBill:
+    """O que se deve a um profissional por uma etapa de uma obra."""
+
+    project_id: UUID
+    stage_id: UUID | None
+    description: str
+    counterparty: str
+    amount: Decimal
+
+
+def add_closing(
+    db: Session, actor: Actor, bills: Iterable[ClosingBill], due_on: date
+) -> list[UUID]:
+    """As contas de um fechamento de diárias. Vale mesmo em obra já encerrada (RN-13)."""
+    made = [
+        FinanceEntry(
+            id=uuid4(),
+            organization_id=actor.company,
+            direction="payable",
+            origin="closing",
+            project_id=bill.project_id,
+            stage_id=bill.stage_id,
+            category="labor",
+            description=bill.description,
+            counterparty=bill.counterparty,
+            amount=bill.amount,
+            issued_on=actor.today,
+            due_on=due_on,
+            created_by=actor.user_id,
+        )
+        for bill in bills
+    ]
+    db.add_all(made)
+    db.flush()
+    return [entry.id for entry in made]
 
 
 def add_receivables(

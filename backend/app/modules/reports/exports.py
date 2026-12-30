@@ -1,6 +1,7 @@
 """As planilhas (RF-22). Só leem; quem baixou fica na auditoria (SEC-17)."""
 
 from datetime import date
+from decimal import Decimal
 from uuid import UUID
 
 from sqlalchemy import and_, select
@@ -11,6 +12,8 @@ from app.core.spreadsheet import spreadsheet
 from app.modules.audit import service as audit
 from app.modules.finance.models import FinanceEntry
 from app.modules.projects.models import Project, ProjectStage
+from app.modules.reports.service import is_closed_log
+from app.modules.workforce.models import Worker, WorkLog
 
 DIRECTIONS = {"payable": "A pagar", "receivable": "A receber"}
 CATEGORIES = {
@@ -124,3 +127,67 @@ def finance(
         "Motivo do cancelamento",
     )
     return spreadsheet("lancamentos.csv", header, rows)
+
+
+def work_logs(
+    db: Session, company: UUID, user_id: UUID, date_from: date | None, date_to: date | None
+) -> Response:
+    log = WorkLog
+    query = (
+        select(
+            log.work_date,
+            Worker.name.label("worker"),
+            Worker.trade,
+            Project.name.label("project"),
+            ProjectStage.name.label("stage"),
+            log.day_fraction,
+            log.rate_snapshot,
+            log.amount,
+            is_closed_log(company).label("closed"),
+        )
+        .join(Worker, and_(Worker.organization_id == company, Worker.id == log.worker_id))
+        .join(Project, and_(Project.organization_id == company, Project.id == log.project_id))
+        .outerjoin(
+            ProjectStage,
+            and_(ProjectStage.organization_id == company, ProjectStage.id == log.stage_id),
+        )
+        .where(log.organization_id == company)
+        .order_by(log.work_date, Worker.name, log.id)
+    )
+    if date_from:
+        query = query.where(log.work_date >= date_from)
+    if date_to:
+        query = query.where(log.work_date <= date_to)
+
+    def situation(closed: bool, amount: Decimal) -> str:
+        if closed:
+            return "Fechada"
+        return "Em aberto" if amount else "Sem valor"
+
+    rows = [
+        (
+            row.work_date,
+            row.worker,
+            row.trade,
+            row.project,
+            row.stage,
+            f"{row.day_fraction.normalize():f}".replace(".", ","),
+            row.rate_snapshot,
+            row.amount,
+            situation(row.closed, row.amount),
+        )
+        for row in db.execute(query)
+    ]
+    _record(db, company, user_id, "work_logs")
+    header = (
+        "Data",
+        "Profissional",
+        "Ofício",
+        "Obra",
+        "Etapa",
+        "Diárias",
+        "Valor do dia",
+        "Valor",
+        "Situação",
+    )
+    return spreadsheet("diarias.csv", header, rows)

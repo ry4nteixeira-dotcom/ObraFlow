@@ -17,6 +17,7 @@ from tests.integration.builders import (
     in_days,
     new_entry,
     new_id,
+    new_worker,
     ok,
     reference_budget,
     started_project,
@@ -103,6 +104,21 @@ MATRIX = {
     "PATCH /organization/cash-opening": ADMIN,
     "GET /finance/cash-flow": ADMIN,
     "GET /exports/finance.csv": ADMIN,
+    # equipe
+    "GET /workers": OFFICE,
+    "POST /workers": OFFICE,
+    "GET /workers/{worker_id}": OFFICE,
+    "PATCH /workers/{worker_id}": OFFICE,
+    "POST /workers/{worker_id}/archive": OFFICE,
+    "POST /workers/{worker_id}/unarchive": OFFICE,
+    "GET /projects/{project_id}/workers": OFFICE,
+    "PUT /projects/{project_id}/workers": OFFICE,
+    "GET /work-logs": OFFICE,
+    "GET /work-logs/day": ANYONE,
+    "POST /work-logs/batch": ANYONE,
+    "POST /work-logs/closing/preview": OFFICE,
+    "POST /work-logs/closing": OFFICE,
+    "GET /exports/work-logs.csv": ADMIN,
 }
 
 BUDGET = {
@@ -160,6 +176,12 @@ BODIES: dict[str, Any] = {
         "due_on": in_days(1),
     },
     "POST /budgets/{budget_id}/receivables": {"count": 1, "first_due_on": in_days(1)},
+    "GET /workers/{worker_id}": None,
+    "PATCH /workers/{worker_id}": {"name": "Invasão"},
+    "POST /workers/{worker_id}/archive": None,
+    "POST /workers/{worker_id}/unarchive": None,
+    "GET /projects/{project_id}/workers": None,
+    "PUT /projects/{project_id}/workers": {"workers": []},
 }
 
 NAMES = (
@@ -171,6 +193,7 @@ NAMES = (
     "stage_id",
     "request_id",
     "entry_id",
+    "worker_id",
 )
 
 
@@ -237,6 +260,10 @@ def everything(app: FastAPI, outbox: Outbox, boss: Person) -> dict[str, str]:
     project = started_project(boss)
     wish = {"description": "Trocar o piso", "requested_on": in_days(0)}
     request = boss.client.post(f"/api/v1/projects/{project['id']}/change-requests", json=wish)
+    mason = new_worker(boss)
+    day = {"project_id": project["id"], "work_date": in_days(0)}
+    log = {"worker_id": mason["id"], "day_fraction": "1"}
+    ok(boss.client.post("/api/v1/work-logs/batch", json=day | {"logs": [log]}))
     listed = ok(boss.client.get("/api/v1/members"))["items"]
     return {
         "membership_id": next(item["id"] for item in listed if item["email"] == worker.email),
@@ -247,6 +274,7 @@ def everything(app: FastAPI, outbox: Outbox, boss: Person) -> dict[str, str]:
         "stage_id": project["stages"][0]["id"],
         "request_id": ok(request, 201)["id"],
         "entry_id": new_entry(boss, project_id=project["id"])["id"],
+        "worker_id": mason["id"],
     }
 
 
@@ -256,7 +284,10 @@ QUERIES = {"/finance/cash-flow": {"from": in_days(-30), "to": in_days(30)}}
 def snapshot(person: Person) -> list[str]:
     """Tudo o que a pessoa vê nas listas, como texto: nem toda resposta é JSON."""
     routes = [route for route, permission in MATRIX.items() if route.startswith("GET ")]
-    lists = [route.split(" ")[1] for route in routes if "{" not in route and "health" not in route]
+    # o dia de uma obra pede a obra: o isolamento dele é conferido no fim do teste
+    skip = ("/health", "/work-logs/day")
+    paths = [route.split(" ")[1] for route in routes]
+    lists = [path for path in paths if "{" not in path and path not in skip]
     seen = []
     for path in sorted(lists):
         answer = person.client.get(f"/api/v1{path}", params=QUERIES.get(path))
@@ -290,6 +321,15 @@ def test_one_company_never_reaches_another(identity_app: FastAPI, outbox: Outbox
         "project_id": ids["project_id"],
     }
     assert second.client.post("/api/v1/finance/entries", json=bill).status_code == 404
+    params = {"project_id": ids["project_id"], "date": in_days(0)}
+    assert second.client.get("/api/v1/work-logs/day", params=params).status_code == 404
+    day = {"project_id": ids["project_id"], "work_date": in_days(0), "logs": []}
+    assert second.client.post("/api/v1/work-logs/batch", json=day).status_code == 404
+    # o profissional de outra empresa não existe para esta
+    own = started_project(second)["id"]
+    log = {"worker_id": ids["worker_id"], "day_fraction": "1"}
+    day = {"project_id": own, "work_date": in_days(0), "logs": [log]}
+    assert second.client.post("/api/v1/work-logs/batch", json=day).status_code == 422
     own = reference_budget(second)
     copy = f"/api/v1/budgets/{own['id']}/duplicate"
     assert second.client.post(copy, json={"client_id": ids["client_id"]}).status_code == 404

@@ -292,10 +292,10 @@ Ramo `feat/fase-6-financeiro`. RF-15, RF-16, RF-22 (lançamentos), RF-27 e RF-36
 
 Ramo `feat/fase-7-equipe`. RF-17 a RF-19, RF-22 (diárias) e RF-29; RN-13, RN-20 a RN-22, RN-35, RN-41 e RN-43.
 
-- [ ] T133 Migração `0007`: `workers`, `project_workers` e `work_logs`
-- [ ] T134 Profissionais e atribuição às obras (RF-17, RF-29)
-- [ ] T135 Diárias em lote, com limite por obra e dia, e correção (RF-18; RN-20, RN-41, RN-43)
-- [ ] T136 Fechamento com prévia, tudo ou nada, e bloqueio de obra com diária aberta (RF-19; RN-13, RN-21)
+- [X] T133 Migração `0007`: `workers`, `project_workers` e `work_logs`
+- [X] T134 Profissionais e atribuição às obras (RF-17, RF-29)
+- [X] T135 Diárias em lote, com limite por obra e dia, e correção (RF-18; RN-20, RN-41, RN-43)
+- [X] T136 Fechamento com prévia, tudo ou nada, e bloqueio de obra com diária aberta (RF-19; RN-13, RN-21)
 - [ ] T137 Hoje, composição B, com a trena que se puxa (T082)
 - [ ] T138 Telas: profissionais, diárias da obra e fechamento; CSV de diárias
 - [ ] T139 Campo não recebe valor em nenhuma resposta, concorrência, rede caindo e ponta a ponta

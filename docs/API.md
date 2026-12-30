@@ -68,8 +68,8 @@ Inclui as rotas da versão 2 (fotos, atividades, relatórios e portal).
 | `GET /projects/{id}/result` | RF-20 |
 | `GET POST /finance/entries` · `GET PATCH /finance/entries/{id}` | RF-15 |
 | `POST /finance/entries/{id}/pay` · `/unpay` · `/cancel` · `/split` | RF-16 |
-| `GET POST /workers` · `PATCH /workers/{id}` · `POST /workers/{id}/archive` | RF-17 |
-| `GET /work-logs` · `POST /work-logs/batch` · `PATCH DELETE /work-logs/{id}` | RF-18 |
+| `GET POST /workers` · `GET PATCH /workers/{id}` · `POST /workers/{id}/archive` · `/unarchive` | RF-17 |
+| `GET /work-logs` · `GET /work-logs/day` · `POST /work-logs/batch` | RF-18 |
 | `POST /work-logs/closing/preview` · `POST /work-logs/closing` | RF-19 |
 | `GET /dashboard` | RF-21 |
 | `GET /exports/finance.csv` · `/exports/work-logs.csv` | RF-22 |
@@ -79,7 +79,7 @@ Inclui as rotas da versão 2 (fotos, atividades, relatórios e portal).
 | `GET POST /projects/{id}/change-requests` · `PATCH /change-requests/{id}` | RF-26 |
 | `GET /finance/cash-flow` | RF-27 |
 | `GET /reports/{name}` · `GET /reports/{name}.csv` | RF-28 |
-| `PUT /projects/{id}/workers` | RF-29 |
+| `GET PUT /projects/{id}/workers` | RF-29 |
 | `GET /productivity` · `GET /work-history` | RF-31, RF-32 |
 | `POST /projects/{id}/portal-link` · `/portal-link/revoke` | RF-33 |
 | `POST /portal/{token}/code` · `/portal/{token}/session` | RF-33 |
@@ -122,7 +122,13 @@ O aviso do RF-37 é enviado após o commit da decisão; a rota `notify-decision`
 
 **`GET /exports/*.csv`** usa ponto e vírgula, vírgula decimal e datas em dia/mês/ano, e fica registrada na auditoria.
 
-**`POST /work-logs/closing`** recebe os IDs exibidos na prévia. Se algum mudou ou já foi fechado, responde `409` e nada é gravado: a pessoa nunca fecha algo diferente do que viu.
+**`GET /work-logs/day`** (`project_id`, `date`) devolve a folha do dia: quem pode ser marcado, com os atribuídos primeiro, e o que já está marcado. Não tem valor nenhum, para papel nenhum.
+
+**`POST /work-logs/batch`** recebe só o que mudou no dia: para cada profissional e etapa, quanto **deve ficar** (`0`, `0.5`, `1` ou `1.5`; zero tira a diária). Por isso repetir o envio não duplica, e não há rotas separadas para corrigir e apagar. Recusa: mais de 1,5 na mesma obra e dia (`day_limit`), dia futuro (`future_day`) ou, para o campo, mais de 7 dias atrás (`too_old`), obra pausada (`409 project_paused`), diária fechada (`409 log_closed`) e, para o campo, diária de outra pessoa (`403 log_of_other`).
+
+**`POST /work-logs/closing/preview`** recebe `until` e, se quiser, `project_id`. Devolve os grupos, um por profissional, obra e etapa, e um `fingerprint` do que foi mostrado. Passando de 500 diárias, traz as mais antigas e `more: true`.
+
+**`POST /work-logs/closing`** recebe os IDs exibidos na prévia e o `fingerprint` dela. Se algum mudou ou já foi fechado, responde `409 closing_changed` e nada é gravado: a pessoa nunca fecha algo diferente do que viu.
 
 **`POST /public/budgets`** devolve a visão do cliente. É `POST` para o token ir no corpo: no caminho, ele apareceria no log de quem hospeda. O link que o cliente recebe é `/proposta#token`, e o navegador não manda ao servidor o que vem depois do `#`.
 

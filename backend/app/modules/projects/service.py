@@ -334,6 +334,9 @@ def change_status(
         raise AppError(409, "invalid_transition")
     if status not in next_statuses(actor, project):
         raise AppError(403, "forbidden")
+    ending = status in ("completed", "canceled")
+    if ending and reports.has_open_logs(db, actor.company, project.id):  # RN-13
+        raise AppError(409, "open_work_logs")
     audit.record(
         db,
         actor.company,
@@ -570,8 +573,35 @@ def lock_for_contract(db: Session, company: UUID, project_id: UUID) -> Project:
     return project
 
 
+def visible(db: Session, actor: Actor, project_id: UUID) -> Project:
+    """A obra, se quem pede pode vê-la: o campo, só as atribuídas."""
+    return _find(db, actor, project_id)
+
+
+def open_for_change(db: Session, actor: Actor, project_id: UUID) -> Project:
+    return _open(db, actor, project_id)
+
+
+def for_work(db: Session, actor: Actor, project_id: UUID) -> Project:
+    """A obra travada, se pode receber diária: pausada não recebe (RN-43)."""
+    project = _open(db, actor, project_id)
+    if project.status == "paused":
+        raise AppError(409, "project_paused")
+    return project
+
+
+def hold(db: Session, company: UUID, ids: Collection[UUID]) -> None:
+    """Trava estas obras até o fim, mesmo encerradas, sem impedir quem só lança contas."""
+    db.execute(
+        select(Project.id)
+        .where(Project.organization_id == company, Project.id.in_(ids))
+        .order_by(Project.id)
+        .with_for_update(read=True)
+    ).all()
+
+
 def for_new_work(db: Session, company: UUID, project_id: UUID) -> Project:
-    """A obra que vai receber conta ou diária: ela não pode ser encerrada no mesmo instante."""
+    """A obra que vai receber conta: ela não pode ser encerrada no mesmo instante."""
     project = db.scalar(
         select(Project)
         .where(Project.id == project_id, Project.organization_id == company)

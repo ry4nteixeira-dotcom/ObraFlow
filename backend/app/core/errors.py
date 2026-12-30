@@ -61,6 +61,11 @@ TITLES = {
     "entry_not_paid": "Lançamento ainda não pago",
     "entry_canceled": "Lançamento cancelado",
     "entry_from_closing": "Lançamento de diárias",
+    "project_paused": "Obra pausada",
+    "open_work_logs": "Há diárias em aberto",
+    "log_closed": "Diária já fechada",
+    "log_of_other": "Diária registrada por outra pessoa",
+    "closing_changed": "As diárias mudaram",
 }
 DETAILS = {
     "busy": "Outra ação está alterando este registro. Tente de novo.",
@@ -90,6 +95,11 @@ DETAILS = {
     "entry_paid": "Estorne a baixa antes de mudar valor, obra ou categoria.",
     "entry_canceled": "Lançamento cancelado fica só no histórico.",
     "entry_from_closing": "Ele representa diárias. Para mudar, cancele e feche de novo.",
+    "project_paused": "Obra pausada não recebe diária.",
+    "open_work_logs": "Feche ou tire as diárias em aberto antes de encerrar a obra.",
+    "log_closed": "Para corrigir, cancele a conta a pagar do fechamento.",
+    "log_of_other": "O campo corrige só as diárias que registrou.",
+    "closing_changed": "Alguma diária mudou depois da prévia. Confira de novo.",
 }
 HTTP_CODES = {404: "not_found", 405: "method_not_allowed"}
 

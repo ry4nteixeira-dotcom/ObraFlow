@@ -436,6 +436,7 @@ create table work_logs (
 create index work_logs_project_idx on work_logs (organization_id, project_id, work_date);
 create index work_logs_open_idx on work_logs (organization_id, work_date)
   where finance_entry_id is null;
+create index work_logs_entry_idx on work_logs (organization_id, finance_entry_id);
 
 create table audit_log (
   id               bigint generated always as identity primary key,
