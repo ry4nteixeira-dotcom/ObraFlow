@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 // A obra na tela: lista, visão geral, etapas, aditivos, pedidos e acesso (RF-11 a RF-14, RF-26, RF-39).
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import { expect, test } from 'vitest'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { expect, test, vi } from 'vitest'
 import { App } from '../../app/App'
 import { referenceBudget } from '../../test/budgets'
 import { answer, listOf, me, problem, requests, serve } from '../../test/fake-server'
@@ -140,6 +140,64 @@ test('the progress of a stage is saved when the tape is let go', async () => {
 
   expect(await screen.findByText('Salvo')).toBeTruthy()
   expect(await requests('PATCH /api/v1/projects/o1/stages/e1/progress')).toEqual([{ progress: 50 }])
+})
+
+test('a quick release saves where the finger left, not the last move before it', async () => {
+  start('/obras/o1/etapas', {
+    'PATCH /api/v1/projects/o1/stages/e1/progress': answer(200, referenceProject()),
+  })
+  const tape = await screen.findByRole('slider', { name: 'Progresso de Alvenaria' })
+  const pull = tape.closest('.pull')!
+  const ruler = pull.querySelector('.ruler')!
+  ruler.setPointerCapture = vi.fn()
+  vi.spyOn(pull.querySelector('.ruler-scale')!, 'getBoundingClientRect').mockReturnValue({
+    left: 0,
+    width: 100,
+  } as DOMRect)
+
+  // os três no mesmo instante, antes de a tela redesenhar
+  act(() => {
+    fireEvent.pointerDown(ruler, { button: 0, pointerId: 1, clientX: 40 })
+    fireEvent.pointerMove(ruler, { pointerId: 1, clientX: 65 })
+    fireEvent.pointerUp(ruler, { pointerId: 1, clientX: 70 })
+  })
+
+  await waitFor(async () =>
+    expect(await requests('PATCH /api/v1/projects/o1/stages/e1/progress')).toEqual([
+      { progress: 70 },
+    ]),
+  )
+})
+
+test('pulling again while the first is being saved keeps the last one', async () => {
+  const answers = [50, 70].map((progress) =>
+    answer(200, referenceProject({ stages: [stage({ progress })] })),
+  )
+  let letGo = () => {}
+  const first = new Promise<void>((resolve) => (letGo = resolve))
+  start('/obras/o1/etapas', {
+    'PATCH /api/v1/projects/o1/stages/e1/progress': async () => {
+      const reply = answers.shift()!
+      if (answers.length === 1) await first
+      return reply()
+    },
+  })
+  const tape = await screen.findByRole<HTMLInputElement>('slider', {
+    name: 'Progresso de Alvenaria',
+  })
+
+  for (const value of ['50', '70']) {
+    fireEvent.change(tape, { target: { value } })
+    fireEvent.blur(tape)
+  }
+  letGo()
+
+  expect(await screen.findByText('Salvo')).toBeTruthy()
+  expect(tape.value).toBe('70')
+  expect(await requests('PATCH /api/v1/projects/o1/stages/e1/progress')).toEqual([
+    { progress: 50 },
+    { progress: 70 },
+  ])
 })
 
 test('letting go where it was saves nothing', async () => {

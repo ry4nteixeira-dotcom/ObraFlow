@@ -373,8 +373,8 @@ export function PullRuler({
   value: number
   disabled?: boolean
   onChange: (value: number) => void
-  /** Soltou a trena, ou saiu do campo: hora de gravar. */
-  onRelease?: () => void
+  /** Soltou a trena, ou saiu do campo: hora de gravar. O valor vem junto: a tela pode atrasar. */
+  onRelease?: (value: number) => void
 }) {
   const scale = useRef<HTMLDivElement>(null)
   const before = useRef<number>(null)
@@ -401,8 +401,9 @@ export function PullRuler({
       if (before.current === null) return
       before.current = null
       setDragging(false)
-      onChange(valueAt(event.clientX))
-      onRelease?.()
+      const last = valueAt(event.clientX)
+      onChange(last)
+      onRelease?.(last)
     },
     // o navegador ficou com o gesto, em geral para rolar a página: a trena volta para onde estava
     onPointerCancel() {
@@ -426,8 +427,8 @@ export function PullRuler({
         aria-label={label}
         aria-valuetext={`${value}% do serviço feito`}
         onChange={(event) => onChange(Number(event.target.value))}
-        onBlur={onRelease}
-        onKeyUp={(event) => event.key === 'Enter' && onRelease?.()}
+        onBlur={(event) => onRelease?.(Number(event.target.value))}
+        onKeyUp={(event) => event.key === 'Enter' && onRelease?.(Number(event.currentTarget.value))}
       />
     </div>
   )
