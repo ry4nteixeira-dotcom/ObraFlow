@@ -181,6 +181,7 @@ Cada fase ganha sua própria especificação em `specs/` quando chegar a vez.
 
 - **Situação (30/12/2026):** primeira versão em `landing/`, no ramo `feat/fase-14-landing`, sem publicar. Você aprovou a página em 30/12/2026. As telas são fotos do produto com dados fictícios. Publicar no Cloudflare Pages exige criar a conta. Os botões apontam para `obraflux.onrender.com`, que ainda não tem as Fases 3 a 8.
 - **Abertura refeita (30/12/2026):** margem e trena na primeira tela, no celular e no computador, com GSAP, e animações em três níveis. Aprovada e publicada em 30/12/2026.
+- **Visual revisto (31/12/2026), a seu pedido:** maquete e peças 3D, parede em 100 blocos, parallax também no celular, mapa da página na abertura e três sinais de confiança tirados do produto (não há depoimentos reais). Aguarda a sua aprovação; não publicado.
 - **Funcionalidades:** landing com parallax conforme MOTION_GUIDELINES.
 - **Dependências:** telas reais do produto.
 - **Aceitação:** RNF-03 e RNF-04; página completa sem o efeito.
