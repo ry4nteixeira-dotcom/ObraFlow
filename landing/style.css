@@ -658,6 +658,9 @@ a {
 .wall-view {
   position: relative;
   aspect-ratio: 1120 / 880;
+  /* sem isto, um conteúdo alto alarga a caixa para manter a proporção */
+  min-width: 0;
+  min-height: 0;
 }
 
 .wall-view img,

@@ -137,6 +137,19 @@ test('keeps the first screen readable with the text doubled', async ({ page }) =
   expect(cut).toBe(0)
 })
 
+test('does not let a tall wall picture widen the page', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await open(page)
+  // no Firefox, o texto alternativo de uma foto ainda por chegar fica mais alto que a proporção
+  const widths = await page.locator('.wall-view').evaluate((view) => {
+    const before = view.getBoundingClientRect().width
+    view.querySelector('img')!.style.height = '240px'
+    return [before, view.getBoundingClientRect().width]
+  })
+  expect(widths[1]).toBe(widths[0])
+})
+
 test('the colors and sizes are the same as in the product', () => {
   expect(file('landing/tokens.css').toString()).toBe(
     file('docs/telas/prototipos/tokens.css').toString(),
