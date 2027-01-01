@@ -15,7 +15,7 @@
 ## Regras de tela
 
 1. A obra nasce do orçamento aceito, em "Iniciar obra". Repetir o clique abre a mesma obra (RN-11).
-2. A lista mostra uma trena por obra, só com o serviço feito. O custo aparece na visão geral, na trena da obra e na de cada etapa.
+2. A lista mostra uma trena por obra, com o serviço feito e, para o escritório, o custo comprometido. Quando uma etapa pede atenção, a linha diz qual e por quê (31/12/2026). O campo vê só o serviço.
    - A etapa que pede atenção (RN-26) fica vermelha e diz por quê. O aviso no alto leva até ela. Quem decide é o servidor.
    - "Até hoje" (recebido, pago, lucro realizado) é só de proprietário e administrador. "Até o fim" (contratado, custo, margem projetada) é de todo o escritório.
    - Todo número leva aos lançamentos que o formam. Custo sem etapa tem linha própria (RN-27).

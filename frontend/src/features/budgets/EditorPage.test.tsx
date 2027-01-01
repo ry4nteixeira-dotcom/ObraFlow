@@ -300,3 +300,10 @@ test('deleting a changed draft does not ask to save it', async () => {
   await waitFor(() => expect(window.location.pathname).toBe('/orcamentos'))
   expect(screen.queryByRole('dialog', { name: 'Salvar antes de sair?' })).toBeNull()
 })
+
+test('without any cost there is no line between cost and profit to pull', async () => {
+  await openEditor({ ...referenceBudget(), stages: [] })
+
+  expect(screen.queryByRole('slider', { name: /divisa entre custo e lucro/ })).toBeNull()
+  expect(screen.getByLabelText('Margem desejada')).toBeTruthy()
+})

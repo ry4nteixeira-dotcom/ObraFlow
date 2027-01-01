@@ -2,7 +2,7 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router'
 import { showDay } from '../../lib/dates'
-import { reais } from '../../lib/money'
+import { fromText, reais } from '../../lib/money'
 import type { Me } from '../../lib/session'
 import { Select } from '../../ui/Field'
 import { Icon } from '../../ui/icons'
@@ -16,6 +16,7 @@ import {
   type ProjectRow,
   type StatusFilter,
 } from './api'
+import { sentence } from './reasons'
 import './project.css'
 
 const FILTERS: Record<string, { status?: StatusFilter; label: string }> = {
@@ -112,6 +113,9 @@ export function ProjectsPage({ me }: { me: Me }) {
 
 function Row({ project, order }: { project: ProjectRow | FieldProjectRow; order: number }) {
   const status = STATUS[project.status]
+  // o campo não recebe valores; o atraso já aparece ao lado
+  const costs = 'committed' in project ? project : undefined
+  const alerts = costs?.reasons.filter((reason) => reason.kind !== 'late') ?? []
   return (
     <li>
       <span className="list-main">
@@ -131,7 +135,20 @@ function Row({ project, order }: { project: ProjectRow | FieldProjectRow; order:
       {project.progress === null ? (
         <p className="hint">Sem etapas ainda</p>
       ) : (
-        <Ruler layout="list" progress={Number(project.progress)} pull={order} />
+        <div className="list-tape">
+          <Ruler
+            layout="list"
+            progress={Number(project.progress)}
+            planned={costs && fromText(costs.planned_cost, 2)}
+            committed={costs && fromText(costs.committed, 2)}
+            pull={order}
+          />
+          {alerts.length > 0 && (
+            <p className="status status-danger text-caption">
+              <Icon name="atencao" /> {sentence(alerts)}
+            </p>
+          )}
+        </div>
       )}
       <span className="list-aside">
         {'contracted' in project && <b>{reais(project.contracted)}</b>}

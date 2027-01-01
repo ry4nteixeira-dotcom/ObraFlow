@@ -14,13 +14,12 @@ from app.modules.finance.models import FinanceEntry
 from app.modules.identity.models import Organization
 from app.modules.projects.models import Project
 from app.modules.reports.schemas import CashFlowOut, Group, OpeningOut, OverdueOut, PeriodOut
-from app.modules.reports.service import is_open_log
+from app.modules.reports.service import INCOME, is_open_log
 from app.modules.workforce.models import WorkLog
 
 MAX_PERIODS = 60
 
 OPEN = and_(FinanceEntry.paid_on.is_(None), FinanceEntry.canceled_at.is_(None))
-INCOME = FinanceEntry.direction == "receivable"
 SIGNED = case((INCOME, FinanceEntry.amount), else_=-FinanceEntry.amount)
 # receber de obra cancelada é incerto: aparece à parte (RN-42)
 LOST = and_(INCOME, func.coalesce(Project.status, "") == "canceled")

@@ -56,14 +56,17 @@ export function Money({
           </dd>
         </div>
       </dl>
-      <Split
-        draft={draft}
-        totals={totals}
-        locked={locked}
-        dragging={dragging}
-        onDragging={setDragging}
-        onMargin={(margin) => onRate('margin', margin)}
-      />
+      {/* sem custo não há divisa a puxar */}
+      {totals.cost > 0n && (
+        <Split
+          draft={draft}
+          totals={totals}
+          locked={locked}
+          dragging={dragging}
+          onDragging={setDragging}
+          onMargin={(margin) => onRate('margin', margin)}
+        />
+      )}
       <div className="price-fields">
         <RateField
           label="Margem desejada"

@@ -2664,6 +2664,10 @@ export interface components {
             contracted: string;
             /** Planned Cost */
             planned_cost: string;
+            /** Committed */
+            committed: string;
+            /** Reasons */
+            reasons: components["schemas"]["ReasonOut"][];
         };
         /** ProjectStageIn */
         ProjectStageIn: {

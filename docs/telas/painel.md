@@ -18,9 +18,9 @@
 
 ## Critérios de aceitação
 
-1. Obras com atenção (RN-26) ou atraso (RN-38) aparecem antes das outras; em cada grupo, da menor para a maior margem projetada; sem valor contratado por último. Concluídas e canceladas não aparecem.
+1. Obras com atenção (RN-26) ou atraso (RN-38) aparecem antes das outras; em cada grupo, da menor para a maior margem projetada; sem valor contratado por último. Com a mesma margem, vem antes o alerta mais grave. Concluídas e canceladas não aparecem.
 2. Toda obra com atenção diz o motivo e **qual etapa** o causou, com o valor ou os pontos.
-3. A margem projetada está em todas as linhas. Quando ela já caiu, a prevista aparece embaixo.
+3. A margem projetada está em todas as linhas. Quando ela já caiu, a prevista aparece embaixo. Com custo à frente e o total ainda dentro do previsto, a tela avisa que a margem só cai quando o total passar.
 4. Dá para ordenar tudo pela menor margem.
 5. Cada linha mostra quando o progresso foi informado.
 6. O gestor não vê o caixa nem conta que não seja a pagar de obra. O campo não tem painel.

@@ -240,12 +240,17 @@ def projects(
     if actor.role == "field":
         return FieldProjectsOut(items=rows, **paging)
     contracts = reports.contracted(db, company, ids)
+    due = {project.id: project.due_on for project in found}
+    alerts = reports.alerts(db, company, stages, due, today)
+    running = {project.id for project in found if project.status in OPEN}
     return ProjectsOut(
         items=[
             ProjectRow(
                 **row.model_dump(),
                 contracted=contracts[row.id],
                 planned_cost=sum((stage.planned_cost for stage in stages[row.id]), ZERO),
+                committed=alerts[row.id][0],
+                reasons=alerts[row.id][1] if row.id in running else [],
             )
             for row in rows
         ],

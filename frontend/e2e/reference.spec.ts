@@ -101,6 +101,10 @@ test('the reference project, from the acceptance to the suppression', async ({ p
   await expect(accounts(page)).toContainText('24,39%')
   await expect(page.locator('.work .ruler-read-done b')).toHaveText('21%')
   await expect(page.locator('.work .ruler-read-cost b')).toHaveText('31%')
+  // o aviso da margem fica abaixo do número, sem passar por cima dele
+  const note = await page.getByText('Só cai quando o custo total passar do previsto').boundingBox()
+  const figure = await accounts(page).getByText('24,39%', { exact: true }).boundingBox()
+  expect(note!.y).toBeGreaterThanOrEqual(figure!.y + figure!.height)
   await expectAccessibleAndFitting(page)
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.getByRole('link', { name: 'ObraFlux' }).click()
