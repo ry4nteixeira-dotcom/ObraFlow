@@ -564,6 +564,17 @@ a.button {
   overflow-wrap: anywhere;
 }
 
+/* o nome é o caminho para a obra ou a conta: o toque vale 44 px sem afastar as linhas */
+.list-main > a,
+.due .entry-name {
+  position: relative;
+  display: inline-block;
+  justify-self: start;
+  min-height: 2.75rem;
+  padding-block: 0.625rem;
+  margin-block: -0.625rem;
+}
+
 @media (max-width: 47.99rem) {
   .list > li {
     grid-template-columns: minmax(0, 1fr);

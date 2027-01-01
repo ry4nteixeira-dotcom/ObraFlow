@@ -476,7 +476,7 @@ def test_the_field_sees_only_its_projects_and_never_money(
     assert ok(changed)["stages"][0]["progress"] == 40
     for answer in (listed, opened, changed):
         found = keys(ok(answer))
-        money = ("cost", "amount", "contract", "margin", "price", "base")
+        money = ("cost", "amount", "contract", "margin", "price", "base", "committed", "reasons")
         assert not [key for key in found if any(word in key for word in money)]
         for value in ("8200.00", "6200.00", "3200.00"):
             assert value not in answer.text
@@ -551,6 +551,8 @@ def test_the_list_filters_and_uses_few_queries(identity_app: FastAPI, outbox: Ou
         "progress": "0.00",
         "contracted": "8200.00",
         "planned_cost": "6200.00",
+        "committed": "0.00",
+        "reasons": [],
     }
     with queries(identity_app) as single:
         read(boss, first["id"])

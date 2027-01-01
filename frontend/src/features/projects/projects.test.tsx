@@ -48,6 +48,31 @@ test('the list shows how far each project went and what it is worth', async () =
   expect(plain(second!)).toContain('Sem etapas ainda')
 })
 
+test('the list shows the committed cost and says which stage is ahead', async () => {
+  start('/obras', {
+    'GET /api/v1/projects': listOf([
+      projectRow({
+        reasons: [{ kind: 'cost_ahead', stage: 'Alvenaria', amount: null, points: 30, days: null }],
+      }),
+    ]),
+  })
+
+  const row = (await screen.findByRole('link', { name: 'Reforma do apartamento 302' })).closest(
+    'li',
+  )!
+  expect(plain(row)).toContain('Custo 31% do previsto')
+  expect(plain(row)).toContain('Na etapa Alvenaria, o custo está 30 pontos à frente do serviço.')
+})
+
+test('the margin says it only falls when the whole plan is passed', async () => {
+  start('/obras/o1') // a Alvenaria pede atenção e o total ainda cabe no previsto
+
+  const accounts = await screen.findByRole('region', { name: 'Contas da obra' })
+  await waitFor(() =>
+    expect(plain(accounts)).toContain('Só cai quando o custo total passar do previsto'),
+  )
+})
+
 test('the first project comes from an accepted budget or from a form', async () => {
   start('/obras', { 'GET /api/v1/projects': listOf([]) })
 
@@ -58,7 +83,13 @@ test('the first project comes from an accepted budget or from a form', async () 
 })
 
 test('the field sees its projects without any amount', async () => {
-  const row = projectRow({ contracted: undefined, planned_cost: undefined })
+  // a linha do campo não traz valor nenhum
+  const row = projectRow({
+    contracted: undefined,
+    planned_cost: undefined,
+    committed: undefined,
+    reasons: undefined,
+  })
   start('/obras', { 'GET /api/v1/projects': listOf([row]) }, 'field')
 
   await screen.findByRole('link', { name: 'Reforma do apartamento 302' })

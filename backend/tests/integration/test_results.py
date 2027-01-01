@@ -405,3 +405,55 @@ def test_clients_and_budgets_are_exported(identity_app: FastAPI, outbox: Outbox)
         "Rascunho",
         "24,39",
     )
+
+
+def test_on_equal_margin_the_more_serious_alert_comes_first(
+    identity_app: FastAPI, outbox: Outbox
+) -> None:
+    """RN-44: com a mesma margem, estouro, depois custo na frente, depois só atraso."""
+    boss = owner(identity_app, outbox)
+    stage = ("Alvenaria", "600.00")
+    late = staged(boss, "1000.00", stage, name="A só atrasada", due_on=in_days(-6))
+    small = staged(boss, "1000.00", stage, name="B custo um pouco na frente")
+    big = staged(boss, "1000.00", stage, name="C custo muito na frente")
+    over = staged(boss, "1000.00", ("Forro", "100.00"), stage, name="D etapa estourada")
+    for project, amount in ((small, "120.00"), (big, "300.00")):
+        new_entry(
+            boss, project_id=project["id"], stage_id=project["stages"][0]["id"], amount=amount
+        )
+    new_entry(boss, project_id=over["id"], stage_id=over["stages"][0]["id"], amount="150.00")
+    # mesma margem de quem não estourou: o total previsto da D é 700
+    for project in (late, small, big):
+        url = f"/api/v1/projects/{project['id']}/stages"
+        planned = [{**project["stages"][0], "planned_cost": "700.00"}]
+        keep = ("id", "name", "planned_cost", "starts_on", "due_on")
+        ok(boss.client.put(url, json={"stages": [{k: s[k] for k in keep} for s in planned]}))
+
+    works = dashboard(boss)["works"]
+
+    assert {work["projected_margin"] for work in works} == {"30.00"}
+    assert [work["name"] for work in works] == [
+        "D etapa estourada",
+        "C custo muito na frente",
+        "B custo um pouco na frente",
+        "A só atrasada",
+    ]
+
+
+def test_the_list_of_projects_says_why_one_needs_attention(
+    identity_app: FastAPI, outbox: Outbox
+) -> None:
+    boss = owner(identity_app, outbox)
+    project = staged(boss, "1000.00", ("Alvenaria", "600.00"), name="Custo na frente")
+    new_entry(boss, project_id=project["id"], stage_id=project["stages"][0]["id"], amount="180.00")
+
+    [row] = ok(boss.client.get("/api/v1/projects"))["items"]
+
+    assert row["committed"] == "180.00"
+    assert [(r["kind"], r["stage"], r["points"]) for r in row["reasons"]] == [
+        ("cost_ahead", "Alvenaria", 30)
+    ]
+
+    ok(boss.client.post(f"/api/v1/projects/{project['id']}/status", json={"status": "canceled"}))
+    [closed] = ok(boss.client.get("/api/v1/projects"))["items"]
+    assert closed["reasons"] == []  # obra encerrada não pede atenção

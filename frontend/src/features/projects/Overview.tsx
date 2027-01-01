@@ -15,6 +15,7 @@ import { entriesQuery } from '../finance/api'
 import { EntryRows } from '../finance/EntryRows'
 import { days, logsQuery } from '../workforce/api'
 import { lastMeasured, resultQuery, type Project, type Result, type Stage } from './api'
+import { MARGIN_LAGS } from './reasons'
 import { useProject } from './ProjectLayout'
 
 const cents = (amount: string) => fromText(amount, 2)
@@ -191,6 +192,11 @@ function StageRow({
 
 function Accounts({ project, result }: { project: Project; result: Result }) {
   const over = cents(result.committed) > cents(result.planned_cost)
+  // há etapa com o custo à frente e a margem ainda não sente (RN-25, RN-26)
+  const lags =
+    !over &&
+    result.projected_margin !== null &&
+    result.stages.some((stage) => stage.attention.length > 0)
   const gap = result.contract_receivables_gap
   const slipped = result.projected_margin !== result.planned_margin
   return (
@@ -255,6 +261,7 @@ function Accounts({ project, result }: { project: Project; result: Result }) {
               <dd className="text-figure-1">
                 {result.projected_margin === null ? 'Sem valor' : percent(result.projected_margin)}
               </dd>
+              {lags && <dd className="text-caption sum-note">{MARGIN_LAGS}</dd>}
             </div>
           </dl>
         </div>

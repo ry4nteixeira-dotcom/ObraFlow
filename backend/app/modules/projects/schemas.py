@@ -10,6 +10,7 @@ from pydantic_core import PydanticCustomError
 
 from app.core.schemas import Day, IdIn, InputModel, Money, MoneyOut, Name, Page
 from app.modules.clients.schemas import Address, ClientRef
+from app.modules.reports.schemas import ReasonOut
 
 MAX_STAGES = 50  # para quem acrescenta à mão; aditivos aceitos podem passar disso
 LONGEST_LIST = 500
@@ -198,6 +199,8 @@ class ProjectOut(BaseModel):
 class ProjectRow(FieldProjectRow):
     contracted: MoneyOut
     planned_cost: MoneyOut
+    committed: MoneyOut
+    reasons: list[ReasonOut]  # só das obras que andam (RN-26, RN-38)
 
 
 class ProjectsOut(Page[ProjectRow]):

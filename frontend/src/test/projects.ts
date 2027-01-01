@@ -90,6 +90,8 @@ export function projectRow(changes: object = {}) {
     progress: '20.65',
     contracted: '8200.00',
     planned_cost: '6200.00',
+    committed: '1900.00',
+    reasons: [],
     ...changes,
   }
 }

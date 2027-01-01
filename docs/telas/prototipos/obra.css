@@ -377,6 +377,13 @@ html {
   white-space: nowrap;
 }
 
+/* a ressalva de um número fica embaixo dele */
+.sum dd.sum-note {
+  grid-area: 3 / 2;
+  color: var(--color-text-muted);
+  white-space: normal;
+}
+
 .sum-minus::before,
 .sum-result::before {
   grid-area: 2 / 1;

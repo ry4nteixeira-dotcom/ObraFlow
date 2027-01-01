@@ -4,6 +4,8 @@ on:
   push:
     # a main passa pelo deploy.yml, que chama este arquivo antes de publicar
     branches-ignore: [main]
+  # para rodar à mão quando o push não iniciar (só aparece no botão depois de chegar à main)
+  workflow_dispatch:
   workflow_call:
 
 permissions:
@@ -84,6 +86,10 @@ jobs:
         run: uv run python -m scripts.setup_local_db
       - name: Testes
         if: ${{ !cancelled() && steps.ready.outcome == 'success' }}
+        # o app conta o dia em São Paulo; em UTC, os testes falham entre 21h e meia-noite daqui.
+        # Só nos testes: o banco segue em UTC
+        env:
+          TZ: America/Sao_Paulo
         run: uv run pytest -q
       - name: Ruff (inclui SQL montado com texto, SEC-27)
         if: ${{ !cancelled() && steps.ready.outcome == 'success' }}
@@ -173,6 +179,7 @@ jobs:
         working-directory: frontend
         env:
           BROWSER: ${{ matrix.browser }}
+          TZ: America/Sao_Paulo # como nos testes da API
         run: |
           npm ci
           npm run build

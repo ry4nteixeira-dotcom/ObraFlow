@@ -47,6 +47,13 @@ test('the first of the line comes with the reason, the margin and the way in', a
   )
 })
 
+test('a margin that does not count the cost ahead says so', async () => {
+  start({ ...referenceDashboard(), works: [work()] })
+
+  await screen.findByRole('heading', { name: '1 obra pede atenção', level: 1 })
+  expect(plain(focus())).toContain('Só cai quando o custo total passar do previsto')
+})
+
 test('choosing another name in the line brings its reason to the front', async () => {
   start()
   const line = await screen.findByRole('navigation', { name: 'Obras que pedem atenção' })

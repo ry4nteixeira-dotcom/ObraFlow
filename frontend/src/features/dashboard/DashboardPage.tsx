@@ -8,7 +8,7 @@ import { Link } from 'react-router'
 import { call } from '../../lib/api/call'
 import { api } from '../../lib/api/client'
 import type { components } from '../../lib/api/schema'
-import { days, showDate, showDay } from '../../lib/dates'
+import { showDate, showDay } from '../../lib/dates'
 import { fromText, percent, reais } from '../../lib/money'
 import { useAdmin } from '../../lib/session'
 import { Failure, Loading } from '../../ui/feedback'
@@ -16,11 +16,11 @@ import { useTitle } from '../../ui/Page'
 import { Empty, useFilters } from '../../ui/Results'
 import { Ruler } from '../../ui/Ruler'
 import { EmailBanner } from '../identity/EmailBanner'
+import { MARGIN_LAGS, sentence } from '../projects/reasons'
 import './dashboard.css'
 
 type Dashboard = components['schemas']['DashboardOut']
 type Work = Dashboard['works'][number]
-type Reason = Work['reasons'][number]
 
 const LISTED = 5 // nomes na fila antes de "Ver as outras"
 const STEP = 10
@@ -120,25 +120,6 @@ function Order({ worst, onChange }: { worst: boolean; onChange: (order: string) 
   )
 }
 
-function said(reason: Reason): string {
-  if (reason.kind === 'over_planned') {
-    return `a etapa ${reason.stage} passou ${reais(reason.amount!)} do previsto`
-  }
-  if (reason.kind === 'cost_ahead') {
-    return `na etapa ${reason.stage}, o custo está ${reason.points} pontos à frente do serviço`
-  }
-  return `a entrega venceu há ${days(reason.days!)}`
-}
-
-/** Junta os motivos numa frase só. */
-function sentence(reasons: Reason[]): string {
-  const parts = reasons.map(said)
-  if (parts.length === 0) return 'Nada pede atenção nesta obra.'
-  const joined =
-    parts.length > 1 ? `${parts.slice(0, -1).join(', ')}, e ${parts.at(-1)}` : parts[0]!
-  return `${joined.charAt(0).toUpperCase()}${joined.slice(1)}.`
-}
-
 /** "Custo e prazo": o porquê em duas palavras, na fila. */
 function short(work: Work): string {
   const late = work.reasons.some((reason) => reason.kind === 'late')
@@ -146,6 +127,12 @@ function short(work: Work): string {
   if (cost) return late ? 'Custo e prazo' : 'Custo'
   return late ? 'Prazo' : 'Em dia'
 }
+
+/** Há custo à frente e a margem ainda não sente. */
+const marginLags = (work: Work) =>
+  work.projected_margin !== null &&
+  work.reasons.some((reason) => reason.kind !== 'late') &&
+  fromText(work.committed, 2) <= fromText(work.planned_cost, 2)
 
 const measured = (work: Work) =>
   work.progress_updated_at
@@ -179,6 +166,7 @@ function Front({ works, worst }: { works: Work[]; worst: boolean }) {
           {work.projected_margin !== work.planned_margin && work.planned_margin !== null && (
             <dd className="text-caption">prevista {percent(work.planned_margin)}</dd>
           )}
+          {marginLags(work) && <dd className="text-caption">{MARGIN_LAGS}</dd>}
         </dl>
         {/* a mesma trena vai até o valor da obra escolhida */}
         <Ruler

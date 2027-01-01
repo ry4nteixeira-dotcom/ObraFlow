@@ -149,7 +149,7 @@ A versão 2 continua especificada aqui e no banco. Só muda a ordem de construç
   | cancelada | nenhuma |
 
   Obra planejada ou ativa aceita diária; pausada não. Contas e aditivos são aceitos em planejada, ativa e pausada.
-- **RN-44** O painel lista primeiro as obras com atenção (RN-26) ou atraso (RN-38), depois as demais; em cada grupo, da menor para a maior margem projetada, e sem valor contratado por último. Obras concluídas e canceladas não aparecem. O gestor vê vencidas apenas as contas a pagar de obra e não vê o caixa; o campo não tem painel.
+- **RN-44** O painel lista primeiro as obras com atenção (RN-26) ou atraso (RN-38), depois as demais; em cada grupo, da menor para a maior margem projetada, e sem valor contratado por último. Com a mesma margem, vem antes a etapa que mais passou do previsto, depois a de custo mais à frente do progresso, depois a entrega mais atrasada. Obras concluídas e canceladas não aparecem. O gestor vê vencidas apenas as contas a pagar de obra e não vê o caixa; o campo não tem painel.
 - **RN-45** Supressão é um aditivo que reduz. Cada etapa dela aponta uma etapa da obra. Aprovada, subtrai o total (itens menos desconto) do contratado e o custo do previsto de cada etapa indicada; nenhum dos dois pode ficar negativo, senão a aprovação é recusada. Não cria etapa nem parcela. A visão do cliente diz que é supressão e mostra o valor a abater. As parcelas em aberto são ajustadas à mão, e a tela da obra mostra a diferença entre o contratado e as contas a receber de contrato (só administrador e proprietário).
 
 ## 3. Permissões
