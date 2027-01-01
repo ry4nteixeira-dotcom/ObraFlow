@@ -4,6 +4,8 @@ on:
   push:
     # a main passa pelo deploy.yml, que chama este arquivo antes de publicar
     branches-ignore: [main]
+  # para rodar à mão quando o push não iniciar (só aparece no botão depois de chegar à main)
+  workflow_dispatch:
   workflow_call:
 
 permissions:
