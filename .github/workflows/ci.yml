@@ -11,10 +11,6 @@ on:
 permissions:
   contents: read
 
-# o app conta o dia em São Paulo; em UTC, os testes falham entre 21h e meia-noite daqui
-env:
-  TZ: America/Sao_Paulo
-
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
@@ -90,6 +86,10 @@ jobs:
         run: uv run python -m scripts.setup_local_db
       - name: Testes
         if: ${{ !cancelled() && steps.ready.outcome == 'success' }}
+        # o app conta o dia em São Paulo; em UTC, os testes falham entre 21h e meia-noite daqui.
+        # Só nos testes: o banco segue em UTC
+        env:
+          TZ: America/Sao_Paulo
         run: uv run pytest -q
       - name: Ruff (inclui SQL montado com texto, SEC-27)
         if: ${{ !cancelled() && steps.ready.outcome == 'success' }}
@@ -179,6 +179,7 @@ jobs:
         working-directory: frontend
         env:
           BROWSER: ${{ matrix.browser }}
+          TZ: America/Sao_Paulo # como nos testes da API
         run: |
           npm ci
           npm run build
