@@ -11,6 +11,10 @@ on:
 permissions:
   contents: read
 
+# o app conta o dia em São Paulo; em UTC, os testes falham entre 21h e meia-noite daqui
+env:
+  TZ: America/Sao_Paulo
+
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
